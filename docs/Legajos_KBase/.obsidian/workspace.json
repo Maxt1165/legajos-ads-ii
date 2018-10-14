@@ -4,37 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "a26e20de1a49173b",
+        "id": "9c8122fe75af35d1",
         "type": "tabs",
         "children": [
           {
-            "id": "398d4f388e2fd471",
+            "id": "deb961f4c985387a",
             "type": "leaf",
             "state": {
-              "type": "markdown",
+              "type": "canvas",
               "state": {
-                "file": "Inicio.md",
-                "mode": "source",
-                "source": false
+                "file": "Sin título.canvas",
+                "viewState": {
+                  "x": 0,
+                  "y": 744,
+                  "zoom": 0
+                }
               },
-              "icon": "lucide-file",
-              "title": "Inicio"
-            }
-          }
-        ]
-      },
-      {
-        "id": "f4d2d30ead093a62",
-        "type": "tabs",
-        "children": [
-          {
-            "id": "737fac5f7c5701ba",
-            "type": "leaf",
-            "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Vista gráfica"
+              "icon": "lucide-layout-dashboard",
+              "title": "Sin título"
             }
           }
         ]
@@ -204,8 +191,13 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "cfd394f069d48ea1",
+  "active": "deb961f4c985387a",
   "lastOpenFiles": [
+    "Inicio.md",
+    "Sin título.canvas",
+    "Sin título.base",
+    "Sin título.md",
+    "07-Implementación/Decisiones técnicas.md",
     "README - IMPORTAR.md",
     "Bienvenido.md",
     "09-Entregables/Exportaciones",
@@ -213,7 +205,6 @@
     "08-Gestión/Registro de decisiones.md",
     "08-Gestión/Plantilla de reunión.md",
     "08-Gestión/Tablero de tareas.md",
-    "07-Implementación/Decisiones técnicas.md",
     "06-Interfaces/Recursos",
     "06-Interfaces/Índice de interfaces.md",
     "05-Diseño UML/Casos de uso/CU-Plantilla.md",
@@ -234,11 +225,9 @@
     "01-Contexto/Alcance y supuestos.md",
     "01-Contexto/Descripción del proyecto.md",
     "01-Contexto/Problemática.md",
-    "Inicio.md",
     "09-Entregables",
     "08-Gestión",
     "07-Implementación",
-    "06-Interfaces",
-    "05-Diseño UML"
+    "06-Interfaces"
   ]
 }
