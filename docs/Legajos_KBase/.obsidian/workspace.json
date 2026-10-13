@@ -1,0 +1,244 @@
+{
+  "main": {
+    "id": "9b1fb7db88367b19",
+    "type": "split",
+    "children": [
+      {
+        "id": "a26e20de1a49173b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "398d4f388e2fd471",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Inicio.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Inicio"
+            }
+          }
+        ]
+      },
+      {
+        "id": "f4d2d30ead093a62",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "737fac5f7c5701ba",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Vista gráfica"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "34f5e3edff8a74a7",
+    "type": "split",
+    "children": [
+      {
+        "id": "ffa007e23db522d1",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "cfd394f069d48ea1",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de archivos"
+            }
+          },
+          {
+            "id": "a0ce666ac42e92af",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Buscar"
+            }
+          },
+          {
+            "id": "562679b5ef00604c",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Marcadores"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 200
+  },
+  "right": {
+    "id": "a5625bfee03b4af6",
+    "type": "split",
+    "children": [
+      {
+        "id": "af2d45273cafc881",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "ff9594ef69262840",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Inicio.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Enlaces entrantes"
+            }
+          },
+          {
+            "id": "3623205b7da10ee0",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Inicio.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Enlaces salientes"
+            }
+          },
+          {
+            "id": "7bfc2550f3307202",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Etiquetas"
+            }
+          },
+          {
+            "id": "aa0c6acc7472047d",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Todas las propiedades"
+            }
+          },
+          {
+            "id": "2833447f1614efef",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Inicio.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Esquema"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Abrir selector rápido": false,
+      "graph:Abrir vista gráfica": false,
+      "canvas:Crear nuevo lienzo": false,
+      "daily-notes:Abrir la nota de hoy": false,
+      "templates:Insertar plantilla": false,
+      "command-palette:Abrir paleta de comandos": false,
+      "bases:Crear nueva base": false
+    }
+  },
+  "active": "cfd394f069d48ea1",
+  "lastOpenFiles": [
+    "README - IMPORTAR.md",
+    "Bienvenido.md",
+    "09-Entregables/Exportaciones",
+    "09-Entregables/Control de entregas.md",
+    "08-Gestión/Registro de decisiones.md",
+    "08-Gestión/Plantilla de reunión.md",
+    "08-Gestión/Tablero de tareas.md",
+    "07-Implementación/Decisiones técnicas.md",
+    "06-Interfaces/Recursos",
+    "06-Interfaces/Índice de interfaces.md",
+    "05-Diseño UML/Casos de uso/CU-Plantilla.md",
+    "05-Diseño UML/Casos de uso",
+    "05-Diseño UML/Archivos",
+    "05-Diseño UML/Índice de diagramas.md",
+    "05-Diseño UML/Notación de comunicación.md",
+    "04-Análisis/Modelo de negocio.md",
+    "04-Análisis/Actores y responsabilidades.md",
+    "04-Análisis/Procesos del negocio.md",
+    "04-Análisis/Entidades del dominio.md",
+    "03-Requisitos/Índice de requisitos.md",
+    "03-Requisitos/Requisitos no funcionales.md",
+    "03-Requisitos/Matriz de trazabilidad.md",
+    "02-Normativa/Fuentes",
+    "02-Normativa/Tabla de calificaciones.md",
+    "02-Normativa/Reglamento de ratificación y promoción.md",
+    "01-Contexto/Alcance y supuestos.md",
+    "01-Contexto/Descripción del proyecto.md",
+    "01-Contexto/Problemática.md",
+    "Inicio.md",
+    "09-Entregables",
+    "08-Gestión",
+    "07-Implementación",
+    "06-Interfaces",
+    "05-Diseño UML"
+  ]
+}
