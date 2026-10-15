@@ -82,4 +82,4 @@ Abstracción para lectura del proceso: no prescribe consecuencias de no subsanar
 - [[04-Análisis/Documentos y evidencias]].
 - [[04-Análisis/Estados del expediente]].
 - [[04-Análisis/Actores y responsabilidades]].
-- [[03-Requisitos/Matriz de trazabilidad]].
+- [[Matriz de trazabilidad]].

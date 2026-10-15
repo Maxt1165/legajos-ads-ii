@@ -10,7 +10,7 @@ tags: [interfaces, casos-de-uso, trazabilidad, revision]
 
 Los recorridos principales de CU06, CU08, CU09 y CU10 corresponden a los participantes, acciones y resultados de las especificaciones del equipo. Se corrigieron discrepancias de cálculo, selección y fases. La cobertura es de **prototipo local**, no de implementación integral del proceso institucional.
 
-La revisión cruzó especificaciones y mensajes BCE, [[03-Requisitos/Matriz de trazabilidad]], [[04-Análisis/Procesos del negocio]], [[04-Análisis/Estados del expediente]], [[02-Normativa/Tabla de calificaciones]], identidad visual, componentes React, modelo y pruebas. Los escenarios generales EV siguen siendo un catálogo; esta revisión no convierte todo el catálogo en pruebas ejecutadas.
+La revisión cruzó especificaciones y mensajes BCE, [[Matriz de trazabilidad]], [[04-Análisis/Procesos del negocio]], [[04-Análisis/Estados del expediente]], [[02-Normativa/Tabla de calificaciones]], identidad visual, componentes React, modelo y pruebas. Los escenarios generales EV siguen siendo un catálogo; esta revisión no convierte todo el catálogo en pruebas ejecutadas.
 
 ## Correspondencia entre mensajes y pantallas
 

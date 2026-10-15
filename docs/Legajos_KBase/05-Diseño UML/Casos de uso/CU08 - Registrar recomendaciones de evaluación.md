@@ -99,6 +99,6 @@ Ruta: `/#/recomendaciones`. Implementación: Recommendations en `frontend/src/fe
 
 Recorrido: seleccionar Ana, revisar 77,1 puntos, emitir recomendación fundamentada y comprobar su aparición en CU09 y CU10. Luis muestra 50 puntos y limita opciones; Elena tiene evaluación en curso e impide emisión.
 
-Véanse [[06-Interfaces/Interfaces CU06 a CU10]], [[06-Interfaces/Identidad visual]] y [[03-Requisitos/Matriz de trazabilidad]].
+Véanse [[06-Interfaces/Interfaces CU06 a CU10]], [[06-Interfaces/Identidad visual]] y [[Matriz de trazabilidad]].
 
 El cierre y la vigencia de antecedentes se revisan en [[06-Interfaces/Revisión de coherencia CU06 a CU10]]. Los antecedentes antiguos de la demo se conservan; no se recalcula CU07 ni se reabre el expediente automáticamente.

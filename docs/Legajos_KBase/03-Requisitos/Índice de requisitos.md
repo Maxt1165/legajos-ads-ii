@@ -34,11 +34,11 @@ El equipo confirmó CU10 como consulta personal; véase [[05-Diseño UML/Casos d
 
 ## Propuestas derivadas del PDF
 
-[[03-Requisitos/Requisitos derivados del reglamento]] usa **RDN-01 a RDN-18** para no colisionar con los RF. No reemplaza ni aprueba automáticamente el catálogo del equipo.
+[[Requisitos derivados del reglamento]] usa **RDN-01 a RDN-18** para no colisionar con los RF. No reemplaza ni aprueba automáticamente el catálogo del equipo.
 
 ## Documentación relacionada
 
-- [[03-Requisitos/Requisitos no funcionales]].
-- [[03-Requisitos/Matriz de trazabilidad]].
-- [[03-Requisitos/Escenarios de validación normativa]].
+- [[Requisitos no funcionales]].
+- [[Matriz de trazabilidad]].
+- [[Escenarios de validación normativa]].
 - [[02-Normativa/Reglas de negocio]].

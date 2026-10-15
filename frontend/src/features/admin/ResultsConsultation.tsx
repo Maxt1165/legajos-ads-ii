@@ -1,19 +1,92 @@
 import { useState } from 'react'
-import { Button, EmptyState, Notice, Panel } from '../../components/ui'
-import { EvaluationResults } from '../evaluation/EvaluationResults'
-import { ScoresTable } from '../evaluation/shared'
-import { evidence, number, teachers, totalScore } from '../evaluation/model'
+import { Badge, Button, EmptyState, Notice, Panel } from '../../components/ui'
+import { date, downloadReport, getEvidence, latestRecommendation, latestValidation, number, recommendationLabels, rubric, studentEvaluationItems, teachers, totalScore, verdictLabels } from '../evaluation/model'
 import type { Workspace } from '../evaluation/model'
 import type { Account } from './model'
+import { ScoresTable } from '../evaluation/shared'
+import { href } from '../../app/navigation'
+import type { Gradebook } from '../records/gradingModel'
 
-export function ResultsConsultation({ actor, workspace, scores }: { actor: Account; workspace: Workspace; scores: Record<string, number[]> }) {
+export function ResultsConsultation({ actor, workspace, scores, gradebook }: { actor: Account; workspace: Workspace; scores: Record<string, number[]>; gradebook?: Gradebook }) {
   const [open, setOpen] = useState(false)
+  const [selected, setSelected] = useState(0)
+  const [downloaded, setDownloaded] = useState(false)
   const teacher = teachers.find(t => t.id === actor.teacherId)
   if (!actor.active || !actor.roles.includes('Docente')) return <Notice tone="warning">No tienes permiso para consultar esta evaluación.</Notice>
   if (!teacher) return <EmptyState title="Sin legajo vinculado">Solicita a administración que vincule tu cuenta con tu registro docente.</EmptyState>
-  if (!teacher.complete) return <Notice>Tu evaluación se encuentra en curso. Los resultados todavía no están disponibles.</Notice>
-  const current = { ...teacher, scores: scores[teacher.id] ?? teacher.scores }
-  if (teacher.id === 'D-001') return <EvaluationResults teacher={current} workspace={workspace} />
-  const total = totalScore(current.scores)
-  return <Panel className="ui-stack"><h2>{teacher.name} · Mi evaluación</h2><p>{teacher.department} · {teacher.category}</p><p>Total: <strong>{number(total)} / 100</strong> · {total >= 55 ? 'Alcanza el mínimo de 55' : 'No alcanza el mínimo de 55'}</p><Notice>El puntaje no equivale a una resolución de ratificación o promoción.</Notice><Button onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="consultation-details">{open ? 'Ocultar detalle' : 'Consultar evaluación y detalle'}</Button>{open && <div id="consultation-details" className="ui-stack"><ScoresTable scores={current.scores} />{evidence.filter(item => item.teacherId === teacher.id).map(item => <details key={item.id}><summary>{item.title}</summary><p>{item.detail}</p>{workspace.validations.filter(v => v.evidenceId === item.id).map(v => <p key={v.id}>{v.verdict}: {v.justification}</p>)}</details>)}</div>}</Panel>
+  const complete = workspace.evaluations?.[teacher.id]?.complete ?? teacher.complete
+  if (!complete || !workspace.publications?.[teacher.id]) return <EmptyState title={complete ? 'Resultados pendientes de publicación' : 'Tu evaluación está en curso'}>
+    <p>Los resultados aparecerán cuando la comisión concluya y publique la evaluación.</p>
+    <a href={href('estado')}>Consultar seguimiento de mi legajo →</a>
+  </EmptyState>
+  const currentScores = scores[teacher.id] ?? teacher.scores
+  const total = totalScore(currentScores)
+  const recommendation = latestRecommendation(workspace, teacher.id)
+  const report = workspace.reports.findLast(r => r.teacherId === teacher.id && r.kind === 'final')
+  const docs = getEvidence(workspace).filter(item => item.teacherId === teacher.id && item.rubricIndex === selected)
+  return <div className="ui-stack page-sections">
+    <Panel glass className="ui-stack">
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow">EVALUACIÓN PUBLICADA</p>
+          <h2>{teacher.name}
+          </h2>
+          <p className="ui-muted">Facultad de {teacher.faculty} · Departamento de {teacher.department} · {teacher.category}
+          </p>
+        </div>
+        <Badge tone={total >= 55 ? 'success' : 'warning'}>{total >= 55 ? 'Cumple el mínimo' : 'No alcanza el mínimo'}
+        </Badge>
+      </div>
+      <p className="score-value">{number(total)}
+        <span>/ 100</span>
+      </p>
+      <p className="ui-muted">Mínimo reglamentario: 55, sin redondeo. Publicación: {date(workspace.publications[teacher.id])}.</p>
+      <Notice>El puntaje y la recomendación del comité se elevan a los órganos competentes para su resolución.</Notice>
+    </Panel>
+    {recommendation && <Panel className="ui-stack">
+      <h2>Recomendación del comité</h2>
+      <Badge tone="info">{recommendationLabels[recommendation.kind]}
+      </Badge>
+      <p>{recommendation.reason}
+      </p>
+      <p className="ui-field__hint">Registrada el {date(recommendation.createdAt)}
+      </p>
+    </Panel>}
+    <Panel className="ui-stack">
+      <div className="section-heading">
+        <h2>Puntajes por rubro</h2>{report && <Button variant="secondary" onClick={() => { downloadReport(report); setDownloaded(true) }}>Descargar mi informe</Button>}
+      </div>{downloaded && <Notice tone="success">Descarga del informe iniciada.</Notice>}
+      <ScoresTable scores={currentScores} />
+      <Button onClick={() => setOpen(!open)} aria-expanded={open} aria-controls="consultation-details">{open ? 'Ocultar detalle' : 'Consultar evaluación y detalle'}
+      </Button>
+    </Panel>
+    {open && <Panel id="consultation-details" className="ui-stack">
+      <h2>Detalle de la evaluación</h2>
+      <div className="task-tabs" role="group" aria-label="Rubros de evaluación">{rubric.map(([label], i) => <Button key={label} variant={selected === i ? 'primary' : 'ghost'} aria-pressed={selected === i} onClick={() => setSelected(i)}>{i + 1}. {label}
+      </Button>)}
+      </div>
+      <h3>{rubric[selected][0]} · {number(currentScores[selected])} / {rubric[selected][1]}
+      </h3>{teacher.id === 'D-001' && !scores[teacher.id] && <ul>{studentEvaluationItems[selected].map(item => <li key={item.label}>{item.label}: <strong>{number(item.points)}
+      </strong>
+      </li>)}
+      </ul>}{selected === 4 && (['clase', 'entrevista'] as const).map(kind => {
+        const exam = gradebook?.exams[`${teacher.id}-${kind}`]; return exam ? <div key={kind}>
+          <strong>{kind === 'clase' ? 'Clase magistral' : 'Entrevista'} · {number(totalScore(exam.values))} puntos</strong>
+          <p>{exam.date} · {exam.observations}
+          </p>
+        </div> : null
+      })}{gradebook?.history.filter(h => h.teacherId === teacher.id && h.rubric === selected).map(h => <p key={h.id}>{number(h.before)} → {number(h.after)} · {h.reason}
+      </p>)}{docs.map(item => {
+        const validation = latestValidation(workspace, item.id); return <details key={item.id}>
+          <summary>{item.title} · {validation ? verdictLabels[validation.verdict] : 'Pendiente'}
+          </summary>
+          <p>{item.detail}
+          </p>
+          <p>{validation?.justification}
+          </p>{item.content && <a className="ui-button ui-button--secondary" href={item.content} download={item.fileName ?? `${item.title}.pdf`}>Descargar evidencia</a>}
+        </details>
+      })}{!docs.length && <p className="ui-muted">{selected === 4 ? 'La clase magistral y entrevista fueron registradas por la comisión.' : 'Puntaje registrado por la comisión en este rubro.'}
+      </p>}
+    </Panel>}
+  </div>
 }

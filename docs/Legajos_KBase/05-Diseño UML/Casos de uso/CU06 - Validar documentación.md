@@ -146,6 +146,6 @@ Ruta: `/#/validar-documentacion`. Implementación: `frontend/src/features/evalua
 
 Recorrido verificable: seleccionar Elena (revisión abierta), elegir ponencia, registrar observación y filtrar observados/pendientes. Un filtro vacío no debe dejar activo el formulario. Seleccionar Luis muestra validaciones de lectura. CU10 corresponde a Ana y no debe mostrar observaciones de Elena. Cambiar docente no traslada documento ni formulario de otro legajo.
 
-Véanse [[06-Interfaces/Interfaces CU06 a CU10]] y [[03-Requisitos/Matriz de trazabilidad]].
+Véanse [[06-Interfaces/Interfaces CU06 a CU10]] y [[Matriz de trazabilidad]].
 
 Revisión de fases y cobertura: [[06-Interfaces/Revisión de coherencia CU06 a CU10]]. El bloqueo posterior al cierre es un control de producto derivado de la secuencia de etapas; no implementa ni decide un procedimiento de reapertura.

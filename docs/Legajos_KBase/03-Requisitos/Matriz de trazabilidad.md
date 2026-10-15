@@ -27,7 +27,7 @@ Puente entre [[Reglamento.pdf]], [[02-Normativa/Reglas de negocio]], requisitos 
 | RDN-17 | RN-16/19/21/22/26; PLA-01 a PLA-08 | RF08 parcial | EV-12, EV-17 |
 | RDN-18 | RN-03/05/24/25; arts. 4, 6, 12-13 | CU08 parcial; resolución/ejecución sin CU | EV-10, EV-16 |
 
-Los EV son escenarios propuestos en [[03-Requisitos/Escenarios de validación normativa]], **no pruebas ejecutadas**. Los DN aplicables se consultan en [[02-Normativa/Dudas e inconsistencias del reglamento]].
+Los EV son escenarios propuestos en [[Escenarios de validación normativa]], **no pruebas ejecutadas**. Los DN aplicables se consultan en [[02-Normativa/Dudas e inconsistencias del reglamento]].
 
 ## Artefactos por completar
 

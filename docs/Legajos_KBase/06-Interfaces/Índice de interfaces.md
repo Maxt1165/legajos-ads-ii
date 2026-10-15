@@ -1,25 +1,44 @@
 # Índice de interfaces
 
-## Base visual compartida
+Estado actual del frontend al **15/10/2026**: aplicación integrada con datos simulados. La navegación utiliza nombres de tareas y un inicio por perfil. El detalle funcional y las pruebas están en [[07-Implementación/Frontend funcional con datos simulados]]. Los códigos CU se conservan aquí para trazabilidad académica.
 
-Consultar [[06-Interfaces/Identidad visual]] y el catálogo en `/#/sistema-visual`. La implementación de las cuatro pantallas se describe en [[06-Interfaces/Interfaces CU06 a CU10]].
+## Interfaces de producto
 
-| Pantalla | Caso de uso | Estado | Ruta del frontend |
+| Interfaz | Perfil | Ruta | Trazabilidad |
 | --- | --- | --- | --- |
-| Revisión y validación documental | [[05-Diseño UML/Casos de uso/CU06 - Validar documentación]] | Prototipo local interactivo | `/#/validar-documentacion` |
-| Recomendación del comité | [[05-Diseño UML/Casos de uso/CU08 - Registrar recomendaciones de evaluación]] | Prototipo local interactivo | `/#/recomendaciones` |
-| Generación y consulta de informes | [[05-Diseño UML/Casos de uso/CU09 - Generar informes de evaluación]] | Prototipo local con descarga HTML | `/#/informes` |
-| Detalle personal de evaluación | [[05-Diseño UML/Casos de uso/CU10 - Consultar resultados de evaluación]] | Prototipo local de consulta | `/#/mi-evaluacion` |
-| Acceso/autenticación | Por definir | Pendiente | |
-| Carga del legajo | RF01-RF06 | Pendiente | |
-| Subsanación | RF08 | Pendiente | |
+| Inicio y resumen de pendientes | Todos | `/#/inicio` | Navegación por tareas |
+| Mi legajo: méritos y evidencias | Docente | `/#/mi-legajo` | CU01 / RF01–RF04 |
+| Presentación a convocatoria | Docente | `/#/mi-legajo/presentacion` | CU02 / RF05–RF06 |
+| Seguimiento y observaciones | Docente | `/#/mi-legajo/seguimiento` | CU03 / RF07 |
+| Subsanaciones | Docente | `/#/subsanaciones` | CU04 / RF08 |
+| Legajos asignados | Comisión | `/#/legajos` | CU05 / RF09 |
+| Documentación del expediente | Comisión | `/#/legajos/documentos?docente=D-003` | CU06 / RF10 |
+| Calificación y cierre con acta | Comisión | `/#/legajos/calificacion?docente=D-003` | CU07 / RF11–RF13 |
+| Recomendación del comité | Comisión | `/#/legajos/recomendacion?docente=D-003` | CU08 / RF14 |
+| Informes y publicación de resultados | Comisión | `/#/informes?docente=D-003` | CU09 / RF14; publicación separada RDN-14 |
+| Resultados personales | Docente | `/#/resultados` | CU10/CU11 / consulta personal |
+| Usuarios y roles | Administrador | `/#/usuarios` | CU12 / RF16 |
+| Tabla de calificaciones y versiones | Administrador | `/#/tabla-calificaciones` | CU13 / RF17 |
+| Convocatorias y estados | Administrador | `/#/procesos` | CU14 / RF18 |
+| Actividad | Administrador y comisión en su ámbito | `/#/actividad` | RF19 |
+| Identidad visual | Todos | `/#/sistema-visual` | Catálogo compartido |
+| Login real | Por integrar | Punto de entrada preparado en SessionProvider | [[07-Implementación/Preparación de autenticación]] |
 
-## Criterios
+## Criterios conservados
 
-- Vincular cada interfaz a su caso de uso y mantener correspondencia de acciones/mensajes.
-- Registrar estados vacío, error y éxito; carga cuando exista una operación asíncrona real.
-- Mantener datos ficticios claramente identificados en prototipos.
-- Distinguir consulta de resultados (CU10) y publicación institucional (RDN-14).
-- Validación: [[06-Interfaces/Validación CU06 a CU10]].
+- [[06-Interfaces/Identidad visual]]: tokens, componentes y accesibilidad base.
+- Datos ficticios identificados, con archivos de muestra y persistencia local.
+- Estados vacío, error y éxito, confirmaciones y acciones para continuar el proceso.
+- Carga al restaurar sesión y al leer archivos; sin esperas artificiales para acciones locales.
+- Consulta personal y publicación son acciones distintas; la comisión recomienda y los consejos resuelven según el modelo normativo.
+- Rutas antiguas conservadas como alias; identificadores CU fuera del menú de la aplicación.
 
-Revisión cruzada de pantallas, BCE, reglas y proceso: [[06-Interfaces/Revisión de coherencia CU06 a CU10]].
+## Antecedentes de diseño
+
+- [[06-Interfaces/Interfaces CU01 a CU05 y CU07]].
+- [[06-Interfaces/Interfaces CU06 a CU10]].
+- [[06-Interfaces/Validación CU06 a CU10]].
+- [[06-Interfaces/Revisión de coherencia CU06 a CU10]].
+- [[06-Interfaces/Integración CU11 a CU14 y revisión funcional]].
+
+Las notas anteriores describen entregas previas. Para el comportamiento integrado actual, consultar [[07-Implementación/Frontend funcional con datos simulados]].

@@ -9,7 +9,7 @@ El reglamento define el proceso de negocio. La selección de funciones que se im
 
 ## Núcleo identificado por el equipo
 
-Los RF01-RF08 de [[03-Requisitos/Índice de requisitos]] contemplan carga y previsualización, organización en once rubros, instrucciones, edición antes de confirmar, faltantes, presentación fechada, consulta y subsanación.
+Los RF01-RF08 de [[Índice de requisitos]] contemplan carga y previsualización, organización en once rubros, instrucciones, edición antes de confirmar, faltantes, presentación fechada, consulta y subsanación.
 
 PDF/PNG, previsualización y confirmación son decisiones de producto existentes; el PDF normativo no fija formatos ni pantallas.
 

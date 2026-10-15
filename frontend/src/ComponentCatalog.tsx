@@ -15,6 +15,8 @@ export function ComponentCatalog() {
   const [name, setName] = useState('')
   const [attempted, setAttempted] = useState(false)
   const [saved, setSaved] = useState(false)
+  const [action, setAction] = useState('')
+  const [sampleVisible, setSampleVisible] = useState(true)
 
   return (
     <div className="showcase">
@@ -44,10 +46,10 @@ export function ComponentCatalog() {
             }}
           >
             <Input
-              label="Nombre del docente (obligatorio)"
+              label="Nombre del docente"
               required
               autoComplete="name"
-              placeholder="Ej. Ana Torres"
+              placeholder="Nombre completo del docente"
               value={name}
               onChange={(event) => {
                 setName(event.target.value)
@@ -105,12 +107,14 @@ export function ComponentCatalog() {
           <Panel className="ui-stack" aria-labelledby="actions-title">
             <h2 id="actions-title">Acciones y estados</h2>
             <ButtonGroup label="Variantes visuales">
-              <Button>Principal</Button>
-              <Button variant="secondary">Secundaria</Button>
-              <Button variant="ghost">Discreta</Button>
-              <Button variant="danger">Eliminar</Button>
+              <Button onClick={() => setAction('Acción principal ejecutada en el catálogo.')}>Principal</Button>
+              <Button variant="secondary" onClick={() => setAction('Acción secundaria ejecutada en el catálogo.')}>Secundaria</Button>
+              <Button variant="ghost" onClick={() => setAction('Acción discreta ejecutada en el catálogo.')}>Discreta</Button>
+              <Button variant="danger" disabled={!sampleVisible} onClick={() => { setSampleVisible(false); setAction('Registro eliminado. Puedes restaurarlo.') }}>Eliminar</Button>
               <Button disabled>No disponible</Button>
             </ButtonGroup>
+            {sampleVisible ? <p>Registro del catálogo de componentes.</p> : <Button variant="secondary" onClick={() => { setSampleVisible(true); setAction('Registro restaurado.') }}>Restaurar registro</Button>}
+            {action && <Notice>{action}</Notice>}
             <div className="ui-inline">
               <Badge>Borrador</Badge>
               <Badge tone="info">En revisión</Badge>

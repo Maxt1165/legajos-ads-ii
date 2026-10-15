@@ -5,6 +5,7 @@ import {
   Button,
   ButtonGroup,
   EmptyState,
+  Input,
   Notice,
   Panel,
   Select,
@@ -14,7 +15,7 @@ import {
   createId,
   canReviewEvidence,
   date,
-  evidence,
+  getEvidence,
   latestValidation,
   rubric,
   shortDate,
@@ -23,9 +24,11 @@ import {
 import type { Evidence, Teacher, Verdict, Workspace } from './model'
 import type { EvaluationProps as Props } from './types'
 import { verdictTone } from './presentation'
+import { demoDeadline } from '../../app/demo'
+import { href } from '../../app/navigation'
 
-export function DocumentReview({ teacher, workspace, commit }: Props) {
-  const documents = evidence.filter((item) => item.teacherId === teacher.id)
+export function DocumentReview({ teacher, workspace, commit, readOnly = false }: Props) {
+  const documents = getEvidence(workspace).filter((item) => item.teacherId === teacher.id)
   const [selected, setSelected] = useState(
     documents[1]?.id ?? documents[0]?.id ?? '',
   )
@@ -43,7 +46,7 @@ export function DocumentReview({ teacher, workspace, commit }: Props) {
     <div className="ui-stack">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">02 / REVISIÓN</p>
+          <p className="eyebrow">REVISIÓN DOCUMENTAL</p>
           <h2>Documentación del legajo</h2>
         </div>
         <Badge tone={pending ? 'warning' : 'success'}>
@@ -104,11 +107,12 @@ export function DocumentReview({ teacher, workspace, commit }: Props) {
           <div className="ui-stack">
             <DocumentPreview document={document} teacher={teacher} />
             <VerdictForm
-              key={document.id}
+              key={`${document.id}-${document.version}`}
               document={document}
               teacher={teacher}
               workspace={workspace}
               commit={commit}
+              locked={readOnly}
             />
           </div>
         ) : (
@@ -121,6 +125,7 @@ export function DocumentReview({ teacher, workspace, commit }: Props) {
           </EmptyState>
         )}
       </div>
+      <a className="ui-button ui-button--secondary action-link" href={href('calificacion', teacher.id)}>Continuar con la calificación →</a>
     </div>
   )
 }
@@ -163,6 +168,7 @@ function DocumentPreview({
       <p className="ui-field__hint">
         La autenticidad y la pertinencia requieren revisión del comité.
       </p>
+      {document.content && <details><summary>Ver archivo adjunto · versión {document.version ?? 1}</summary><object className="file-preview" data={document.content} type={document.content.startsWith('data:image/') ? document.content.split(';')[0].slice(5) : 'application/pdf'} aria-label={`Archivo de ${document.title}`}><p>Descarga el documento para abrirlo.</p></object><a className="ui-button ui-button--secondary" href={document.content} download={document.fileName ?? `${document.title}.${document.content.startsWith('data:image/png') ? 'png' : document.content.startsWith('data:image/jpeg') ? 'jpg' : 'pdf'}`}>Descargar documento</a></details>}
       <dl className="metadata-grid">
         <div>
           <dt>Rubro</dt>
@@ -184,20 +190,23 @@ function VerdictForm({
   teacher,
   workspace,
   commit,
+  locked,
 }: {
   document: Evidence
   teacher: Teacher
   workspace: Workspace
   commit: Props['commit']
+  locked: boolean
 }) {
   const previous = latestValidation(workspace, document.id)
   const [verdict, setVerdict] = useState<Verdict | ''>('')
   const [reason, setReason] = useState('')
   const [attempted, setAttempted] = useState(false)
   const [saved, setSaved] = useState(false)
+  const [deadline, setDeadline] = useState(demoDeadline)
   const selectRef = useRef<HTMLSelectElement>(null)
   const reasonRef = useRef<HTMLTextAreaElement>(null)
-  const readOnly = !canReviewEvidence(teacher)
+  const readOnly = locked || !canReviewEvidence(teacher)
   function submit(event: FormEvent) {
     event.preventDefault()
     if (readOnly) return
@@ -210,12 +219,15 @@ function VerdictForm({
       reasonRef.current?.focus()
       return
     }
+    if (verdict === 'observado' && (!deadline || deadline < new Date().toLocaleDateString('en-CA', { timeZone: 'America/Lima' }))) return
     const validation = {
       id: createId('VAL'),
       evidenceId: document.id,
       verdict,
       justification: reason.trim(),
       createdAt: new Date().toISOString(),
+      evidenceVersion: document.version ?? 1,
+      ...(verdict === 'observado' ? { deadline } : {}),
     }
     commit((current) => ({
       ...current,
@@ -238,14 +250,13 @@ function VerdictForm({
       </div>
       {readOnly ? (
         <Notice>
-          La evaluación ya concluyó. La revisión documental está en modo de
-          consulta; una reapertura requiere una actuación documentada.
+          La revisión está en modo de consulta porque la evaluación concluyó o la convocatoria está cerrada.
         </Notice>
       ) : (
         <form className="ui-stack" noValidate onSubmit={submit}>
           <Select
             ref={selectRef}
-            label="Veredicto (obligatorio)"
+            label="Veredicto"
             required
             value={verdict}
             onChange={(e) => {
@@ -265,7 +276,7 @@ function VerdictForm({
           </Select>
           <Textarea
             ref={reasonRef}
-            label="Justificación (obligatoria)"
+            label="Justificación"
             hint="Explica la autenticidad y pertinencia revisadas, o la omisión que debe subsanarse."
             required
             maxLength={2000}
@@ -281,6 +292,7 @@ function VerdictForm({
                 : undefined
             }
           />
+          {verdict === 'observado' && <Input label="Vencimiento comunicado" type="date" required value={deadline} min={new Date().toLocaleDateString('en-CA', { timeZone: 'America/Lima' })} onInput={e => setDeadline(e.currentTarget.value)} error={attempted && (!deadline || deadline < new Date().toLocaleDateString('en-CA', { timeZone: 'America/Lima' })) ? 'Indica una fecha de vencimiento vigente.' : undefined} hint="Indica la fecha de vencimiento comunicada al docente." />}
           <ButtonGroup label="Acciones de validación">
             <Button type="submit">Registrar validación</Button>
             <Button
@@ -322,6 +334,7 @@ function VerdictForm({
           </p>
         </div>
       )}
+      <details><summary>Historial de decisiones</summary>{workspace.validations.filter(v => v.evidenceId === document.id).toReversed().map(v => <div className="record-note" key={v.id}><strong>{verdictLabels[v.verdict]} · versión {v.evidenceVersion ?? 1}</strong><p>{v.justification}</p><p className="ui-field__hint">{date(v.createdAt)}</p></div>)}</details>
     </Panel>
   )
 }

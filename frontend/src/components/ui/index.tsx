@@ -45,7 +45,7 @@ export function ButtonGroup({
   )
 }
 
-type FieldProps = { label: string; hint?: string; error?: string }
+type FieldProps = { label: string; hint?: string; error?: string; required?: boolean }
 type ControlProps = {
   id?: string
   className?: string
@@ -58,13 +58,14 @@ function Field({
   label,
   hint,
   error,
+  required,
   children,
 }: FieldProps & { children: (props: ControlProps) => ReactNode }) {
   const id = useId()
   return (
     <div className="ui-field">
       <label className="ui-field__label" htmlFor={id}>
-        {label}
+        {label}{required && <span className="ui-required" aria-hidden="true"> *</span>}
       </label>
       {children({
         id,
@@ -107,7 +108,7 @@ export function Input({
   ...props
 }: Omit<ComponentPropsWithRef<'input'>, 'id'> & FieldProps) {
   return (
-    <Field label={label} hint={hint} error={error}>
+    <Field label={label} hint={hint} error={error} required={props.required}>
       {(field) => <input {...props} {...controlProps(props, field)} />}
     </Field>
   )
@@ -121,7 +122,7 @@ export function Select({
   ...props
 }: Omit<ComponentPropsWithRef<'select'>, 'id'> & FieldProps) {
   return (
-    <Field label={label} hint={hint} error={error}>
+    <Field label={label} hint={hint} error={error} required={props.required}>
       {(field) => (
         <select {...props} {...controlProps(props, field)}>
           {children}
@@ -138,7 +139,7 @@ export function Textarea({
   ...props
 }: Omit<ComponentPropsWithRef<'textarea'>, 'id'> & FieldProps) {
   return (
-    <Field label={label} hint={hint} error={error}>
+    <Field label={label} hint={hint} error={error} required={props.required}>
       {(field) => <textarea {...props} {...controlProps(props, field)} />}
     </Field>
   )

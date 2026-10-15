@@ -5,7 +5,7 @@ export const teachers = [
     id: 'D-001',
     name: 'Ana Torres Vásquez',
     initials: 'AT',
-    department: 'Ingeniería de Sistemas',
+    department: 'Ingeniería Informática',
     faculty: 'Ingeniería Industrial',
     category: 'Asociado',
     since: '2021-08-16',
@@ -33,7 +33,7 @@ export const teachers = [
     id: 'D-003',
     name: 'Elena García Flores',
     initials: 'EG',
-    department: 'Ingeniería de Sistemas',
+    department: 'Ingeniería Informática',
     faculty: 'Ingeniería Industrial',
     category: 'Auxiliar',
     since: '2023-09-01',
@@ -42,6 +42,13 @@ export const teachers = [
     evaluatedAt: null,
     promotionEligible: false,
     scores: [20, 6, 3.5, 4.8, 7, 1, 2, 3, 4, 6, 2],
+  },
+  {
+    id: 'D-004', name: 'Diego Castillo Pérez', initials: 'DC',
+    department: 'Ingeniería Informática', faculty: 'Ingeniería Industrial',
+    category: 'Auxiliar', since: '2023-08-01', process: 'Ratificación',
+    complete: false, evaluatedAt: null, promotionEligible: false,
+    scores: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   },
 ]
 export type Teacher = (typeof teachers)[number]
@@ -116,7 +123,7 @@ export const evidence: Evidence[] = teachers.flatMap((teacher) => [
     teacherId: teacher.id,
     title: 'Trabajo de investigación',
     rubricIndex: 2,
-    issuer: 'Instituto de Investigación',
+    issuer: 'Unidad de Investigación',
     issued: '2025-11-18',
     description: 'Registro de producción investigadora',
     detail:

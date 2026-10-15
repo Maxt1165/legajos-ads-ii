@@ -14,7 +14,7 @@ Base interna de consulta para entender el proceso, sus reglas y su relación con
 2. [[04-Análisis/Procesos del negocio|Recorrer el proceso]] y [[04-Análisis/Actores y responsabilidades|sus responsables]].
 3. [[02-Normativa/Elegibilidad y modalidades del proceso|Distinguir ratificación y promoción]].
 4. [[02-Normativa/Tabla de calificaciones|Consultar rubros y puntajes]] y [[02-Normativa/Plazos y calendario|los plazos]].
-5. [[03-Requisitos/Índice de requisitos|Conectar con requisitos]], [[03-Requisitos/Matriz de trazabilidad|trazabilidad]] y [[05-Diseño UML/Índice de diagramas|UML]].
+5. [[Índice de requisitos|Conectar con requisitos]], [[Matriz de trazabilidad|trazabilidad]] y [[05-Diseño UML/Índice de diagramas|UML]].
 
 ## Contexto y normativa
 
@@ -34,11 +34,16 @@ Base interna de consulta para entender el proceso, sus reglas y su relación con
 
 ## Requisitos y diseño
 
+- [[07-Implementación/Ajustes de interfaz y nomenclatura UNP|Presentación de campos requeridos y nombres institucionales verificados]].
+
+- [[07-Implementación/Frontend funcional con datos simulados|Frontend integrado: navegación, funciones mock y validación]].
+- [[07-Implementación/Preparación de autenticación|Punto de integración del futuro login]].
+
 - [[06-Interfaces/Identidad visual|Identidad visual y componentes reutilizables del frontend]].
 
-- [[03-Requisitos/Requisitos derivados del reglamento|18 requisitos propuestos RDN]].
-- [[03-Requisitos/Requisitos no funcionales|Calidad y decisiones pendientes]].
-- [[03-Requisitos/Escenarios de validación normativa|Escenarios de validación; no ejecutados]].
+- [[Requisitos derivados del reglamento|18 requisitos propuestos RDN]].
+- [[Requisitos no funcionales|Calidad y decisiones pendientes]].
+- [[Escenarios de validación normativa|Escenarios de validación; no ejecutados]].
 - [[05-Diseño UML/Casos de uso/Casos de uso by MaxAl|Casos de uso del equipo]].
 - [[06-Interfaces/Índice de interfaces|Interfaces]].
 - [[06-Interfaces/Interfaces CU06 a CU10|Pantallas y flujos CU06, CU08, CU09 y CU10]].

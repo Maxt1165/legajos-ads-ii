@@ -14,7 +14,7 @@ import {
   createId,
   date,
   downloadReport,
-  evidence,
+  getEvidence,
   evaluationIssues,
   finalReportIssues,
   latestRecommendation,
@@ -28,7 +28,7 @@ import type { Report, ReportKind } from './model'
 import type { EvaluationProps as Props } from './types'
 import { ScoresTable } from './shared'
 
-export function Reports({ teacher, workspace, commit }: Props) {
+export function Reports({ teacher, workspace, commit, readOnly = false }: Props) {
   const [configure, setConfigure] = useState(false)
   const [kind, setKind] = useState<ReportKind>('final')
   const [title, setTitle] = useState('Informe de evaluación docente')
@@ -49,6 +49,7 @@ export function Reports({ teacher, workspace, commit }: Props) {
   const finalAllowed = issues.length === 0
   function submit(event: FormEvent) {
     event.preventDefault()
+    if (readOnly) return
     setAttempted(true)
     if (!title.trim()) {
       titleRef.current?.focus()
@@ -72,7 +73,7 @@ export function Reports({ teacher, workspace, commit }: Props) {
       recommendation: recommendation ? { ...recommendation } : null,
       includeDetails,
       includeValidation,
-      validations: evidence
+      validations: getEvidence(workspace)
         .filter((e) => e.teacherId === teacher.id)
         .map((item) => {
           const validation = latestValidation(workspace, item.id)
@@ -105,13 +106,14 @@ export function Reports({ teacher, workspace, commit }: Props) {
       <Panel className="ui-stack" aria-labelledby="report-settings-title">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">02 / GENERACIÓN</p>
+            <p className="eyebrow">GENERACIÓN DE INFORMES</p>
             <h2 id="report-settings-title">Informe de evaluación</h2>
             <p className="ui-muted">
               Reúne los resultados y la recomendación del comité.
             </p>
           </div>
           <Button
+            disabled={readOnly}
             onClick={() => {
               setConfigure(!configure)
               setGenerated(false)
@@ -153,7 +155,7 @@ export function Reports({ teacher, workspace, commit }: Props) {
               </Select>
               <Input
                 ref={titleRef}
-                label="Título del informe (obligatorio)"
+                label="Título del informe"
                 required
                 value={title}
                 maxLength={140}

@@ -1,294 +1,261 @@
 import { useEffect, useRef, useState } from 'react'
-import { Notice, Select } from './components/ui'
+import { Badge, Button, EmptyState, Notice, Panel, Select } from './components/ui'
 import { ComponentCatalog } from './ComponentCatalog'
+import { SessionProvider } from './auth/SessionProvider'
+import { useSession } from './auth/context'
+import { useDemoStore } from './app/useDemoStore'
+import { assignedTeachers, canEvaluate, closureIssues, currentTeacher, withAudit } from './app/demo'
+import type { DemoState } from './app/demo'
+import { Dashboard } from './app/Dashboard'
+import { href, menuFor, readRoute, routes } from './app/navigation'
+import type { RouteId } from './app/navigation'
 import { DocumentReview } from './features/evaluation/DocumentReview'
 import { Recommendations } from './features/evaluation/Recommendations'
 import { Reports } from './features/evaluation/Reports'
 import { TeacherSearch, TeacherSummary } from './features/evaluation/shared'
-import {
-  loadWorkspace,
-  storageKey,
-  studentTeacherId,
-  teachers,
-} from './features/evaluation/model'
-import type { View as EvaluationView, Workspace } from './features/evaluation/model'
-import { recordNavigation, useLocalState, initialRecords, isRecords } from './features/records/model'
-import type { RecordView } from './features/records/model'
+import type { Workspace } from './features/evaluation/model'
+import { finalReportIssues } from './features/evaluation/model'
 import { AssignedRecords, TeacherRecords } from './features/records/TeacherRecords'
+import type { RecordView } from './features/records/model'
+import type { Gradebook } from './features/records/gradingModel'
 import { Grading } from './features/records/Grading'
-import { useGradebook } from './features/records/gradingModel'
-import { adminNavigation, audit, canAccess, initialAdministration, isAdministration } from './features/admin/model'
-import type { AdminView, Role } from './features/admin/model'
+import { canAccess } from './features/admin/model'
+import type { AdminView, Administration } from './features/admin/model'
 import { AdminScreens } from './features/admin/AdminScreens'
 import { ResultsConsultation } from './features/admin/ResultsConsultation'
 import './styles/workbench.css'
 import './styles/records.css'
+import './styles/application.css'
 
-type View = EvaluationView | RecordView | AdminView
+type Store = ReturnType<typeof useDemoStore>
+const evaluationViews: RouteId[] = ['documentos', 'calificacion', 'recomendaciones', 'informes']
+const teacherTasks = [
+  { id: 'registro', label: 'Méritos y documentos' },
+  { id: 'presentacion', label: 'Presentación' },
+  { id: 'estado', label: 'Seguimiento' },
+  { id: 'subsanacion', label: 'Subsanaciones' },
+] as const
+const evaluationTasks = [
+  { id: 'documentos', label: 'Documentación' },
+  { id: 'calificacion', label: 'Calificación' },
+  { id: 'recomendaciones', label: 'Recomendación' },
+  { id: 'informes', label: 'Informes' },
+] as const
 
-const navigation: {
-  view: View
-  code: string
-  label: string
-  title: string
-  description: string
-  path: string
-}[] = [
-  ...recordNavigation.filter(item => item.code !== '07'),
-  {
-    view: 'documentos',
-    code: '06',
-    label: 'Validar documentación',
-    title: 'Revisión documental',
-    description:
-      'Revisa la evidencia del legajo y registra un veredicto fundamentado.',
-    path: '/validar-documentacion',
-  },
-  {
-    ...recordNavigation.find(item => item.code === '07')!,
-  },
-  {
-    view: 'recomendaciones',
-    code: '08',
-    label: 'Registrar recomendación',
-    title: 'Recomendaciones de evaluación',
-    description:
-      'Verifica los resultados y deja constancia de la recomendación del comité.',
-    path: '/recomendaciones',
-  },
-  {
-    view: 'informes',
-    code: '09',
-    label: 'Generar informes',
-    title: 'Informes de evaluación',
-    description:
-      'Configura y genera un informe con los resultados del docente.',
-    path: '/informes',
-  },
-  {
-    view: 'resultados',
-    code: '10',
-    label: 'Consultar mi evaluación',
-    title: 'Mi evaluación',
-    description:
-      'Revisa el puntaje por rubro, las calificaciones y las observaciones de tu legajo.',
-    path: '/mi-evaluacion',
-  },
-  {
-    ...adminNavigation[0],
-  },
-  ...adminNavigation.slice(1),
-  {
-    view: 'componentes',
-    code: 'UI',
-    label: 'Sistema visual',
-    title: 'Sistema visual',
-    description: 'Componentes compartidos e identidad de Legajos.',
-    path: '/sistema-visual',
-  },
-]
-const currentView = (): View =>
-  navigation.find((item) => `#${item.path}` === window.location.hash)?.view ??
-  'documentos'
-
-function App() {
-  const [view, setView] = useState<View>(currentView)
-  const [teacherId, setTeacherId] = useState(
-    teachers.find((teacher) => !teacher.complete)?.id ?? teachers[0].id,
-  )
-  const [loaded] = useState(loadWorkspace)
-  const [workspace, setWorkspace] = useState(loaded.workspace)
-  const [storageNotice, setStorageNotice] = useState(loaded.notice)
-  const gradebook = useGradebook()
-  const administration = useLocalState('legajos-administracion-v1', initialAdministration, isAdministration)
-  const recordStore = useLocalState('legajos-registro-v1-D-001', initialRecords, isRecords)
-  const [accountId, setAccountId] = useState('U-002')
-  const actor = administration.value.users.find(u => u.id === accountId) ?? administration.value.users[0]
-  const [role, setRole] = useState<Role>('Comisión de Evaluación')
-  const permitted = actor.active && actor.roles.includes(role) && canAccess(view, role)
+function WorkspaceApp({ state, update, notice }: Store) {
+  const { actor, role, isDemo, switchProfile } = useSession()
+  const [route, setRoute] = useState(readRoute)
+  const [mobileMenu, setMobileMenu] = useState(false)
   const titleRef = useRef<HTMLHeadingElement>(null)
-  const active = navigation.find((item) => item.view === view)!
-  const isRecordView = recordNavigation.some(item => item.view === view)
-  const isTeacherView = ['registro', 'presentacion', 'estado', 'subsanacion', 'resultados', 'consulta-resultados'].includes(view)
-  const selectedTeacher = teachers.find(
-    (t) => t.id === (view === 'resultados' ? studentTeacherId : teacherId),
-  )!
-  const teacher = { ...selectedTeacher, scores: gradebook.value.scores[selectedTeacher.id] ?? selectedTeacher.scores }
-  const sharedRecords = { ...recordStore, save: (next: typeof recordStore.value) => {
-    if (!permitted || role !== 'Docente' || actor.teacherId !== 'D-001') return
-    recordStore.save(next)
-    administration.save(audit(administration.value, actor.name, 'Actualizar legajo', active.title))
-  } }
-  const sharedGrades = { ...gradebook, save: (next: typeof gradebook.value) => {
-    if (!permitted || role !== 'Comisión de Evaluación') return
-    gradebook.save(next)
-    administration.save(audit(administration.value, actor.name, 'Registrar calificación o ajuste', 'Evaluación de legajo'))
-  } }
+  const active = routes.find(r => r.id === route.id)
+  const view = route.id
+  const permitted = !!view && canAccess(view, role)
+  const assigned = assignedTeachers(actor).filter(t => state.records[t.id].presented)
+  const selectedId = route.teacherId ?? assigned.find(t => !currentTeacher(state, t.id).complete)?.id ?? assigned[0]?.id
+  const selected = assigned.find(t => t.id === selectedId)
+  const teacher = selected ? currentTeacher(state, selected.id) : null
+  const ownTeacher = actor.teacherId ? currentTeacher(state, actor.teacherId) : null
+  const process = teacher ? state.administration.processes.find(p => p.id === state.records[teacher.id].processId) : undefined
+  const processClosed = process?.status === 'Cerrada'
+  const ownProcessClosed = !!ownTeacher && state.administration.processes.find(p => p.id === state.records[ownTeacher.id].processId)?.status === 'Cerrada'
+  const menuActive = ['presentacion', 'estado'].includes(view ?? '') ? 'registro'
+    : evaluationViews.includes(view as RouteId) && view !== 'informes' ? 'consulta' : view
+
   useEffect(() => {
     const onHashChange = () => {
-      if (window.location.hash === '#main-content') return
-      setView(currentView())
-      requestAnimationFrame(() => titleRef.current?.focus())
+      setRoute(readRoute())
+      setMobileMenu(false)
+      requestAnimationFrame(() => {
+        titleRef.current?.focus({ preventScroll: true })
+        window.scrollTo(0, 0)
+      })
     }
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
-  function commit(update: (current: Workspace) => Workspace) {
-    if (!permitted || role !== 'Comisión de Evaluación') return
-    const next = update(workspace)
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(next))
-      setStorageNotice('')
-    } catch {
-      setStorageNotice(
-        'El guardado local no está disponible. Los cambios se conservan solo durante esta sesión.',
-      )
-    }
-    setWorkspace(next)
-    administration.save(audit(administration.value, actor.name, 'Actualizar evaluación', active.title))
+
+  function commit(change: (current: Workspace) => Workspace) {
+    if (!teacher || processClosed || !permitted || !canEvaluate(actor, role, teacher.id)) return
+    update(current => withAudit(
+      { ...current, workspace: change(current.workspace) }, actor,
+      'Actualizar evaluación', `${active?.title} · ${teacher.name}`,
+    ))
   }
-  return (
-    <div className="workspace-shell">
-      <a
-        className="skip-link"
-        href="#main-content"
-        onClick={(event) => {
-          event.preventDefault()
-          document.getElementById('main-content')?.focus()
-        }}
-      >
-        Saltar al contenido
-      </a>
-      <aside className="sidebar" aria-label="Navegación principal">
-        <a className="brand" href={`#${navigation.find(n => canAccess(n.view, role))!.path}`}>
-          <span className="brand-symbol" aria-hidden="true">
-            L
-          </span>
-          <span>
-            Legajos
-            <span className="brand-subtitle">
-              UNIVERSIDAD NACIONAL DE PIURA
-            </span>
-          </span>
-        </a>
-        <div className="sidebar-caption">EVALUACIÓN DOCENTE</div>
-        <nav className="sidebar-nav" aria-label="Casos de uso">
-          {navigation.filter(item => item.view !== 'componentes' && canAccess(item.view, role)).map((item) => (
-            <a
-              key={item.view}
-              href={`#${item.path}`}
-              className={`nav-link ${view === item.view ? 'is-active' : ''}`}
-              aria-current={view === item.view ? 'page' : undefined}
-            >
-              <span className="nav-code">{item.code}</span>
-              <span>{item.label}</span>
-            </a>
-          ))}
+  function saveAdministration(next: Administration) {
+    if (role !== 'Administrador' || !actor.active) return
+    update(current => ({ ...current, administration: next }))
+  }
+  function saveRecord(next: DemoState['records'][string]) {
+    if (!ownTeacher || role !== 'Docente' || !permitted || (ownProcessClosed && state.records[ownTeacher.id].presented)) return
+    update(current => withAudit(
+      { ...current, records: { ...current.records, [ownTeacher.id]: next } },
+      actor, 'Actualizar legajo', active?.title ?? 'Mi legajo',
+    ))
+  }
+  function saveGrades(next: Gradebook) {
+    if (!teacher || teacher.complete || processClosed || !canEvaluate(actor, role, teacher.id)) return
+    update(current => withAudit({ ...current, gradebook: next }, actor, 'Registrar calificación', teacher.name))
+  }
+  function closeEvaluation(acta: string) {
+    if (!teacher || processClosed || !acta.trim() || !canEvaluate(actor, role, teacher.id)) return
+    update(current => closureIssues(current, teacher.id).length ? current : withAudit({
+      ...current,
+      workspace: {
+        ...current.workspace,
+        evaluations: {
+          ...current.workspace.evaluations,
+          [teacher.id]: { complete: true, evaluatedAt: new Date().toISOString(), acta },
+        },
+      },
+    }, actor, 'Concluir evaluación', teacher.name))
+  }
+
+  function renderContent() {
+    if (!active) return <EmptyState title="Esta página no existe">
+      <p>Utiliza el menú para continuar.</p><a href={href('inicio')}>Volver al inicio</a>
+    </EmptyState>
+    if (!permitted) return <EmptyState title="Esta función corresponde a otro perfil">
+      <p>Selecciona una opción de tu menú para continuar.</p><a href={href('inicio')}>Ir a mi inicio</a>
+    </EmptyState>
+    if (view === 'inicio') return <Dashboard key={actor.id} state={state} />
+    if (view === 'componentes') return <ComponentCatalog />
+    if (view === 'resultados') return <ResultsConsultation
+      key={actor.id} actor={actor} workspace={state.workspace}
+      scores={state.gradebook.scores} gradebook={state.gradebook}
+    />
+    if (['usuarios', 'tabla', 'procesos', 'actividad'].includes(view)) return <AdminScreens
+      key={`${view}-${actor.id}`} view={view as AdminView} actor={actor} save={saveAdministration}
+      state={role === 'Administrador' ? state.administration : {
+        ...state.administration, activity: state.administration.activity.filter(a => a.actor === actor.name),
+      }}
+    />
+    if (teacherTasks.some(task => task.id === view)) {
+      if (!ownTeacher) return <EmptyState title="Tu cuenta aún no tiene un docente vinculado">
+        Solicita a administración el vínculo de tu cuenta con un docente.
+      </EmptyState>
+      return <div className="ui-stack">
+        <nav className="task-tabs" aria-label="Mi legajo">
+          {teacherTasks.map(task => <a key={task.id} href={href(task.id)} aria-current={view === task.id ? 'page' : undefined}>{task.label}</a>)}
         </nav>
-        <div className="sidebar-bottom">
-          <Select label="Perfil de trabajo" value={accountId} onChange={e => {
-            const user = administration.value.users.find(u => u.id === e.target.value)!
-            const nextRole = user.roles[0]
-            setAccountId(user.id); setRole(nextRole)
-            window.location.hash = `#${navigation.find(n => canAccess(n.view, nextRole))!.path}`
-          }}>{administration.value.users.filter(u => u.active && u.roles.length).map(u => <option key={u.id} value={u.id}>{u.name}</option>)}</Select>
-          {actor.roles.length > 1 && <Select label="Rol activo" value={role} onChange={e => { const nextRole = e.target.value as Role; setRole(nextRole); window.location.hash = `#${navigation.find(n => canAccess(n.view, nextRole))!.path}` }}>{actor.roles.map(r => <option key={r}>{r}</option>)}</Select>}
-          <a
-            href="#/sistema-visual"
-            className={`nav-link ${view === 'componentes' ? 'is-active' : ''}`}
-            aria-current={view === 'componentes' ? 'page' : undefined}
-          >
-            <span className="nav-code">UI</span>
-            <span>Sistema visual</span>
-          </a>
-          <div className="sidebar-person">
-            <span className="avatar" aria-hidden="true">
-              {role === 'Docente' ? 'AT' : role === 'Administrador' ? 'AD' : 'CE'}
-            </span>
-            <div>
-              <strong>
-                {actor.name}
-              </strong>
-              <span>
-                {role}
-              </span>
-            </div>
-          </div>
-        </div>
-      </aside>
-      <div className="workspace-main">
-        <header className="topbar">
-          <p>
-            <span className="ui-muted">Legajos</span>
-            <span aria-hidden="true"> / </span>
-            {role === 'Administrador' ? 'Administración' : isTeacherView ? 'Portal docente' : 'Evaluación docente'}
-          </p>
-        </header>
-        <main id="main-content" className="workspace-content" tabIndex={-1}>
-          <div className="page-heading">
-            <div>
-              <p className="eyebrow">
-                {view === 'componentes'
-                  ? 'GUÍA DEL EQUIPO'
-                  : role === 'Administrador' ? 'ADMINISTRACIÓN' : isTeacherView
-                    ? 'CONSULTA PERSONAL'
-                    : 'COMITÉ DE EVALUACIÓN'}
-              </p>
-              <h1 ref={titleRef} tabIndex={-1}>
-                {active.title}
-              </h1>
-              <p className="ui-muted">{active.description}</p>
-            </div>
-            <span className="process-label">UNP / 2026</span>
-          </div>
-          {storageNotice && <Notice tone="warning">{storageNotice}</Notice>}
-          {administration.notice && <Notice tone="warning">{administration.notice}</Notice>}
-          {!permitted ? <Notice tone="warning">Tu perfil no tiene permiso para acceder a esta función. Selecciona una opción de tu menú.</Notice> : view === 'componentes' ? (
-            <ComponentCatalog />
-          ) : view === 'consulta-resultados' || view === 'resultados' ? (
-            <ResultsConsultation actor={actor} workspace={workspace} scores={gradebook.value.scores} />
-          ) : adminNavigation.some(n => n.view === view) ? (
-            <AdminScreens view={view as AdminView} state={administration.value} save={administration.save} actor={actor} />
-          ) : isRecordView ? (
-            view === 'consulta' ? <AssignedRecords workspace={workspace} recordStore={recordStore} />
-              : view === 'calificacion' ? <Grading gradebook={sharedGrades} />
-                : actor.teacherId === 'D-001' ? <TeacherRecords key={view} view={view as RecordView} workspace={workspace} recordStore={sharedRecords} /> : <Notice>Tu cuenta no tiene un legajo editable vinculado en este espacio de trabajo.</Notice>
-          ) : (
-            <div className="ui-stack page-sections">
-              <TeacherSearch selected={teacherId} onSelect={setTeacherId} />
-              <TeacherSummary teacher={teacher} workspace={workspace} />
-              {view === 'documentos' && (
-                <DocumentReview
-                  key={teacher.id}
-                  teacher={teacher}
-                  workspace={workspace}
-                  commit={commit}
-                />
-              )}
-              {view === 'recomendaciones' && (
-                <Recommendations
-                  key={teacher.id}
-                  teacher={teacher}
-                  workspace={workspace}
-                  commit={commit}
-                />
-              )}
-              {view === 'informes' && (
-                <Reports
-                  key={teacher.id}
-                  teacher={teacher}
-                  workspace={workspace}
-                  commit={commit}
-                />
-              )}
-            </div>
-          )}
-          <footer className="workspace-footer">
-            <span>Legajos · Universidad Nacional de Piura</span>
-          </footer>
-        </main>
+        <TeacherRecords key={`${view}-${actor.id}`} view={view as RecordView}
+          teacher={ownTeacher} workspace={state.workspace} processes={state.administration.processes}
+          recordStore={{ value: state.records[ownTeacher.id], save: saveRecord, notice: '' }} readOnly={ownProcessClosed}
+        />
       </div>
+    }
+    if (view === 'consulta') return <AssignedRecords workspace={state.workspace} records={state.records} assigned={assigned} />
+    if (!evaluationViews.includes(view)) return null
+    const canPublish = teacher && !processClosed && finalReportIssues(teacher, state.workspace).length === 0 &&
+      state.workspace.reports.some(report => report.teacherId === teacher.id && report.kind === 'final' &&
+        report.recommendation?.id === state.workspace.recommendations.findLast(rec => rec.teacherId === teacher.id)?.id)
+    const props = teacher ? { teacher, workspace: state.workspace, commit, readOnly: processClosed } : null
+    return <div className="ui-stack page-sections">
+      <TeacherSearch selected={teacher?.id ?? ''} options={assigned}
+        onSelect={id => { window.location.hash = href(view, id) }}
+      />
+      {teacher && props ? <>
+        <TeacherSummary teacher={teacher} workspace={state.workspace} />
+        {processClosed && <Notice>La convocatoria está cerrada. El expediente se conserva en modo de consulta.</Notice>}
+        <nav className="task-tabs" aria-label="Expediente seleccionado">
+          {evaluationTasks.map(task => <a key={task.id} href={href(task.id, teacher.id)} aria-current={view === task.id ? 'page' : undefined}>{task.label}</a>)}
+        </nav>
+        {view === 'documentos' && <DocumentReview key={teacher.id} {...props} />}
+        {view === 'calificacion' && <Grading key={teacher.id} {...props}
+          records={state.records[teacher.id]}
+          table={state.administration.tables.find(table => table.id === process?.tableId) ?? state.administration.tables[0]}
+          gradebook={{ value: state.gradebook, notice: '', save: saveGrades }}
+          closureIssues={closureIssues(state, teacher.id)} close={closeEvaluation}
+        />}
+        {view === 'recomendaciones' && <Recommendations key={teacher.id} {...props} />}
+        {view === 'informes' && <>
+          <Reports key={teacher.id} {...props} />
+          <Panel className="ui-stack">
+            <h2>Publicación de resultados</h2>
+            <p className="ui-muted">Habilita la consulta de los resultados para el docente después de generar el informe final.</p>
+            {state.workspace.publications?.[teacher.id]
+              ? <Notice tone="success">Resultados publicados y disponibles en el portal del docente.</Notice>
+              : <>
+                <Button disabled={!canPublish} onClick={() => {
+                  if (canPublish) commit(current => ({ ...current, publications: { ...current.publications, [teacher.id]: new Date().toISOString() } }))
+                }}>Publicar resultados</Button>
+                <p className="ui-field__hint">Requiere evaluación concluida, recomendación e informe final actuales.</p>
+              </>}
+          </Panel>
+        </>}
+      </> : <EmptyState title="Selecciona un expediente de tu comisión">
+        <p>El docente solicitado no está asignado a tu departamento o aún no presentó su legajo.</p>
+        <a href={href('consulta')}>Volver a los legajos</a>
+      </EmptyState>}
     </div>
-  )
+  }
+
+  return <div className="workspace-shell">
+    <a className="skip-link" href="#main-content" onClick={event => {
+      event.preventDefault(); document.getElementById('main-content')?.focus()
+    }}>Saltar al contenido</a>
+    <aside id="main-navigation" className={`sidebar ${mobileMenu ? 'sidebar--open' : ''}`} aria-label="Navegación principal">
+      <a className="brand" href={href('inicio')}>
+        <span className="brand-symbol" aria-hidden="true">L</span>
+        <span>Legajos<span className="brand-subtitle">UNIVERSIDAD NACIONAL DE PIURA</span></span>
+      </a>
+      <div className="sidebar-caption">{role === 'Docente' ? 'MI ESPACIO' : role === 'Administrador' ? 'ADMINISTRACIÓN' : 'EVALUACIÓN DOCENTE'}</div>
+      <nav className="sidebar-nav" aria-label="Menú principal">
+        {menuFor(role).map(id => <a key={id} href={href(id)}
+          className={`nav-link ${menuActive === id ? 'is-active' : ''}`} aria-current={menuActive === id ? 'page' : undefined}>
+          <span className="nav-dot" aria-hidden="true" />{routes.find(r => r.id === id)!.title}
+          {id === 'subsanacion' && ownTeacher && state.records[ownTeacher.id].observations.some(o => !o.resolved) &&
+            <Badge tone="warning">{state.records[ownTeacher.id].observations.filter(o => !o.resolved).length}</Badge>}
+        </a>)}
+      </nav>
+      <div className="sidebar-bottom">
+        <a href={href('componentes')} className={`nav-link ${view === 'componentes' ? 'is-active' : ''}`}
+          aria-current={view === 'componentes' ? 'page' : undefined}><span aria-hidden="true">◈</span>Identidad visual</a>
+        <div className="sidebar-person">
+          <span className="avatar" aria-hidden="true">{actor.name.split(' ').slice(0, 2).map(s => s[0]).join('')}</span>
+          <div><strong>{actor.name}</strong><span>{role}</span></div>
+        </div>
+      </div>
+    </aside>
+    <div className="workspace-main">
+      <header className="topbar">
+        <div className="ui-inline">
+          <Button variant="ghost" className="mobile-menu" aria-expanded={mobileMenu} aria-controls="main-navigation"
+            onClick={() => setMobileMenu(!mobileMenu)}>{mobileMenu ? 'Cerrar menú' : 'Menú'}</Button>
+          <p><a href={href('inicio')}>Legajos</a><span aria-hidden="true"> / </span>{active?.title ?? 'Página no encontrada'}</p>
+        </div>
+        {isDemo && <div className="profile-switcher">
+          <Select label="Perfil de trabajo" value={actor.id} onChange={async event => {
+            await switchProfile(event.target.value)
+            window.location.hash = href('inicio'); setRoute(readRoute(href('inicio'))); setMobileMenu(false)
+          }}>
+            {state.administration.users.filter(user => user.active && user.roles.length).map(user =>
+              <option key={user.id} value={user.id}>{user.name}</option>)}
+          </Select>
+          {actor.roles.length > 1 && <Select label="Rol activo" value={role} onChange={async event => {
+            await switchProfile(actor.id, event.target.value as typeof role); window.location.hash = href('inicio')
+          }}>{actor.roles.map(r => <option key={r}>{r}</option>)}</Select>}
+        </div>}
+      </header>
+      <main id="main-content" className="workspace-content" tabIndex={-1}>
+        <div className="page-heading">
+          <div>
+            <p className="eyebrow">{role === 'Docente' ? 'PORTAL DOCENTE' : role === 'Administrador' ? 'ADMINISTRACIÓN' : 'COMISIÓN EVALUADORA'}</p>
+            <h1 ref={titleRef} tabIndex={-1}>{active?.title ?? 'Página no encontrada'}</h1>
+            <p className="ui-muted">{active?.description}</p>
+          </div>
+          <span className="process-label">UNP / 2026</span>
+        </div>
+        {notice && <Notice tone="warning">{notice}</Notice>}
+        {renderContent()}
+        <footer className="workspace-footer">
+          <span>Legajos · Universidad Nacional de Piura</span>
+          <span>Facultad de Ingeniería Industrial</span>
+        </footer>
+      </main>
+    </div>
+  </div>
 }
-export default App
+export default function App() {
+  const store = useDemoStore()
+  return <SessionProvider accounts={store.state.administration.users}><WorkspaceApp {...store} /></SessionProvider>
+}

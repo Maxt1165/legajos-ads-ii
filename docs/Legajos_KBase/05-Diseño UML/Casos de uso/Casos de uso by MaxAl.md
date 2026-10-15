@@ -15,7 +15,7 @@ CU10 queda definido como consulta según el flujo recibido. Publicación se cons
 ## Especificaciones e interfaces
 
 - [[06-Interfaces/Interfaces CU06 a CU10]].
-- [[03-Requisitos/Matriz de trazabilidad]].
+- [[Matriz de trazabilidad]].
 - [[05-Diseño UML/Índice de diagramas]].
 
 ## CU07 conservado de la nota de trabajo

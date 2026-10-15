@@ -6,9 +6,11 @@ import type { Teacher, Workspace } from './model'
 export function TeacherSearch({
   selected,
   onSelect,
+  options = teachers,
 }: {
   selected: string
   onSelect: (id: string) => void
+  options?: Teacher[]
 }) {
   const [query, setQuery] = useState('')
   const [faculty, setFaculty] = useState('')
@@ -17,7 +19,7 @@ export function TeacherSearch({
       .normalize('NFD')
       .replace(/\p{Diacritic}/gu, '')
       .toLowerCase()
-  const matches = teachers.filter(
+  const matches = options.filter(
     (t) =>
       (!faculty || t.faculty === faculty) &&
       normalize(`${t.name} ${t.id} ${t.department}`).includes(
@@ -28,7 +30,7 @@ export function TeacherSearch({
     <Panel aria-labelledby="search-title" className="teacher-search ui-stack">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">01 / SELECCIÓN</p>
+          <p className="eyebrow">EXPEDIENTES ASIGNADOS</p>
           <h2 id="search-title">Buscar docente</h2>
         </div>
         <Badge>{matches.length} docentes</Badge>
@@ -47,7 +49,7 @@ export function TeacherSearch({
           onChange={(e) => setFaculty(e.target.value)}
         >
           <option value="">Todas las facultades</option>
-          {[...new Set(teachers.map((t) => t.faculty))].map((item) => (
+          {[...new Set(options.map((t) => t.faculty))].map((item) => (
             <option key={item}>{item}</option>
           ))}
         </Select>
@@ -115,7 +117,7 @@ export function TeacherSummary({
           <p className="eyebrow">LEGAJO {teacher.id}</p>
           <h2 id="teacher-title">{teacher.name}</h2>
           <p className="ui-muted">
-            {teacher.category} · {teacher.department}
+            Facultad de {teacher.faculty} · Departamento de {teacher.department} · {teacher.category}
           </p>
         </div>
       </div>

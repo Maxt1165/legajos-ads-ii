@@ -22,8 +22,9 @@ import {
 import type { RecommendationKind } from './model'
 import type { EvaluationProps as Props } from './types'
 import { ScoreSummary } from './shared'
+import { href } from '../../app/navigation'
 
-export function Recommendations({ teacher, workspace, commit }: Props) {
+export function Recommendations({ teacher, workspace, commit, readOnly = false }: Props) {
   const [open, setOpen] = useState(false)
   const [kind, setKind] = useState<RecommendationKind | ''>('')
   const [reason, setReason] = useState('')
@@ -33,7 +34,7 @@ export function Recommendations({ teacher, workspace, commit }: Props) {
   const reasonRef = useRef<HTMLTextAreaElement>(null)
   const recommendation = latestRecommendation(workspace, teacher.id)
   const issues = evaluationIssues(teacher, workspace)
-  const canEmit = issues.length === 0
+  const canEmit = !readOnly && issues.length === 0
   const recommendationCurrent =
     Boolean(recommendation) &&
     finalReportIssues(teacher, workspace).length === 0
@@ -69,7 +70,7 @@ export function Recommendations({ teacher, workspace, commit }: Props) {
   return (
     <div className="recommendation-layout">
       <Panel className="ui-stack" aria-labelledby="check-title">
-        <p className="eyebrow">02 / VERIFICACIÓN</p>
+        <p className="eyebrow">ESTADO DE LA EVALUACIÓN</p>
         <h2 id="check-title">Estado de la evaluación</h2>
         <ScoreSummary teacher={teacher} workspace={workspace} />
         <dl className="check-list">
@@ -106,14 +107,14 @@ export function Recommendations({ teacher, workspace, commit }: Props) {
         </p>
       </Panel>
       <Panel className="ui-stack" aria-labelledby="recommendation-title">
-        <p className="eyebrow">03 / RECOMENDACIÓN</p>
+        <p className="eyebrow">RECOMENDACIÓN</p>
         <h2 id="recommendation-title">Emitir recomendación</h2>
         {saved && (
           <Notice tone="success">
             Recomendación registrada y disponible para el informe de evaluación.
           </Notice>
         )}
-        {!canEmit && <Notice tone="warning">{issues.join(' ')}</Notice>}
+        {!canEmit && <Notice tone="warning">{issues.join(' ')} <a href={href('calificacion', teacher.id)}>Revisar y concluir evaluación</a></Notice>}
         {recommendation && (
           <div className="record-note">
             <Badge tone={recommendationCurrent ? 'info' : 'warning'}>
@@ -154,7 +155,7 @@ export function Recommendations({ teacher, workspace, commit }: Props) {
           <form className="ui-stack" noValidate onSubmit={submit}>
             <Select
               ref={kindRef}
-              label="Recomendación (obligatoria)"
+              label="Recomendación"
               required
               value={kind}
               onChange={(e) => setKind(e.target.value as RecommendationKind)}
@@ -179,7 +180,7 @@ export function Recommendations({ teacher, workspace, commit }: Props) {
             </Select>
             <Textarea
               ref={reasonRef}
-              label="Fundamento (obligatorio)"
+              label="Fundamento"
               hint="Explica la recomendación a partir de los resultados y requisitos verificados."
               required
               maxLength={3000}
@@ -207,6 +208,7 @@ export function Recommendations({ teacher, workspace, commit }: Props) {
           </form>
         )}
       </Panel>
+      {recommendation && <a className="ui-button ui-button--secondary action-link" href={href('informes', teacher.id)}>Continuar con el informe →</a>}
     </div>
   )
 }

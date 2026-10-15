@@ -64,4 +64,4 @@ El art. 21 describe efectos sobre normas anteriores; no demuestra ausencia de mo
 - [[02-Normativa/Tabla de calificaciones]].
 - [[02-Normativa/Plazos y calendario]].
 - [[02-Normativa/Dudas e inconsistencias del reglamento]].
-- [[03-Requisitos/Requisitos derivados del reglamento]].
+- [[Requisitos derivados del reglamento]].

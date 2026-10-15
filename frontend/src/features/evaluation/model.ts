@@ -38,6 +38,9 @@ export type Evidence = {
   issued: string
   description: string
   detail: string
+  content?: string
+  fileName?: string
+  version?: number
 }
 export const verdictLabels: Record<Verdict, string> = {
   aprobado: 'Aprobado',
@@ -55,6 +58,8 @@ export type Validation = {
   verdict: Verdict
   justification: string
   createdAt: string
+  evidenceVersion?: number
+  deadline?: string
 }
 export type Recommendation = {
   id: string
@@ -86,7 +91,11 @@ export type Workspace = {
   validations: Validation[]
   recommendations: Recommendation[]
   reports: Report[]
+  documents?: Evidence[]
+  evaluations?: Record<string, { complete: boolean; evaluatedAt: string | null; acta?: string }>
+  publications?: Record<string, string>
 }
+export const getEvidence = (workspace: Workspace) => workspace.documents ?? evidence
 export const storageKey = 'legajos-evaluacion-demo-v1'
 export const initialWorkspace: Workspace = {
   version: 1,
@@ -120,7 +129,7 @@ const isRecommendation = (v: unknown): v is Recommendation =>
   Object.hasOwn(recommendationLabels, v.kind) &&
   isText(v.reason) &&
   isDate(v.createdAt)
-function isWorkspace(v: unknown): v is Workspace {
+export function isWorkspace(v: unknown): v is Workspace {
   return (
     isRecord(v) &&
     v.version === 1 &&
@@ -129,7 +138,7 @@ function isWorkspace(v: unknown): v is Workspace {
       (item) =>
         isRecord(item) &&
         isText(item.id) &&
-        evidence.some((e) => e.id === item.evidenceId) &&
+        isText(item.evidenceId) &&
         isText(item.verdict) &&
         Object.hasOwn(verdictLabels, item.verdict) &&
         isText(item.justification) &&
@@ -245,8 +254,10 @@ export const shortDate = (value: string) =>
     dateStyle: 'medium',
     timeZone: 'America/Lima',
   }).format(new Date(`${value}T12:00:00-05:00`))
-export const latestValidation = (workspace: Workspace, id: string) =>
-  workspace.validations.findLast((item) => item.evidenceId === id)
+export const latestValidation = (workspace: Workspace, id: string) => {
+  const version = getEvidence(workspace).find(e => e.id === id)?.version ?? 1
+  return workspace.validations.findLast((item) => item.evidenceId === id && (item.evidenceVersion ?? 1) === version)
+}
 export const latestRecommendation = (workspace: Workspace, id: string) =>
   workspace.recommendations.findLast((item) => item.teacherId === id)
 export const canReviewEvidence = (teacher: Teacher) => !teacher.complete
@@ -260,7 +271,7 @@ export function evaluationIssues(
     return [
       'La evaluación está en curso. Debe finalizarse antes de emitir una recomendación.',
     ]
-  const unresolved = evidence.filter((item) => {
+  const unresolved = getEvidence(workspace).filter((item) => {
     if (item.teacherId !== teacher.id) return false
     const validation = latestValidation(workspace, item.id)
     return (
@@ -310,7 +321,7 @@ export function finalReportIssues(
     issues.push(
       'La evaluación se actualizó después de la recomendación. Registra una recomendación revisada.',
     )
-  const changedAfterRecommendation = evidence.some((item) => {
+  const changedAfterRecommendation = getEvidence(workspace).some((item) => {
     if (item.teacherId !== teacher.id) return false
     const validation = latestValidation(workspace, item.id)
     return (

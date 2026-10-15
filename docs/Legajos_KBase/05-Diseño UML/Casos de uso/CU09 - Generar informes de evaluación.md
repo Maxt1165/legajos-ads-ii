@@ -114,6 +114,6 @@ Ruta: `/#/informes`. Implementación: Reports y ReportPreview en `frontend/src/f
 
 Recorrido: emitir recomendación en CU08, configurar informe final, generar, revisar los once rubros y descargar HTML. Generar otro registro después de modificar recomendación y comprobar que el primero mantiene el fundamento anterior.
 
-Véanse [[06-Interfaces/Interfaces CU06 a CU10]] y [[03-Requisitos/Matriz de trazabilidad]].
+Véanse [[06-Interfaces/Interfaces CU06 a CU10]] y [[Matriz de trazabilidad]].
 
 Los informes anteriores son instantáneas históricas, no certificaciones del estado actual. Las guardas y la conservación de antecedentes se documentan en [[06-Interfaces/Revisión de coherencia CU06 a CU10]].

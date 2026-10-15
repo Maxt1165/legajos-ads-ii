@@ -13,7 +13,7 @@ Registro completo: [[02-Normativa/Dudas e inconsistencias del reglamento]].
 
 ## Pendientes de análisis y diseño
 
-- [ ] Consolidar requisitos RF01-RF15 con [[03-Requisitos/Requisitos derivados del reglamento|RDN-01 a RDN-18]].
+- [ ] Consolidar requisitos RF01-RF15 con [[Requisitos derivados del reglamento|RDN-01 a RDN-18]].
 - [ ] Acordar alcance de comisiones, plazas, aprobaciones, reclamaciones e impugnaciones.
 - [x] Confirmar CU10 como consulta personal según flujo del equipo del 15/10/2026.
 - [ ] Consolidar RF15/publicación y cobertura del mínimo en CU07.
@@ -22,7 +22,7 @@ Registro completo: [[02-Normativa/Dudas e inconsistencias del reglamento]].
 - [ ] Definir permisos por actor y asignación.
 - [ ] Diseñar pantallas y relacionarlas con requisitos.
 - [ ] Aprobar calendario, precisión numérica y criterios de calidad.
-- [ ] Validar [[03-Requisitos/Escenarios de validación normativa]] con el equipo.
+- [ ] Validar [[Escenarios de validación normativa]] con el equipo.
 
 ## Documentación completada desde el PDF
 
@@ -58,3 +58,13 @@ Véanse [[06-Interfaces/Interfaces CU06 a CU10]] y [[06-Interfaces/Validación C
 - [x] Actualizar trazabilidad y diferenciar funciones implementadas de pendientes del proceso completo.
 
 Evidencia: [[06-Interfaces/Revisión de coherencia CU06 a CU10]].
+
+## Frontend integrado — 15/10/2026
+
+- [x] Navegación por tareas con Inicio y menús por perfil, conservando Identidad visual.
+- [x] Datos mock compartidos: legajo, revisión, subsanación, puntuación, cierre, recomendación, informe y publicación.
+- [x] Escenarios precargados, archivos simulados, descarga de informes y herramientas de restablecimiento.
+- [x] Contrato y proveedor de sesión preparados para el login: [[07-Implementación/Preparación de autenticación]].
+- [x] Build, lint, 33 pruebas y recorridos de navegador: [[07-Implementación/Frontend funcional con datos simulados]].
+- [ ] Integrar autenticación real y autorización de API al iniciar el backend.
+- [ ] Definir calendario institucional, reglas pendientes, firma y circuito de órganos competentes.

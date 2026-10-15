@@ -39,4 +39,4 @@ Propuestas funcionales basadas en [[Reglamento.pdf]]. El reglamento exige actuac
 
 ## Dependencias de cierre
 
-Los DN de [[02-Normativa/Dudas e inconsistencias del reglamento]] deben resolverse antes de automatizar sus casos. Los permisos, historial y precisión de cálculo se detallan en [[03-Requisitos/Requisitos no funcionales]]. La relación con CU existentes se mantiene en [[03-Requisitos/Matriz de trazabilidad]].
+Los DN de [[02-Normativa/Dudas e inconsistencias del reglamento]] deben resolverse antes de automatizar sus casos. Los permisos, historial y precisión de cálculo se detallan en [[Requisitos no funcionales]]. La relación con CU existentes se mantiene en [[Matriz de trazabilidad]].

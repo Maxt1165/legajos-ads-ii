@@ -4,7 +4,7 @@ tags: [normativa, reglas, trazabilidad]
 ---
 # Reglas de negocio
 
-Catálogo de reglas extraídas de [[Reglamento.pdf]]. Las implicaciones de software son propuestas: [[03-Requisitos/Requisitos derivados del reglamento]]. El detalle de puntuación se mantiene en [[02-Normativa/Tabla de calificaciones]].
+Catálogo de reglas extraídas de [[Reglamento.pdf]]. Las implicaciones de software son propuestas: [[Requisitos derivados del reglamento]]. El detalle de puntuación se mantiene en [[02-Normativa/Tabla de calificaciones]].
 
 ## Ámbito y elegibilidad
 

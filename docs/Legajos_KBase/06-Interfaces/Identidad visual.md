@@ -11,10 +11,10 @@ Base visual v1.0 de Legajos, definida el 15/10/2026. Aplicar a nuevas interfaces
 - `frontend/src/styles/components.css`: componentes y utilidades compartidas.
 - `frontend/src/components/ui/index.tsx`: API React tipada.
 - `frontend/src/index.css`: entrada global, importada una vez desde `main.tsx`.
-- `frontend/src/App.tsx`: navegación de las pantallas CU06/CU08/CU09/CU10 y acceso al catálogo.
+- `frontend/src/App.tsx` y `frontend/src/app/navigation.ts`: inicio, menú por tareas, pestañas de expediente y acceso discreto a Identidad visual.
 - `frontend/src/ComponentCatalog.tsx`: catálogo interactivo en `/#/sistema-visual`.
 - `frontend/src/styles/workbench.css`: composición de las pantallas; consume los mismos tokens.
-- `frontend/src/features/evaluation/`: vistas, modelo y guardado local de demostración; sin backend.
+- `frontend/src/features/`: vistas y modelos; estado integrado de demostración en `frontend/src/app/`; sin backend.
 
 ## Paleta y composición
 
@@ -63,7 +63,7 @@ import { Button, ButtonGroup, Input, Panel } from './components/ui'
 <Panel glass aria-labelledby="datos-title" className="ui-stack">
   <h2 id="datos-title">Datos del docente</h2>
   <form onSubmit={onSubmit} className="ui-stack">
-    <Input label="Correo institucional (obligatorio)" name="email"
+    <Input label="Correo institucional" name="email"
       type="email" autoComplete="email" required
       hint="Utiliza tu cuenta institucional." />
     <ButtonGroup label="Acciones del formulario">
@@ -74,7 +74,7 @@ import { Button, ButtonGroup, Input, Panel } from './components/ui'
 </Panel>
 ```
 
-`error` contiene el mensaje visible, activa `aria-invalid` y se enlaza mediante `aria-describedby`. `hint` y descripciones externas se conservan. La validación y el guardado pertenecen a la pantalla, no al componente visual. Señalar campos obligatorios en el texto del label y con `required`. Usar etiquetas visibles; un placeholder no sustituye al label.
+`error` contiene el mensaje visible, activa `aria-invalid` y se enlaza mediante `aria-describedby`. `hint` y descripciones externas se conservan. La validación y el guardado pertenecen a la pantalla, no al componente visual. Indicar los campos obligatorios mediante `required`: Input, Select y Textarea añaden automáticamente un asterisco rojo (`ui-required`, token `--color-danger`) en su etiqueta. No escribir «(obligatorio)» en el label. El asterisco es decorativo para lectores de pantalla; la obligatoriedad se anuncia mediante el atributo nativo. Usar etiquetas visibles; un placeholder no sustituye al label.
 
 Utilidades: `ui-stack` crea una columna con separación de 16 px; `ui-inline` alinea elementos con salto de línea y separación de 12 px; `ui-muted` aplica texto secundario. Las clases `showcase*` pertenecen únicamente al catálogo. Tailwind sigue disponible; utilizar variables CSS semánticas para los colores.
 
@@ -95,3 +95,13 @@ Relacionados: [[06-Interfaces/Índice de interfaces]] · [[07-Implementación/De
 ## Aplicación a los casos de uso
 
 Las pantallas del 15/10/2026 y el catálogo mantienen los tokens v1.0. Véanse [[06-Interfaces/Interfaces CU06 a CU10]] y [[06-Interfaces/Validación CU06 a CU10]]. Notice y EmptyState se demuestran en el catálogo. La navegación es por enlaces; ButtonGroup no se reutiliza como tabs.
+
+## Aplicación integrada con datos simulados
+
+Actualización del 15/10/2026: se conserva la paleta v1.0 y el apartado **Identidad visual** (`/#/sistema-visual`). `styles/application.css` compone el inicio, indicadores, pestañas, selector de perfil demo y menú móvil con los tokens existentes. Las pestañas son enlaces con `aria-current`, los formularios reutilizan la API compartida y los botones de ejemplo del catálogo muestran retroalimentación. No se incorporaron nuevos componentes primitivos ni paletas.
+
+Navegación y comportamiento actual: [[07-Implementación/Frontend funcional con datos simulados]]. Los códigos CU quedan en la documentación de trazabilidad y se retiran del menú de producto.
+
+## Limpieza de textos y nomenclatura institucional
+
+Se retiraron del producto los avisos de demostración, generadores de evidencia de muestra y herramientas de restablecimiento. El selector se llama **Perfil de trabajo** y se conserva la navegación existente. Los nombres institucionales se contrastaron con fuentes oficiales; se distingue Facultad de Ingeniería Industrial de Departamento Académico de Ingeniería Informática. Véase [[07-Implementación/Ajustes de interfaz y nomenclatura UNP]].

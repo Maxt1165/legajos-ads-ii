@@ -42,4 +42,4 @@ La bóveda corresponde a análisis y diseño. El reglamento no permite afirmar a
 - [[01-Contexto/Problemática]].
 - [[02-Normativa/Reglamento de ratificación y promoción]].
 - [[04-Análisis/Modelo de negocio]].
-- [[03-Requisitos/Índice de requisitos]].
+- [[Índice de requisitos]].

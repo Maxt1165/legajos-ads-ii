@@ -101,6 +101,6 @@ Ruta: `/#/mi-evaluacion`. Implementación: EvaluationResults en `frontend/src/fe
 
 Recorrido: abrir detalle, comprobar total y once topes, expandir un rubro y revisar las validaciones del propio legajo; comprobar recomendación emitida en CU08. Una observación de Elena en CU06 no debe aparecer en el legajo de Ana. Navegación directa a esta ruta no debe mostrar selector de otros docentes.
 
-Referencias: [[02-Normativa/Tabla de calificaciones]], [[06-Interfaces/Interfaces CU06 a CU10]], [[03-Requisitos/Índice de requisitos]] y [[03-Requisitos/Matriz de trazabilidad]].
+Referencias: [[02-Normativa/Tabla de calificaciones]], [[06-Interfaces/Interfaces CU06 a CU10]], [[Índice de requisitos]] y [[Matriz de trazabilidad]].
 
 Alcance y verificación cruzada: [[06-Interfaces/Revisión de coherencia CU06 a CU10]].

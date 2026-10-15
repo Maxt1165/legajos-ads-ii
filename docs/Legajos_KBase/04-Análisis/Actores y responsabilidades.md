@@ -47,4 +47,4 @@ El art. 12 exige mayoría simple de integrantes del **Consejo de Facultad** para
 
 ## Roles de software propuestos
 
-Docente, evaluador, presidente/coordinador, custodio de RR. HH., registrador de acuerdos y administrador técnico son candidatos de acceso. El administrador técnico no es actor normativo ni recibe por ello facultad de calificar, aprobar o publicar. Se necesita acordar permisos por facultad, departamento, proceso y etapa: [[03-Requisitos/Requisitos no funcionales]].
+Docente, evaluador, presidente/coordinador, custodio de RR. HH., registrador de acuerdos y administrador técnico son candidatos de acceso. El administrador técnico no es actor normativo ni recibe por ello facultad de calificar, aprobar o publicar. Se necesita acordar permisos por facultad, departamento, proceso y etapa: [[Requisitos no funcionales]].
