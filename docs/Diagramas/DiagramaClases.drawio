@@ -1,0 +1,929 @@
+<mxfile host="Electron" agent="Claude">
+  <diagram id="legajos-single-page" name="Diagrama de clases">
+    <mxGraphModel dx="3608" dy="2252" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3760" pageHeight="2272" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="class_Facultad" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#EEEEEE;swimlaneFillColor=#ffffff;strokeColor=#050505;strokeWidth=1;fontColor=#1A1A1A;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Facultad" vertex="1">
+          <mxGeometry height="136" width="440" x="1630" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Facultad_attrs" parent="class_Facultad" style="text;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;fontColor=#1A1A1A;strokeColor=#050505;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- codigoFacultad: String&lt;br&gt;- nombre: String" vertex="1">
+          <mxGeometry height="60" width="440" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Facultad_ops" parent="class_Facultad" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ asignarDepartamento(depto: DepartamentoAcademico): void" vertex="1">
+          <mxGeometry height="42" width="440" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Facultad_sep" parent="class_Facultad" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="440" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Depto" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#EEEEEE;swimlaneFillColor=#ffffff;strokeColor=#050505;strokeWidth=1;fontColor=#1A1A1A;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="DepartamentoAcademico" vertex="1">
+          <mxGeometry height="118" width="300" x="1185" y="334" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Depto_attrs" parent="class_Depto" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- nombre: String" vertex="1">
+          <mxGeometry height="42" width="300" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Depto_ops" parent="class_Depto" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ adscribirDocente(docente: Docente): void" vertex="1">
+          <mxGeometry height="42" width="300" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Depto_sep" parent="class_Depto" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="330" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Docente" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#d5e8d4;swimlaneFillColor=#ffffff;strokeColor=#82b366;strokeWidth=1;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Docente" vertex="1">
+          <mxGeometry height="190" width="300" x="699.5" y="298" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Docente_attrs" parent="class_Docente" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- nombresApellidos: String&lt;br&gt;- categoria: Categoria&lt;br&gt;- modalidad: Modalidad&lt;br&gt;- regimenDedicacion: Regimen&lt;br&gt;- fechaNombramiento: Date" vertex="1">
+          <mxGeometry height="114" width="300" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Docente_ops" parent="class_Docente" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ actualizarDatos(datos: DatosDocente): void" vertex="1">
+          <mxGeometry height="42" width="300" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Docente_sep" parent="class_Docente" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="350" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Usuario" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#EEEEEE;swimlaneFillColor=#ffffff;strokeColor=#050505;strokeWidth=1;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;fontColor=#1A1A1A;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Usuario" vertex="1">
+          <mxGeometry height="172" width="240" x="729.5" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Usuario_attrs" parent="class_Usuario" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- nombre: String&lt;br&gt;- correoInstitucional: String&lt;br&gt;- estadoCuenta: EstadoCuenta" vertex="1">
+          <mxGeometry height="78" width="240" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Usuario_ops" parent="class_Usuario" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ activar(): void&lt;br&gt;+ desactivar(): void" vertex="1">
+          <mxGeometry height="60" width="240" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Usuario_sep" parent="class_Usuario" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="240" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Rol" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#EEEEEE;swimlaneFillColor=#ffffff;strokeColor=#050505;strokeWidth=1;fontColor=#1A1A1A;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Rol" vertex="1">
+          <mxGeometry height="136" width="270" x="270" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Rol_attrs" parent="class_Rol" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- nombre: NombreRol&lt;br&gt;- permisos: Set&amp;lt;Permiso&amp;gt;" vertex="1">
+          <mxGeometry height="60" width="270" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Rol_ops" parent="class_Rol" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ concede(permiso: Permiso): Boolean" vertex="1">
+          <mxGeometry height="42" width="270" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Rol_sep" parent="class_Rol" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="290" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Registro" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#EEEEEE;swimlaneFillColor=#ffffff;strokeColor=#050505;strokeWidth=1;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;fontColor=#1A1A1A;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="RegistroActividad" vertex="1">
+          <mxGeometry height="172" width="220" x="1120" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Registro_attrs" parent="class_Registro" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- fechaHora: DateTime&lt;br&gt;- operacion: String&lt;br&gt;- objetoAfectado: String&lt;br&gt;" vertex="1">
+          <mxGeometry height="96" width="220" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Registro_ops" parent="class_Registro" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ registrarCambio(): void" vertex="1">
+          <mxGeometry height="42" width="220" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Registro_sep" parent="class_Registro" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="220" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Conv" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#EEEEEE;swimlaneFillColor=#ffffff;strokeColor=#050505;strokeWidth=1;fontColor=#1A1A1A;fontStyle=1;fontSize=17;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Convocatoria" vertex="1">
+          <mxGeometry height="208" width="300" x="1700" y="344" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Conv_attrs" parent="class_Conv" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;strokeWidth=1;html=1;" value="- tipoProceso: TipoProceso&lt;br&gt;- fechaApertura: Date&lt;br&gt;- fechaCierre: Date&lt;br&gt;- numeroResolucionAutorizacion: String&lt;br&gt;- estado: EstadoConvocatoria" vertex="1">
+          <mxGeometry height="114" width="300" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Conv_ops" parent="class_Conv" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ abrir(): void&lt;br&gt;+ cerrar(): void" vertex="1">
+          <mxGeometry height="60" width="300" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Conv_sep" parent="class_Conv" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="300" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Post" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#fff2cc;swimlaneFillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Postulacion" vertex="1">
+          <mxGeometry height="172" width="370" x="1665" y="722" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Post_attrs" parent="class_Post" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- fechaHoraPresentacion: DateTime&lt;br&gt;- estado: EstadoPostulacion&lt;br&gt;- categoriaSolicitada: Categoria?" vertex="1">
+          <mxGeometry height="78" width="370" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Post_ops" parent="class_Post" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ presentar(): void&lt;br&gt;+ cambiarEstado(nuevo: EstadoPostulacion): void" vertex="1">
+          <mxGeometry height="60" width="370" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Post_sep" parent="class_Post" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="370" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Legajo" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#EEEEEE;swimlaneFillColor=#ffffff;strokeColor=#050505;strokeWidth=1;fontColor=#1A1A1A;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="LegajoDocente" vertex="1">
+          <mxGeometry height="172" width="350" x="210" y="307" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Legajo_attrs" parent="class_Legajo" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- codigoLegajo: String&lt;br&gt;- fechaApertura: Date&lt;br&gt;- estado: EstadoLegajo" vertex="1">
+          <mxGeometry height="78" width="350" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Legajo_ops" parent="class_Legajo" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ incorporarDocumento(doc: Documento): void&lt;br&gt;+ consultarFaltantes(tabla: TablaCalificaciones): Lista" vertex="1">
+          <mxGeometry height="60" width="350" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Legajo_sep" parent="class_Legajo" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="430" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Comision" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#d5e8d4;swimlaneFillColor=#ffffff;strokeColor=#82b366;strokeWidth=1.5;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="ComisionEvaluadora" vertex="1">
+          <mxGeometry height="136" width="290" x="1191" y="603" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Comision_attrs" parent="class_Comision" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- fechaInstalacion: Date" vertex="1">
+          <mxGeometry height="42" width="290" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Comision_ops" parent="class_Comision" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ instalar(fecha: Date): void&lt;br&gt;+ emitirInforme(): InformeEvaluacion" vertex="1">
+          <mxGeometry height="60" width="290" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Comision_sep" parent="class_Comision" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="290" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Miembro" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#EEEEEE;swimlaneFillColor=#ffffff;strokeColor=#050505;strokeWidth=1.5;fontColor=#1A1A1A;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="MiembroComision" vertex="1">
+          <mxGeometry height="154" width="260" x="773" y="594" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Miembro_attrs" parent="class_Miembro" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- cargo: CargoComision&lt;br&gt;- fechaIncorporacion: Date&lt;br&gt;- fechaTermino: Date?" vertex="1">
+          <mxGeometry height="78" width="260" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Miembro_ops" parent="class_Miembro" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ registrarParticipacion(): void" vertex="1">
+          <mxGeometry height="42" width="260" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Miembro_sep" parent="class_Miembro" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="260" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Tabla" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#EEEEEE;swimlaneFillColor=#ffffff;strokeColor=#050505;strokeWidth=1.5;fontColor=#1A1A1A;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="TablaCalificaciones" vertex="1">
+          <mxGeometry height="190" width="430" x="2100" y="353" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Tabla_attrs" parent="class_Tabla" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- version: String&lt;br&gt;- vigencia: Periodo&lt;br&gt;- puntajeMinimo: Decimal = 55&lt;br&gt;" vertex="1">
+          <mxGeometry height="96" width="430" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Tabla_ops" parent="class_Tabla" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ calcularPuntaje(evaluacion: EvaluacionLegajo): Decimal&lt;br&gt;+ cumpleMinimo(puntaje: Decimal): Boolean" vertex="1">
+          <mxGeometry height="60" width="430" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Tabla_sep" parent="class_Tabla" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="430" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Rubro" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#EEEEEE;swimlaneFillColor=#ffffff;strokeColor=#050505;strokeWidth=1.5;fontColor=#1A1A1A;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Rubro" vertex="1">
+          <mxGeometry height="172" width="330" x="2150" y="721" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Rubro_attrs" parent="class_Rubro" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- numero: Integer {1..11}&lt;br&gt;- nombre: String&lt;br&gt;- puntajeMaximo: Decimal&lt;br&gt;- instrucciones: String" vertex="1">
+          <mxGeometry height="96" width="330" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Rubro_ops" parent="class_Rubro" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ limitarPuntaje(valor: Decimal): Decimal" vertex="1">
+          <mxGeometry height="42" width="330" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Rubro_sep" parent="class_Rubro" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="330" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Subitem" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#EEEEEE;swimlaneFillColor=#ffffff;strokeColor=#050505;strokeWidth=1.5;fontColor=#1A1A1A;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Subitem" vertex="1">
+          <mxGeometry height="190" width="260" x="2617" y="712" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Subitem_attrs" parent="class_Subitem" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- denominacion: String&lt;br&gt;- documentacionRequerida: String&lt;br&gt;- datosRequeridos: String&lt;br&gt;- puntajeMaximo: Decimal?&lt;br&gt;- instrucciones: String" vertex="1">
+          <mxGeometry height="114" width="260" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Subitem_ops" parent="class_Subitem" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ exigeEvidencia(): Boolean" vertex="1">
+          <mxGeometry height="42" width="260" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Subitem_sep" parent="class_Subitem" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="260" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Criterio" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#EEEEEE;swimlaneFillColor=#ffffff;strokeColor=#050505;strokeWidth=1.5;fontColor=#1A1A1A;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="CriterioCalificacion" vertex="1">
+          <mxGeometry height="190" width="290" x="2652.5" y="1083" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Criterio_attrs" parent="class_Criterio" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- descripcion: String&lt;br&gt;- puntajeUnidad: Decimal&lt;br&gt;- limiteAplicable: Decimal?&lt;br&gt;- reglaExclusion: String?&lt;br&gt;- reglaBonificacion: String?" vertex="1">
+          <mxGeometry height="114" width="290" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Criterio_ops" parent="class_Criterio" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ calcular(merito: RegistroMerito): Decimal" vertex="1">
+          <mxGeometry height="42" width="290" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Criterio_sep" parent="class_Criterio" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="340" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Eval" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#EEEEEE;swimlaneFillColor=#ffffff;strokeColor=#050505;strokeWidth=1.5;fontColor=#1A1A1A;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="EvaluacionLegajo" vertex="1">
+          <mxGeometry height="262" width="340" x="1680" y="1067" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Eval_attrs" parent="class_Eval" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- fechaInicio: DateTime&lt;br&gt;- fechaConclusion: DateTime?&lt;br&gt;- estado: EstadoEvaluacion&lt;br&gt;- puntajeTotal: Decimal&lt;br&gt;- cumpleMinimo: Boolean&lt;br&gt;- recomendacion: String?" vertex="1">
+          <mxGeometry height="146" width="340" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Eval_ops" parent="class_Eval" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ calcularTotal(): Decimal&lt;br&gt;+ registrarConclusion(resultado: Resultado,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;texto: String): void" vertex="1">
+          <mxGeometry height="82" width="340" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Eval_sep" parent="class_Eval" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="340" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Puntaje" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#EEEEEE;swimlaneFillColor=#ffffff;strokeColor=#050505;strokeWidth=1.5;fontColor=#1A1A1A;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="PuntajeRubro" vertex="1">
+          <mxGeometry height="190" width="330" x="2150" y="1102" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Puntaje_attrs" parent="class_Puntaje" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- puntajeCalculado: Decimal&lt;br&gt;- puntajeFinal: Decimal&lt;br&gt;- observaciones: String?" vertex="1">
+          <mxGeometry height="78" width="330" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Puntaje_ops" parent="class_Puntaje" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ consolidar(): Decimal&lt;br&gt;+ ajustar(valor: Decimal, motivo: String):&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;AjustePuntaje" vertex="1">
+          <mxGeometry height="78" width="330" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Puntaje_sep" parent="class_Puntaje" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="330" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Calif" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#EEEEEE;swimlaneFillColor=#ffffff;strokeColor=#050505;strokeWidth=1.5;fontColor=#1A1A1A;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="CalificacionItem" vertex="1">
+          <mxGeometry height="120" width="300" x="2515" y="1490" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Calif_attrs" parent="class_Calif" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- puntajeAsignado: Decimal&lt;br&gt;" vertex="1">
+          <mxGeometry height="46" width="300" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Calif_ops" parent="class_Calif" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ asignarPuntaje(valor: Decimal): void" vertex="1">
+          <mxGeometry height="42" width="300" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Calif_sep" parent="class_Calif" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="300" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Ajuste" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#EEEEEE;swimlaneFillColor=#ffffff;strokeColor=#050505;strokeWidth=1.5;fontColor=#1A1A1A;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="AjustePuntaje" vertex="1">
+          <mxGeometry height="172" width="220" x="2205" y="1481" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Ajuste_attrs" parent="class_Ajuste" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- puntajeAnterior: Decimal&lt;br&gt;- puntajeNuevo: Decimal&lt;br&gt;- justificacion: String&lt;br&gt;- fechaHora: DateTime" vertex="1">
+          <mxGeometry height="96" width="220" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Ajuste_ops" parent="class_Ajuste" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ diferencia(): Decimal" vertex="1">
+          <mxGeometry height="42" width="220" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Ajuste_sep" parent="class_Ajuste" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="220" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Prueba" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#EEEEEE;swimlaneFillColor=#ffffff;strokeColor=#050505;strokeWidth=1.5;fontColor=#1A1A1A;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="PruebaEvaluacion" vertex="1">
+          <mxGeometry height="172" width="280" x="1762" y="1491" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Prueba_attrs" parent="class_Prueba" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- tipo: TipoPrueba&lt;br&gt;- fecha: Date&lt;br&gt;- observaciones: String?&lt;br&gt;- puntaje: Decimal" vertex="1">
+          <mxGeometry height="96" width="280" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Prueba_ops" parent="class_Prueba" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ calificar(puntaje: Decimal): void" vertex="1">
+          <mxGeometry height="42" width="280" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Prueba_sep" parent="class_Prueba" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="280" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Informe" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#EEEEEE;swimlaneFillColor=#ffffff;strokeColor=#050505;strokeWidth=1.5;fontColor=#1A1A1A;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="InformeEvaluacion" vertex="1">
+          <mxGeometry height="208" width="300" x="1186" y="1002" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Informe_attrs" parent="class_Informe" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- numero: String&lt;br&gt;- version: Integer&lt;br&gt;- fechaEmision: Date&lt;br&gt;- referenciaContenido: URI&lt;br&gt;- estadoPublicacion: EstadoPublicacion&lt;br&gt;- fechaPublicacion: DateTime?" vertex="1">
+          <mxGeometry height="132" width="300" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Informe_ops" parent="class_Informe" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ generar(): void" vertex="1">
+          <mxGeometry height="42" width="300" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Informe_sep" parent="class_Informe" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="300" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Valid" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#EEEEEE;swimlaneFillColor=#ffffff;strokeColor=#050505;strokeWidth=1.5;fontColor=#1A1A1A;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="ValidacionDocumento" vertex="1">
+          <mxGeometry height="172" width="300" x="1200" y="1262" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Valid_attrs" parent="class_Valid" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- decision: DecisionValidacion&lt;br&gt;- justificacion: String&lt;br&gt;- fechaHora: DateTime" vertex="1">
+          <mxGeometry height="78" width="300" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Valid_ops" parent="class_Valid" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ emitir(decision: DecisionValidacion,&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;motivo: String): void" vertex="1">
+          <mxGeometry height="60" width="300" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Valid_sep" parent="class_Valid" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="300" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Obs" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#EEEEEE;swimlaneFillColor=#ffffff;strokeColor=#050505;strokeWidth=1.5;fontColor=#1A1A1A;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="ObservacionDocumental" vertex="1">
+          <mxGeometry height="172" width="310" x="1360" y="1582" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Obs_attrs" parent="class_Obs" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- descripcionOmision: String&lt;br&gt;- fechaLimite: Date&lt;br&gt;- estado: EstadoObservacion" vertex="1">
+          <mxGeometry height="78" width="310" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Obs_ops" parent="class_Obs" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ marcarSubsanada(): void&lt;br&gt;+ estaDentroPlazo(fecha: Date): Boolean" vertex="1">
+          <mxGeometry height="60" width="310" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Obs_sep" parent="class_Obs" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="310" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Subs" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#EEEEEE;swimlaneFillColor=#ffffff;strokeColor=#050505;strokeWidth=1.5;fontColor=#1A1A1A;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Subsanacion" vertex="1">
+          <mxGeometry height="154" width="270" x="790" y="890" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Subs_attrs" parent="class_Subs" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- fechaHoraPresentacion: DateTime&lt;br&gt;- estadoRevision: EstadoRevision" vertex="1">
+          <mxGeometry height="60" width="270" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Subs_ops" parent="class_Subs" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ presentar(): void&lt;br&gt;+ adjuntar(doc: Documento): void" vertex="1">
+          <mxGeometry height="60" width="270" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Subs_sep" parent="class_Subs" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="270" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Doc" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#EEEEEE;swimlaneFillColor=#ffffff;strokeColor=#050505;strokeWidth=1.5;fontColor=#1A1A1A;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Documento" vertex="1">
+          <mxGeometry height="172" width="400" x="288" y="872" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Doc_attrs" parent="class_Doc" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- denominacion: String&lt;br&gt;- tipoDocumento: TipoDocumento&lt;br&gt;- fechaRegistro: DateTime" vertex="1">
+          <mxGeometry height="78" width="400" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Doc_ops" parent="class_Doc" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ agregarVersion(archivo: Archivo): VersionDocumento&lt;br&gt;+ obtenerVersionVigente(): VersionDocumento" vertex="1">
+          <mxGeometry height="60" width="400" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Doc_sep" parent="class_Doc" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="400" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Version" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#EEEEEE;swimlaneFillColor=#ffffff;strokeColor=#050505;strokeWidth=1.5;fontColor=#1A1A1A;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="VersionDocumento" vertex="1">
+          <mxGeometry height="172" width="230" x="580" y="1271" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Version_attrs" parent="class_Version" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- numeroVersion: Integer&lt;br&gt;- nombreArchivo: String&lt;br&gt;- fechaHoraEntrega: DateTime&lt;br&gt;- referenciaArchivo: URI" vertex="1">
+          <mxGeometry height="96" width="230" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Version_ops" parent="class_Version" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ previsualizar(): Archivo" vertex="1">
+          <mxGeometry height="42" width="230" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Version_sep" parent="class_Version" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="230" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="2cVXMVfIbMB40z6oNSbe-1" edge="1" parent="1" source="class_Merito" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;entryX=1;entryY=0.5;entryDx=0;entryDy=0;endArrow=none;endFill=0;html=1;convertToSvg=1;" target="class_Subitem_attrs" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="175" y="2010" />
+              <mxPoint x="2980" y="2010" />
+              <mxPoint x="2980" y="803" />
+            </Array>
+            <mxPoint x="1920" y="1810" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2cVXMVfIbMB40z6oNSbe-3" connectable="0" parent="2cVXMVfIbMB40z6oNSbe-1" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];html=1;convertToSvg=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.9933" as="geometry">
+            <mxPoint x="10" y="-7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2cVXMVfIbMB40z6oNSbe-5" connectable="0" parent="2cVXMVfIbMB40z6oNSbe-1" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];html=1;convertToSvg=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.9953" as="geometry">
+            <mxPoint y="-13" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="class_Merito" parent="1" style="swimlane;startSize=34;horizontal=1;rounded=0;container=1;collapsible=0;fillColor=#EEEEEE;swimlaneFillColor=#ffffff;strokeColor=#050505;strokeWidth=1;fontColor=#1A1A1A;fontStyle=1;fontSize=15;fontFamily=DejaVu Sans;align=center;whiteSpace=wrap;shadow=0;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="RegistroMerito" vertex="1">
+          <mxGeometry height="180" width="290" x="30" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Merito_attrs" parent="class_Merito" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="- descripcion: String&lt;br&gt;- fechaMerito: Date&lt;br&gt;- fechaRegistro: DateTime&lt;br&gt;- datosEspecificos: Map&amp;lt;String, ValorDato&amp;gt;" vertex="1">
+          <mxGeometry height="96" width="290" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Merito_ops" parent="class_Merito" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=top;spacingLeft=13;spacingTop=9;fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;whiteSpace=wrap;overflow=visible;perimeterSpacing=1;strokeWidth=1;labelBackgroundColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="+ asociarEvidencia(doc: Documento): void" vertex="1">
+          <mxGeometry height="50" width="290" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="class_Merito_sep" parent="class_Merito" style="line;strokeColor=#050505;strokeWidth=1;labelBackgroundColor=none;fillColor=#EEEEEE;fontColor=#1A1A1A;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry width="320" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_0" edge="1" parent="1" source="class_Facultad" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.5000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Depto" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_0_src" connectable="0" parent="assoc_0" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_0_dst" connectable="0" parent="assoc_0" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_1" edge="1" parent="1" source="class_Depto" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.5000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Docente" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_1_src" connectable="0" parent="assoc_1" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_1_dst" connectable="0" parent="assoc_1" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_2" edge="1" parent="1" source="class_Docente" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Usuario" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_2_src" connectable="0" parent="assoc_2" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-18" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_2_dst" connectable="0" parent="assoc_2" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-18" y="26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_3" edge="1" parent="1" source="class_Usuario" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.5000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Rol" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_3_src" connectable="0" parent="assoc_3" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_3_dst" connectable="0" parent="assoc_3" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_4" edge="1" parent="1" source="class_Usuario" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Registro" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_4_src" connectable="0" parent="assoc_4" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="12" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_4_dst" connectable="0" parent="assoc_4" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_5" edge="1" parent="1" source="class_Facultad" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Conv" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_5_src" connectable="0" parent="assoc_5" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-18" y="26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_5_dst" connectable="0" parent="assoc_5" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-18" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_6" edge="1" parent="1" source="class_Conv" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Post" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_6_src" connectable="0" parent="assoc_6" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-18" y="26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_6_dst" connectable="0" parent="assoc_6" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-18" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_7" edge="1" parent="1" source="class_Conv" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.5000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Comision" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_7_src" connectable="0" parent="assoc_7" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_7_dst" connectable="0" parent="assoc_7" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_8" edge="1" parent="1" source="class_Conv" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Tabla" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_8_src" connectable="0" parent="assoc_8" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_8_dst" connectable="0" parent="assoc_8" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_9" edge="1" parent="1" source="class_Depto" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;entryX=0.5;entryY=0;entryDx=0;entryDy=0;convertToSvg=1;html=1;" target="class_Comision" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1336" y="612" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_9_src" connectable="0" parent="assoc_9" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-18" y="26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_9_dst" connectable="0" parent="assoc_9" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-18" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_10" edge="1" parent="1" source="class_Comision" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.5000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Miembro" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_10_src" connectable="0" parent="assoc_10" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_10_dst" connectable="0" parent="assoc_10" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_11" edge="1" parent="1" source="class_Docente" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.6143;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.425;entryY=0.01;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;entryPerimeter=0;convertToSvg=1;html=1;" target="class_Miembro" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="882.0059999999999" y="683" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_11_src" connectable="0" parent="assoc_11" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-15" y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_11_dst" connectable="0" parent="assoc_11" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-18" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_12" edge="1" parent="1" source="class_Docente_ops" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0;exitY=0;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.3500;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Post" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="699" y="442" />
+              <mxPoint x="640" y="442" />
+              <mxPoint x="640" y="782" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_12_src" connectable="0" parent="assoc_12" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-18" y="26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_12_dst" connectable="0" parent="assoc_12" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_13" edge="1" parent="1" source="class_Docente" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.5000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Legajo" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_13_src" connectable="0" parent="assoc_13" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-12" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_13_dst" connectable="0" parent="assoc_13" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="10" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_14" edge="1" parent="1" source="class_Legajo" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.9000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5500;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Post" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_14_src" connectable="0" parent="assoc_14" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-18" y="26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_14_dst" connectable="0" parent="assoc_14" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_15" edge="1" parent="1" source="class_Subs" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.8500;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Post" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_15_src" connectable="0" parent="assoc_15" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-18" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_15_dst" connectable="0" parent="assoc_15" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_16" edge="1" parent="1" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Rubro" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2315" y="542" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_16_src" connectable="0" parent="assoc_16" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-18" y="26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_16_dst" connectable="0" parent="assoc_16" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-18" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_17" edge="1" parent="1" source="class_Rubro" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Subitem" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_17_src" connectable="0" parent="assoc_17" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_17_dst" connectable="0" parent="assoc_17" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_18" edge="1" parent="1" source="class_Subitem" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2747.5" y="1093" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_18_src" connectable="0" parent="assoc_18" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-18" y="26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_18_dst" connectable="0" parent="assoc_18" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-18" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_19" edge="1" parent="1" source="class_Rubro" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Puntaje" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_19_src" connectable="0" parent="assoc_19" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-18" y="26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_19_dst" connectable="0" parent="assoc_19" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-18" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_20" edge="1" parent="1" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Calif" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2747.5" y="1283" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_20_src" connectable="0" parent="assoc_20" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-18" y="26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_20_dst" connectable="0" parent="assoc_20" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-18" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_21" edge="1" parent="1" source="class_Puntaje_ops" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Ajuste" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_21_src" connectable="0" parent="assoc_21" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-18" y="26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_21_dst" connectable="0" parent="assoc_21" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-18" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_22" edge="1" parent="1" source="class_Puntaje" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.8800;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.2000;entryY=0.0000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Calif" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_22_src" connectable="0" parent="assoc_22" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-18" y="26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_22_dst" connectable="0" parent="assoc_22" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-18" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_23" edge="1" parent="1" source="class_Post" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Eval" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_23_src" connectable="0" parent="assoc_23" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-18" y="26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_23_dst" connectable="0" parent="assoc_23" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-18" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_24" edge="1" parent="1" source="class_Eval" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Puntaje" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_24_src" connectable="0" parent="assoc_24" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_24_dst" connectable="0" parent="assoc_24" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..11" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_25" edge="1" parent="1" source="class_Eval_ops" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.65;exitY=1.016;exitDx=0;exitDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;exitPerimeter=0;convertToSvg=1;html=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1910.8400000000001" y="1335.9699999999998" as="sourcePoint" />
+            <mxPoint x="1900" y="1490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_25_src" connectable="0" parent="assoc_25" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-18" y="26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_25_dst" connectable="0" parent="assoc_25" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..2" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-18" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_26" edge="1" parent="1" source="class_Eval" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.0000;exitY=0.3000;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.2481;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Informe" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_26_src" connectable="0" parent="assoc_26" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_26_dst" connectable="0" parent="assoc_26" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_27" edge="1" parent="1" source="class_Comision" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Informe" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1336" y="937" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_27_src" connectable="0" parent="assoc_27" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-18" y="26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_27_dst" connectable="0" parent="assoc_27" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-18" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_28" edge="1" parent="1" source="class_Eval" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.0000;exitY=0.8000;exitDx=0;exitDy=0;entryX=1.0000;entryY=0.5000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Valid" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_28_src" connectable="0" parent="assoc_28" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_28_dst" connectable="0" parent="assoc_28" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_29" edge="1" parent="1" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=1;exitY=0;exitDx=0;exitDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="810" y="1400" />
+              <mxPoint x="1200" y="1400" />
+            </Array>
+            <mxPoint x="810" y="1399" as="sourcePoint" />
+            <mxPoint x="1200" y="1402" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_29_src" connectable="0" parent="assoc_29" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-18" y="26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_29_dst" connectable="0" parent="assoc_29" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-18" y="26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_30" edge="1" parent="1" source="class_Miembro_ops" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Valid" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_30_src" connectable="0" parent="assoc_30" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="8" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_30_dst" connectable="0" parent="assoc_30" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_31" edge="1" parent="1" source="class_Obs" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.0882;entryY=1.0000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Eval" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_31_src" connectable="0" parent="assoc_31" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_31_dst" connectable="0" parent="assoc_31" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-18" y="26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_32" edge="1" parent="1" source="class_Merito_attrs" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.1775;entryY=0.0000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" value="&amp;lt;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="622" />
+              <mxPoint x="360" y="872" />
+            </Array>
+            <mxPoint x="362.14999999999986" y="391.55999999999995" as="sourcePoint" />
+            <mxPoint x="363.00000000000045" y="872.0000000000002" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_32_src" connectable="0" parent="assoc_32" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-18" y="26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_32_dst" connectable="0" parent="assoc_32" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-33" y="-262" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="2cVXMVfIbMB40z6oNSbe-6" connectable="0" parent="assoc_32" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];html=1;convertToSvg=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.8732" y="2" as="geometry">
+            <mxPoint x="41" y="240" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_33" edge="1" parent="1" source="class_Legajo" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.0000;exitY=0.5000;exitDx=0;exitDy=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Merito" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_33_src" connectable="0" parent="assoc_33" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_33_dst" connectable="0" parent="assoc_33" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-18" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_35" edge="1" parent="1" source="class_Doc" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Version_attrs" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc_35_src" connectable="0" parent="assoc_35" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-18" y="26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_35_dst" connectable="0" parent="assoc_35" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-18" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_36" edge="1" parent="1" source="class_Doc" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;entryX=-0.002;entryY=0.575;entryDx=0;entryDy=0;entryPerimeter=0;convertToSvg=1;html=1;" target="class_Subs_attrs" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="770" y="1112" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_36_src" connectable="0" parent="assoc_36" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="14" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_36_dst" connectable="0" parent="assoc_36" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-13" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_37" edge="1" parent="1" source="class_Doc_ops" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.41;exitY=1.057;exitDx=0;exitDy=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;exitPerimeter=0;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Obs" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="454" y="1668" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_37_src" connectable="0" parent="assoc_37" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-18" y="26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_37_dst" connectable="0" parent="assoc_37" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-26" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_38" edge="1" parent="1" source="class_Subs" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#050505;strokeWidth=1.3;jumpStyle=arc;jumpSize=8;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;entryX=0;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;labelBackgroundColor=none;fontColor=default;convertToSvg=1;html=1;" target="class_Obs_attrs" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="925" y="1616" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_38_src" connectable="0" parent="assoc_38" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-1" as="geometry">
+            <mxPoint x="-18" y="26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc_38_dst" connectable="0" parent="assoc_38" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];fontFamily=DejaVu Sans;fontSize=12;fontColor=#1A1A1A;labelBackgroundColor=none;spacing=0;strokeColor=#050505;convertToSvg=1;html=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="1" as="geometry">
+            <mxPoint x="-18" y="-26" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7OYnABmhGRdHmWB34D_Z-1" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;whiteSpace=wrap;labelBackgroundColor=none;fillColor=#EEEEEE;strokeColor=#050505;fontColor=#1A1A1A;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;br&gt;Permiso" vertex="1">
+          <mxGeometry height="70" width="110" x="50" y="97" as="geometry" />
+        </mxCell>
+        <mxCell id="7OYnABmhGRdHmWB34D_Z-2" parent="7OYnABmhGRdHmWB34D_Z-1" style="text;strokeColor=#050505;fillColor=none;align=left;verticalAlign=middle;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;labelBackgroundColor=none;fontColor=#1A1A1A;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="descripcion" vertex="1">
+          <mxGeometry height="30" width="110" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="7OYnABmhGRdHmWB34D_Z-3" edge="1" parent="1" source="class_Rol_attrs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=none;endFill=0;labelBackgroundColor=none;strokeColor=#050505;fontColor=default;convertToSvg=1;html=1;" target="7OYnABmhGRdHmWB34D_Z-1" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="7OYnABmhGRdHmWB34D_Z-5" parent="1" style="text;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#1A1A1A;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="0..*" vertex="1">
+          <mxGeometry height="20" width="25" x="160" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="7OYnABmhGRdHmWB34D_Z-6" parent="1" style="text;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;labelBackgroundColor=none;fontColor=#1A1A1A;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="1..*" vertex="1">
+          <mxGeometry height="20" width="30" x="240" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="f0jYAIEvSTxSiX49YC7y-3" edge="1" parent="1" source="class_Usuario_ops" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.997;entryY=0.142;entryDx=0;entryDy=0;entryPerimeter=0;jumpStyle=arc;endArrow=none;endFill=0;html=1;convertToSvg=1;" target="class_Miembro" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1080" y="192" />
+              <mxPoint x="1080" y="618" />
+              <mxPoint x="1031" y="618" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f0jYAIEvSTxSiX49YC7y-4" connectable="0" parent="f0jYAIEvSTxSiX49YC7y-3" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];html=1;convertToSvg=1;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="-0.9387" y="-1" as="geometry">
+            <mxPoint x="-7" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

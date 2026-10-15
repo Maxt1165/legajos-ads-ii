@@ -603,12 +603,12 @@ Los requisitos no funcionales establecen las condiciones técnicas y los atribut
   flipped: true,
   margin: 2.5cm,
 )
--
-== Diagrama de clases
+
+== Diagrama de Clases
 #linebreak()
 
 #figure(
-  image("./assets/DiagramaClases.svg",width:95%),
+  image("./assets/DiagramaClases.svg",width:90%),
   caption: [Diagrama de clases del Sistema de Legajos en la fase de elaboración],
 ) <fig-casosUso>
 

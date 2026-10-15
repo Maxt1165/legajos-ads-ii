@@ -17,7 +17,7 @@ Esta nota describe el estado actual y sustituye las limitaciones de integración
 
 - [[04-Análisis/Clases]], [[04-Análisis/Entidades del dominio]], [[04-Análisis/Estados del expediente]] y [[04-Análisis/Actores y responsabilidades]].
 - [[02-Normativa/Reglas de negocio]], [[02-Normativa/Tabla de calificaciones]], [[02-Normativa/Plazos y calendario]].
-- Diagramas editables `docs/Diagramas_Secuencia_1-5_7.drawio` y `docs/DiagramasColaboracionSecuencaiabyMaxAl.drawio`: carga/versionado, presentación, consulta, subsanación, validación, calificación, recomendación, informe y consulta personal.
+- Diagramas editables `docs/Diagramas/Diagramas_Secuencia_1-5_7.drawio` y `docs/Diagramas/DiagramasColaboracionSecuencaiabyMaxAl.drawio`: carga/versionado, presentación, consulta, subsanación, validación, calificación, recomendación, informe y consulta personal.
 - [[05-Diseño UML/Casos de uso/Casos de uso by MaxAl]] y las interfaces existentes de administración.
 
 Los diagramas y las reglas normativas no fueron alterados. Las decisiones de simulación se explicitan abajo.

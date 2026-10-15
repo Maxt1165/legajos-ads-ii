@@ -41,6 +41,10 @@ export type Evidence = {
   content?: string
   fileName?: string
   version?: number
+  source?: 'upload'
+  file?: { id: string; name: string; content: string; version: number; date: string }
+  previousFiles?: NonNullable<Evidence['file']>[]
+  correction?: string
 }
 export const verdictLabels: Record<Verdict, string> = {
   aprobado: 'Aprobado',
@@ -60,6 +64,7 @@ export type Validation = {
   createdAt: string
   evidenceVersion?: number
   deadline?: string
+  versionId?: string
 }
 export type Recommendation = {
   id: string
@@ -255,12 +260,21 @@ export const shortDate = (value: string) =>
     timeZone: 'America/Lima',
   }).format(new Date(`${value}T12:00:00-05:00`))
 export const latestValidation = (workspace: Workspace, id: string) => {
-  const version = getEvidence(workspace).find(e => e.id === id)?.version ?? 1
-  return workspace.validations.findLast((item) => item.evidenceId === id && (item.evidenceVersion ?? 1) === version)
+  const document = getEvidence(workspace).find(e => e.id === id)
+  const version = document?.version ?? 1
+  return workspace.validations.findLast((item) => item.evidenceId === id &&
+    (document?.file ? item.versionId === document.file.id : (item.evidenceVersion ?? 1) === version))
+}
+/** Compatibilidad con el repositorio documental de la rama entrante. */
+export const allEvidence = (workspace: Workspace): Evidence[] => {
+  const documents = workspace.documents ?? []
+  const ids = new Set(documents.map(document => document.id))
+  return [...evidence.filter(document => !ids.has(document.id)), ...documents]
 }
 export const latestRecommendation = (workspace: Workspace, id: string) =>
   workspace.recommendations.findLast((item) => item.teacherId === id)
-export const canReviewEvidence = (teacher: Teacher) => !teacher.complete
+export const canReviewEvidence = (teacher: Teacher, document?: Evidence) =>
+  !teacher.complete || document?.source === 'upload'
 
 /** Guardas del prototipo; no sustituyen una revisión de elegibilidad institucional. */
 export function evaluationIssues(

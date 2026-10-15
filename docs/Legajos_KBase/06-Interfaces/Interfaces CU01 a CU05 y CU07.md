@@ -3,7 +3,9 @@ tags: [interfaces, frontend, colaboracion]
 ---
 # Interfaces CU01 a CU05 y CU07
 
-Implementación React + TypeScript + Tailwind en `frontend/src/features/records/`. Referencias: las seis páginas de `docs/Diagramas_Colaboracion_1-5_7.drawio`, [[04-Análisis/Clases]], [[06-Interfaces/Identidad visual]], [[02-Normativa/Tabla de calificaciones]] y [[02-Normativa/Plazos y calendario]].
+> Nota histórica de la rama entrante. La interfaz vigente prioriza la aplicación integrada de `33fcdc5`; sus rutas, nombres y límites se describen en [[07-Implementación/Frontend funcional con datos simulados]] y [[07-Implementación/Resolución del pull y prioridad de interfaz]]. El módulo `documentWorkflow.ts` se conserva por compatibilidad; la aplicación utiliza el repositorio central.
+
+Implementación React + TypeScript + Tailwind en `frontend/src/features/records/`. Referencias: las seis páginas de `docs/Diagramas/Diagramas_Colaboracion_1-5_7.drawio`, [[04-Análisis/Clases]], [[06-Interfaces/Identidad visual]], [[02-Normativa/Tabla de calificaciones]] y [[02-Normativa/Plazos y calendario]].
 
 ## Correspondencia con colaboración
 
@@ -28,8 +30,8 @@ Claves nuevas: `legajos-registro-v1-D-001` para registro, presentación y subsan
 
 ## Recorridos y límites
 
-1. CU01: elegir rubro y subítem, completar mérito y adjuntar PDF o imagen. Guardar, previsualizar, editar y navegar entre rubros. La navegación conserva el mérito como borrador cuando tiene descripción; no equivale a presentar.
-2. CU02: comprobar documentación, revisar faltantes y confirmar. Se exige al menos un mérito. Los faltantes son advertencias: tener evidencia por rubro no certifica admisibilidad ni autenticidad. La clase/entrevista corresponde a la comisión.
+1. CU01: elegir rubro y subítem, completar mérito y adjuntar PDF o imagen. Añadir al borrador, previsualizar, editar y navegar entre rubros. La navegación conserva los datos del mérito en borrador; Guardar legajo confirma los cambios y no equivale a presentar.
+2. CU02: comprobar documentación, revisar faltantes y confirmar. Se exige al menos un documento adjunto en el legajo guardado y guardar cualquier cambio pendiente en borrador. Los faltantes son advertencias: tener evidencia por rubro no certifica admisibilidad ni autenticidad. La clase/entrevista corresponde a la comisión.
 3. CU03/CU04: sin observaciones se muestra un estado vacío. Se pueden importar observaciones de CU06 del mismo docente. CU06 no registra el vencimiento, por lo que se informa su ausencia y se bloquea el envío; no se inventa un cómputo de días hábiles ni se añade ese campo al trabajo del compañero. El formulario de corrección permite preparar el borrador; para habilitar el envío, el dato `Observation.deadline` debe proceder de una comunicación institucional incorporada a los datos. No hay backend ni flujo de comunicación del plazo en este alcance.
 4. CU05: buscar Ana o Elena; Luis pertenece a otra asignación. Abrir detalle y filtrar documentos por rubro.
 5. CU07: seleccionar Elena, ajustar un rubro y justificar. Registrar clase y luego entrevista. Cambiar de pantalla y regresar conserva las notas. Se reutiliza `totalScore`, que suma sin redondear cada ítem para alcanzar 55. Los máximos de rubro y pruebas se validan; los ajustes por rubro no sustituyen un cálculo exhaustivo de cada criterio documental ni verifican por sí solos exclusiones o elegibilidad.
@@ -41,3 +43,6 @@ No se implementan autenticación, autorizaciones de servidor, convocatoria confi
 Reutiliza Panel, Badge, Input, Select, Textarea, Notice, Button y ButtonGroup, sin ampliar su API. Tailwind compone grillas, separación y adaptación móvil; `records.css` añade desplazamiento vertical de navegación y estados de controles. No crea paletas, sombras ni degradados. Se mantienen etiquetas visibles, controles nativos y avisos accesibles.
 
 Verificación: `npm run build`, `npm run lint` y `npm test` (11 pruebas existentes). No se realizó una verificación visual automatizada en navegador; compilación y lint no certifican accesibilidad ni recorridos de archivos de extremo a extremo.
+
+
+Revisión posterior: [[06-Interfaces/Contraste con diagramas de colaboración]], con ajustes de borrador, presentación, subsanación y consulta documental.

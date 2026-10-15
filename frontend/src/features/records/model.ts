@@ -3,8 +3,8 @@ import { rubric } from '../evaluation/model.ts'
 export type RecordView = 'registro' | 'presentacion' | 'estado' | 'subsanacion' | 'consulta' | 'calificacion'
 export type Attachment = { id: string; name: string; content: string; version: number; date: string }
 export type Merit = { id: string; rubric: number; subitem: string; description: string; date: string; institution: string; quantity: string; files: Attachment[] }
-export type Observation = { id: string; evidenceId?: string; evidenceVersion?: number; title: string; detail: string; rubric: number; registered: string; deadline: string; correction: string; files: Attachment[]; sent?: string; resolved?: boolean }
-export type Records = { merits: Merit[]; processId?: string; presented?: string; observations: Observation[]; correctionSent?: string }
+export type Observation = { id: string; evidenceId?: string; evidenceVersion?: number; versionId?: string; superseded?: boolean; title: string; detail: string; rubric: number; registered: string; deadline: string; correction: string; files: Attachment[]; sent?: string; resolved?: boolean }
+export type Records = { merits: Merit[]; draftMerits?: Merit[]; processId?: string; presented?: string; observations: Observation[]; correctionSent?: string }
 export const initialRecords: Records = { merits: [], observations: [] }
 export const subitems = [
   ['Título profesional', 'Maestría', 'Doctorado'],
@@ -31,6 +31,12 @@ export const instructions = [
 ]
 export const requiredRubrics = rubric.map((_, i) => i).filter(i => i !== 4)
 export const missingRubrics = (records: Records) => requiredRubrics.filter(i => !records.merits.some(m => m.rubric === i && m.files.length > 0))
+export const hasAttachments = (records: Records) => records.merits.some(m => m.files.length > 0)
+export const canPresent = (records: Records) => !records.presented && records.draftMerits === undefined && hasAttachments(records)
+export const canSendCorrections = (records: Records, today: string, hasUnsavedChanges: boolean) => {
+  const pending = records.observations.filter(o => !o.sent && !o.resolved && !o.superseded)
+  return !hasUnsavedChanges && pending.length > 0 && pending.every(o => !!o.deadline && o.deadline >= today && !!o.correction.trim() && o.files.length > 0)
+}
 
 export const isRecords = (value: unknown): value is Records => {
   if (!value || typeof value !== 'object') return false
@@ -38,6 +44,7 @@ export const isRecords = (value: unknown): value is Records => {
   if (v.presented !== undefined && (typeof v.presented !== 'string' || !Number.isFinite(Date.parse(v.presented)))) return false
   if (v.processId !== undefined && typeof v.processId !== 'string') return false
   if (v.correctionSent !== undefined && (typeof v.correctionSent !== 'string' || !Number.isFinite(Date.parse(v.correctionSent)))) return false
+  if (v.draftMerits !== undefined && (!Array.isArray(v.draftMerits) || !v.draftMerits.every(m => !!m && typeof m.id === 'string' && typeof m.description === 'string' && typeof m.subitem === 'string' && typeof m.date === 'string' && typeof m.institution === 'string' && typeof m.quantity === 'string' && Number.isInteger(m.rubric) && m.rubric >= 0 && m.rubric < rubric.length && Array.isArray(m.files) && m.files.every(isAttachment)))) return false
   return Array.isArray(v.merits) && v.merits.every(m => !!m && typeof m.id === 'string' && Number.isInteger(m.rubric) && m.rubric >= 0 && m.rubric < rubric.length && ['description', 'subitem', 'date', 'institution', 'quantity'].every(key => typeof m[key as keyof Merit] === 'string') && Number.isFinite(Date.parse(m.date)) && Array.isArray(m.files) && m.files.every(isAttachment)) && Array.isArray(v.observations) && v.observations.every(o => !!o && typeof o.id === 'string' && typeof o.title === 'string' && typeof o.detail === 'string' && Number.isInteger(o.rubric) && o.rubric >= 0 && o.rubric < rubric.length && typeof o.registered === 'string' && typeof o.correction === 'string' && typeof o.deadline === 'string' && Array.isArray(o.files) && o.files.every(isAttachment))
 }
 function isAttachment(file: Attachment) { return !!file && typeof file.id === 'string' && typeof file.date === 'string' && typeof file.name === 'string' && typeof file.content === 'string' && /^data:(application\/pdf|image\/(png|jpeg));base64,/.test(file.content) && Number.isInteger(file.version) }

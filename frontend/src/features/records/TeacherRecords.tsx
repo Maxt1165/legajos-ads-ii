@@ -3,7 +3,7 @@ import { Badge, Button, ButtonGroup, EmptyState, Input, Notice, Panel, Select, T
 import { date, getEvidence, latestValidation, rubric, shortDate, verdictLabels } from '../evaluation/model'
 import type { Teacher, Workspace } from '../evaluation/model'
 import type { Process } from '../admin/model'
-import { instructions, missingRubrics, readAttachment, subitems } from './model'
+import { canPresent, canSendCorrections, instructions, missingRubrics, readAttachment, subitems } from './model'
 import type { Attachment, Merit, Records, RecordView } from './model'
 import { href } from '../../app/navigation'
 
@@ -181,7 +181,7 @@ function Presentation({ records, save, teacher, processes }: { records: Records;
         <p className="ui-muted">La clase magistral y entrevista son registradas por la comisión. La recepción no implica aprobación de los méritos.</p>
         <label className="flex items-start gap-3">
           <input type="checkbox" checked={confirmed} onChange={e => setConfirmed(e.target.checked)} />He revisado el resumen y confirmo la presentación de mi legajo.</label>
-        <Button disabled={!confirmed || !hasFiles || !process || process.status !== 'Abierta' || process.faculty !== teacher.faculty} onClick={() => save({ ...records, processId, presented: new Date().toISOString() })}>Confirmar presentación</Button>
+        <Button disabled={!confirmed || !canPresent(records) || !process || process.status !== 'Abierta' || process.faculty !== teacher.faculty} onClick={() => save({ ...records, processId, presented: new Date().toISOString() })}>Confirmar presentación</Button>
         {!hasFiles && <Notice tone="warning">Adjunta al menos una evidencia antes de presentar el legajo.</Notice>}
       </>}
       <a href={href('registro')}>Volver a mis méritos</a>
@@ -196,10 +196,14 @@ function Observations({ records, save, correction, locked = false }: { records: 
   const [busy, setBusy] = useState(false)
   const [draft, setDraft] = useState<Record<string, { correction: string; files: Attachment[] }>>({})
   const observation = records.observations.find(o => o.id === selected)
-  const pending = records.observations.filter(o => !o.sent && !o.resolved)
+  const pending = records.observations.filter(o => !o.sent && !o.resolved && !o.superseded)
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Lima' })
-  const canSend = pending.length > 0 && pending.every(o => !!o.deadline && o.deadline >= today && o.correction.trim() && o.files.length)
-  const readOnly = locked || !observation || !!observation.sent || !!observation.resolved || !observation.deadline || observation.deadline < today
+  const hasUnsavedChanges = Object.entries(draft).some(([id, value]) => {
+    const saved = records.observations.find(o => o.id === id)
+    return !!saved && (value.correction !== saved.correction || JSON.stringify(value.files) !== JSON.stringify(saved.files))
+  })
+  const canSend = canSendCorrections(records, today, hasUnsavedChanges)
+  const readOnly = locked || !observation || !!observation.sent || !!observation.resolved || !!observation.superseded || !observation.deadline || observation.deadline < today
   const current = observation ? draft[observation.id] ?? observation : null
   return <Panel className="ui-stack" aria-labelledby="observations-title">
     <div className="section-heading">
@@ -241,7 +245,7 @@ function Observations({ records, save, correction, locked = false }: { records: 
     </Panel>}
     {correction && pending.length > 0 && <>
       <p className="ui-muted">Guarda las correcciones de cada observación antes de enviarlas y revisa la fecha de vencimiento comunicada.</p>
-      <Button disabled={locked || !canSend || busy} onClick={() => { const sent = new Date().toISOString(); save({ ...records, correctionSent: sent, observations: records.observations.map(o => !o.resolved && !o.sent ? { ...o, sent } : o) }); setDraft({}); setMessage('Subsanación enviada a la comisión. La nueva versión ya está disponible para revisión.') }}>Enviar subsanación</Button>
+      <Button disabled={locked || !canSend || busy} onClick={() => { const sent = new Date().toISOString(); save({ ...records, correctionSent: sent, observations: records.observations.map(o => !o.resolved && !o.sent && !o.superseded ? { ...o, sent } : o) }); setDraft({}); setMessage('Subsanación enviada a la comisión. La nueva versión ya está disponible para revisión.') }}>Enviar subsanación</Button>
     </>}
     {error && <Notice tone="danger">{error}
     </Notice>}{message && <Notice tone="success">{message}
