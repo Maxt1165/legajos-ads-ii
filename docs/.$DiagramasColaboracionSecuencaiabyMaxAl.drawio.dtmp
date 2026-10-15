@@ -674,7 +674,7 @@
     </mxGraphModel>
   </diagram>
   <diagram id="liPc0BWSsNp3kZbiV6bl" name="CU06-S">
-    <mxGraphModel dx="2150" dy="1420" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1744" dy="1058" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -1077,7 +1077,7 @@
     </mxGraphModel>
   </diagram>
   <diagram id="NsDmRKnPEKejz1gYsR1V" name="CU08-C">
-    <mxGraphModel dx="1344" dy="888" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -1834,7 +1834,7 @@
     </mxGraphModel>
   </diagram>
   <diagram id="rzo2A9FPhz1dSx3lv5Ff" name="CU09-C">
-    <mxGraphModel dx="1830" dy="1209" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="1509" dy="996" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -1949,7 +1949,7 @@
         <mxCell id="iYIeYKOLA_aFzgDbePiO-21" parent="iYIeYKOLA_aFzgDbePiO-18" style="ellipse;strokeColor=#303c46;strokeWidth=2;fillColor=none;shadow=0;fillColor=#ffffff;" value="" vertex="1">
           <mxGeometry height="56.471" width="58.828" x="24.113" y="19.412" as="geometry" />
         </mxCell>
-        <mxCell id="iYIeYKOLA_aFzgDbePiO-22" parent="iYIeYKOLA_aFzgDbePiO-18" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=top;fontSize=16;fontFamily=Arial;fontColor=#303c46;strokeColor=none;fillColor=none;spacing=0;" value="BuscarDocente" vertex="1">
+        <mxCell id="iYIeYKOLA_aFzgDbePiO-22" parent="iYIeYKOLA_aFzgDbePiO-18" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=top;fontSize=16;fontFamily=Arial;fontColor=#303c46;strokeColor=none;fillColor=none;spacing=0;labelBackgroundColor=default;" value="BuscarDocente" vertex="1">
           <mxGeometry height="28" width="220" x="-62" y="91" as="geometry" />
         </mxCell>
         <mxCell id="iYIeYKOLA_aFzgDbePiO-23" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;" value="" vertex="1">
@@ -2012,7 +2012,7 @@
             <mxPoint x="55.244" y="30" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="iYIeYKOLA_aFzgDbePiO-37" parent="iYIeYKOLA_aFzgDbePiO-33" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=top;fontSize=16;fontFamily=Arial;fontColor=#303c46;strokeColor=none;fillColor=none;spacing=0;" value="ControlInforme&#xa;Evaluacion" vertex="1">
+        <mxCell id="iYIeYKOLA_aFzgDbePiO-37" parent="iYIeYKOLA_aFzgDbePiO-33" style="text;html=0;whiteSpace=wrap;overflow=visible;align=center;verticalAlign=top;fontSize=16;fontFamily=Arial;fontColor=#303c46;strokeColor=none;fillColor=none;spacing=0;labelBackgroundColor=default;" value="ControlInforme&#xa;Evaluacion" vertex="1">
           <mxGeometry height="48" width="220" x="-62" y="91" as="geometry" />
         </mxCell>
         <mxCell id="iYIeYKOLA_aFzgDbePiO-38" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;" value="" vertex="1">
@@ -2300,21 +2300,6 @@
             <mxPoint x="340.678" y="746.556" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="iYIeYKOLA_aFzgDbePiO-84" edge="1" parent="1" style="strokeColor=#303c46;strokeWidth=2;fillColor=none;shadow=0;fillColor=none;endArrow=none;startArrow=none;edgeStyle=none;rounded=0;strokeWidth=1.6;">
-          <mxGeometry relative="1" as="geometry">
-            <mxPoint x="283.40200000000004" y="761.405" as="sourcePoint" />
-            <mxPoint x="310.27199999999993" y="788.2750000000001" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="iYIeYKOLA_aFzgDbePiO-85" edge="1" parent="1" style="strokeColor=#303c46;strokeWidth=2;fillColor=none;shadow=0;fillColor=none;endArrow=none;startArrow=none;edgeStyle=none;rounded=0;strokeWidth=1.6;">
-          <mxGeometry relative="1" as="geometry">
-            <Array as="points">
-              <mxPoint x="310.27199999999993" y="788.2750000000001" />
-            </Array>
-            <mxPoint x="308.15100000000007" y="779.0830000000001" as="sourcePoint" />
-            <mxPoint x="301.0799999999999" y="786.154" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
         <mxCell id="iYIeYKOLA_aFzgDbePiO-86" edge="1" parent="1" style="strokeColor=#303c46;strokeWidth=2;fillColor=none;shadow=0;fillColor=none;endArrow=none;startArrow=none;edgeStyle=none;rounded=0;strokeWidth=1.6;">
           <mxGeometry relative="1" as="geometry">
             <mxPoint x="1152.063" y="588.421" as="sourcePoint" />
@@ -2399,29 +2384,26 @@
         <mxCell id="iYIeYKOLA_aFzgDbePiO-104" parent="1" style="shape=rectangle;rounded=0;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#303c46;strokeColor=none;fillColor=#FFFFFF;labelBackgroundColor=#FFFFFF;spacing=4;shadow=0;rotation=-45;" value="13: mostrarFormulario()" vertex="1">
           <mxGeometry height="28" width="220.4" x="576.991" y="708.868" as="geometry" />
         </mxCell>
-        <mxCell id="iYIeYKOLA_aFzgDbePiO-105" parent="1" style="shape=rectangle;rounded=0;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#303c46;strokeColor=none;fillColor=#FFFFFF;labelBackgroundColor=#FFFFFF;spacing=4;shadow=0;rotation=-45;" value="16: generarInforme(parametros)" vertex="1">
+        <mxCell id="iYIeYKOLA_aFzgDbePiO-105" parent="1" style="shape=rectangle;rounded=0;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#303c46;strokeColor=none;fillColor=#FFFFFF;labelBackgroundColor=#FFFFFF;spacing=4;shadow=0;rotation=-45;" value="15: generarInforme(parametros)" vertex="1">
           <mxGeometry height="28" width="292.4" x="580.5889999999999" y="748.466" as="geometry" />
         </mxCell>
         <mxCell id="iYIeYKOLA_aFzgDbePiO-106" parent="1" style="shape=rectangle;rounded=0;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#303c46;strokeColor=none;fillColor=#FFFFFF;labelBackgroundColor=#FFFFFF;spacing=4;shadow=0;rotation=45;" value="14: definirParametros()" vertex="1">
           <mxGeometry height="28" width="220.4" x="238.60899999999992" y="708.868" as="geometry" />
         </mxCell>
-        <mxCell id="iYIeYKOLA_aFzgDbePiO-107" parent="1" style="shape=rectangle;rounded=0;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#303c46;strokeColor=none;fillColor=#FFFFFF;labelBackgroundColor=#FFFFFF;spacing=4;shadow=0;rotation=45;" value="15: generarInforme()" vertex="1">
-          <mxGeometry height="28" width="196.4" x="211.01099999999997" y="748.466" as="geometry" />
-        </mxCell>
-        <mxCell id="iYIeYKOLA_aFzgDbePiO-108" parent="1" style="shape=rectangle;rounded=0;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#303c46;strokeColor=none;fillColor=#FFFFFF;labelBackgroundColor=#FFFFFF;spacing=4;shadow=0;rotation=12.522;" value="17: obtenerEvaluacion()" vertex="1">
+        <mxCell id="iYIeYKOLA_aFzgDbePiO-108" parent="1" style="shape=rectangle;rounded=0;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#303c46;strokeColor=none;fillColor=#FFFFFF;labelBackgroundColor=#FFFFFF;spacing=4;shadow=0;rotation=12.522;" value="16: obtenerEvaluacion()" vertex="1">
           <mxGeometry height="28" width="220.4" x="1064.2050000000002" y="561.457" as="geometry" />
         </mxCell>
-        <mxCell id="iYIeYKOLA_aFzgDbePiO-109" parent="1" style="shape=rectangle;rounded=0;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#303c46;strokeColor=none;fillColor=#FFFFFF;labelBackgroundColor=#FFFFFF;spacing=4;shadow=0;rotation=12.522;" value="18: datosEvaluacion" vertex="1">
+        <mxCell id="iYIeYKOLA_aFzgDbePiO-109" parent="1" style="shape=rectangle;rounded=0;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#303c46;strokeColor=none;fillColor=#FFFFFF;labelBackgroundColor=#FFFFFF;spacing=4;shadow=0;rotation=12.522;" value="17: datosEvaluacion" vertex="1">
           <mxGeometry height="28" width="182" x="1071.2630000000001" y="616.125" as="geometry" />
         </mxCell>
-        <mxCell id="iYIeYKOLA_aFzgDbePiO-110" parent="1" style="shape=rectangle;rounded=0;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#303c46;strokeColor=none;fillColor=#FFFFFF;labelBackgroundColor=#FFFFFF;spacing=4;shadow=0;rotation=48.14;" value="19: registrarInforme(parametros, datosEvaluacion)" vertex="1">
+        <mxCell id="iYIeYKOLA_aFzgDbePiO-110" parent="1" style="shape=rectangle;rounded=0;html=0;whiteSpace=nowrap;overflow=visible;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#303c46;strokeColor=none;fillColor=#FFFFFF;labelBackgroundColor=#FFFFFF;spacing=4;shadow=0;rotation=48.14;" value="18: registrarInforme(parametros, datosEvaluacion)" vertex="1">
           <mxGeometry height="28" width="410" x="921.3" y="728.62" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
   <diagram name="CU09-S" id="ZpKj4c4BbrEOHDbGJWQS">
-    <mxGraphModel dx="1870" dy="1235" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="989" dy="653" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="PtUATTYnO4c1633frISy-0" />
         <mxCell id="PtUATTYnO4c1633frISy-1" parent="PtUATTYnO4c1633frISy-0" />
@@ -2698,20 +2680,6 @@
         <mxCell id="2-n2Bd1GFnGgTm2SZLgP-44" parent="2-n2Bd1GFnGgTm2SZLgP-0" style="ellipse;aspect=fixed;fillColor=light-dark(#333333,#cccccc);align=center;verticalAlign=middle;fontColor=light-dark(#FFFFFF,#333333);fontSize=12;" value="14" vertex="1">
           <mxGeometry height="20" width="20" x="95" y="733" as="geometry" />
         </mxCell>
-        <UserObject label="15: generarInforme()" mermaidId="e:A-&gt;B3#1" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=light-dark(#333333,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="15: generarInforme()" id="2-n2Bd1GFnGgTm2SZLgP-45">
-          <mxCell edge="1" parent="2-n2Bd1GFnGgTm2SZLgP-0" source="2-n2Bd1GFnGgTm2SZLgP-4" style="endArrow=block;endSize=9;verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=light-dark(#333333,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" target="2-n2Bd1GFnGgTm2SZLgP-7">
-            <mxGeometry relative="1" as="geometry">
-              <Array as="points">
-                <mxPoint x="417" y="787" />
-              </Array>
-              <mxPoint x="105" y="787" as="sourcePoint" />
-              <mxPoint x="729" y="787" as="targetPoint" />
-            </mxGeometry>
-          </mxCell>
-        </UserObject>
-        <mxCell id="2-n2Bd1GFnGgTm2SZLgP-46" parent="2-n2Bd1GFnGgTm2SZLgP-0" style="ellipse;aspect=fixed;fillColor=light-dark(#333333,#cccccc);align=center;verticalAlign=middle;fontColor=light-dark(#FFFFFF,#333333);fontSize=12;" value="15" vertex="1">
-          <mxGeometry height="20" width="20" x="95" y="777" as="geometry" />
-        </mxCell>
         <UserObject label="16: generarInforme(parametros)" mermaidId="e:B3-&gt;C1#0" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=light-dark(#333333,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="16: generarInforme(parametros)" id="2-n2Bd1GFnGgTm2SZLgP-47">
           <mxCell edge="1" parent="2-n2Bd1GFnGgTm2SZLgP-0" source="2-n2Bd1GFnGgTm2SZLgP-7" style="endArrow=block;endSize=9;verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=light-dark(#333333,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" target="2-n2Bd1GFnGgTm2SZLgP-12">
             <mxGeometry relative="1" as="geometry">
@@ -2723,7 +2691,7 @@
             </mxGeometry>
           </mxCell>
         </UserObject>
-        <mxCell id="2-n2Bd1GFnGgTm2SZLgP-48" parent="2-n2Bd1GFnGgTm2SZLgP-0" style="ellipse;aspect=fixed;fillColor=light-dark(#333333,#cccccc);align=center;verticalAlign=middle;fontColor=light-dark(#FFFFFF,#333333);fontSize=12;" value="16" vertex="1">
+        <mxCell id="2-n2Bd1GFnGgTm2SZLgP-48" parent="2-n2Bd1GFnGgTm2SZLgP-0" style="ellipse;aspect=fixed;fillColor=light-dark(#333333,#cccccc);align=center;verticalAlign=middle;fontColor=light-dark(#FFFFFF,#333333);fontSize=12;" value="15" vertex="1">
           <mxGeometry height="20" width="20" x="719" y="821" as="geometry" />
         </mxCell>
         <UserObject label="17: obtenerEvaluacion()" mermaidId="e:C1-&gt;E3#0" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=light-dark(#333333,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="17: obtenerEvaluacion()" id="2-n2Bd1GFnGgTm2SZLgP-49">
@@ -2737,7 +2705,7 @@
             </mxGeometry>
           </mxCell>
         </UserObject>
-        <mxCell id="2-n2Bd1GFnGgTm2SZLgP-50" parent="2-n2Bd1GFnGgTm2SZLgP-0" style="ellipse;aspect=fixed;fillColor=light-dark(#333333,#cccccc);align=center;verticalAlign=middle;fontColor=light-dark(#FFFFFF,#333333);fontSize=12;" value="17" vertex="1">
+        <mxCell id="2-n2Bd1GFnGgTm2SZLgP-50" parent="2-n2Bd1GFnGgTm2SZLgP-0" style="ellipse;aspect=fixed;fillColor=light-dark(#333333,#cccccc);align=center;verticalAlign=middle;fontColor=light-dark(#FFFFFF,#333333);fontSize=12;" value="16" vertex="1">
           <mxGeometry height="20" width="20" x="1017" y="865" as="geometry" />
         </mxCell>
         <UserObject label="18: datosEvaluacion" mermaidId="e:E3-&gt;C1#0" mermaidBaseStyle="dashed=1;fixDash=1;dashPattern=3 3;endArrow=block;endSize=9;verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=light-dark(#333333,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="18: datosEvaluacion" id="2-n2Bd1GFnGgTm2SZLgP-51">
@@ -2751,7 +2719,7 @@
             </mxGeometry>
           </mxCell>
         </UserObject>
-        <mxCell id="2-n2Bd1GFnGgTm2SZLgP-52" parent="2-n2Bd1GFnGgTm2SZLgP-0" style="ellipse;aspect=fixed;fillColor=light-dark(#333333,#cccccc);align=center;verticalAlign=middle;fontColor=light-dark(#FFFFFF,#333333);fontSize=12;" value="18" vertex="1">
+        <mxCell id="2-n2Bd1GFnGgTm2SZLgP-52" parent="2-n2Bd1GFnGgTm2SZLgP-0" style="ellipse;aspect=fixed;fillColor=light-dark(#333333,#cccccc);align=center;verticalAlign=middle;fontColor=light-dark(#FFFFFF,#333333);fontSize=12;" value="17" vertex="1">
           <mxGeometry height="20" width="20" x="1637" y="909" as="geometry" />
         </mxCell>
         <UserObject label="19: registrarInforme(parametros, datosEvaluacion)" mermaidId="e:C1-&gt;E4#0" mermaidBaseStyle="endArrow=block;endSize=9;verticalAlign=bottom;edgeStyle=elbowEdgeStyle;elbow=vertical;curved=0;rounded=0;fontSize=16;labelBackgroundColor=none;strokeWidth=1.5;strokeColor=light-dark(#333333,#cccccc);fontColor=light-dark(#333333,#cccccc);fontFamily=Trebuchet MS,Verdana,Arial,sans-serif;" mermaidBaseValue="19: registrarInforme(parametros, datosEvaluacion)" id="2-n2Bd1GFnGgTm2SZLgP-53">
@@ -2765,7 +2733,7 @@
             </mxGeometry>
           </mxCell>
         </UserObject>
-        <mxCell id="2-n2Bd1GFnGgTm2SZLgP-54" parent="2-n2Bd1GFnGgTm2SZLgP-0" style="ellipse;aspect=fixed;fillColor=light-dark(#333333,#cccccc);align=center;verticalAlign=middle;fontColor=light-dark(#FFFFFF,#333333);fontSize=12;" value="19" vertex="1">
+        <mxCell id="2-n2Bd1GFnGgTm2SZLgP-54" parent="2-n2Bd1GFnGgTm2SZLgP-0" style="ellipse;aspect=fixed;fillColor=light-dark(#333333,#cccccc);align=center;verticalAlign=middle;fontColor=light-dark(#FFFFFF,#333333);fontSize=12;" value="18" vertex="1">
           <mxGeometry height="20" width="20" x="1017" y="953" as="geometry" />
         </mxCell>
       </root>

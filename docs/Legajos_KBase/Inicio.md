@@ -34,6 +34,8 @@ Base interna de consulta para entender el proceso, sus reglas y su relación con
 
 ## Requisitos y diseño
 
+- [[06-Interfaces/Identidad visual|Identidad visual y componentes reutilizables del frontend]].
+
 - [[03-Requisitos/Requisitos derivados del reglamento|18 requisitos propuestos RDN]].
 - [[03-Requisitos/Requisitos no funcionales|Calidad y decisiones pendientes]].
 - [[03-Requisitos/Escenarios de validación normativa|Escenarios de validación; no ejecutados]].

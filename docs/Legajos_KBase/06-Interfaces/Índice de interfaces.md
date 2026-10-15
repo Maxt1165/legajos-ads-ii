@@ -1,5 +1,9 @@
 # Índice de interfaces
 
+## Base visual compartida
+
+Consultar [[06-Interfaces/Identidad visual|Identidad visual]] antes de diseñar o implementar pantallas. Incluye paleta, componentes React, accesibilidad y convenciones para agentes. El catálogo ejecutable está en `frontend/src/App.tsx`.
+
 | Pantalla | Caso de uso | Estado | Prototipo |
 | --- | --- | --- | --- |
 | Acceso | Por definir | Pendiente | |
