@@ -32,7 +32,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px
 </style></head><body><main>
 <h1>CU11 a CU14: Interfaz, Colaboración y Secuencia</h1>
 <p class="s">Notación BCE (Boundary, Control, Entity) como en la clase de Colaboraciones. Haz clic en un botón de la interfaz para resaltar sus mensajes en ambos diagramas.</p>
-<div id="out"></div>
+<p class="s">Puntajes de referencia: Reglamento UNP 2016, Tabla de Calificaciones, pp. 8–10. Los valores de las interfaces son ejemplos; las acciones resaltan mensajes BCE.</p><div id="out"></div>
 <script>
 const S='#a0204c',F='#ffffcc';
 const CU=[
@@ -41,7 +41,7 @@ P:[['a','actor',': Docente'],['b','bound',': IU: Consultar Resultados'],['c1','c
 M:[[1,'a','b','Consultar Resultados'],[2,'b','c1','VerificarPermiso(idUsuario)'],[3,'c1','e1','Leer()'],[4,'c1','b','VarPermiso'],[5,'b','c2','ConsultarEvaluacion(idLegajo)'],[6,'c2','e2','Leer()'],[7,'c2','b','objEval'],[8,'b','c3','ListarDetalle(idEval)'],[9,'c3','e3','Leer()'],[10,'c3','b','lstDetalle']],
 fields:[['Legajo (idLegajo)','select',['LEG-2026-014 · Perez Ruiz, Ana','LEG-2026-021 · Ramos Silva, Luis']]],
 btns:[['2: Verificar permiso',2,4,'#2563eb'],['5: Consultar evaluación',5,7,'#16a34a'],['8: Listar detalle',8,10,'#d97706']],
-tt:'Resultados por rubro',cols:['Rubro','Puntaje','Máximo'],rows:[['1. Grados y títulos','20.00','20'],['2. Actualizaciones y capacitaciones','9.50','15'],['3. Trabajos de investigación','7.00','10'],['4. Informes del Dpto. Académico','6.00','6'],['... (rubros 5 a 11)','25.75','49']],foot:'Total: 68.25 / 100 · Resultado: Ratifica (mínimo 55)'},
+tt:'Resultados por rubro',cols:['Rubro','Puntaje','Máximo'],rows:[['1. Grados y títulos','25.00','25'],['2. Actualizaciones y capacitaciones','8.00','10'],['3. Trabajos de investigación','7.00','10'],['4. Informes del Dpto. Académico','5.40','6'],['5. Clase magistral y entrevista personal','8.50','10'],['6. Cargos directivos o apoyo administrativo','3.20','7'],['7. Materiales de enseñanza','2.00','3'],['8. Idiomas','3.00','6'],['9. Asesoría a alumnos','6.00','9'],['10. Evaluación de los alumnos','6.00','8'],['11. Responsabilidad social universitaria','3.00','6']],foot:'Total: 77.10 / 100 · Cumple el mínimo de 55 sin redondeo; no equivale a una resolución de ratificación o promoción.'},
 {id:'cu12',t:'CU12: Administrar usuarios y asignar roles (RF16)',role:'Administrador',mod:'IU: Gestionar Usuarios',
 P:[['a','actor',': Administrador'],['b','bound',': IU: Gestionar Usuarios'],['c1','ctl','BC: Buscar Rol'],['c2','ctl',': Grabar'],['c3','ctl',': Modificar'],['e1','ent',': Rol'],['e2','ent',': Usuario'],['e3','ent',': RegistroActividad']],
 M:[[1,'a','b','Administrar Usuarios'],[2,'b','c1','BuscarRol(objrol)'],[3,'c1','e1','Leer()'],[4,'c1','b','objrol'],[5,'b','c2','InsertarUsuario(objusu)'],[6,'c2','e2','Nuevo()'],[7,'c2','e3','Registrar()'],[8,'c2','b','VarResult'],[9,'b','c3','ModificarUsuario(objusu)'],[10,'c3','e2','Modificar()'],[11,'c3','e3','Registrar()'],[12,'c3','b','VarResult']],
@@ -51,9 +51,9 @@ tt:'Usuarios (:Usuario)',cols:['Usuario','Correo','Rol','Estado'],rows:[['aperez
 {id:'cu13',t:'CU13: Configurar la Tabla de Calificaciones (RF17)',role:'Administrador',mod:'IU: Configurar Tabla',
 P:[['a','actor',': Administrador'],['b','bound',': IU: Configurar Tabla'],['c1','ctl','BC: Buscar Rubro'],['c2','ctl',': Grabar Criterio'],['c3','ctl',': Modificar Criterio'],['e1','ent',': Rubro'],['e2','ent',': Criterio'],['e3','ent',': RegistroActividad']],
 M:[[1,'a','b','Configurar Tabla'],[2,'b','c1','BuscarRubro(objrub)'],[3,'c1','e1','Leer()'],[4,'c1','b','objrub'],[5,'b','c2','InsertarCriterio(objcri)'],[6,'c2','e2','Nuevo()'],[7,'c2','e3','Registrar()'],[8,'c2','b','VarResult'],[9,'b','c3','ModificarCriterio(objcri)'],[10,'c3','e2','Modificar()'],[11,'c3','e3','Registrar()'],[12,'c3','b','VarResult']],
-fields:[['Rubro (objrub)','select',['1. Grados y títulos','2. Actualizaciones y capacitaciones','11. Proyección social']],['Criterio (objcri)','text','Doctor'],['Puntaje unitario','text','20'],['Excluyente','select',['Sí','No']]],
+fields:[['Rubro (objrub)','select',['1. Grados y títulos','2. Actualizaciones y capacitaciones','11. Responsabilidad social universitaria']],['Criterio (objcri)','text','Doctor'],['Puntaje unitario','text','25'],['Excluyente','select',['Sí','No']]],
 btns:[['2: Buscar rubro',2,4,'#2563eb'],['5: Insertar (Grabar)',5,8,'#16a34a'],['9: Modificar',9,12,'#d97706']],
-tt:'Criterios del rubro (:Criterio)',cols:['Criterio','Puntaje','Excluyente'],rows:[['Título profesional','10','Sí'],['Maestro o Magíster','15','Sí'],['Doctor','20','Sí']],foot:'Máximo del rubro: 20 · Mínimo para ratificar: 55'},
+tt:'Criterios del rubro (:Criterio)',cols:['Criterio','Puntaje','Excluyente'],rows:[['Título profesional','15','Sí'],['Maestro o Magíster','20','Sí'],['Doctor','25','Sí']],foot:'Máximo del rubro: 25 · Solo se califica el grado más alto · Mínimo: 55 sin redondeo (art. 18).'},
 {id:'cu14',t:'CU14: Gestionar periodos y estados de los procesos (RF18)',role:'Administrador',mod:'IU: Gestionar Periodos',
 P:[['a','actor',': Administrador'],['b','bound',': IU: Gestionar Periodos'],['c1','ctl','BC: Buscar Convocatoria'],['c2','ctl',': Grabar'],['c3','ctl',': Cambiar Estado'],['e1','ent',': Convocatoria'],['e2','ent',': RegistroActividad']],
 M:[[1,'a','b','Gestionar Periodos'],[2,'b','c1','BuscarConvocatoria(objconv)'],[3,'c1','e1','Leer()'],[4,'c1','b','objconv'],[5,'b','c2','InsertarConvocatoria(objconv)'],[6,'c2','e1','Nuevo()'],[7,'c2','e2','Registrar()'],[8,'c2','b','VarResult'],[9,'b','c3','CambiarEstado(idConv, estado)'],[10,'c3','e1','Modificar()'],[11,'c3','e2','Registrar()'],[12,'c3','b','VarResult']],

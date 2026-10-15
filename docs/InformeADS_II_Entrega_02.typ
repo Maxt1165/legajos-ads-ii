@@ -210,20 +210,18 @@ Según el “Reglamento de ratificación y promoción docente de la Universidad 
   inset: 6pt,
   table.header([*CONCEPTO*], [*PUNTAJE*]),
 
-  [*1. GRADOS Y TÍTULOS*], [20 puntos],
-  [a) Título Profesional], [10 puntos],
-  [b) Maestro o Magíster], [15 puntos],
-  [c) Doctor], [20 puntos],
+  [*1. GRADOS Y TÍTULOS*], [25 puntos],
+  [a) Título Profesional], [15 puntos],
+  [b) Maestro o Magíster], [20 puntos],
+  [c) Doctor], [25 puntos],
   table.cell(colspan: 2)[#text(size: 9pt, style: "italic")[Se califica el grado académico más alto de manera excluyente. En el caso que tuviera más de un título.]],
 
-  [*2. ACTUALIZACIONES Y CAPACITACIONES*], [15 puntos],
+  [*2. ACTUALIZACIONES Y CAPACITACIONES*], [10 puntos],
   [2.1. Participación en eventos académicos: Seminarios, Simposiums, Congresos y similares], [04 puntos],
   [a) Panelista – Moderador], [0.7 puntos cada uno],
   [b) Ponente], [1.0 puntos cada uno],
-  [c) Exposición Docente (1.0 punto por año)], [3.0 puntos como máximo],
   table.cell(colspan: 2)[#text(size: 9pt, style: "italic")[Sólo se evaluarán aquellos eventos obtenidos en la categoría. Se adicionará 0.5 puntos a cada ítem si el evento fue realizado en el extranjero o tiene carácter internacional. En este rubro el puntaje máximo es de cuatro (04) puntos.]],
-  [2.2 Experiencia], [01 punto cada 05 años],
-  [2.3. Capacitaciones con nivel universitario], [06 puntos],
+  [2.2. Capacitaciones con nivel universitario], [06 puntos],
   [a) De menos de cuarenta horas], [0.3 puntos cada uno],
   [b) De cuarenta horas hasta tres meses], [0.5 puntos cada uno],
   [c) De tres meses a menos de un año académico], [1.0 puntos cada uno],
@@ -239,11 +237,12 @@ Según el “Reglamento de ratificación y promoción docente de la Universidad 
   table.cell(colspan: 2)[#text(size: 9pt, style: "italic")[Sólo se tomarán en cuenta los trabajos de investigación realizados desde que adquirió la categoría docente sujeta a evaluación.]],
 
   [*4. INFORMES DEL DEPARTAMENTO ACADÉMICO*], [06 puntos],
-  [a) Asistencia a clases (100 %)], [1.5 puntos],
-  [b) Asistencia a reuniones de Departamento (100 %)], [1.5 puntos],
-  [c) Cumplimiento en comisiones de trabajo (100 %)], [1.5 puntos],
-  [d) Cumplimiento de tareas y entrega de actas], [1.5 puntos],
-  table.cell(colspan: 2)[#text(size: 9pt, style: "italic")[El no cumplimiento del 100% de actividades en a), b) c) o d), significará el no otorgamiento de porcentaje.]],
+  [a) Asistencia a clases], [Máximo 1.2 puntos],
+  [b) Asistencia a reuniones de trabajo], [Máximo 1.2 puntos],
+  [c) Cumplimiento en reuniones de trabajo], [Máximo 1.2 puntos],
+  [d) Cumplimiento de tareas y entrega de actas], [Máximo 1.2 puntos],
+  [e) Desempeño docente], [Máximo 1.2 puntos],
+  table.cell(colspan: 2)[#text(size: 9pt, style: "italic")[El cumplimiento del 100% de actividades en a), b), c), d) o e) significará el otorgamiento de porcentaje máximo.]],
 
   [*5. CLASE MAGISTRAL Y ENTREVISTA PERSONAL*], [10 puntos],
   [5.1. Clase Magistral], [Máximo 08 puntos],
@@ -253,8 +252,8 @@ Según el “Reglamento de ratificación y promoción docente de la Universidad 
   [d) Uso apropiado de recursos didácticos], [Máximo 01 puntos],
   [5.2. Entrevista personal], [Máximo 02 puntos],
 
-  [*6. CARGOS DIRECTIVOS O DE APOYO ADMINISTRATIVO*], [05 puntos],
-  [6.1. Desempeño de cargos directivos o de apoyo: Administrativo], [Máximo 3.0 puntos],
+  [*6. CARGOS DIRECTIVOS O DE APOYO ADMINISTRATIVO*], [07 puntos],
+  [6.1. Desempeño de cargos directivos o de apoyo administrativo], [Máximo 5.0 puntos],
   [a) Secretarios Académicos, Directores de escuelas o Jefes de Laboratorio], [0.2 Puntos/año],
   [b) Jefatura de Departamento Académico], [0.3 Puntos/año],
   [c) Jefatura de Oficina Central o Instituto], [0.3 Puntos/año],
@@ -281,25 +280,29 @@ Según el “Reglamento de ratificación y promoción docente de la Universidad 
   [*9. ASESORÍA A ALUMNOS*], [09 puntos],
   [9.1. Labor de Consejería al 100 % \*\*], [04 puntos],
   [9.2. Asesoría de tesis], [05 puntos],
-  [Patrocinador o Co-patrocinador de Tesis sustentadas y aprobadas], [01 puntos c/u],
+  [Patrocinador o Co-patrocinador de Tesis sustentadas], [01 puntos c/u],
   [Jurado de Tesis], [0.2 puntos c/u],
 
-  [*10. EVALUACIÓN DE LOS ALUMNOS*], [10 puntos],
-  [De 55 a 75 puntos], [05 punto],
-  [De 76 a 100 puntos], [10 puntos],
+  [*10. EVALUACIÓN DE LOS ALUMNOS*], [08 puntos],
+  [De 55 a 65 puntos], [02 puntos],
+  [De 66 a 75 puntos], [04 puntos],
+  [De 76 a 85 puntos], [06 puntos],
+  [De 86 a 100 puntos], [08 puntos],
   table.cell(colspan: 2)[#text(size: 9pt, style: "italic")[La encuesta por aplicar será elaborada por la Comisión Académica de la UNP y aplicada por cada Facultad al término de cada semestre académico.]],
 
-  [*11. PROYECCIÓN SOCIAL Y EXTENSIÓN UNIVERSITARIA*], [06 puntos],
-  [Por cada actividad de Proyección Social], [01 punto],
+  [*11. RESPONSABILIDAD SOCIAL UNIVERSITARIA*], [06 puntos],
+  [Por cada actividad de Responsabilidad Social Universitaria], [01 punto],
 )
 
-#text(size: 9pt)[_Nota._ Adaptado de Reglamento de ratificación y promoción docente, por la Universidad Nacional de Piura, 2016]
+#text(size: 9pt)[_Nota._ Transcripción de la Tabla de Calificaciones del Reglamento de ratificación y promoción docente de la Universidad Nacional de Piura (2016), pp. 8–10. Máximo total: 100 puntos; mínimo: 55 puntos sin redondeo (art. 18). Se conservan los criterios de la fuente sin agregar puntaje por experiencia, tiempo de servicios o carga lectiva (art. 14).]
 
 Notas aclaratorias de la tabla:
 
 \*\*La labor de consejería el puntaje es del 100%, para lo cual bastará la constancia del Jefe de Departamento a la cual pertenece el docente evaluado, sin ser necesario acreditado debido a que es resultado o consecuencia de la propia naturaleza de la docencia.
 
-\*\*\*Módulos: Entiéndase por módulos, un documento didáctico que sirve de Biblioteca Central y Biblioteca Especializada de la Facultad, el mismo que debe ser evaluado por el Departamento Académico al que pertenece el docente (por pares académicos) y luego ratificado por el Consejo de Facultad y derivado al Instituto de Investigación de la UNP, para su revisión y emisión de la constancia respectiva.
+\*\*\*Módulos: Entiéndase por módulos, un documento didáctico que está disponible en la Biblioteca Central y Biblioteca Especializada de la Facultad, el mismo que debe ser evaluado por el Departamento Académico al que pertenece el docente (por pares académicos) y luego ratificado por el Consejo de Facultad y derivado al Instituto de Investigación de la UNP, para su revisión y emisión de la constancia respectiva.
+
+Precisiones de lectura de la fuente: los intervalos de capacitación dejan sin resolver el tratamiento exacto de tres meses y de un año académico; el reglamento tampoco fija una fórmula para cumplimientos inferiores al 100% en los informes departamentales ni puntajes para encuestas fuera de los intervalos publicados. Estos casos requieren definición institucional y no se completan con reglas supuestas. El art. 14.k utiliza “proyección social”, mientras que la tabla denomina al rubro 11 “responsabilidad social universitaria”; se conserva la denominación de la tabla sin crear un rubro adicional.
 
 #linebreak()
 

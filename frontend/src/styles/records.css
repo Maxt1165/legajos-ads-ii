@@ -1,0 +1,7 @@
+@layer components {
+  /* Diez casos de uso: navegación desplazable sin ocultar los enlaces finales. */
+  .sidebar { overflow-y: auto; }
+  .workspace-content fieldset:disabled { opacity: .7; }
+  .workspace-content summary { cursor: pointer; color: var(--color-primary); padding-block: var(--space-3); }
+  .workspace-content input[type="checkbox"] { min-width: 20px; min-height: 20px; accent-color: var(--color-primary); }
+}

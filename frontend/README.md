@@ -1,6 +1,10 @@
 # Legajos UNP · Frontend
 
-Interfaces React + TypeScript + Vite para CU06, CU08, CU09 y CU10. Respetan la identidad visual de la bóveda y utilizan datos ficticios con persistencia local en el navegador.
+CU11–CU14 se integran en `src/features/admin/`, con las rutas `/#/consultar-resultados`, `/#/usuarios`, `/#/tabla-calificaciones` y `/#/procesos`; `/#/actividad` consulta el historial. Usa **Perfil de trabajo** para recorrer docente, comisión y administración. Es un selector local, no un inicio de sesión seguro. Las cuentas y configuración se conservan en `legajos-administracion-v1`.
+
+La [revisión funcional y de fidelidad al reglamento](../docs/Legajos_KBase/06-Interfaces/Integraci%C3%B3n%20CU11%20a%20CU14%20y%20revisi%C3%B3n%20funcional.md) documenta la correspondencia con el HTML BCE, las correcciones del informe y las brechas RF01–RF19. Configurar criterios todavía no implementa un motor automático de puntuación. Los módulos anteriores y sus datos se conservan.
+
+Interfaces React + TypeScript + Tailwind + Vite para CU01–CU14. Respetan la identidad visual de la bóveda y utilizan datos ficticios con persistencia local en el navegador. La implementación inicial de CU06/CU08/CU09/CU10 se conserva.
 
 ## Ejecución
 
@@ -14,6 +18,19 @@ pnpm dev
 ```
 
 ## Pantallas
+
+Se incorporan CU01–CU05 y CU07 en `src/features/records/`, conservando los módulos anteriores. Véase [correspondencia con los diagramas y alcance](../docs/Legajos_KBase/06-Interfaces/Interfaces%20CU01%20a%20CU05%20y%20CU07.md).
+
+| Ruta nueva | Función |
+| --- | --- |
+| `/#/registrar-legajo` | CU01: registrar/editar méritos, adjuntar archivos y navegar por rubros |
+| `/#/presentar-legajo` | CU02: comprobar evidencia y confirmar presentación |
+| `/#/estado-legajo` | CU03: consultar estado y observaciones |
+| `/#/subsanar-observaciones` | CU04: preparar correcciones y enviar dentro del plazo comunicado |
+| `/#/consultar-legajos` | CU05: buscar y consultar legajos asignados |
+| `/#/calificar-legajo` | CU07: ajustes justificados, clase magistral y entrevista |
+
+Las pantallas nuevas conservan datos y archivos localmente con claves separadas. CU07 permite calificar a Elena y comparte sus puntajes con las vistas existentes. No añade backend ni autenticación. CU04 informa cuando no hay observaciones o falta el vencimiento comunicado; no calcula un calendario institucional no definido. El alcance detallado del bloque anterior y las muestras originales se mantienen para CU06/CU08–CU10.
 
 | Ruta | Función |
 | --- | --- |
