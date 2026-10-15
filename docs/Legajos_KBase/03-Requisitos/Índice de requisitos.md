@@ -28,9 +28,9 @@ La nota [[05-Diseño UML/Casos de uso/Casos de uso by MaxAl]] usa RF09-RF15. No 
 | RF09, RF10 | Validar documentación | CU06 |
 | RF11, RF12, RF13 | Evaluar/calificar, clase/entrevista, mínimo | CU07 |
 | RF14 | Resultados/recomendaciones e informes | CU08 y CU09 |
-| RF15 | Publicación según tabla inicial de asignados | CU10; el desarrollo de la misma nota dice consulta |
+| RF15 | Publicación según referencia histórica; definición individual por consolidar | Se separa de CU10, confirmado como consulta por el equipo el 15/10/2026 |
 
-La diferencia de CU10 y el descarte del subcaso CU07d requieren revisión del equipo; se preserva su trabajo. El mínimo de 55 sin redondeo debe quedar cubierto por un criterio verificable de CU07 aunque no tenga caso de uso separado.
+El equipo confirmó CU10 como consulta personal; véase [[05-Diseño UML/Casos de uso/CU10 - Consultar resultados de evaluación]]. RF15 y el descarte del subcaso CU07d requieren consolidación del catálogo. El mínimo de 55 sin redondeo debe quedar cubierto por un criterio verificable de CU07 aunque no tenga caso de uso separado.
 
 ## Propuestas derivadas del PDF
 

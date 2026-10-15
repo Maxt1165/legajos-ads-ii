@@ -41,6 +41,8 @@ Base interna de consulta para entender el proceso, sus reglas y su relación con
 - [[03-Requisitos/Escenarios de validación normativa|Escenarios de validación; no ejecutados]].
 - [[05-Diseño UML/Casos de uso/Casos de uso by MaxAl|Casos de uso del equipo]].
 - [[06-Interfaces/Índice de interfaces|Interfaces]].
+- [[06-Interfaces/Interfaces CU06 a CU10|Pantallas y flujos CU06, CU08, CU09 y CU10]].
+- [[06-Interfaces/Revisión de coherencia CU06 a CU10|Revisión de coherencia y cobertura real]].
 - [[07-Implementación/Decisiones técnicas|Implementación]].
 
 ## Gestión

@@ -1,0 +1,29 @@
+sequenceDiagram
+    actor A as Comité evaluador
+    box Boundary
+        participant B1 as BuscarDocente
+        participant B2 as FormularioRecomendacion
+    end
+    box Control
+        participant C1 as ControlRecomendacion
+    end
+    box Entity
+        participant E1 as Docente
+        participant E2 as EvaluacionLegajo
+    end
+    A->>B1: 1: buscarDocente()
+    B1->>C1: 2: consultarDocente()
+    C1->>E1: 3: buscarDocente()
+    E1-->>C1: 4: datosDocente
+    C1->>B1: 5: mostrarDocente()
+    A->>B1: 6: seleccionarDocente()
+    B1->>C1: 7: consultarRatificacion()
+    C1->>E2: 8: obtenerEvaluacion()
+    E2-->>C1: 9: datosEvaluacion
+    C1->>B1: 10: mostrarRatificacion()
+    A->>B1: 11: abrirFormulario()
+    B1->>C1: 12: solicitarFormulario()
+    C1->>B2: 13: mostrarFormulario()
+    A->>B2: 14: emitirRecomendacion()
+    B2->>C1: 15: registrarRecomendacion()
+    C1->>E2: 16: guardarRecomendacion()

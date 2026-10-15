@@ -15,7 +15,8 @@ Registro completo: [[02-Normativa/Dudas e inconsistencias del reglamento]].
 
 - [ ] Consolidar requisitos RF01-RF15 con [[03-Requisitos/Requisitos derivados del reglamento|RDN-01 a RDN-18]].
 - [ ] Acordar alcance de comisiones, plazas, aprobaciones, reclamaciones e impugnaciones.
-- [ ] Resolver diferencia de CU10 (publicación/consulta) y cobertura del mínimo en CU07.
+- [x] Confirmar CU10 como consulta personal según flujo del equipo del 15/10/2026.
+- [ ] Consolidar RF15/publicación y cobertura del mínimo en CU07.
 - [ ] Definir casos de uso prioritarios y vincular colaboración/secuencia por caso.
 - [ ] Revisar diagrama de clases con [[04-Análisis/Entidades del dominio]].
 - [ ] Definir permisos por actor y asignación.
@@ -40,3 +41,20 @@ Completar documentación no implica cierre de interpretación, aprobación insti
 - Fecha: por acordar.
 - Agenda sugerida: dudas que bloquean cálculo, alcance funcional y correspondencia RF/CU.
 - Registrar acuerdos en [[08-Gestión/Registro de decisiones]].
+
+## Interfaces CU06, CU08, CU09 y CU10
+
+- [x] Documentar especificaciones individuales y mensajes BCE aportados por el equipo.
+- [x] Construir prototipos locales con identidad visual y catálogo compartidos.
+- [ ] Integrar con backend, autenticación, permisos y evidencias institucionales cuando se cierre su alcance.
+
+Véanse [[06-Interfaces/Interfaces CU06 a CU10]] y [[06-Interfaces/Validación CU06 a CU10]].
+
+## Revisión de coherencia del 15/10/2026
+
+- [x] Contrastar CU06/08/09/10, mensajes BCE, requisitos y fases con las interfaces.
+- [x] Corregir redondeo por ítem, selección filtrada y edición tras cierre.
+- [x] Añadir guardas de antecedentes/recomendación vigentes sin borrar registros previos.
+- [x] Actualizar trazabilidad y diferenciar funciones implementadas de pendientes del proceso completo.
+
+Evidencia: [[06-Interfaces/Revisión de coherencia CU06 a CU10]].

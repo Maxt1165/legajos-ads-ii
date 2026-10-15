@@ -39,3 +39,13 @@
   @media (prefers-reduced-motion: reduce) { .ui-button { transition: none; } }
   @media (prefers-reduced-transparency: reduce) { .ui-panel--glass { background: var(--color-surface); backdrop-filter: none; } }
 }
+
+@layer components {
+  .ui-notice { padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: .875rem; background: var(--color-surface-muted); color: var(--color-text); }
+  .ui-notice--info { background: var(--color-primary-soft); color: var(--color-primary); }
+  .ui-notice--success { background: var(--color-success-soft); color: var(--color-success); }
+  .ui-notice--warning { background: var(--color-warning-soft); color: var(--color-warning); }
+  .ui-notice--danger { background: var(--color-danger-soft); color: var(--color-danger); }
+  .ui-empty { padding: var(--space-6); text-align: center; display: grid; gap: var(--space-2); border: 1px dashed var(--color-border); border-radius: var(--radius-md); }
+  .ui-empty h3 { margin: 0; font-size: 1rem; }
+}

@@ -44,3 +44,7 @@ Para una omisión no subsanada o respuesta tardía, registrar el hecho y la deci
 Origen, destino, fecha/hora, usuario/autoridad, actuación justificativa, observación, versión de documentos y plazo asociado. Cambios fuera de secuencia requieren decisión documentada; el art. 13 declara etapas preclusivas, pero no define sus excepciones informáticas.
 
 Consultar [[02-Normativa/Plazos y calendario]] antes de convertir vencimientos en bloqueos.
+
+## Controles del prototipo actual
+
+CU06 permite registrar veredictos mientras la evaluación esté abierta y consulta documentos de procesos concluidos. CU08/CU09 revisan coherencia temporal de antecedentes y recomendación antes de una nueva emisión/informe final. Esto no implementa reapertura, finalización de CU07 ni aprobación institucional. Un documento rechazado ya tiene decisión; no se confunde con observación pendiente ni obliga por sí solo a no ratificar. Véase [[06-Interfaces/Revisión de coherencia CU06 a CU10]].

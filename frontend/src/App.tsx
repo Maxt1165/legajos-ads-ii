@@ -1,32 +1,246 @@
-import { useState } from 'react'
-import { Badge, Button, ButtonGroup, Input, Panel, Select, Textarea } from './components/ui'
+import { useEffect, useRef, useState } from 'react'
+import { Notice } from './components/ui'
+import { ComponentCatalog } from './ComponentCatalog'
+import { DocumentReview } from './features/evaluation/DocumentReview'
+import { EvaluationResults } from './features/evaluation/EvaluationResults'
+import { Recommendations } from './features/evaluation/Recommendations'
+import { Reports } from './features/evaluation/Reports'
+import { TeacherSearch, TeacherSummary } from './features/evaluation/shared'
+import {
+  loadWorkspace,
+  storageKey,
+  studentTeacherId,
+  teachers,
+} from './features/evaluation/model'
+import type { View, Workspace } from './features/evaluation/model'
+import './styles/workbench.css'
+
+const navigation: {
+  view: View
+  code: string
+  label: string
+  title: string
+  description: string
+  path: string
+}[] = [
+  {
+    view: 'documentos',
+    code: '06',
+    label: 'Validar documentación',
+    title: 'Revisión documental',
+    description:
+      'Revisa la evidencia del legajo y registra un veredicto fundamentado.',
+    path: '/validar-documentacion',
+  },
+  {
+    view: 'recomendaciones',
+    code: '08',
+    label: 'Registrar recomendación',
+    title: 'Recomendaciones de evaluación',
+    description:
+      'Verifica los resultados y deja constancia de la recomendación del comité.',
+    path: '/recomendaciones',
+  },
+  {
+    view: 'informes',
+    code: '09',
+    label: 'Generar informes',
+    title: 'Informes de evaluación',
+    description:
+      'Configura y genera un informe con los resultados del docente.',
+    path: '/informes',
+  },
+  {
+    view: 'resultados',
+    code: '10',
+    label: 'Consultar mi evaluación',
+    title: 'Mi evaluación',
+    description:
+      'Revisa el puntaje por rubro, las calificaciones y las observaciones de tu legajo.',
+    path: '/mi-evaluacion',
+  },
+  {
+    view: 'componentes',
+    code: 'UI',
+    label: 'Sistema visual',
+    title: 'Sistema visual',
+    description: 'Componentes compartidos e identidad de Legajos.',
+    path: '/sistema-visual',
+  },
+]
+const currentView = (): View =>
+  navigation.find((item) => `#${item.path}` === window.location.hash)?.view ??
+  'documentos'
 
 function App() {
-  const [name, setName] = useState('')
-  const [attempted, setAttempted] = useState(false)
-  const [saved, setSaved] = useState(false)
-
-  return <main className="showcase">
-    <header className="showcase__header"><span className="showcase__brand">LEGAJOS / UNP</span><Badge tone="info">Sistema visual · v1.0</Badge></header>
-    <div className="showcase__intro ui-stack"><p className="ui-muted">BASE DE INTERFACES</p><h1>Claridad en cada detalle.</h1><p className="ui-muted">Una base común para organizar, revisar y acompañar el legajo docente. Superficies ligeras, acciones claras y espacio para lo esencial.</p></div>
-    <div className="showcase__grid">
-      <Panel glass className="ui-stack" aria-labelledby="form-title">
-        <Badge>Ejemplo interactivo</Badge><h2 id="form-title">Datos del legajo</h2><p className="ui-muted">Esta muestra no almacena información.</p>
-        <form className="ui-stack" noValidate onSubmit={event => { event.preventDefault(); setAttempted(true); setSaved(Boolean(name.trim())) }}>
-          <Input label="Nombre del docente (obligatorio)" required autoComplete="name" placeholder="Ej. Ana Torres" value={name} onChange={event => { setName(event.target.value); setSaved(false) }} error={attempted && !name.trim() ? 'Ingresa el nombre del docente.' : undefined} hint="Utiliza el nombre completo del docente." />
-          <Select label="Modalidad del proceso" defaultValue="ratificacion"><option value="ratificacion">Ratificación</option><option value="promocion">Promoción</option></Select>
-          <Textarea label="Observaciones" placeholder="Añade información relevante…" />
-          <ButtonGroup label="Acciones del ejemplo"><Button type="submit">Guardar ejemplo</Button><Button variant="secondary" type="reset" onClick={() => { setName(''); setSaved(false); setAttempted(false) }}>Limpiar</Button></ButtonGroup>
-          <p role="status" className="ui-field__hint">{saved ? 'Ejemplo guardado en esta vista. No se envió al servidor.' : 'Completa el nombre y prueba la validación.'}</p>
-        </form>
-      </Panel>
-      <div className="ui-stack">
-        <Panel className="ui-stack" aria-labelledby="palette-title"><h2 id="palette-title">Una paleta serena</h2><p className="ui-muted">Azul petróleo, grises fríos y blanco. El color acentúa la información.</p><div className="ui-inline"><Badge tone="info">Petróleo · #17627D</Badge><Badge>Fondo · #EDF2F5</Badge><Badge>Texto · #203342</Badge></div></Panel>
-        <Panel className="ui-stack" aria-labelledby="actions-title"><h2 id="actions-title">Acciones y estados</h2><ButtonGroup label="Variantes visuales"><Button>Principal</Button><Button variant="secondary">Secundaria</Button><Button variant="ghost">Discreta</Button><Button variant="danger">Eliminar</Button><Button disabled>No disponible</Button></ButtonGroup><p className="ui-field__hint">Muestra visual: estos botones no ejecutan operaciones.</p><div className="ui-inline"><Badge>Borrador</Badge><Badge tone="info">En revisión</Badge><Badge tone="success">Completado</Badge><Badge tone="warning">Pendiente</Badge><Badge tone="danger">Requiere corrección</Badge></div></Panel>
+  const [view, setView] = useState<View>(currentView)
+  const [teacherId, setTeacherId] = useState(
+    teachers.find((teacher) => !teacher.complete)?.id ?? teachers[0].id,
+  )
+  const [loaded] = useState(loadWorkspace)
+  const [workspace, setWorkspace] = useState(loaded.workspace)
+  const [storageNotice, setStorageNotice] = useState(loaded.notice)
+  const titleRef = useRef<HTMLHeadingElement>(null)
+  const active = navigation.find((item) => item.view === view)!
+  const teacher = teachers.find(
+    (t) => t.id === (view === 'resultados' ? studentTeacherId : teacherId),
+  )!
+  useEffect(() => {
+    const onHashChange = () => {
+      if (window.location.hash === '#main-content') return
+      setView(currentView())
+      requestAnimationFrame(() => titleRef.current?.focus())
+    }
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+  function commit(update: (current: Workspace) => Workspace) {
+    const next = update(workspace)
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(next))
+      setStorageNotice('')
+    } catch {
+      setStorageNotice(
+        'El guardado local no está disponible. Los cambios se conservan solo durante esta sesión.',
+      )
+    }
+    setWorkspace(next)
+  }
+  return (
+    <div className="workspace-shell">
+      <a
+        className="skip-link"
+        href="#main-content"
+        onClick={(event) => {
+          event.preventDefault()
+          document.getElementById('main-content')?.focus()
+        }}
+      >
+        Saltar al contenido
+      </a>
+      <aside className="sidebar" aria-label="Navegación principal">
+        <a className="brand" href="#/validar-documentacion">
+          <span className="brand-symbol" aria-hidden="true">
+            L
+          </span>
+          <span>
+            Legajos
+            <span className="brand-subtitle">
+              UNIVERSIDAD NACIONAL DE PIURA
+            </span>
+          </span>
+        </a>
+        <div className="sidebar-caption">EVALUACIÓN DOCENTE</div>
+        <nav className="sidebar-nav" aria-label="Casos de uso">
+          {navigation.slice(0, 4).map((item) => (
+            <a
+              key={item.view}
+              href={`#${item.path}`}
+              className={`nav-link ${view === item.view ? 'is-active' : ''}`}
+              aria-current={view === item.view ? 'page' : undefined}
+            >
+              <span className="nav-code">{item.code}</span>
+              <span>{item.label}</span>
+            </a>
+          ))}
+        </nav>
+        <div className="sidebar-bottom">
+          <a
+            href="#/sistema-visual"
+            className={`nav-link ${view === 'componentes' ? 'is-active' : ''}`}
+            aria-current={view === 'componentes' ? 'page' : undefined}
+          >
+            <span className="nav-code">UI</span>
+            <span>Sistema visual</span>
+          </a>
+          <div className="sidebar-person">
+            <span className="avatar" aria-hidden="true">
+              {view === 'resultados' ? 'AT' : 'CE'}
+            </span>
+            <div>
+              <strong>
+                {view === 'resultados'
+                  ? 'Ana Torres Vásquez'
+                  : 'Comité evaluador'}
+              </strong>
+              <span>
+                {view === 'resultados'
+                  ? 'Vista del docente'
+                  : 'Oficina de Personal'}
+              </span>
+            </div>
+          </div>
+        </div>
+      </aside>
+      <div className="workspace-main">
+        <header className="topbar">
+          <p>
+            <span className="ui-muted">Legajos</span>
+            <span aria-hidden="true"> / </span>
+            {view === 'resultados' ? 'Portal docente' : 'Evaluación docente'}
+          </p>
+        </header>
+        <main id="main-content" className="workspace-content" tabIndex={-1}>
+          <div className="page-heading">
+            <div>
+              <p className="eyebrow">
+                {view === 'componentes'
+                  ? 'GUÍA DEL EQUIPO'
+                  : view === 'resultados'
+                    ? 'CONSULTA PERSONAL'
+                    : 'COMITÉ DE EVALUACIÓN'}
+              </p>
+              <h1 ref={titleRef} tabIndex={-1}>
+                {active.title}
+              </h1>
+              <p className="ui-muted">{active.description}</p>
+            </div>
+            <span className="process-label">UNP / 2026</span>
+          </div>
+          {storageNotice && <Notice tone="warning">{storageNotice}</Notice>}
+          {view === 'componentes' ? (
+            <ComponentCatalog />
+          ) : (
+            <div className="ui-stack page-sections">
+              {view !== 'resultados' && (
+                <TeacherSearch selected={teacherId} onSelect={setTeacherId} />
+              )}
+              <TeacherSummary teacher={teacher} workspace={workspace} />
+              {view === 'documentos' && (
+                <DocumentReview
+                  key={teacher.id}
+                  teacher={teacher}
+                  workspace={workspace}
+                  commit={commit}
+                />
+              )}
+              {view === 'recomendaciones' && (
+                <Recommendations
+                  key={teacher.id}
+                  teacher={teacher}
+                  workspace={workspace}
+                  commit={commit}
+                />
+              )}
+              {view === 'informes' && (
+                <Reports
+                  key={teacher.id}
+                  teacher={teacher}
+                  workspace={workspace}
+                  commit={commit}
+                />
+              )}
+              {view === 'resultados' && (
+                <EvaluationResults teacher={teacher} workspace={workspace} />
+              )}
+            </div>
+          )}
+          <footer className="workspace-footer">
+            <span>Legajos · Universidad Nacional de Piura</span>
+          </footer>
+        </main>
       </div>
     </div>
-    <footer className="showcase__footer ui-muted">Legajos · Guía de componentes. Los estados ilustrados no definen el flujo normativo.</footer>
-  </main>
+  )
 }
-
 export default App
