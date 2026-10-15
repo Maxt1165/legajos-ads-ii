@@ -614,16 +614,228 @@ Los requisitos no funcionales establecen las condiciones técnicas y los atribut
 
 
 #set page(
-  paper: "a4",
+  paper: "a3",
   flipped: false,
   margin: 2.5cm,
 )
 
-== Diagramas de Colaboración y de Secuencia con su respectiva interfaz del sistema
+== Diagramas de Colaboración y de Secuencia  
 #linebreak()
 
-En esta sección se presentan los diagramas de colaboración y de secuencia, con su respectiva interfaz, correspondientes a los casos de uso del sistema. 
+En esta sección se presentan los diagramas de colaboración y de secuencia correspondientes a los casos de uso del sistema.  Las interfaz se pueden visualizar en el enlace al final. 
  
+=== CU_01: Gestionar información del legajo
+  #linebreak()
+
+  #figure(
+    image("./assets/CU01_colaboracion.svg",width:90%),
+    caption: [Diagrama de colaboraciones del CU_01 correspondiente a registro inicial],
+  ) <fig-cu01-colab-a>
+
+  #set page(
+  paper: "a3",
+  flipped: true,
+  margin: 2.5cm,
+  )
+
+  #figure(
+    image("./assets/CU01_secuencia.svg",width:80%),
+    caption: [Diagrama de secuencia del CU_01 correspondiente a registro inicial],
+  ) <fig-cu01-seq-a>
+
+  #figure(
+    image("./assets/CU01_b_colaboracion.svg",width:80%),
+    caption: [Diagrama de colaboraciones del CU_01 correspondiente a actualizacion],
+  ) <fig-cu01-colab-b>
+
+
+  #figure(
+    image("./assets/CU01_b_secuencia.svg",width:95%),
+    caption: [Diagrama de secuencia del del CU_01 correspondiente a actualizacion],
+  ) <fig-cu01-seq-b>
+
+  #pagebreak()
+
+=== CU_02: Presentar legajo para evaluación
+  #linebreak()
+
+  #figure(
+    image("./assets/CU02_colaboracion.svg",width:95%),
+    caption: [Diagrama de colaboraciones del CU_02],
+  ) <fig-cu02-colab>
+
+  #figure(
+    image("./assets/CU02_secuencia.svg",width:95%),
+    caption: [Diagrama de secuencia del CU_02],
+  ) <fig-cu02-seq>
+
+  #pagebreak()
+
+=== CU_03: Consultar estado y observaciones del legajo
+  #linebreak()
+
+  #figure(
+    image("./assets/CU03_colaboracion.svg",width:95%),
+    caption: [Diagrama de colaboraciones del caso de uso: Consultar estado y observaciones del legajo],
+  ) <fig-cu03-colab>
+
+  #linebreak()
+
+  #figure(
+    image("./assets/CU03_secuencia.svg",width:95%),
+    caption: [Diagrama de secuencia del caso de uso: Consultar estado y observaciones del legajo],
+  ) <fig-cu03-seq>
+
+  #pagebreak()
+
+=== CU_04: Subsanar observaciones documentales
+  #linebreak()
+
+  #figure(
+    image("./assets/CU04_colaboracion.svg",width:95%),
+    caption: [Diagrama de colaboraciones del caso de uso: Subsanar observaciones documentales],
+  ) <fig-cu04-colab>
+
+  #linebreak()
+
+  #figure(
+    image("./assets/CU04_secuencia.svg",width:95%),
+    caption: [Diagrama de secuencia del caso de uso: Subsanar observaciones documentales],
+  ) <fig-cu04-seq>
+
+  #pagebreak()
+
+=== CU_05: Consultar legajos docentes
+  #linebreak()
+
+  #figure(
+    image("./assets/CU05_colaboracion.svg",width:95%),
+    caption: [Diagrama de colaboraciones del caso de uso: Consultar legajos docentes],
+  ) <fig-cu05-colab>
+
+  #linebreak()
+
+  #figure(
+    image("./assets/CU05_secuencia.svg",width:95%),
+    caption: [Diagrama de secuencia del caso de uso: Consultar legajos docentes],
+  ) <fig-cu05-seq>
+
+  #pagebreak()
+
+=== CU_06: Validar documentación del legajo
+  #linebreak()
+
+  #figure(
+    image("./assets/CU06_colaboracion.svg",width:80%),
+    caption: [Diagrama de colaboraciones del caso de uso: Validar documentación del legajo],
+  ) <fig-cu06-colab>
+
+  #linebreak()
+
+  #figure(
+    image("./assets/CU06_secuencia.svg",width:95%),
+    caption: [Diagrama de secuencia del caso de uso: Validar documentación del legajo],
+  ) <fig-cu06-seq>
+
+  #pagebreak()
+
+=== CU_07: Calificar legajo docente
+  #linebreak()
+
+  #figure(
+    image("./assets/CU07_a_colaboracion.svg",width:80%),
+    caption: [Diagrama de colaboraciones del CU_07 correspondiente a ajustar puntaje],
+  ) <fig-cu07-colab-a>
+
+  #linebreak()
+
+  #figure(
+    image("./assets/CU07_a_secuencia.svg",width:95%),
+    caption: [Diagrama de secuencia del CU_07 correspondiente a ajustar puntaje],
+  ) <fig-cu07-seq-a>
+
+  #linebreak()
+
+  #figure(
+    image("./assets/CU07_b_colaboracion.svg",width:95%),
+    caption: [Diagrama de colaboraciones del CU_07 correspondiente a la entrevista],
+  ) <fig-cu07-colab-b>
+
+  #linebreak()
+
+  #figure(
+    image("./assets/CU07_b_secuencia.svg",width:95%),
+    caption: [Diagrama de secuencia del del CU_07 correspondiente a la entrevista],
+  ) <fig-cu07-seq-b>
+
+  #linebreak()
+
+  #figure(
+    image("./assets/CU07_c_colaboracion.svg",width:95%),
+    caption: [Diagrama de colaboraciones del CU_07 correspondiente a la clase magistral],
+  ) <fig-cu07-colab-c>
+
+  #linebreak()
+
+  #figure(
+    image("./assets/CU07_c_secuencia.svg",width:95%),
+    caption: [Diagrama de secuencia del CU_07 correspondiente a la clase magistral],
+  ) <fig-cu07-seq-c>
+
+  #pagebreak()
+
+=== CU_08: Registrar recomendaciones
+  #linebreak()
+
+  #figure(
+    image("./assets/CU08_colaboracion.svg",width:95%),
+    caption: [Diagrama de colaboraciones del caso de uso: Registrar recomendaciones],
+  ) <fig-cu08-colab>
+
+  #linebreak()
+
+  #figure(
+    image("./assets/CU08_secuencia.svg",width:95%),
+    caption: [Diagrama de secuencia del caso de uso: Registrar recomendaciones],
+  ) <fig-cu08-seq>
+
+  #pagebreak()
+
+=== CU_09: Generar informe de evaluación
+  #linebreak()
+
+  #figure(
+    image("./assets/CU09_colaboracion.svg",width:95%),
+    caption: [Diagrama de colaboraciones del caso de uso: Generar informe de evaluación],
+  ) <fig-cu09-colab>
+
+  #linebreak()
+
+  #figure(
+    image("./assets/CU09_secuencia.svg",width:95%),
+    caption: [Diagrama de secuencia del caso de uso: Generar informe de evaluación],
+  ) <fig-cu09-seq>
+
+  #pagebreak()
+
+// CU_10 no figura en DiagramaCasosUso.svg; nombre descriptivo del flujo de CU10_colaboracion.svg.
+=== CU_10: Consultar detalle de evaluación
+  #linebreak()
+
+  #figure(
+    image("./assets/CU10_colaboracion.svg",width:95%),
+    caption: [Diagrama de colaboraciones del caso de uso: Consultar detalle de evaluación],
+  ) <fig-cu10-colab>
+
+  #linebreak()
+
+  #figure(
+    image("./assets/CU10_secuencia.svg",width:95%),
+    caption: [Diagrama de secuencia del caso de uso: Consultar detalle de evaluación],
+  ) <fig-cu10-seq>
+
+  #pagebreak()
+
 === CU_11: Consultar resultados de evaluación
   #linebreak()
 
@@ -692,8 +904,11 @@ En esta sección se presentan los diagramas de colaboración y de secuencia, con
 
   #pagebreak()
 
-
-#pagebreak()
+#set page(
+  paper: "a4",
+  flipped: false,
+  margin: 2.5cm,
+)
 
 = Referencias Bibliográficas
 
