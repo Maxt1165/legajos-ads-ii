@@ -1,20 +1,44 @@
+---
+tipo: indice
+tags: [requisitos, trazabilidad]
+---
 # Índice de requisitos
 
-## Funcionales confirmados de la discusión
-| ID | Resumen | Estado |
+## Requisitos existentes de la discusión del equipo
+
+Se conservan los identificadores previos. “Identificado” no significa implementado ni validado por el PDF en todos sus detalles.
+
+| ID | Resumen existente | Relación con el reglamento |
 | --- | --- | --- |
-| RF01 | Cargar PDF/PNG y previsualizar | Identificado |
-| RF02 | Organizar documentos por 11 rubros | Identificado |
-| RF03 | Mostrar instrucciones de cada rubro | Identificado |
-| RF04 | Editar/reemplazar/eliminar antes de confirmar | Identificado |
-| RF05 | Mostrar documentación faltante | Identificado |
-| RF06 | Presentar legajo y registrar fecha/hora | Identificado |
-| RF07 | Consultar estado y observaciones | Identificado |
-| RF08 | Subsanar en tres días hábiles | Identificado |
+| RF01 | Cargar PDF/PNG y previsualizar | Soporte documental derivado; formatos y previsualización son decisión de producto |
+| RF02 | Organizar documentos por 11 rubros | Art. 14 y tabla; distribución corregida en [[02-Normativa/Tabla de calificaciones]] |
+| RF03 | Mostrar instrucciones por rubro | Propuesta de interfaz para comunicar condiciones de tabla |
+| RF04 | Editar/reemplazar/eliminar antes de confirmar | Decisión de producto; art. 13.b permite actualizar antes de evaluación |
+| RF05 | Mostrar documentación faltante | Soporte de revisión/subsanación del art. 13.d |
+| RF06 | Presentar legajo y registrar fecha/hora | Derivación del proceso; recepción por comisión es hito del art. 13.c |
+| RF07 | Consultar estado y observaciones | Propuesta de seguimiento; art. 13.d-e y publicación de resultados |
+| RF08 | Subsanar en 3 días hábiles | Art. 13.d; cómputo y consecuencias pendientes de criterio |
 
-> [!note] Completar
-> Registrar los demás RF del equipo, criterios de aceptación, prioridades y su relación con casos de uso. No se han inventado RF09 en adelante.
+## Referencias presentes en casos de uso
 
-## Documentación
-- [[Requisitos no funcionales]]
-- [[Matriz de trazabilidad]]
+La nota [[05-Diseño UML/Casos de uso/Casos de uso by MaxAl]] usa RF09-RF15. No contiene la especificación completa de cada RF; se registra la agrupación sin inventar una correspondencia individual.
+
+| Identificadores referenciados | Función agrupada | Caso de uso existente |
+| --- | --- | --- |
+| RF09, RF10 | Validar documentación | CU06 |
+| RF11, RF12, RF13 | Evaluar/calificar, clase/entrevista, mínimo | CU07 |
+| RF14 | Resultados/recomendaciones e informes | CU08 y CU09 |
+| RF15 | Publicación según tabla inicial de asignados | CU10; el desarrollo de la misma nota dice consulta |
+
+La diferencia de CU10 y el descarte del subcaso CU07d requieren revisión del equipo; se preserva su trabajo. El mínimo de 55 sin redondeo debe quedar cubierto por un criterio verificable de CU07 aunque no tenga caso de uso separado.
+
+## Propuestas derivadas del PDF
+
+[[03-Requisitos/Requisitos derivados del reglamento]] usa **RDN-01 a RDN-18** para no colisionar con los RF. No reemplaza ni aprueba automáticamente el catálogo del equipo.
+
+## Documentación relacionada
+
+- [[03-Requisitos/Requisitos no funcionales]].
+- [[03-Requisitos/Matriz de trazabilidad]].
+- [[03-Requisitos/Escenarios de validación normativa]].
+- [[02-Normativa/Reglas de negocio]].

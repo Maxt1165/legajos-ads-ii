@@ -45,3 +45,32 @@ Comité evaluador:
 ### CU07d: 
 Comprobar el mínimo exigido.
 ==🔴Descartado por participación nula del sistema==
+
+## CU08: 
+Registrar recomendaciones de evaluación
+
+Caso de uso sin darle atención al resultado
+Comité evaluador: 
+1. Buscar docente
+2. Verificar ratificación correcta
+3. Abrir formulario de recomendaciones
+4. Emitir la recomendación
+
+## CU09: 
+Generar informes de evaluación
+
+Caso de uso sin darle atención al resultado
+Comité evaluador: 
+1. Buscar docente
+2. Abrir su registro de legajo
+3. Definir los parámetros del informe a generar
+4. Generar informe de evaluación
+
+## CU10: 
+Consultar resultados de evaluación
+
+Caso de uso sin darle atención al resultado
+Docente: 
+1. Abrir el registro de legajo
+2. Abrir el detalle de evaluación
+3. Ver el detalle de la evaluación
