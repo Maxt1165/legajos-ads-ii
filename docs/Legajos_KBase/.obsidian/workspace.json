@@ -4,24 +4,37 @@
     "type": "split",
     "children": [
       {
-        "id": "9c8122fe75af35d1",
+        "id": "a26e20de1a49173b",
         "type": "tabs",
         "children": [
           {
-            "id": "deb961f4c985387a",
+            "id": "398d4f388e2fd471",
             "type": "leaf",
             "state": {
-              "type": "canvas",
+              "type": "markdown",
               "state": {
-                "file": "Sin título.canvas",
-                "viewState": {
-                  "x": 0,
-                  "y": 744,
-                  "zoom": 0
-                }
+                "file": "05-Diseño UML/Casos de uso/Casos de uso by MaxAl.md",
+                "mode": "source",
+                "source": false
               },
-              "icon": "lucide-layout-dashboard",
-              "title": "Sin título"
+              "icon": "lucide-file",
+              "title": "Casos de uso by MaxAl"
+            }
+          }
+        ]
+      },
+      {
+        "id": "f4d2d30ead093a62",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "737fac5f7c5701ba",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Vista gráfica"
             }
           }
         ]
@@ -58,7 +71,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "\"## \"",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -102,7 +115,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Inicio.md",
+                "file": "05-Diseño UML/Casos de uso/Casos de uso by MaxAl.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -121,7 +134,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Inicio.md",
+                "file": "05-Diseño UML/Casos de uso/Casos de uso by MaxAl.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -164,7 +177,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Inicio.md",
+                "file": "05-Diseño UML/Casos de uso/Casos de uso by MaxAl.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -191,28 +204,31 @@
       "bases:Crear nueva base": false
     }
   },
-  "active": "deb961f4c985387a",
+  "active": "737fac5f7c5701ba",
   "lastOpenFiles": [
+    "05-Diseño UML/Casos de uso/Casos de uso by MaxAl.md",
+    "05-Diseño UML/Notación de comunicación.md",
+    "09-Entregables/Control de entregas.md",
+    "05-Diseño UML/Índice de diagramas.md",
+    "06-Interfaces/Índice de interfaces.md",
+    "04-Análisis/Modelo de negocio.md",
+    "01-Contexto/Problemática.md",
+    "01-Contexto/Descripción del proyecto.md",
+    "01-Contexto/Alcance y supuestos.md",
+    "02-Normativa/Tabla de calificaciones.md",
+    "02-Normativa/Reglamento de ratificación y promoción.md",
     "Inicio.md",
-    "Sin título.canvas",
-    "Sin título.base",
-    "Sin título.md",
-    "07-Implementación/Decisiones técnicas.md",
     "README - IMPORTAR.md",
     "Bienvenido.md",
     "09-Entregables/Exportaciones",
-    "09-Entregables/Control de entregas.md",
     "08-Gestión/Registro de decisiones.md",
     "08-Gestión/Plantilla de reunión.md",
     "08-Gestión/Tablero de tareas.md",
+    "07-Implementación/Decisiones técnicas.md",
     "06-Interfaces/Recursos",
-    "06-Interfaces/Índice de interfaces.md",
     "05-Diseño UML/Casos de uso/CU-Plantilla.md",
     "05-Diseño UML/Casos de uso",
     "05-Diseño UML/Archivos",
-    "05-Diseño UML/Índice de diagramas.md",
-    "05-Diseño UML/Notación de comunicación.md",
-    "04-Análisis/Modelo de negocio.md",
     "04-Análisis/Actores y responsabilidades.md",
     "04-Análisis/Procesos del negocio.md",
     "04-Análisis/Entidades del dominio.md",
@@ -220,14 +236,10 @@
     "03-Requisitos/Requisitos no funcionales.md",
     "03-Requisitos/Matriz de trazabilidad.md",
     "02-Normativa/Fuentes",
-    "02-Normativa/Tabla de calificaciones.md",
-    "02-Normativa/Reglamento de ratificación y promoción.md",
-    "01-Contexto/Alcance y supuestos.md",
-    "01-Contexto/Descripción del proyecto.md",
-    "01-Contexto/Problemática.md",
     "09-Entregables",
     "08-Gestión",
     "07-Implementación",
-    "06-Interfaces"
+    "06-Interfaces",
+    "05-Diseño UML"
   ]
 }
