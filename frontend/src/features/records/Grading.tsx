@@ -2,12 +2,15 @@ import { useState } from 'react'
 import { Badge, Button, Input, Notice, Panel, Select, Textarea } from '../../components/ui'
 import { number, rubric, teachers, totalScore } from '../evaluation/model'
 import { useGradebook } from './gradingModel'
+import type { Records } from './model'
+import type { Workspace } from '../evaluation/model'
+import { RecordDocuments } from './TeacherRecords'
 
 const classCriteria = [['Personalidad, presencia y dominio del auditorio', 1], ['Conocimiento y dominio de la asignatura', 3], ['Respuesta a preguntas del jurado', 3], ['Uso apropiado de recursos didácticos', 1]] as const
 
 
 
-export function Grading({ gradebook }: { gradebook: ReturnType<typeof useGradebook> }) {
+export function Grading({ gradebook, records, workspace }: { gradebook: ReturnType<typeof useGradebook>; records: Records; workspace: Workspace }) {
   const { value: book, save, notice } = gradebook
   const [teacherId, setTeacherId] = useState('D-003')
   const [query, setQuery] = useState('')
@@ -34,6 +37,7 @@ export function Grading({ gradebook }: { gradebook: ReturnType<typeof useGradebo
   return <div className="ui-stack page-sections"><Panel className="ui-stack"><h2>Seleccionar docente asignado</h2><Input label="Buscar por nombre" type="search" value={query} onChange={e => setQuery(e.target.value)} /><div className="flex flex-wrap gap-2">{matches.map(t => <Button variant={teacherId === t.id ? 'primary' : 'secondary'} key={t.id} onClick={() => { setTeacherId(t.id); reset() }}>{t.name}</Button>)}</div>{!matches.length && <Notice>No hay docentes asignados que coincidan con la búsqueda.</Notice>}</Panel>
     {notice && <Notice tone="warning">{notice}</Notice>}
     {selectedVisible && <><Panel glass className="ui-stack"><div className="section-heading"><div><h2>{teacher.name}</h2><p className="ui-muted">{teacher.category} · {teacher.department}</p></div><Badge tone={total >= 55 ? 'success' : 'warning'}>{number(total)} / 100 · {total >= 55 ? 'Cumple mínimo de 55' : 'No alcanza 55'}</Badge></div><p className="ui-muted">El mínimo se comprueba sin redondear. No acredita por sí solo los requisitos de promoción.</p></Panel>
+    <RecordDocuments teacherId={teacher.id} records={records} workspace={workspace} />
     <Panel className="ui-stack"><h2>Puntajes por rubro</h2><div className="overflow-x-auto"><table className="data-table"><caption className="sr-only">Puntajes actuales y límites de la tabla vigente</caption><thead><tr><th scope="col">Rubro</th><th scope="col">Puntaje</th><th scope="col">Máximo</th></tr></thead><tbody>{rubric.map(([label, max], i) => <tr key={label}><th scope="row">{i + 1}. {label}</th><td>{number(scores[i])}</td><td>{max}</td></tr>)}</tbody><tfoot><tr><th scope="row">Total</th><td>{number(total)}</td><td>100</td></tr></tfoot></table></div></Panel>
     <Panel className="ui-stack"><h2>Registrar calificación</h2>{teacher.complete && <Notice tone="warning">La evaluación está concluida. Selecciona un docente con evaluación en curso para registrar calificaciones.</Notice>}
       <Select label="Operación" value={mode} onChange={e => { setMode(e.target.value); reset() }}><option value="ajuste">Ajustar puntaje de rubro</option><option value="clase">Calificar clase magistral</option><option value="entrevista">Calificar entrevista personal</option></Select>

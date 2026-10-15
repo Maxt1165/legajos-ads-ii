@@ -12,12 +12,13 @@ export function TeacherSearch({
 }) {
   const [query, setQuery] = useState('')
   const [faculty, setFaculty] = useState('')
+  const assigned = teachers.filter(t => t.department === 'Ingeniería de Sistemas')
   const normalize = (s: string) =>
     s
       .normalize('NFD')
       .replace(/\p{Diacritic}/gu, '')
       .toLowerCase()
-  const matches = teachers.filter(
+  const matches = assigned.filter(
     (t) =>
       (!faculty || t.faculty === faculty) &&
       normalize(`${t.name} ${t.id} ${t.department}`).includes(
@@ -29,7 +30,7 @@ export function TeacherSearch({
       <div className="section-heading">
         <div>
           <p className="eyebrow">01 / SELECCIÓN</p>
-          <h2 id="search-title">Buscar docente</h2>
+          <h2 id="search-title">Buscar docente asignado</h2>
         </div>
         <Badge>{matches.length} docentes</Badge>
       </div>
@@ -47,7 +48,7 @@ export function TeacherSearch({
           onChange={(e) => setFaculty(e.target.value)}
         >
           <option value="">Todas las facultades</option>
-          {[...new Set(teachers.map((t) => t.faculty))].map((item) => (
+          {[...new Set(assigned.map((t) => t.faculty))].map((item) => (
             <option key={item}>{item}</option>
           ))}
         </Select>

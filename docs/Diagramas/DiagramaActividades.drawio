@@ -1,0 +1,544 @@
+<mxfile host="Electron" agent="ChatGPT">
+  <diagram id="flow" name="Proceso de ratificación y promoción">
+    <mxGraphModel dx="2078" dy="2294" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="2000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" style="" />
+        <mxCell id="1" parent="0" style="" />
+        <mxCell id="lane0" parent="1" style="swimlane;startSize=27;horizontal=1;rounded=0;fillColor=none;swimlaneFillColor=none;strokeColor=#65758b;fontStyle=1;fontSize=10;collapsible=0;container=0;convertToSvg=1;html=1;" value="Docente" vertex="1">
+          <mxGeometry height="1729.28" width="165.15" x="-1530" y="-1909.28" as="geometry" />
+        </mxCell>
+        <mxCell id="apply" parent="lane0" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#FFFFFF;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Presenta solicitud de promoción ante el Decano" vertex="1">
+          <mxGeometry height="27.3" width="140.22" x="9.870000000000001" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="type" parent="lane0" style="rhombus;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=3;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="¿Tipo de proceso?" vertex="1">
+          <mxGeometry height="31.36" width="130.87" x="18.7" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="edge2" edge="1" parent="lane0" source="type" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;entryX=0.53;entryY=0.031;entryDx=0;entryDy=0;entryPerimeter=0;convertToSvg=1;html=1;" target="apply" value="Promoción">
+          <mxGeometry relative="1" x="-0.4631" as="geometry">
+            <mxPoint y="2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fix" parent="lane0" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Subsana las omisiones observadas" vertex="1">
+          <mxGeometry height="27.3" width="140.22" x="14.02" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="notice" parent="lane0" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Recibe comunicación sobre documentación recabada de oficio" vertex="1">
+          <mxGeometry height="40.08" width="140.22" x="14.02" y="689.92" as="geometry" />
+        </mxCell>
+        <mxCell id="lecture" parent="lane0" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Realiza clase magistral y entrevista personal" vertex="1">
+          <mxGeometry height="27.3" width="140.22" y="757.12" as="geometry" />
+        </mxCell>
+        <mxCell id="consult" parent="lane0" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Consulta los resultados de la evaluación" vertex="1">
+          <mxGeometry height="27.3" width="140.22" x="12.46" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="nR04hB4buHGnPklz9i34-19" parent="lane0" style="ellipse;fillColor=#050505;fontSize=10;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry height="20" width="20.04" x="69.96" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="update" parent="lane0" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Actualiza su legajo personal antes de la evaluación" vertex="1">
+          <mxGeometry height="27.3" width="140.22" x="14.019999999999982" y="376.53" as="geometry" />
+        </mxCell>
+        <mxCell id="zjNgzZAEfjctD671nkKV-9" edge="1" parent="lane0" source="nR04hB4buHGnPklz9i34-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;convertToSvg=1;html=1;" target="nR04hB4buHGnPklz9i34-19" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zjNgzZAEfjctD671nkKV-17" edge="1" parent="lane0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;convertToSvg=1;html=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="82.27999999999997" y="90" />
+              <mxPoint x="83.27999999999997" y="90" />
+            </Array>
+            <mxPoint x="81.87649122807011" y="82.25999999999999" as="sourcePoint" />
+            <mxPoint x="83.27999999999997" y="110" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lane1" parent="1" style="swimlane;startSize=27;horizontal=1;rounded=0;fillColor=none;swimlaneFillColor=none;strokeColor=#65758b;fontStyle=1;fontSize=10;collapsible=0;container=0;convertToSvg=1;html=1;" value="Decano" vertex="1">
+          <mxGeometry height="1729.28" width="152.68" x="-1364.85" y="-1910" as="geometry" />
+        </mxCell>
+        <mxCell id="request" parent="lane1" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#FFFFFF;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Solicita al Rector autorización para iniciar el concurso interno" vertex="1">
+          <mxGeometry height="52.88" width="133.99" x="9.35" y="202.9" as="geometry" />
+        </mxCell>
+        <mxCell id="sendcu" parent="lane1" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Remite expediente y propuesta al Consejo Universitario" vertex="1">
+          <mxGeometry height="34.66" width="133.99" x="9.35" y="1470" as="geometry" />
+        </mxCell>
+        <mxCell id="lane2" parent="1" style="swimlane;startSize=27;horizontal=1;rounded=0;fillColor=none;swimlaneFillColor=none;strokeColor=#65758b;fontStyle=1;fontSize=10;collapsible=0;container=0;convertToSvg=1;html=1;" value="Rector" vertex="1">
+          <mxGeometry height="1729.28" width="137.1" x="-1215.28" y="-1910" as="geometry" />
+        </mxCell>
+        <mxCell id="permit" parent="lane2" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Emite resolución de autorización" vertex="1">
+          <mxGeometry height="27.3" width="118.41" x="9.35" y="255.78" as="geometry" />
+        </mxCell>
+        <mxCell id="lane3" parent="1" style="swimlane;startSize=27;horizontal=1;rounded=0;fillColor=none;swimlaneFillColor=none;strokeColor=#65758b;fontStyle=1;fontSize=10;collapsible=0;container=0;convertToSvg=1;html=1;" value="Consejo de Facultad" vertex="1">
+          <mxGeometry height="1730" width="174.5" x="-1078.18" y="-1910" as="geometry" />
+        </mxCell>
+        <mxCell id="ratstart" parent="lane3" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Inicia el proceso de ratificación" vertex="1">
+          <mxGeometry height="27.3" width="155.8" x="12.46" y="105.95" as="geometry" />
+        </mxCell>
+        <mxCell id="appoint" parent="lane3" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Designa la Comisión de Evaluación por Departamento Académico" vertex="1">
+          <mxGeometry height="41.52" width="141.3" x="21.81" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="edge7" edge="1" parent="lane3" source="ratstart" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="appoint" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="87.25" y="161.28" />
+              <mxPoint x="87.25" y="161.28" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="review" parent="lane3" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Revisa el informe de la Comisión" vertex="1">
+          <mxGeometry height="27.3" width="130.65" x="12.24" y="1360.0000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="zjNgzZAEfjctD671nkKV-7" edge="1" parent="lane3" source="vote" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;convertToSvg=1;html=1;" target="approved" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vote" parent="lane3" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Decide su aprobación por mayoría simple" vertex="1">
+          <mxGeometry height="30.58" width="130.65" x="12.459999999999999" y="1410" as="geometry" />
+        </mxCell>
+        <mxCell id="edge41" edge="1" parent="lane3" source="review" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="vote" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="78" y="1400" />
+              <mxPoint x="78" y="1400" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="approved" parent="lane3" style="rhombus;whiteSpace=wrap;fillColor=#fff8e7;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=3;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="¿Dictamen aprobado?" vertex="1">
+          <mxGeometry height="31.36" width="130.87" x="12.019999999999998" y="1469.9999999999998" as="geometry" />
+        </mxCell>
+        <mxCell id="edge43" edge="1" parent="lane3" source="approved" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="nR04hB4buHGnPklz9i34-18" value="No">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+            <mxPoint x="74.78" y="1509.76" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nR04hB4buHGnPklz9i34-18" parent="lane3" style="ellipse;shape=endState;fillColor=#050505;fontSize=10;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry height="13.68" width="18.7" x="68.43" y="1520" as="geometry" />
+        </mxCell>
+        <mxCell id="lane4" parent="1" style="swimlane;startSize=27;horizontal=1;rounded=0;fillColor=none;swimlaneFillColor=none;strokeColor=#65758b;fontStyle=1;fontSize=10;collapsible=0;container=0;convertToSvg=1;html=1;" value="Comisión de Evaluación" vertex="1">
+          <mxGeometry height="1729.28" width="249.28" x="-903.6800000000001" y="-1910" as="geometry" />
+        </mxCell>
+        <mxCell id="complete" parent="lane4" style="rhombus;whiteSpace=wrap;fillColor=#fff8e7;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=3;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="¿Legajo incompleto?" vertex="1">
+          <mxGeometry height="33.6" width="130.87" x="43.62" y="528.64" as="geometry" />
+        </mxCell>
+        <mxCell id="grant" parent="lane4" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Otorga 3 días hábiles para subsanar omisiones" vertex="1">
+          <mxGeometry height="27.3" width="128.7" x="11.3" y="582.4" as="geometry" />
+        </mxCell>
+        <mxCell id="edge15" edge="1" parent="lane4" source="complete" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="grant" value="Sí">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="18.7" y="545.66" />
+              <mxPoint x="18.7" y="564.48" />
+              <mxPoint x="62.32" y="564.48" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="askfile" parent="lane4" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Presidente solicita el legajo a la Oficina Central de Administración de RR. HH." vertex="1">
+          <mxGeometry height="40.37" width="177.61" x="20.25" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="receive" parent="lane4" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Recibe el legajo" vertex="1">
+          <mxGeometry height="27.3" width="143.34" x="37.39" y="425.6" as="geometry" />
+        </mxCell>
+        <mxCell id="session" parent="lane4" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Realiza sesión de evaluación entre el 5.º y 10.º día hábil desde su recepción" vertex="1">
+          <mxGeometry height="29.57" width="191.18" x="29.05" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="edge13" edge="1" parent="lane4" source="receive" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="session" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="114" y="450" />
+              <mxPoint x="114" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge14" edge="1" parent="lane4" source="session" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="complete" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="109" y="520" />
+              <mxPoint x="109" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="recab" parent="lane4" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Recaba, si corresponde, documentación" vertex="1">
+          <mxGeometry height="29.57" width="143.34" x="76.35" y="638.4" as="geometry" />
+        </mxCell>
+        <mxCell id="edge18" edge="1" parent="lane4" source="complete" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;exitX=1.004;exitY=0.499;exitDx=0;exitDy=0;exitPerimeter=0;convertToSvg=1;html=1;" target="recab" value="No">
+          <mxGeometry relative="1" x="-0.57" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="199.42" y="545.22" />
+              <mxPoint x="199.42" y="600.32" />
+              <mxPoint x="162.03" y="600.32" />
+            </Array>
+            <mxPoint x="182.21" y="654.77" as="sourcePoint" />
+            <mxPoint x="129.63" y="836.86" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="evaldocs" parent="lane4" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Evalúa los documentos según la tabla reglamentaria" vertex="1">
+          <mxGeometry height="27.3" width="166.71" x="12.459999999999999" y="696.31" as="geometry" />
+        </mxCell>
+        <mxCell id="evallecture" parent="lane4" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Evalúa la clase magistral y entrevista personal" vertex="1">
+          <mxGeometry height="27.3" width="166.71" x="14.02" y="757.12" as="geometry" />
+        </mxCell>
+        <mxCell id="score" parent="lane4" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Calcula el puntaje final sin redondeo" vertex="1">
+          <mxGeometry height="27.3" width="172.16" x="11.3" y="792.96" as="geometry" />
+        </mxCell>
+        <mxCell id="edge23" edge="1" parent="lane4" source="evallecture" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="score" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="97" y="789" />
+              <mxPoint x="204" y="789" />
+              <mxPoint x="204" y="807" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="acta" parent="lane4" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Registra lo actuado en acta suscrita por sus miembros" vertex="1">
+          <mxGeometry height="27.3" width="169.43" x="12.46" y="833.28" as="geometry" />
+        </mxCell>
+        <mxCell id="edge24" edge="1" parent="lane4" source="score" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="acta" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="97" y="827" />
+              <mxPoint x="204" y="827" />
+              <mxPoint x="204" y="847" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="publish" parent="lane4" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Publica los puntajes al día siguiente de concluida la evaluación" vertex="1">
+          <mxGeometry height="27.3" width="175.98" x="14.02" y="873.6" as="geometry" />
+        </mxCell>
+        <mxCell id="edge25" edge="1" parent="lane4" source="acta" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="publish" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="97" y="867" />
+              <mxPoint x="204" y="867" />
+              <mxPoint x="204" y="887" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="claims" parent="lane4" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Atiende reclamos dentro de las 24 horas de publicados los resultados" vertex="1">
+          <mxGeometry height="43.81" width="162.03" x="43.62" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="threshold" parent="lane4" style="rhombus;whiteSpace=wrap;fillColor=#fff8e7;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=3;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="¿Puntaje ≥ 55?" vertex="1">
+          <mxGeometry height="27.3" width="130.87" x="59.2" y="1003.52" as="geometry" />
+        </mxCell>
+        <mxCell id="edge28" edge="1" parent="lane4" source="claims" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="threshold" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="125" y="990" />
+              <mxPoint x="124" y="990" />
+            </Array>
+            <mxPoint x="124.68000000000006" y="1000" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="recommend" parent="lane4" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Recomienda ratificación" vertex="1">
+          <mxGeometry height="27.3" width="76.81" x="163.68" y="1048.32" as="geometry" />
+        </mxCell>
+        <mxCell id="edge29" edge="1" parent="lane4" source="threshold" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="recommend" value="Sí">
+          <mxGeometry relative="1" x="-0.5021" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="214" y="1017" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="prom" parent="lane4" style="rhombus;whiteSpace=wrap;fillColor=#fff8e7;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=3;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="¿Solicitó promoción?" vertex="1">
+          <mxGeometry height="38.34" width="111.37" x="90" y="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="edge31" edge="1" parent="lane4" source="recommend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="prom" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="202" y="1080" />
+              <mxPoint x="146" y="1080" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="requirements" parent="lane4" style="rhombus;whiteSpace=wrap;fillColor=#fff8e7;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=3;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="¿Cumple requisitos y&amp;nbsp;&lt;br&gt;hay vacante?" vertex="1">
+          <mxGeometry height="41.22" width="146.38" x="37.08" y="1153.04" as="geometry" />
+        </mxCell>
+        <mxCell id="edge32" edge="1" parent="lane4" source="prom" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;convertToSvg=1;html=1;" target="requirements" value="Sí">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="74" y="1119" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="propose" parent="lane4" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Propone promoción a categoría inmediata superior" vertex="1">
+          <mxGeometry height="45.86" width="100.65" x="11.299999999999999" y="1218.56" as="geometry" />
+        </mxCell>
+        <mxCell id="edge34" edge="1" parent="lane4" source="requirements" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;convertToSvg=1;html=1;" target="propose" value="Sí">
+          <mxGeometry relative="1" x="0.006" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="24" y="1174" />
+              <mxPoint x="24" y="1190" />
+              <mxPoint x="25" y="1190" />
+              <mxPoint x="25" y="1196" />
+              <mxPoint x="44" y="1196" />
+            </Array>
+            <mxPoint x="33.680000000000064" y="1176" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="no_propose" parent="lane4" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="No propone promoción" vertex="1">
+          <mxGeometry height="27.3" width="81.02" x="123.67999999999999" y="1218.56" as="geometry" />
+        </mxCell>
+        <mxCell id="nR04hB4buHGnPklz9i34-7" edge="1" parent="lane4" source="no_rat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;convertToSvg=1;html=1;" target="report" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="6" y="1062" />
+              <mxPoint x="6" y="1300" />
+              <mxPoint x="124" y="1300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="no_rat" parent="lane4" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Recomienda no ratificación" vertex="1">
+          <mxGeometry height="27.3" width="77.54" x="12.46" y="1048.32" as="geometry" />
+        </mxCell>
+        <mxCell id="edge30" edge="1" parent="lane4" source="threshold" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="no_rat" value="No">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="31.16" y="1016.96" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="report" parent="lane4" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Elabora informe final (resultados y recomendaciones)" vertex="1">
+          <mxGeometry height="27.3" width="164.3" x="48.17" y="1310" as="geometry" />
+        </mxCell>
+        <mxCell id="edge33" edge="1" parent="lane4" source="prom" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="report" value="No">
+          <mxGeometry relative="1" x="-0.58" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="224" y="1125" />
+              <mxPoint x="224" y="1259" />
+              <mxPoint x="146" y="1259" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge36" edge="1" parent="lane4" source="propose" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="report" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="62" y="1283" />
+              <mxPoint x="134" y="1283" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="send" parent="lane4" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Eleva lo actuado al Consejo de Facultad dentro de 3 días hábiles" vertex="1">
+          <mxGeometry height="27.3" width="202.54" x="29.05" y="1360" as="geometry" />
+        </mxCell>
+        <mxCell id="edge39" edge="1" parent="lane4" source="report" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="send" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zjNgzZAEfjctD671nkKV-5" edge="1" parent="lane4" source="requirements" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;entryX=0.989;entryY=0.377;entryDx=0;entryDy=0;entryPerimeter=0;convertToSvg=1;html=1;" target="no_propose" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="214" y="1174" />
+              <mxPoint x="214" y="1229" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zjNgzZAEfjctD671nkKV-6" connectable="0" parent="zjNgzZAEfjctD671nkKV-5" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];convertToSvg=1;html=1;" value="No" vertex="1">
+          <mxGeometry relative="1" x="-0.6183" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="lane5" parent="1" style="swimlane;startSize=27;horizontal=1;rounded=0;fillColor=none;swimlaneFillColor=none;strokeColor=#65758b;fontStyle=1;fontSize=10;collapsible=0;container=0;convertToSvg=1;html=1;" value="Oficina de Recursos Humanos" vertex="1">
+          <mxGeometry height="1729.28" width="168.26" x="-654.4" y="-1910" as="geometry" />
+        </mxCell>
+        <mxCell id="deliver" parent="lane5" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Entrega el legajo personal" vertex="1">
+          <mxGeometry height="27.3" width="149.57" x="9.35" y="425.6" as="geometry" />
+        </mxCell>
+        <mxCell id="lane6" parent="1" style="swimlane;startSize=27;horizontal=1;rounded=0;fillColor=none;swimlaneFillColor=none;strokeColor=#65758b;fontStyle=1;fontSize=10;collapsible=0;container=0;convertToSvg=1;html=1;" value="Consejo Universitario" vertex="1">
+          <mxGeometry height="1729.28" width="311.6" x="-486.14" y="-1910" as="geometry" />
+        </mxCell>
+        <mxCell id="resolve" parent="lane6" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Resuelve sobre la propuesta y emite la resolución correspondiente" vertex="1">
+          <mxGeometry height="27.3" width="193.26" x="46.74" y="1528.58" as="geometry" />
+        </mxCell>
+        <mxCell id="outcome" parent="lane6" style="rhombus;whiteSpace=wrap;fillColor=#fff8e7;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=3;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Resultado" vertex="1">
+          <mxGeometry height="25.3" width="130.87" x="65.44" y="1570" as="geometry" />
+        </mxCell>
+        <mxCell id="edge46" edge="1" parent="lane6" source="resolve" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;entryX=0.508;entryY=0.081;entryDx=0;entryDy=0;entryPerimeter=0;convertToSvg=1;html=1;" target="outcome" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="132" y="1560" />
+              <mxPoint x="132" y="1560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge48" edge="1" parent="lane6" source="outcome" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="promote" value="Promoción">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="130.87" y="1612.8" />
+              <mxPoint x="130.87" y="1612.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nR04hB4buHGnPklz9i34-13" edge="1" parent="lane6" source="nonrat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;convertToSvg=1;html=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="258.63" y="1675.52" />
+              <mxPoint x="149.57" y="1675.52" />
+            </Array>
+            <mxPoint x="149.57" y="1706.88" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nonrat" parent="lane6" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Declara la no ratificación del docente" vertex="1">
+          <mxGeometry height="38.43" width="81.02" x="218.12" y="1620" as="geometry" />
+        </mxCell>
+        <mxCell id="edge49" edge="1" parent="lane6" source="outcome" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="nonrat" value="No ratificación">
+          <mxGeometry relative="1" x="0.599" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nR04hB4buHGnPklz9i34-11" edge="1" parent="lane6" source="ratify" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;convertToSvg=1;html=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="43.62" y="1675.52" />
+              <mxPoint x="150.19" y="1675.52" />
+            </Array>
+            <mxPoint x="150.19" y="1706.88" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ratify" parent="lane6" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Ratifica al docente en su categoría y modalidad" vertex="1">
+          <mxGeometry height="48.43" width="83.6" y="1623.55" as="geometry" />
+        </mxCell>
+        <mxCell id="edge47" edge="1" parent="lane6" source="outcome" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="ratify" value="Ratificación">
+          <mxGeometry relative="1" x="0.3288" y="3" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="43.62" y="1581.44" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nR04hB4buHGnPklz9i34-9" edge="1" parent="lane6" source="promote" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;convertToSvg=1;html=1;" target="ratify" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="86" y="1645" />
+              <mxPoint x="86" y="1645" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nR04hB4buHGnPklz9i34-12" edge="1" parent="lane6" source="promote" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;entryX=0.5;entryY=0;entryDx=0;entryDy=0;convertToSvg=1;html=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="150.19" y="1706.88" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="promote" parent="lane6" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Aprueba la promoción en la misma modalidad" vertex="1">
+          <mxGeometry height="42.45" width="98.47" x="100.96" y="1623.55" as="geometry" />
+        </mxCell>
+        <mxCell id="nR04hB4buHGnPklz9i34-14" parent="lane6" style="ellipse;shape=endState;fillColor=#050505;fontSize=10;convertToSvg=1;html=1;" value="" vertex="1">
+          <mxGeometry height="19.6" width="18.7" x="140.84" y="1702.4" as="geometry" />
+        </mxCell>
+        <mxCell id="intro" parent="1" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#FFFFFF;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Inicio del proceso de ratificación o promoción" vertex="1">
+          <mxGeometry height="27.3" width="140.22" x="-1517.54" y="-1845.04" as="geometry" />
+        </mxCell>
+        <mxCell id="install" parent="1" style="rounded=1;whiteSpace=wrap;arcSize=15;fillColor=#ffffff;strokeColor=#222222;fontSize=10;align=center;verticalAlign=middle;spacing=7;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="Se instala dentro de los 5 días hábiles " vertex="1">
+          <mxGeometry height="27.3" width="224.34" x="-894.34" y="-1588.34" as="geometry" />
+        </mxCell>
+        <mxCell id="edge3" edge="1" parent="1" source="apply" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="request" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-1360" y="-1726" />
+              <mxPoint x="-1288" y="-1726" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge4" edge="1" parent="1" source="request" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="permit" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-1170" y="-1681" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge5" edge="1" parent="1" source="permit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="appoint" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-1147" y="-1610" />
+            </Array>
+            <mxPoint x="-990" y="-1640" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge6" edge="1" parent="1" source="type" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="ratstart" value="Ratificación">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge8" edge="1" parent="1" source="appoint" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="install" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-987.8199999999999" y="-1618.8" />
+              <mxPoint x="-811.45" y="-1618.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge9" edge="1" parent="1" source="install" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="update" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge10" edge="1" parent="1" source="update" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="askfile" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge11" edge="1" parent="1" source="askfile" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="deliver" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge12" edge="1" parent="1" source="deliver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="receive" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge16" edge="1" parent="1" source="grant" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="fix" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge17" edge="1" parent="1" source="fix" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="recab" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-870" y="-1287" />
+              <mxPoint x="-870" y="-1257" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge19" edge="1" parent="1" source="recab" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="notice" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-751" y="-1238" />
+              <mxPoint x="-1447.1100000000001" y="-1238" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge20" edge="1" parent="1" source="notice" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="evaldocs" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge21" edge="1" parent="1" source="evaldocs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="lecture" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-806" y="-1170" />
+              <mxPoint x="-1460" y="-1170" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge22" edge="1" parent="1" source="lecture" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="evallecture" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge26" edge="1" parent="1" source="publish" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="consult" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge27" edge="1" parent="1" source="consult" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="claims" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-779" y="-986" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge40" edge="1" parent="1" source="send" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="review" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge44" edge="1" parent="1" source="approved" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="sendcu" value="Sí">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge45" edge="1" parent="1" source="sendcu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;endArrow=block;endFill=1;strokeColor=#344054;fontSize=11;labelBackgroundColor=#ffffff;convertToSvg=1;html=1;" target="resolve" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-1291" y="-370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="zjNgzZAEfjctD671nkKV-10" edge="1" parent="1" source="nR04hB4buHGnPklz9i34-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;convertToSvg=1;html=1;" target="intro" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="-1447" y="-1860" />
+              <mxPoint x="-1447" y="-1860" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -10,7 +10,7 @@ import {
 } from '../../components/ui'
 import {
   date,
-  evidence,
+  allEvidence,
   evaluationIssues,
   finalReportIssues,
   latestRecommendation,
@@ -87,7 +87,7 @@ export function EvaluationResults({
             </p>
             <div className="rubric-details">
               {rubric.map(([label, max], i) => {
-                const documents = evidence.filter(
+                const documents = allEvidence(workspace).filter(
                   (item) =>
                     item.teacherId === teacher.id && item.rubricIndex === i,
                 )

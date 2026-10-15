@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { rubric } from '../evaluation/model'
+import { rubric } from '../evaluation/model.ts'
 
 export type RecordView = 'registro' | 'presentacion' | 'estado' | 'subsanacion' | 'consulta' | 'calificacion'
 export const recordNavigation: { view: RecordView; code: string; label: string; title: string; description: string; path: string }[] = [
@@ -12,8 +12,8 @@ export const recordNavigation: { view: RecordView; code: string; label: string; 
 ]
 export type Attachment = { id: string; name: string; content: string; version: number; date: string }
 export type Merit = { id: string; rubric: number; subitem: string; description: string; date: string; institution: string; quantity: string; files: Attachment[] }
-export type Observation = { id: string; title: string; detail: string; rubric: number; registered: string; deadline: string; correction: string; files: Attachment[]; sent?: string; resolved?: boolean }
-export type Records = { merits: Merit[]; presented?: string; observations: Observation[]; correctionSent?: string }
+export type Observation = { id: string; title: string; detail: string; rubric: number; registered: string; deadline: string; correction: string; files: Attachment[]; sent?: string; resolved?: boolean; evidenceId?: string; versionId?: string; superseded?: boolean }
+export type Records = { merits: Merit[]; draftMerits?: Merit[]; presented?: string; observations: Observation[]; correctionSent?: string }
 export const initialRecords: Records = { merits: [], observations: [] }
 export const subitems = [
   ['Título profesional', 'Maestría', 'Doctorado'],
@@ -40,6 +40,12 @@ export const instructions = [
 ]
 export const requiredRubrics = rubric.map((_, i) => i).filter(i => i !== 4)
 export const missingRubrics = (records: Records) => requiredRubrics.filter(i => !records.merits.some(m => m.rubric === i && m.files.length > 0))
+export const hasAttachments = (records: Records) => records.merits.some(m => m.files.length > 0)
+export const canPresent = (records: Records) => !records.presented && records.draftMerits === undefined && hasAttachments(records)
+export const canSendCorrections = (records: Records, today: string, hasUnsavedChanges: boolean) => {
+  const pending = records.observations.filter(o => !o.sent && !o.resolved && !o.superseded)
+  return !hasUnsavedChanges && pending.length > 0 && pending.every(o => !!o.deadline && o.deadline >= today && !!o.correction.trim() && o.files.length > 0)
+}
 
 // Archivos y formularios se conservan juntos; una escritura fallida no borra la sesión.
 export function useLocalState<T>(key: string, initial: T, valid: (value: unknown) => value is T) {
@@ -64,7 +70,7 @@ export function useLocalState<T>(key: string, initial: T, valid: (value: unknown
 export const isRecords = (value: unknown): value is Records => {
   if (!value || typeof value !== 'object') return false
   const v = value as Records
-  return Array.isArray(v.merits) && v.merits.every(m => typeof m.id === 'string' && Number.isInteger(m.rubric) && m.rubric >= 0 && m.rubric < rubric.length && typeof m.description === 'string' && typeof m.subitem === 'string' && Array.isArray(m.files) && m.files.every(isAttachment)) && Array.isArray(v.observations) && v.observations.every(o => typeof o.id === 'string' && typeof o.correction === 'string' && typeof o.deadline === 'string' && Array.isArray(o.files) && o.files.every(isAttachment))
+  return (v.draftMerits === undefined || (Array.isArray(v.draftMerits) && v.draftMerits.every(m => !!m && typeof m.id === 'string' && typeof m.description === 'string' && typeof m.date === 'string' && typeof m.institution === 'string' && Number.isInteger(m.rubric) && m.rubric >= 0 && m.rubric < rubric.length && Array.isArray(m.files) && m.files.every(isAttachment)))) && Array.isArray(v.merits) && v.merits.every(m => typeof m.id === 'string' && Number.isInteger(m.rubric) && m.rubric >= 0 && m.rubric < rubric.length && typeof m.description === 'string' && typeof m.subitem === 'string' && Array.isArray(m.files) && m.files.every(isAttachment)) && Array.isArray(v.observations) && v.observations.every(o => typeof o.id === 'string' && typeof o.correction === 'string' && typeof o.deadline === 'string' && Array.isArray(o.files) && o.files.every(isAttachment))
 }
 function isAttachment(file: Attachment) { return typeof file.name === 'string' && typeof file.content === 'string' && /^data:(application\/pdf|image\/(png|jpeg));base64,/.test(file.content) && Number.isInteger(file.version) }
 export async function readAttachment(file: File, version = 1): Promise<Attachment> {

@@ -14,7 +14,7 @@ import {
   createId,
   date,
   downloadReport,
-  evidence,
+  allEvidence,
   evaluationIssues,
   finalReportIssues,
   latestRecommendation,
@@ -72,7 +72,7 @@ export function Reports({ teacher, workspace, commit }: Props) {
       recommendation: recommendation ? { ...recommendation } : null,
       includeDetails,
       includeValidation,
-      validations: evidence
+      validations: allEvidence(workspace)
         .filter((e) => e.teacherId === teacher.id)
         .map((item) => {
           const validation = latestValidation(workspace, item.id)

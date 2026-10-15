@@ -5,6 +5,7 @@ import {
   Button,
   ButtonGroup,
   EmptyState,
+  Input,
   Notice,
   Panel,
   Select,
@@ -14,7 +15,7 @@ import {
   createId,
   canReviewEvidence,
   date,
-  evidence,
+  allEvidence,
   latestValidation,
   rubric,
   shortDate,
@@ -23,9 +24,11 @@ import {
 import type { Evidence, Teacher, Verdict, Workspace } from './model'
 import type { EvaluationProps as Props } from './types'
 import { verdictTone } from './presentation'
+import { FileList } from '../records/TeacherRecords'
+import { documentFiles } from '../records/documentWorkflow'
 
 export function DocumentReview({ teacher, workspace, commit }: Props) {
-  const documents = evidence.filter((item) => item.teacherId === teacher.id)
+  const documents = allEvidence(workspace).filter((item) => item.teacherId === teacher.id)
   const [selected, setSelected] = useState(
     documents[1]?.id ?? documents[0]?.id ?? '',
   )
@@ -84,6 +87,7 @@ export function DocumentReview({ teacher, workspace, commit }: Props) {
                       RUBRO {item.rubricIndex + 1}
                     </span>
                     <strong>{item.title}</strong>
+                    {item.file && <span className="ui-muted">Archivo presentado · versión {item.file.version}</span>}
                     <span className="ui-muted">{shortDate(item.issued)}</span>
                     <Badge tone={verdictTone(validation?.verdict)}>
                       {validation
@@ -104,7 +108,7 @@ export function DocumentReview({ teacher, workspace, commit }: Props) {
           <div className="ui-stack">
             <DocumentPreview document={document} teacher={teacher} />
             <VerdictForm
-              key={document.id}
+              key={`${document.id}-${document.file?.id ?? 'mock'}`}
               document={document}
               teacher={teacher}
               workspace={workspace}
@@ -160,6 +164,9 @@ function DocumentPreview({
           <span>{shortDate(document.issued)}</span>
         </div>
       </div>
+      <FileList key={document.file?.id} files={documentFiles(document)} />
+      {document.correction && <Notice>Respuesta del docente: {document.correction}</Notice>}
+      {!!document.previousFiles?.length && <details><summary>Versiones anteriores</summary><FileList files={document.previousFiles} /></details>}
       <p className="ui-field__hint">
         La autenticidad y la pertinencia requieren revisión del comité.
       </p>
@@ -195,9 +202,10 @@ function VerdictForm({
   const [reason, setReason] = useState('')
   const [attempted, setAttempted] = useState(false)
   const [saved, setSaved] = useState(false)
+  const [deadline, setDeadline] = useState('')
   const selectRef = useRef<HTMLSelectElement>(null)
   const reasonRef = useRef<HTMLTextAreaElement>(null)
-  const readOnly = !canReviewEvidence(teacher)
+  const readOnly = !canReviewEvidence(teacher, document)
   function submit(event: FormEvent) {
     event.preventDefault()
     if (readOnly) return
@@ -216,6 +224,8 @@ function VerdictForm({
       verdict,
       justification: reason.trim(),
       createdAt: new Date().toISOString(),
+      versionId: document.file?.id,
+      deadline: verdict === 'observado' && deadline ? deadline : undefined,
     }
     commit((current) => ({
       ...current,
@@ -225,6 +235,7 @@ function VerdictForm({
     setAttempted(false)
     setVerdict('')
     setReason('')
+    setDeadline('')
   }
   return (
     <Panel className="ui-stack" aria-labelledby="verdict-title">
@@ -281,12 +292,16 @@ function VerdictForm({
                 : undefined
             }
           />
+          {verdict === 'observado' && <Input label="Vencimiento comunicado para subsanar" type="date" value={deadline}
+            hint="Ingresa la fecha comunicada por la comisión para este ejemplo. Sin fecha se podrá preparar la corrección, pero no enviarla."
+            onChange={e => { setDeadline(e.target.value); setSaved(false) }} />}
           <ButtonGroup label="Acciones de validación">
             <Button type="submit">Registrar validación</Button>
             <Button
               variant="ghost"
               onClick={() => {
                 setReason('')
+                setDeadline('')
                 setVerdict('')
                 setAttempted(false)
                 setSaved(false)

@@ -38,6 +38,10 @@ export type Evidence = {
   issued: string
   description: string
   detail: string
+  source?: 'upload'
+  file?: { id: string; name: string; content: string; version: number; date: string }
+  previousFiles?: NonNullable<Evidence['file']>[]
+  correction?: string
 }
 export const verdictLabels: Record<Verdict, string> = {
   aprobado: 'Aprobado',
@@ -55,6 +59,8 @@ export type Validation = {
   verdict: Verdict
   justification: string
   createdAt: string
+  versionId?: string
+  deadline?: string
 }
 export type Recommendation = {
   id: string
@@ -86,6 +92,7 @@ export type Workspace = {
   validations: Validation[]
   recommendations: Recommendation[]
   reports: Report[]
+  documents?: Evidence[]
 }
 export const storageKey = 'legajos-evaluacion-demo-v1'
 export const initialWorkspace: Workspace = {
@@ -112,6 +119,20 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
 const isText = (value: unknown): value is string => typeof value === 'string'
 const isDate = (value: unknown) =>
   isText(value) && Number.isFinite(Date.parse(value))
+function isEvidenceFile(value: unknown): boolean {
+  return isRecord(value) && isText(value.id) && isText(value.name) &&
+    isText(value.content) && /^data:(application\/pdf|image\/(png|jpeg));base64,/.test(value.content) &&
+    typeof value.version === 'number' && Number.isInteger(value.version) && value.version > 0 && isDate(value.date)
+}
+function isUploadedEvidence(value: unknown): boolean {
+  return isRecord(value) && value.source === 'upload' &&
+    ['id', 'teacherId', 'title', 'issuer', 'issued', 'description', 'detail'].every(key => isText(value[key])) &&
+    teachers.some(t => t.id === value.teacherId) && typeof value.rubricIndex === 'number' &&
+    Number.isInteger(value.rubricIndex) && value.rubricIndex >= 0 && value.rubricIndex < rubric.length &&
+    isEvidenceFile(value.file) &&
+    (value.correction === undefined || isText(value.correction)) &&
+    (value.previousFiles === undefined || (Array.isArray(value.previousFiles) && value.previousFiles.every(isEvidenceFile)))
+}
 const isRecommendation = (v: unknown): v is Recommendation =>
   isRecord(v) &&
   isText(v.id) &&
@@ -124,12 +145,15 @@ function isWorkspace(v: unknown): v is Workspace {
   return (
     isRecord(v) &&
     v.version === 1 &&
+    (v.documents === undefined || (Array.isArray(v.documents) && v.documents.every(isUploadedEvidence))) &&
     Array.isArray(v.validations) &&
     v.validations.every(
       (item) =>
         isRecord(item) &&
         isText(item.id) &&
-        evidence.some((e) => e.id === item.evidenceId) &&
+        [...evidence, ...((v.documents ?? []) as Evidence[])].some((e) => e.id === item.evidenceId) &&
+        (item.versionId === undefined || isText(item.versionId)) &&
+        (item.deadline === undefined || (isText(item.deadline) && /^\d{4}-\d{2}-\d{2}$/.test(item.deadline))) &&
         isText(item.verdict) &&
         Object.hasOwn(verdictLabels, item.verdict) &&
         isText(item.justification) &&
@@ -245,11 +269,14 @@ export const shortDate = (value: string) =>
     dateStyle: 'medium',
     timeZone: 'America/Lima',
   }).format(new Date(`${value}T12:00:00-05:00`))
-export const latestValidation = (workspace: Workspace, id: string) =>
-  workspace.validations.findLast((item) => item.evidenceId === id)
+export const allEvidence = (workspace: Workspace): Evidence[] => [...evidence, ...(workspace.documents ?? [])]
+export const latestValidation = (workspace: Workspace, id: string) => {
+  const versionId = workspace.documents?.find(item => item.id === id)?.file?.id
+  return workspace.validations.findLast((item) => item.evidenceId === id && (!versionId || item.versionId === versionId))
+}
 export const latestRecommendation = (workspace: Workspace, id: string) =>
   workspace.recommendations.findLast((item) => item.teacherId === id)
-export const canReviewEvidence = (teacher: Teacher) => !teacher.complete
+export const canReviewEvidence = (teacher: Teacher, document?: Evidence) => !teacher.complete || document?.source === 'upload'
 
 /** Guardas del prototipo; no sustituyen una revisión de elegibilidad institucional. */
 export function evaluationIssues(
@@ -260,7 +287,7 @@ export function evaluationIssues(
     return [
       'La evaluación está en curso. Debe finalizarse antes de emitir una recomendación.',
     ]
-  const unresolved = evidence.filter((item) => {
+  const unresolved = allEvidence(workspace).filter((item) => {
     if (item.teacherId !== teacher.id) return false
     const validation = latestValidation(workspace, item.id)
     return (
@@ -310,7 +337,7 @@ export function finalReportIssues(
     issues.push(
       'La evaluación se actualizó después de la recomendación. Registra una recomendación revisada.',
     )
-  const changedAfterRecommendation = evidence.some((item) => {
+  const changedAfterRecommendation = allEvidence(workspace).some((item) => {
     if (item.teacherId !== teacher.id) return false
     const validation = latestValidation(workspace, item.id)
     return (

@@ -13,8 +13,9 @@ import {
 } from './features/evaluation/model'
 import type { View as EvaluationView, Workspace } from './features/evaluation/model'
 import { recordNavigation, useLocalState, initialRecords, isRecords } from './features/records/model'
+import { observationsForRecords, publishDocuments } from './features/records/documentWorkflow'
 import type { RecordView } from './features/records/model'
-import { AssignedRecords, TeacherRecords } from './features/records/TeacherRecords'
+import { AssignedRecords, RecordDocuments, TeacherRecords } from './features/records/TeacherRecords'
 import { Grading } from './features/records/Grading'
 import { useGradebook } from './features/records/gradingModel'
 import { adminNavigation, audit, canAccess, initialAdministration, isAdministration } from './features/admin/model'
@@ -97,11 +98,13 @@ function App() {
     teachers.find((teacher) => !teacher.complete)?.id ?? teachers[0].id,
   )
   const [loaded] = useState(loadWorkspace)
-  const [workspace, setWorkspace] = useState(loaded.workspace)
+  const [storedWorkspace, setWorkspace] = useState(loaded.workspace)
   const [storageNotice, setStorageNotice] = useState(loaded.notice)
   const gradebook = useGradebook()
   const administration = useLocalState('legajos-administracion-v1', initialAdministration, isAdministration)
   const recordStore = useLocalState('legajos-registro-v1-D-001', initialRecords, isRecords)
+  const workspace = publishDocuments(storedWorkspace, recordStore.value)
+  const records = observationsForRecords(recordStore.value, workspace)
   const [accountId, setAccountId] = useState('U-002')
   const actor = administration.value.users.find(u => u.id === accountId) ?? administration.value.users[0]
   const [role, setRole] = useState<Role>('Comisión de Evaluación')
@@ -114,9 +117,10 @@ function App() {
     (t) => t.id === (view === 'resultados' ? studentTeacherId : teacherId),
   )!
   const teacher = { ...selectedTeacher, scores: gradebook.value.scores[selectedTeacher.id] ?? selectedTeacher.scores }
-  const sharedRecords = { ...recordStore, save: (next: typeof recordStore.value) => {
+  const sharedRecords = { ...recordStore, value: records, save: (next: typeof recordStore.value) => {
     if (!permitted || role !== 'Docente' || actor.teacherId !== 'D-001') return
     recordStore.save(next)
+    persistWorkspace(publishDocuments(workspace, next))
     administration.save(audit(administration.value, actor.name, 'Actualizar legajo', active.title))
   } }
   const sharedGrades = { ...gradebook, save: (next: typeof gradebook.value) => {
@@ -136,6 +140,10 @@ function App() {
   function commit(update: (current: Workspace) => Workspace) {
     if (!permitted || role !== 'Comisión de Evaluación') return
     const next = update(workspace)
+    persistWorkspace(next)
+    administration.save(audit(administration.value, actor.name, 'Actualizar evaluación', active.title))
+  }
+  function persistWorkspace(next: Workspace) {
     try {
       localStorage.setItem(storageKey, JSON.stringify(next))
       setStorageNotice('')
@@ -145,7 +153,6 @@ function App() {
       )
     }
     setWorkspace(next)
-    administration.save(audit(administration.value, actor.name, 'Actualizar evaluación', active.title))
   }
   return (
     <div className="workspace-shell">
@@ -246,17 +253,18 @@ function App() {
           {!permitted ? <Notice tone="warning">Tu perfil no tiene permiso para acceder a esta función. Selecciona una opción de tu menú.</Notice> : view === 'componentes' ? (
             <ComponentCatalog />
           ) : view === 'consulta-resultados' || view === 'resultados' ? (
-            <ResultsConsultation actor={actor} workspace={workspace} scores={gradebook.value.scores} />
+            <ResultsConsultation key={`${actor.id}-${view}`} actor={actor} workspace={workspace} scores={gradebook.value.scores} records={records} />
           ) : adminNavigation.some(n => n.view === view) ? (
             <AdminScreens view={view as AdminView} state={administration.value} save={administration.save} actor={actor} />
           ) : isRecordView ? (
-            view === 'consulta' ? <AssignedRecords workspace={workspace} recordStore={recordStore} />
-              : view === 'calificacion' ? <Grading gradebook={sharedGrades} />
+            view === 'consulta' ? <AssignedRecords workspace={workspace} recordStore={{ ...recordStore, value: records }} />
+              : view === 'calificacion' ? <Grading gradebook={sharedGrades} records={records} workspace={workspace} />
                 : actor.teacherId === 'D-001' ? <TeacherRecords key={view} view={view as RecordView} workspace={workspace} recordStore={sharedRecords} /> : <Notice>Tu cuenta no tiene un legajo editable vinculado en este espacio de trabajo.</Notice>
           ) : (
             <div className="ui-stack page-sections">
               <TeacherSearch selected={teacherId} onSelect={setTeacherId} />
               <TeacherSummary teacher={teacher} workspace={workspace} />
+              {view === 'informes' && <RecordDocuments teacherId={teacher.id} records={records} workspace={workspace} />}
               {view === 'documentos' && (
                 <DocumentReview
                   key={teacher.id}
