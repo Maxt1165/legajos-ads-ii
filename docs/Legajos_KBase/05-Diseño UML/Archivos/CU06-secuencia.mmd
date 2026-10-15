@@ -1,0 +1,39 @@
+sequenceDiagram
+    actor A as Comité evaluador
+    box Boundary
+        participant B1 as BuscarDocente
+        participant B2 as ConsultarLegajo
+        participant B3 as ValidarDocumento
+    end
+    box Control
+        participant C1 as ControlConsultaLegajo
+        participant C2 as ControlValidacionDocumento
+    end
+    box Entity
+        participant E1 as Docente
+        participant E2 as Legajo
+        participant E3 as Documento
+        participant E4 as ValidacionDocumento
+    end
+    A->>B1: 1: buscarDocente()
+    B1->>C1: 2: consultarDocente()
+    C1->>E1: 3: buscarDocente()
+    E1-->>C1: 4: datosDocente
+    C1->>B1: 5: mostrarDocente()
+    A->>B1: 6: seleccionarDocente()
+    B1->>C1: 7: abrirLegajo()
+    C1->>E2: 8: obtenerLegajo()
+    E2-->>C1: 9: datosLegajo
+    C1->>B2: 10: mostrarLegajo()
+    A->>B2: 11: seleccionarDocumento()
+    B2->>C1: 12: solicitarDocumento()
+    C1->>E3: 13: obtenerDocumento()
+    E3-->>C1: 14: datosDocumento
+    C1->>B3: 15: mostrarDocumento()
+    A->>B3: 16: registrarVeredicto()
+    B3->>C2: 17: enviarValidacion()
+    C2->>E4: 18: registrarValidacion()
+    E4-->>C2: 19: confirmacionRegistro
+    C2->>E3: 20: actualizarEstado()
+    E3-->>C2: 21: confirmacionActualizacion
+    C2->>B3: 22: mostrarConfirmacion()

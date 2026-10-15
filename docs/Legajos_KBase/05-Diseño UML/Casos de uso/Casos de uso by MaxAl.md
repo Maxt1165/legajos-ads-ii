@@ -1,24 +1,24 @@
+# Casos de uso del equipo
 
-## Asignados:
+Actualización del 15/10/2026 a partir de los flujos remitidos por el equipo. Las especificaciones individuales detallan precondiciones, alternativas, reglas, BCE y pantallas.
 
-| Caso de uso |                                                                                                                                    |                                    |                  |
-| ----------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- | ---------------- |
-| CU06        | Validar documentación: verificar autenticidad y pertinencia y registrar aprobación, rechazo u observación con su justificación.    | CE                                 | RF09, RF10       |
-| CU07        | Evaluar y calificar el legajo: calcular y ajustar puntajes, registrar clase magistral y entrevista, y comprobar el mínimo exigido. | CE                                 | RF11, RF12, RF13 |
-| CU08        | Registrar resultados y recomendaciones de evaluación.                                                                              | CE                                 | RF14             |
-| CU09        | Generar informes de evaluación.                                                                                                    | CE                                 | RF14             |
-| CU10        | Publicar resultados de evaluación.                                                                                                 | Usuario con permiso de publicación | RF15             |
-## CU06: 
-Validar documentación: verificar autenticidad y pertinencia y registrar aprobación, rechazo u observación con su justificación.
+| CU | Objetivo | Actor principal | Requisitos relacionados |
+| --- | --- | --- | --- |
+| [[05-Diseño UML/Casos de uso/CU06 - Validar documentación]] | Verificar documentos y registrar veredicto justificado | Comité evaluador | RF09, RF10 |
+| CU07 | Evaluar/calificar legajo, clase magistral y entrevista | Comité evaluador | RF11, RF12, RF13 |
+| [[05-Diseño UML/Casos de uso/CU08 - Registrar recomendaciones de evaluación]] | Registrar recomendación fundamentada | Comité evaluador | RF14 |
+| [[05-Diseño UML/Casos de uso/CU09 - Generar informes de evaluación]] | Generar informes con parámetros y datos de evaluación | Comité evaluador | RF14 |
+| [[05-Diseño UML/Casos de uso/CU10 - Consultar resultados de evaluación]] | Consultar el detalle de la propia evaluación | Docente | RF07; consolidar catálogo antes de reasignar RF15 |
 
-Caso de uso sin darle atención al resultado
-Comité evaluador: 
-1. Buscar docente
-2. Abrir su registro de legajo
-3. Ubicar el documento no verificado
-4. Abre el documento
-5. Valida el documento
-6. Emite su veredicto llenando un pequeño formulario
+CU10 queda definido como consulta según el flujo recibido. Publicación se conserva como capacidad distinta de RDN-14; no se atribuye al docente ni se redefine RF15 sin consolidar requisitos.
+
+## Especificaciones e interfaces
+
+- [[06-Interfaces/Interfaces CU06 a CU10]].
+- [[03-Requisitos/Matriz de trazabilidad]].
+- [[05-Diseño UML/Índice de diagramas]].
+
+## CU07 conservado de la nota de trabajo
 
 ## CU07: 
 Evaluar y calificar el legajo: calcular y ajustar puntajes, registrar clase magistral y entrevista, y comprobar el mínimo exigido.
@@ -45,32 +45,3 @@ Comité evaluador:
 ### CU07d: 
 Comprobar el mínimo exigido.
 ==🔴Descartado por participación nula del sistema==
-
-## CU08: 
-Registrar recomendaciones de evaluación
-
-Caso de uso sin darle atención al resultado
-Comité evaluador: 
-1. Buscar docente
-2. Verificar ratificación correcta
-3. Abrir formulario de recomendaciones
-4. Emitir la recomendación
-
-## CU09: 
-Generar informes de evaluación
-
-Caso de uso sin darle atención al resultado
-Comité evaluador: 
-1. Buscar docente
-2. Abrir su registro de legajo
-3. Definir los parámetros del informe a generar
-4. Generar informe de evaluación
-
-## CU10: 
-Consultar resultados de evaluación
-
-Caso de uso sin darle atención al resultado
-Docente: 
-1. Abrir el registro de legajo
-2. Abrir el detalle de evaluación
-3. Ver el detalle de la evaluación

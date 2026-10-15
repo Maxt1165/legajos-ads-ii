@@ -22,7 +22,7 @@ PDF/PNG, previsualización y confirmación son decisiones de producto existentes
 | Puntuación por tabla, clase/entrevista, acta e informe | Arts. 13-14 y 18; tabla | Desarrollada en CU06-CU09 del equipo; consolidar requisitos |
 | Elegibilidad, historial de categoría y ratificación previa | Arts. 2-6, 16 y 19 | Propuesta RDN; por priorizar |
 | Autorización de proceso, comisión y reemplazos | Arts. 8-10 | Propuesta RDN; por priorizar |
-| Publicación y reclamaciones | Arts. 11 y 13.e | Publicación/consulta presenta diferencia en CU10; por aclarar |
+| Publicación y reclamaciones | Arts. 11 y 13.e | CU10 confirmado como consulta personal; publicación/reclamaciones por definir aparte |
 | Aprobación por consejos y resoluciones | Arts. 12 y 13.g | Registro o trámite completo por definir |
 | Impugnaciones | Art. 20 | Por decidir si se implementa o solo registra referencia externa |
 | Plaza, mérito, financiamiento y ejecución presupuestal | Art. 6 | Por decidir nivel de soporte |

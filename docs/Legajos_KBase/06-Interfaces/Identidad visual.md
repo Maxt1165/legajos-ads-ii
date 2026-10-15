@@ -11,7 +11,10 @@ Base visual v1.0 de Legajos, definida el 15/10/2026. Aplicar a nuevas interfaces
 - `frontend/src/styles/components.css`: componentes y utilidades compartidas.
 - `frontend/src/components/ui/index.tsx`: API React tipada.
 - `frontend/src/index.css`: entrada global, importada una vez desde `main.tsx`.
-- `frontend/src/App.tsx`: catálogo inicial con formulario de demostración, sin persistencia ni backend.
+- `frontend/src/App.tsx`: navegación de las pantallas CU06/CU08/CU09/CU10 y acceso al catálogo.
+- `frontend/src/ComponentCatalog.tsx`: catálogo interactivo en `/#/sistema-visual`.
+- `frontend/src/styles/workbench.css`: composición de las pantallas; consume los mismos tokens.
+- `frontend/src/features/evaluation/`: vistas, modelo y guardado local de demostración; sin backend.
 
 ## Paleta y composición
 
@@ -50,6 +53,8 @@ Importar desde `src/components/ui` mediante la ruta relativa correspondiente. Se
 | `Textarea` | `label`, `hint?`, `error?` | Redimensionable verticalmente |
 | `Panel` | `glass?: boolean` | Renderiza section; asociar título con `aria-labelledby` |
 | `Badge` | `tone`: neutral, info, success, warning, danger | Texto explícito además de color; no interactivo |
+| `Notice` | `tone`: neutral, info, success, warning, danger | Aviso textual; role alert en danger y status en los demás |
+| `EmptyState` | `title` obligatorio, children | Mensaje de ausencia de registros con descripción y acción opcional |
 
 ```tsx
 import { Button, ButtonGroup, Input, Panel } from './components/ui'
@@ -81,8 +86,12 @@ Utilidades: `ui-stack` crea una columna con separación de 16 px; `ui-inline` al
 4. Usar HTML semántico, títulos ordenados, foco visible y navegación por teclado. No comunicar estados exclusivamente por color. Proveer nombre accesible a botones con solo icono.
 5. Implementar estados vacío, carga, error y éxito según el caso. No inventar reglas normativas a partir de etiquetas de la muestra; consultar [[04-Análisis/Estados del expediente]].
 6. Extender la API compartida si falta una variante; documentar aquí su propósito y actualizar el catálogo. Evitar sobrescribir colores con `className`.
-7. Ejecutar `npm run build` y `npm run lint` desde `frontend`. Revisar manualmente teclado, móvil a 320 px, zoom al 200 %, errores y contraste sobre la superficie final. El build no certifica accesibilidad.
+7. Ejecutar `pnpm run build` y `pnpm run lint` (equivalentes a los scripts npm del repositorio) desde `frontend`. Revisar manualmente teclado, móvil a 320 px, zoom al 200 %, errores y contraste sobre la superficie final. El build no certifica accesibilidad.
 
 Los estilos contemplan reducción de movimiento y transparencia. No se incluye modo oscuro: añadirlo requerirá un conjunto completo de tokens y revisión de contraste, no colores aislados.
 
 Relacionados: [[06-Interfaces/Índice de interfaces]] · [[07-Implementación/Decisiones técnicas]].
+
+## Aplicación a los casos de uso
+
+Las pantallas del 15/10/2026 y el catálogo mantienen los tokens v1.0. Véanse [[06-Interfaces/Interfaces CU06 a CU10]] y [[06-Interfaces/Validación CU06 a CU10]]. Notice y EmptyState se demuestran en el catálogo. La navegación es por enlaces; ButtonGroup no se reutiliza como tabs.

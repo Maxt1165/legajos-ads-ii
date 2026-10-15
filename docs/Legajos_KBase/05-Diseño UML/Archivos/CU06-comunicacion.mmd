@@ -1,0 +1,42 @@
+flowchart TB
+    A["Comité evaluador"]
+    subgraph B["BOUNDARY"]
+        direction LR
+        B1["«boundary»<br/>BuscarDocente"]
+        B2["«boundary»<br/>ConsultarLegajo"]
+        B3["«boundary»<br/>ValidarDocumento"]
+    end
+    subgraph C["CONTROL"]
+        direction LR
+        C1["«control»<br/>ControlConsultaLegajo"]
+        C2["«control»<br/>ControlValidacionDocumento"]
+    end
+    subgraph E["ENTITY"]
+        direction LR
+        E1["«entity»<br/>Docente"]
+        E2["«entity»<br/>Legajo"]
+        E3["«entity»<br/>Documento"]
+        E4["«entity»<br/>ValidacionDocumento"]
+    end
+    A -->|"1: buscarDocente()"| B1
+    B1 -->|"2: consultarDocente()"| C1
+    C1 -->|"3: buscarDocente()"| E1
+    E1 -.->|"4: datosDocente"| C1
+    C1 -->|"5: mostrarDocente()"| B1
+    A -->|"6: seleccionarDocente()"| B1
+    B1 -->|"7: abrirLegajo()"| C1
+    C1 -->|"8: obtenerLegajo()"| E2
+    E2 -.->|"9: datosLegajo"| C1
+    C1 -->|"10: mostrarLegajo()"| B2
+    A -->|"11: seleccionarDocumento()"| B2
+    B2 -->|"12: solicitarDocumento()"| C1
+    C1 -->|"13: obtenerDocumento()"| E3
+    E3 -.->|"14: datosDocumento"| C1
+    C1 -->|"15: mostrarDocumento()"| B3
+    A -->|"16: registrarVeredicto()"| B3
+    B3 -->|"17: enviarValidacion()"| C2
+    C2 -->|"18: registrarValidacion()"| E4
+    E4 -.->|"19: confirmacionRegistro"| C2
+    C2 -->|"20: actualizarEstado()"| E3
+    E3 -.->|"21: confirmacionActualizacion"| C2
+    C2 -->|"22: mostrarConfirmacion()"| B3

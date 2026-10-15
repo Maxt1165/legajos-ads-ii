@@ -1,0 +1,42 @@
+sequenceDiagram
+    actor A as Comité evaluador
+    box rgb(235, 245, 255) Boundary
+        participant B1 as BuscarDocente
+        participant B2 as ConsultarLegajo
+        participant B3 as FormularioInforme
+    end
+    box rgb(255, 245, 225) Control
+        participant C1 as ControlInformeEvaluacion
+    end
+    box rgb(235, 250, 235) Entity
+        participant E1 as Docente
+        participant E2 as LegajoDocente
+        participant E3 as EvaluacionLegajo
+        participant E4 as InformeEvaluacion
+    end
+    A->>B1: 1: buscarDocente()
+    B1->>C1: 2: consultarDocente()
+    activate C1
+    C1->>E1: 3: buscarDocente()
+    E1-->>C1: 4: datosDocente
+    C1->>B1: 5: mostrarDocente()
+    deactivate C1
+    A->>B1: 6: seleccionarDocente()
+    B1->>C1: 7: solicitarLegajo()
+    activate C1
+    C1->>E2: 8: obtenerLegajo()
+    E2-->>C1: 9: datosLegajo
+    C1->>B2: 10: mostrarLegajo()
+    deactivate C1
+    A->>B2: 11: configurarInforme()
+    B2->>C1: 12: solicitarFormularioParametros()
+    activate C1
+    C1->>B3: 13: mostrarFormulario()
+    deactivate C1
+    A->>B3: 14: definirParametros()
+    B3->>C1: 15: generarInforme(parametros)
+    activate C1
+    C1->>E3: 16: obtenerEvaluacion()
+    E3-->>C1: 17: datosEvaluacion
+    C1->>E4: 18: registrarInforme(parametros, datosEvaluacion)
+    deactivate C1

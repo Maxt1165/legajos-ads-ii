@@ -1,0 +1,15 @@
+# Estado local de Obsidian (escritorio y móvil)
+/docs/MPC_Workspace/.obsidian/workspace.json
+**/.obsidian/workspace*.json
+**/.obsidian/cache/
+
+# Archivos temporales de bloqueo de LibreOffice
+.~lock.*#
+
+# Recuperación y temporales de draw.io
+.xdp-*
+
+# Temporales de editores
+*.swp
+*.swo
+*~
