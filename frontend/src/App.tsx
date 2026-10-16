@@ -43,7 +43,7 @@ const evaluationTasks = [
 ] as const
 
 function WorkspaceApp({ state, update, notice }: Store) {
-  const { actor, role, isDemo, switchProfile } = useSession()
+  const { actor, role, isDemo, switchProfile, signOut } = useSession()
   const [route, setRoute] = useState(readRoute)
   const [mobileMenu, setMobileMenu] = useState(false)
   const titleRef = useRef<HTMLHeadingElement>(null)
@@ -208,6 +208,7 @@ function WorkspaceApp({ state, update, notice }: Store) {
         </a>)}
       </nav>
       <div className="sidebar-bottom">
+        <Button variant="ghost" onClick={() => { void signOut() }}>Cerrar sesión</Button>
         <a href={href('componentes')} className={`nav-link ${view === 'componentes' ? 'is-active' : ''}`}
           aria-current={view === 'componentes' ? 'page' : undefined}><span aria-hidden="true">◈</span>Identidad visual</a>
         <div className="sidebar-person">

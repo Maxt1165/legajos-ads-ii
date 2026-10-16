@@ -3,9 +3,13 @@ tags: [interfaces, colaboracion, revision, frontend]
 ---
 # Contraste con diagramas de colaboración
 
+> [!info] Antecedente de implementación
+> Esta nota conserva la revisión de una etapa anterior. Para CU00, los diagramas consolidados, los títulos vigentes y el estado actual del informe, consultar [[09-Entregables/Sincronización del informe y CU00]]. Las cantidades de páginas de aquella etapa no describen el total consolidado actual.
+
+
 > Nota histórica de la rama entrante. La interfaz vigente prioriza la aplicación integrada de `33fcdc5`; sus rutas, nombres y límites se describen en [[07-Implementación/Frontend funcional con datos simulados]] y [[07-Implementación/Resolución del pull y prioridad de interfaz]]. El módulo `documentWorkflow.ts` se conserva por compatibilidad; la aplicación utiliza el repositorio central.
 
-Revisión del 15/10/2026. Referencias: páginas CU01–CU05/CU07 de `Diagramas_Colaboracion_1-5_7.drawio`, páginas C de `DiagramasColaboracionSecuencaiabyMaxAl.drawio`, SVG de colaboración CU11–CU14, sección de casos de uso de `InformeADS_II_Entrega_02.typ` y especificaciones de la bóveda. Los ajustes corresponden al frontend; los diagramas no se modificaron.
+Revisión del 15/10/2026. Referencias: páginas CU01–CU05/CU07 de `Diagramas_Colaboracion.drawio`, páginas CU06-C/CU08-C/CU09-C/CU10-C de `Diagramas_Colaboracion.drawio`, SVG de colaboración CU11–CU14, sección de casos de uso de `InformeADS_II_Entrega_02.typ` y especificaciones de la bóveda. Los ajustes corresponden al frontend; los diagramas no se modificaron.
 
 ## Diferencias corregidas
 

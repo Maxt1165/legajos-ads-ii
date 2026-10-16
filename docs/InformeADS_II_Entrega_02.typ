@@ -1,4 +1,4 @@
-// ─── Configuración del documento ───────────────────────────────────
+// ─── Configuración del documento  
 #set document(title: "Sistema de Legajos para la Ratificación y Promoción Docente — Entrega 2", author: "Equipo de Desarrollo")
 
 #let in-outline = state("no")
@@ -95,10 +95,7 @@
   align(center + horizon)[#text(fill: gray, style: "italic")[#t]],
 )
 
-// Página horizontal de tamaño automático para diagramas.
-// Aplique #set page(...) antes del encabezado y restáurelo después del diagrama.
-// Uso con imagen:   #diagrama(img: "./assets/archivo.svg")
-// Uso provisional:  #diagrama(titulo: [Imagen pendiente: ...])
+ 
 #let diagrama(img: none, titulo: [], ancho: 24cm, alto: 14cm) = {
   if img == none {
     block(
@@ -171,7 +168,7 @@
 #pagebreak()
 
 // ─── Índice ────────────────────────────────────────────────────────
-#outline(title: [Índice], indent: 1.5em, depth: 2)
+#outline(title: [Índice], indent: 1.5em, depth: 3)
 
 #pagebreak()
 #in-outline.update("si")
@@ -622,7 +619,41 @@ Los requisitos no funcionales establecen las condiciones técnicas y los atribut
 == Diagramas de Colaboración y de Secuencia  
 #linebreak()
 
-En esta sección se presentan los diagramas de colaboración y de secuencia correspondientes a los casos de uso del sistema.  Las interfaz se pueden visualizar en el enlace al final. 
+En esta sección se presentan los diagramas de colaboración y de secuencia correspondientes a los casos de uso del sistema. Las interfaces se encuentran implementadas en el frontend del proyecto.
+
+=== CU_00: Iniciar sesión
+
+Permite que el Docente, la Comisión de Evaluación y el Administrador accedan a su espacio de trabajo mediante correo electrónico y contraseña. La cuenta debe estar registrada, activa y contar con un rol autorizado.
+
+El usuario completa los campos, opcionalmente marca «Recuérdame» y presiona «Ingresar». El sistema valida los datos, comprueba las credenciales y permisos e inicia la sesión. Según el rol, presenta el espacio del Docente, de la Comisión de Evaluación o de Administración.
+
+Si los campos están incompletos, el correo no es válido, las credenciales son incorrectas o la cuenta no tiene permisos, el sistema informa el error y mantiene visible el formulario. Un fallo del servicio permite reintentar. La opción «Cerrar sesión» devuelve al formulario de acceso.
+
+La implementación actual corresponde exclusivamente a la interfaz con sesión simulada; la autenticación y autorización de servidor se desarrollarán posteriormente.
+
+// Exportar la primera página de cada documento consolidado a los nombres
+// indicados abajo y cambiar esta variable a true para incorporar los SVG.
+#let diagramas-cu00-exportados = false
+
+#figure(
+  if diagramas-cu00-exportados {
+    image("./assets/CU00_colaboracion.svg", width: 95%)
+  } else {
+    block(inset: 12pt, stroke: 0.5pt)[Diagrama editable disponible. Pendiente de exportar CU00_colaboracion.svg.]
+  },
+  caption: [Diagrama de colaboración del caso de uso: Iniciar sesión],
+) <fig-cu00-colab>
+
+#figure(
+  if diagramas-cu00-exportados {
+    image("./assets/CU00_secuencia.svg", width: 95%)
+  } else {
+    block(inset: 12pt, stroke: 0.5pt)[Diagrama editable disponible. Pendiente de exportar CU00_secuencia.svg.]
+  },
+  caption: [Diagrama de secuencia del caso de uso: Iniciar sesión],
+) <fig-cu00-seq>
+
+#pagebreak()
  
 === CU_01: Gestionar información del legajo
   #linebreak()
@@ -818,7 +849,7 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
 
   #pagebreak()
 
-// CU_10 no figura en DiagramaCasosUso.svg; nombre descriptivo del flujo de CU10_colaboracion.svg.
+// CU_10 incorporado al editable DiagramaCasosUso.drawio; reexportar el SVG general.
 === CU_10: Consultar detalle de evaluación
   #linebreak()
 
@@ -853,36 +884,36 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
 
   #pagebreak()
 
-=== CU_12: Administrar usuarios y asignar roles
+=== CU_12: Administrar usuarios y roles
   #linebreak()
 
   #figure(
     image("./assets/CU12_colaboracion.svg",width:95%),
-    caption: [Diagrama de colaboraciones del caso de uso: Administrar usuarios y asignar roles],
+    caption: [Diagrama de colaboraciones del caso de uso: Administrar usuarios y roles],
   ) <fig-cu12-colab>
 
   #linebreak()
 
   #figure(
     image("./assets/CU12_secuencia.svg",width:95%),
-    caption: [Diagrama de secuencia del caso de uso: Administrar usuarios y asignar roles],
+    caption: [Diagrama de secuencia del caso de uso: Administrar usuarios y roles],
   ) <fig-cu12-seq>
 
   #pagebreak()
 
-=== CU_13: Configurar la Tabla de Calificaciones
+=== CU_13: Configurar Tabla de Calificaciones
   #linebreak()
 
   #figure(
     image("./assets/CU13_colaboracion.svg",width:95%),
-    caption: [Diagrama de colaboraciones del caso de uso: Configurar la Tabla de Calificaciones],
+    caption: [Diagrama de colaboraciones del caso de uso: Configurar Tabla de Calificaciones],
   ) <fig-cu13-colab>
 
   #linebreak()
 
   #figure(
     image("./assets/CU13_secuencia.svg",width:95%),
-    caption: [Diagrama de secuencia del caso de uso: Configurar la Tabla de Calificaciones],
+    caption: [Diagrama de secuencia del caso de uso: Configurar Tabla de Calificaciones],
   ) <fig-cu13-seq>
 
   #pagebreak()

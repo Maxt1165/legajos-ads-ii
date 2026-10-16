@@ -1,0 +1,48 @@
+sequenceDiagram
+    actor A as Administrador
+    participant IU as IU: Convocatorias
+    participant C as ControlConvocatorias
+    participant P as ColeccionConvocatorias
+    participant T as TablaVersion
+    participant V as ValidadorConvocatoria
+    participant L as RegistroActividad
+    A->>IU: 1. Abrir Convocatorias
+    A->>IU: 2. Buscar por código, facultad o estado
+    IU->>C: 3. buscarConvocatorias(filtro)
+    C->>P: 4. filtrar()
+    P-->>C: 5. convocatorias coincidentes
+    C-->>IU: 6. Mostrar convocatorias y estado
+    alt Registrar nueva convocatoria
+        A->>IU: 7. Nueva convocatoria
+        IU-->>A: Formulario de convocatoria
+        A->>IU: 8. Ingresar código, facultad, tipo, fechas, resolución y tabla
+        A->>IU: 9. Registrar
+        IU->>C: 10. registrarConvocatoria(datos)
+        C->>T: 11. consultarTablaVigenteYVigencia()
+        T-->>C: 12. tabla y período
+        C->>V: 13. validar(datos, tabla)
+        alt Datos inválidos
+            V-->>C: Errores (fechas, campos, tabla/vigencia, duplicados)
+            C-->>IU: Mostrar errores; no crear
+        else Datos válidos
+            V-->>C: Validación correcta
+            C->>P: 14. insertarConvocatoria(datos)
+            P-->>C: 15. convocatoria creada
+            C->>L: 16. registrar responsable, operación, objeto y fecha
+            C-->>IU: 17. Confirmar registro
+        end
+    else Consultar / cambiar estado
+        A->>IU: 7. Seleccionar convocatoria
+        IU->>C: 8. cargarConvocatoria(id)
+        C->>P: 9. obtenerConvocatoria(id)
+        P-->>C: 10. datos de convocatoria
+        C-->>IU: 11. Mostrar datos; campos de identificación bloqueados
+        A->>IU: 12. Seleccionar nuevo estado
+        IU->>C: 13. cambiarEstado(id, estado)
+        C->>P: 14. actualizar solo estado
+        P-->>C: 15. resultado
+        C->>L: 16. registrar transición de estado
+        C-->>IU: 17. Confirmar cambio
+    end
+    Note over A,L: Al consultar una convocatoria existente, el prototipo permite cambiar solo su estado, no editar sus datos descriptivos.
+    Note over A,L: Cerrar bloquea nuevos cambios en el expediente; los datos y el historial se conservan.

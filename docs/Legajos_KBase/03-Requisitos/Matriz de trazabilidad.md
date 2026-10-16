@@ -33,11 +33,11 @@ Los EV son escenarios propuestos en [[Escenarios de validación normativa]], **n
 
 | Artefacto | Estado |
 | --- | --- |
-| Diagramas de comunicación y secuencia | Fuentes CU06/08/09/10 enlazadas; mensajes contrastados con pantallas; iconografía final de entregas por revisar |
-| Pantallas | CU06/08/09/10 enlazados y revisados en [[06-Interfaces/Revisión de coherencia CU06 a CU10]]; alcance restante pendiente |
-| Pruebas de software | Once pruebas del modelo y recorridos de navegador documentados; no equivale a ejecutar todos los EV |
-| Lista definitiva RF09-RF15 | Consolidar definición individual; solo hay referencias agrupadas en nota de CU |
-| CU10 | Consulta personal confirmada por equipo el 15/10/2026; RF15/publicación pendiente de consolidación |
+| Diagramas de comunicación y secuencia | Editables consolidados CU00–CU10; CU11–CU14 disponibles como SVG. Véase [[05-Diseño UML/Índice de diagramas]] |
+| Pantallas | Interfaz integrada CU00–CU14 con datos locales; sin backend. Véase [[06-Interfaces/Índice de interfaces]] |
+| Pruebas de software | 42 pruebas correctas en la revisión con CU00; los EV normativos no se declaran ejecutados |
+| Catálogo RF01–RF19 | Disponible en el `.typ`; resumido en [[03-Requisitos/Índice de requisitos]] |
+| CU10 / CU11 | Detalle / consulta de resultados según RF15; CU10 agregado al diagrama general |
 | CU07d | El equipo lo marcó descartado; ubicar la comprobación de 55 sin redondeo en CU07 |
 
 Caso de uso de referencia: [[05-Diseño UML/Casos de uso/Casos de uso by MaxAl]]. El catálogo RDN complementa el análisis sin renumerar los CU/RF del equipo.

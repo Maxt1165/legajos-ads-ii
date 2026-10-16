@@ -1,0 +1,51 @@
+sequenceDiagram
+    actor A as Administrador
+    participant IU as IU: Tabla de calificaciones
+    participant C as ControlTabla
+    participant T as TablaVersion
+    participant V as ValidadorTabla
+    participant P as Convocatorias
+    participant L as RegistroActividad
+    A->>IU: 1. Abrir Tabla de calificaciones
+    IU->>C: 2. consultarVersiones()
+    C->>T: 3. listarVersiones()
+    T-->>C: 4. versiones, vigencia y estado
+    C-->>IU: 5. Mostrar versión seleccionada y rubros
+    A->>IU: 6. Seleccionar rubro / consultar criterios
+    IU->>C: 7. consultarCriterios(version, rubro)
+    C->>T: 8. obtenerCriteriosYTopes()
+    T-->>C: 9. criterios y topes
+    C-->>IU: 10. Mostrar criterios
+    alt Versión vigente o vinculada a convocatoria
+        IU-->>A: Solo consulta; solicitar nueva versión
+    else Crear versión editable
+        A->>IU: 11. Crear nueva versión
+        IU->>C: 12. duplicarVersion()
+        C->>T: 13. copiar versión y criterios como borrador
+        T-->>C: 14. nueva versión
+        C-->>IU: 15. Mostrar borrador editable
+        A->>IU: 16. Editar criterio, tope o vigencia
+        A->>IU: 17. Guardar borrador o publicar
+        IU->>C: 18. guardarConfiguracion(datos, acción)
+        C->>P: 19. comprobar si versión está vinculada
+        P-->>C: 20. estado de vínculo
+        C->>V: 21. validar criterios, topes y vigencia
+        alt Validación incorrecta
+            V-->>C: Lista de errores
+            C-->>IU: Mostrar errores; no persistir cambio
+        else Guardar borrador válido
+            V-->>C: Datos válidos
+            C->>T: 22. guardar versión en borrador
+            T-->>C: 23. resultado
+            C->>L: 24. registrar operación
+            C-->>IU: 25. Confirmar borrador
+        else Publicar versión válida
+            V-->>C: Datos válidos
+            C->>T: 26. guardar versión con estado Vigente
+            T-->>C: 27. resultado
+            C->>L: 28. registrar publicación
+            C-->>IU: 29. Confirmar publicación para nuevas convocatorias
+        end
+    end
+    Note over A,L: La publicación valida once rubros, suma de máximos 100, mínimo 55, límites y coherencia de criterios. Las versiones vigentes o vinculadas no se editan retroactivamente.
+    Note over A,L: La configuración local no demuestra que el motor de evaluación consuma integralmente cada criterio.

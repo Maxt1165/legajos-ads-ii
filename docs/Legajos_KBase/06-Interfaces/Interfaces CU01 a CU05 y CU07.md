@@ -3,9 +3,13 @@ tags: [interfaces, frontend, colaboracion]
 ---
 # Interfaces CU01 a CU05 y CU07
 
+> [!info] Antecedente de implementación
+> Esta nota conserva la revisión de una etapa anterior. Para CU00, los diagramas consolidados, los títulos vigentes y el estado actual del informe, consultar [[09-Entregables/Sincronización del informe y CU00]]. Las cantidades de páginas de aquella etapa no describen el total consolidado actual.
+
+
 > Nota histórica de la rama entrante. La interfaz vigente prioriza la aplicación integrada de `33fcdc5`; sus rutas, nombres y límites se describen en [[07-Implementación/Frontend funcional con datos simulados]] y [[07-Implementación/Resolución del pull y prioridad de interfaz]]. El módulo `documentWorkflow.ts` se conserva por compatibilidad; la aplicación utiliza el repositorio central.
 
-Implementación React + TypeScript + Tailwind en `frontend/src/features/records/`. Referencias: las seis páginas de `docs/Diagramas/Diagramas_Colaboracion_1-5_7.drawio`, [[04-Análisis/Clases]], [[06-Interfaces/Identidad visual]], [[02-Normativa/Tabla de calificaciones]] y [[02-Normativa/Plazos y calendario]].
+Implementación React + TypeScript + Tailwind en `frontend/src/features/records/`. Referencias: las seis páginas de `docs/Diagramas/Diagramas_Colaboracion.drawio`, [[04-Análisis/Clases]], [[06-Interfaces/Identidad visual]], [[02-Normativa/Tabla de calificaciones]] y [[02-Normativa/Plazos y calendario]].
 
 ## Correspondencia con colaboración
 

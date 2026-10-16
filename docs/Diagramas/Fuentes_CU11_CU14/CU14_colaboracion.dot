@@ -1,0 +1,32 @@
+digraph CU14 {
+  graph [label="CU14 — Gestionar convocatorias (modelo de colaboración BCE)", labelloc=t, rankdir=LR, splines=true, overlap=false, nodesep=0.55, ranksep=1.0, fontname="Arial"];
+  node [shape=box, style="rounded,filled", fillcolor="#ffffcc", color="#525457", fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=9, color="#525457"];
+  A [label="Administrador", shape=plaintext, fillcolor=white];
+  IU [label="«boundary»\\nConvocatorias"];
+  C [label="«control»\\nControlConvocatorias"];
+  P [label="«entity»\\nColecciónConvocatorias"];
+  T [label="«entity»\\nTablaVersion"];
+  V [label="«control»\\nValidadorConvocatoria"];
+  L [label="«entity»\\nRegistroActividad"];
+  A -> IU [label="1: buscar por código, facultad o estado"];
+  IU -> C [label="2: buscarConvocatorias(filtro)"];
+  C -> P [label="3: filtrar()"];
+  P -> C [label="4: coincidencias"];
+  C -> IU [label="5: mostrar convocatorias"];
+  A -> IU [label="6: registrarNueva() / seleccionarExistente()"];
+  IU -> C [label="7: enviar datos / cargar(id)"];
+  C -> T [label="8: comprobar tabla vigente y período"];
+  T -> C [label="9: tabla y vigencia"];
+  C -> V [label="10: validar convocatoria nueva"];
+  V -> C [label="11: errores o válido"];
+  C -> P [label="12: insertar nueva convocatoria [válida]"];
+  A -> IU [label="13: cambiarEstado(id, estado) [existente]"];
+  IU -> C [label="14: cambiarEstado(id, estado)"];
+  C -> P [label="15: actualizar solo estado"];
+  P -> C [label="16: resultado"];
+  C -> L [label="17: registrar responsable, transición, objeto y fecha"];
+  C -> IU [label="18: confirmar o mostrar errores"];
+  note [shape=note, label="Alta valida campos, fechas, resolución y tabla vigente que cubra el período. En edición de existente solo se cambia estado; al cerrar, el expediente queda en consulta y se bloquean nuevos cambios."];
+  IU -> note [style=dotted, arrowhead=none];
+}

@@ -1,0 +1,33 @@
+digraph CU11 {
+  graph [label="CU11 — Consultar resultados (modelo de colaboración BCE)", labelloc=t, rankdir=LR, splines=true, overlap=false, nodesep=0.55, ranksep=1.0, fontname="Arial"];
+  node [shape=box, style="rounded,filled", fillcolor="#ffffcc", color="#525457", fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=9, color="#525457"];
+  D [label="Docente", shape=plaintext, fillcolor=white];
+  IU [label="«boundary»\\nConsultar resultados"];
+  C [label="«control»\\nControlConsultaResultados"];
+  U [label="«entity»\\nCuentaUsuario"];
+  T [label="«entity»\\nDocenteVinculado"];
+  E [label="«entity»\\nEvaluación / puntajes"];
+  P [label="«entity»\\nPublicación"];
+  R [label="«entity»\\nInformeFinal"];
+  D -> IU [label="1: abrirMisResultados()"];
+  IU -> C [label="2: solicitarConsulta(cuentaActual)"];
+  C -> U [label="3: verificarCuentaActivaYRol()"];
+  U -> C [label="4: datosCuenta / roles"];
+  C -> T [label="5: obtenerDocenteVinculado()"];
+  T -> C [label="6: docente propio"];
+  C -> E [label="7: consultarEstadoYPuntajes(docente)"];
+  E -> C [label="8: evaluación y puntajes"];
+  C -> P [label="9: consultarPublicacion(docente)"];
+  P -> C [label="10: estado de publicación"];
+  C -> R [label="11: obtenerInformeFinal(docente) [si existe]"];
+  R -> C [label="12: instantánea del informe"];
+  C -> IU [label="13: mostrar resultados / estado"];
+  D -> IU [label="14: abrirDetalle(rubro)"];
+  IU -> C [label="15: solicitarDetalle(rubro)"];
+  C -> E [label="16: obtener calificaciones, ajustes y evidencias"];
+  E -> C [label="17: detalle disponible"];
+  C -> IU [label="18: mostrar detalle"];
+  note [shape=note, label="Solo lectura. Bloquea si cuenta inválida, sin docente vinculado, evaluación en curso o sin publicación. El prototipo usa datos locales; no hay autenticación/backend real."];
+  IU -> note [style=dotted, arrowhead=none];
+}

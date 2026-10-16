@@ -11,7 +11,9 @@ pnpm install
 pnpm dev
 ```
 
-Abrir la dirección local que indique Vite. La aplicación inicia en `/#/inicio` y permite elegir el **Perfil de trabajo** en la barra superior.
+Abrir la dirección local que indique Vite. Sin sesión activa aparece **Iniciar sesión**; al ingresar se abre `/#/inicio` con el rol de la cuenta. Se conserva el selector **Perfil de trabajo** en la barra superior.
+
+Credenciales de interfaz: contraseña `Legajos2026!`; correos `atorres@unp.edu.pe` (Docente), `comision.informatica@unp.edu.pe` (Comisión) y `legajos@unp.edu.pe` (Administrador). «Recuérdame» conserva la sesión entre visitas; «Cerrar sesión» vuelve al formulario. Es un flujo simulado sin backend. Véase [CU_00](../docs/Login/CU_00-Iniciar-sesion.md).
 
 ## Escenarios
 
@@ -28,7 +30,7 @@ Los méritos incluyen evidencias precargadas. Se pueden adjuntar archivos PDF, P
 
 - `src/app/navigation.ts`: rutas por tareas, menús y alias anteriores.
 - `src/app/demo.ts` y `useDemoStore.ts`: datos iniciales y transacciones compartidas en `legajos-demo-v2`.
-- `src/auth/`: contrato de sesión, adaptador demo y proveedor preparados para conectar el login.
+- `src/auth/`: formulario de acceso, sesión simulada, persistencia opcional y cierre de sesión; adaptador preparado para incorporar el backend posteriormente.
 - `src/features/records/`: legajo, presentación, seguimiento, correcciones y calificación.
 - `src/features/records/scoring.ts`: criterios, unidades, topes, exclusiones y bonificaciones.
 - `src/features/evaluation/`: validación documental, recomendaciones e informes.

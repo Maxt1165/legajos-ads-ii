@@ -17,10 +17,10 @@ Esta nota describe el estado actual y sustituye las limitaciones de integración
 
 - [[04-Análisis/Clases]], [[04-Análisis/Entidades del dominio]], [[04-Análisis/Estados del expediente]] y [[04-Análisis/Actores y responsabilidades]].
 - [[02-Normativa/Reglas de negocio]], [[02-Normativa/Tabla de calificaciones]], [[02-Normativa/Plazos y calendario]].
-- Diagramas editables `docs/Diagramas/Diagramas_Secuencia_1-5_7.drawio` y `docs/Diagramas/DiagramasColaboracionSecuencaiabyMaxAl.drawio`: carga/versionado, presentación, consulta, subsanación, validación, calificación, recomendación, informe y consulta personal.
+- Diagramas editables `docs/Diagramas/Diagramas_Secuencia.drawio` y `docs/Diagramas/Diagramas_Colaboracion.drawio`: carga/versionado, presentación, consulta, subsanación, validación, calificación, recomendación, informe y consulta personal.
 - [[05-Diseño UML/Casos de uso/Casos de uso by MaxAl]] y las interfaces existentes de administración.
 
-Los diagramas y las reglas normativas no fueron alterados. Las decisiones de simulación se explicitan abajo.
+Las reglas normativas no fueron alteradas. Los diagramas se consolidaron posteriormente y se agregó CU00; véase [[09-Entregables/Sincronización del informe y CU00]]. Las decisiones de simulación se explicitan abajo.
 
 ## Navegación por tareas
 
@@ -43,7 +43,7 @@ Todos los nombres, archivos, puntajes y referencias se utilizan como datos ficti
 | Elena García Flores | Legajo presentado, evaluación abierta y observación de investigación | Guardar corrección, enviarla, revisar nueva versión, calificar, cerrar, recomendar, generar informe y publicar |
 | Diego Castillo Pérez | Borrador con tres méritos y archivos simulados | Alta, edición, eliminación, reemplazo/versionado de evidencia y presentación a convocatoria |
 | Luis Mendoza Ruiz | Evaluación concluida de Ciencias; 50/100 | Consulta personal de otro expediente sin reutilizar el desglose de Ana |
-| Comisión de Ingeniería de Sistemas | Ámbito Ingeniería de Sistemas | Revisión de los expedientes de Ana y Elena; Diego aparece tras presentar |
+| Comisión de Ingeniería Informática | Ámbito Ingeniería Informática | Revisión de los expedientes de Ana y Elena; Diego aparece tras presentar |
 | Administración de Legajos | Cuenta administrativa | Usuarios y roles múltiples, vinculación docente, departamento de comisión, versiones y convocatorias |
 
 Los formularios de carga y subsanación incluyen **Usar evidencia de muestra** y **Usar corrección de muestra**: crean PDFs ficticios válidos. También aceptan archivos PDF/PNG/JPG de hasta 2 MB. No hace falta disponer de documentos reales para recorrer la demo.
@@ -102,7 +102,7 @@ Los formularios de carga y subsanación incluyen **Usar evidencia de muestra** y
 | `frontend/src/features/admin/` | Usuarios, tablas, procesos, actividad y resultados personales |
 | `frontend/src/styles/application.css` | Composición del inicio, pestañas, menú adaptable y herramientas de demo; utiliza tokens existentes |
 
-La clave de datos es `legajos-demo-v2`. La selección de perfil se conserva en `legajos-demo-session-v1`. Se mantienen intactas las antiguas claves v1: no se mezclan automáticamente con el nuevo conjunto integrado. El estado nuevo se valida al recuperar; si está dañado se informa y se carga una demo nueva. Si falla localStorage o se agota su cuota, los cambios continúan en memoria y se muestra una advertencia.
+La clave de datos es `legajos-demo-v2`. La sesión de acceso se conserva en `legajos-login-session-v1`, en sessionStorage o en localStorage si se marca «Recuérdame». La clave anterior `legajos-demo-session-v1` ya no concede acceso automático. Se mantienen intactas las antiguas claves v1: no se mezclan automáticamente con el nuevo conjunto integrado. El estado nuevo se valida al recuperar; si está dañado se informa y se carga una demo nueva. Si falla localStorage o se agota su cuota, los cambios continúan en memoria y se muestra una advertencia.
 
 En Inicio → **Datos de demostración** se puede descargar una copia JSON y restablecer los ejemplos mediante confirmación. Restablecer afecta exclusivamente al conjunto v2 de esta aplicación. La copia es una exportación para inspección; la interfaz no incluye importación.
 
@@ -129,3 +129,9 @@ Relacionados: [[06-Interfaces/Índice de interfaces]] · [[06-Interfaces/Identid
 ## Captura del inicio
 
 ![[06-Interfaces/Recursos/frontend-inicio-mock.jpg]]
+
+## Actualización CU00 y verificación posterior
+
+El acceso sin sesión presenta el formulario React de CU00; no se elige una cuenta automáticamente. Se conserva el selector Perfil de trabajo después de ingresar y se incorpora Cerrar sesión. La recuperación de contraseña muestra una indicación de contacto con administración. No hay backend ni envíos de correo. Contrato, cuentas de prueba y persistencia: [[07-Implementación/Preparación de autenticación]].
+
+En esta conversación se ejecutaron build, lint y 42 pruebas correctas, incluidas dos nuevas de acceso y persistencia. No se realizó una nueva inspección visual en navegador del login; los recorridos de navegador anteriores corresponden a la entrega previa. Los editables consolidados preservan los 23 modelos gráficos originales. Informe, títulos y exportaciones pendientes: [[09-Entregables/Sincronización del informe y CU00]].

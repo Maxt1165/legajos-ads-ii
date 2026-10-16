@@ -1,0 +1,31 @@
+digraph CU12 {
+  graph [label="CU12 — Administrar usuarios y roles (modelo de colaboración BCE)", labelloc=t, rankdir=LR, splines=true, overlap=false, nodesep=0.55, ranksep=1.0, fontname="Arial"];
+  node [shape=box, style="rounded,filled", fillcolor="#ffffcc", color="#525457", fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=9, color="#525457"];
+  A [label="Administrador", shape=plaintext, fillcolor=white];
+  IU [label="«boundary»\\nUsuarios y roles"];
+  C [label="«control»\\nControlUsuarios"];
+  U [label="«entity»\\nColección de usuarios"];
+  V [label="«control»\\nValidadorUsuario"];
+  L [label="«entity»\\nRegistroActividad"];
+  A -> IU [label="1: abrir / filtrar usuarios"];
+  IU -> C [label="2: buscarUsuarios(filtro, rol)"];
+  C -> U [label="3: filtrar()"];
+  U -> C [label="4: coincidencias"];
+  C -> IU [label="5: mostrar resultados"];
+  A -> IU [label="6: nuevoUsuario() / editarUsuario(id)"];
+  IU -> C [label="7: cargarUsuario(id) [si edición]"];
+  C -> U [label="8: obtenerUsuario(id)"];
+  U -> C [label="9: datos actuales"];
+  C -> IU [label="10: mostrar formulario"];
+  A -> IU [label="11: guardar(datos)"];
+  IU -> C [label="12: guardarUsuario(datos)"];
+  C -> V [label="13: validar campos y restricciones"];
+  V -> C [label="14: errores o validación correcta"];
+  C -> U [label="15: insertar / reemplazar usuario [válido]"];
+  U -> C [label="16: resultado"];
+  C -> L [label="17: registrar(actor, operación, objeto, fecha)"];
+  C -> IU [label="18: confirmar o mostrar errores"];
+  note [shape=note, label="Reglas del prototipo: correo @unp.edu.pe único; mínimo un rol; docente vinculado único; departamento para Comisión; no auto-desactivar ni quitar rol Administrador. Sin credenciales/login real."];
+  IU -> note [style=dotted, arrowhead=none];
+}

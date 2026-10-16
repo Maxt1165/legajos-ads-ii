@@ -1,32 +1,53 @@
 # Índice de diagramas UML
 
-## Diagramas a desarrollar
-| Diagrama | Archivo editable | Estado |
+Actualizado el **16/10/2026** contra `docs/Diagramas/`, `docs/assets/` y el `.typ`. Rutas desde la raíz del repositorio.
+
+## Fuentes existentes
+
+| Diagrama | Editable en docs/Diagramas/ | Estado |
 | --- | --- | --- |
-| Dominio del problema | `Archivos/dominio.drawio` | Pendiente |
-| Objetos de negocio | `Archivos/objetos-negocio.drawio` | Pendiente |
-| Casos de uso | `Archivos/casos-uso.drawio` | Pendiente |
-| Clases | `Archivos/clases.drawio` | Pendiente |
-| Comunicación / colaboración | `Archivos/comunicacion-[caso].drawio` | Pendiente |
-| Secuencia | `Archivos/secuencia-[caso].drawio` | Pendiente |
+| Dominio | DiagramaDominioDelProblema.drawio | Existe; SVG en el informe |
+| Objetos de negocio | DiagramaObjetosNegocio.drawio | Existe; tres SVG en el informe |
+| Casos de uso | DiagramaCasosUso.drawio | CU00–CU14; reexportar SVG |
+| Clases | DiagramaClases.drawio | Existe; SVG en el informe |
+| Actividades | DiagramaActividades.drawio | Existe; no se declara agregado al informe |
+| Colaboración | Diagramas_Colaboracion.drawio | 15 páginas CU00–CU14; revisión lógica documentada |
+| Secuencia | Diagramas_Secuencia.drawio | 18 páginas CU00–CU14, con variantes; sincronizadas |
 
-## Convención del curso
-En diagramas de comunicación usar **símbolos gráficos clásicos** para `Boundary`, `Control` y `Entity`, conforme al estilo de Rational Rose que exige el profesor. Las simples etiquetas de estereotipo podrían no bastar.
+Se sustituyeron `Diagramas_Colaboracion_1-5_7.drawio`, `Diagramas_Secuencia_1-5_7.drawio` y `DiagramasColaboracionSecuencaiabyMaxAl.drawio` por los dos consolidados. Los 23 modelos originales se conservaron; se asignaron IDs únicos de página y se agregó CU00 primero. Las páginas C del mixto pasaron a colaboración y las S a secuencia.
 
-## Correspondencia
-Una nota por caso de uso en `Casos de uso/`; ahí vincular comunicación, secuencia, requisitos y capturas de interfaz.
+Orden CU00 a CU14; secuencia conserva dos páginas de CU01 y tres de CU07. Los editables consolidados incluyen CU11–CU14. Los SVG existentes en assets requieren reexportación manual para reflejar las correcciones actuales.
 
-## Herramientas
-- draw.io para diagramas con símbolos exigidos.
-- Conservar `.drawio` como fuente editable; exportar `.svg`/`.png` solo para insertar en informes.
+La documentación de participantes, actividades, decisiones y comprobación lógica está en [[05-Diseño UML/Diagramas de colaboración]]. Los cambios todavía pendientes en la interfaz se entregan en `docs/Ajustes_interfaz_pendientes.txt`.
 
-## Casos documentados el 15/10/2026
+## Catálogo de títulos del informe y del diagrama general
 
-| CU | Comunicación | Secuencia | Especificación |
-| --- | --- | --- | --- |
-| CU06 | [[05-Diseño UML/Archivos/CU06-comunicacion.mmd]] | [[05-Diseño UML/Archivos/CU06-secuencia.mmd]] | [[05-Diseño UML/Casos de uso/CU06 - Validar documentación]] |
-| CU08 | No aportada | [[05-Diseño UML/Archivos/CU08-secuencia.mmd]] | [[05-Diseño UML/Casos de uso/CU08 - Registrar recomendaciones de evaluación]] |
-| CU09 | No aportada | [[05-Diseño UML/Archivos/CU09-secuencia.mmd]] | [[05-Diseño UML/Casos de uso/CU09 - Generar informes de evaluación]] |
-| CU10 | No aportada | [[05-Diseño UML/Archivos/CU10-secuencia.mmd]] | [[05-Diseño UML/Casos de uso/CU10 - Consultar resultados de evaluación]] |
+| Código | Título |
+| --- | --- |
+| CU00 | Iniciar sesión |
+| CU01 | Gestionar información del legajo |
+| CU02 | Presentar legajo para evaluación |
+| CU03 | Consultar estado y observaciones del legajo |
+| CU04 | Subsanar observaciones documentales |
+| CU05 | Consultar legajos docentes |
+| CU06 | Validar documentación del legajo |
+| CU07 | Calificar legajo docente |
+| CU08 | Registrar recomendaciones |
+| CU09 | Generar informe de evaluación |
+| CU10 | Consultar detalle de evaluación |
+| CU11 | Consultar resultados de evaluación |
+| CU12 | Administrar usuarios y roles |
+| CU13 | Configurar Tabla de Calificaciones |
+| CU14 | Administrar procesos de evaluación |
 
-Los bloques Mermaid de las notas pueden visualizarse directamente en Obsidian. CU08 fue convertido desde el fragmento de sintaxis PlantUML. Los esquemas BCE de texto no sustituyen la iconografía Rational Rose requerida para las entregas que la exijan.
+CU00 se asocia con los tres roles. CU10 se asocia con Docente y representa el detalle de la propia evaluación. CU11 conserva la consulta de resultados; publicación es una capacidad distinta.
+
+## Notación y referencias
+
+En colaboración se exige iconografía clásica Boundary/Control/Entity según Rational Rose. La comprobación lógica del 16/10/2026 y la revisión visual de la usuaria se registran en la nota de colaboraciones. La comprobación XML, por sí sola, no certifica legibilidad.
+
+Los `.mmd` de `05-Diseño UML/Archivos/` y bloques Mermaid son antecedentes, no sustituyen editables ni exportaciones finales. Las notas CU06, CU08, CU09 y CU10 conservan sus enlaces históricos.
+
+- [[05-Diseño UML/Casos de uso/CU00 - Iniciar sesión]].
+- [[05-Diseño UML/Casos de uso/Casos de uso by MaxAl]].
+- [[09-Entregables/Sincronización del informe y CU00]].
