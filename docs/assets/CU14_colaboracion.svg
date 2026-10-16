@@ -1,2 +1,195 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="370" viewBox="0 0 900 370" xmlns:c2pa="http://c2pa.org/manifest"><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo2MmViMjI4OC03NTFiLTQ0NmQtODUwNy02YTA0ODk2N2Q4MmYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaIlRzVZ2MIONLdLDKtZehR8AAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphM2U0N2I5NS1jYzlkLTRjNmQtOTQ2OS1lYTFmOGQzOGMyNWNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoDPk+l1gNVTeaWHusIZZ8awAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgghN0krTqsTg7gdZaypdlS5S/onK2oKgYVrt4iB7GS5k6kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaFuH+sy/8xEO55uomFm9S4sAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRNAAAAAAAAAAAAAAAAAGRoYXNoWCDUvSDWiCKgC64NkV69UfE5Mcsiy2aaMK+xWzmiFq9px2RuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBi9Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjYyZWIyMjg4LTc1MWItNDQ2ZC04NTA3LTZhMDQ4OTY3ZDgyZi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjhkYTFiOTQ4LWVlYmYtNGZmYy04OWRmLWZhYTQwNTZiMjY0N3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCE3SStOqxODuB1lrKl2VLlL+icragqBhWu3iIHsZLmTqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggbfvNIS0OO/NKxi/MIPKzE0PSa7/9InnRnBQ//9XIsJiiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg7MJ1Ve8TGxhw8bYMpsGBfEWqbtpMhPbWqvrvAIv9pQR0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQAVcfRAcqZ9gPfKS54h5+ktWHQg2x7FaEXYmRLKgy5T5r2irl+thjykl1ZFBl7SPV9/SN6tHwM/v5Z0/AqGg//s=</c2pa:manifest></metadata><rect width="100%" height="100%" fill="#fff"/><line x1="60" y1="185" x2="235" y2="185" stroke="#a0204c" stroke-width="1"/><line x1="235" y1="185" x2="490" y2="55" stroke="#a0204c" stroke-width="1"/><line x1="490" y1="55" x2="815" y2="155" stroke="#a0204c" stroke-width="1"/><line x1="235" y1="185" x2="490" y2="155" stroke="#a0204c" stroke-width="1"/><line x1="490" y1="155" x2="815" y2="155" stroke="#a0204c" stroke-width="1"/><line x1="490" y1="155" x2="815" y2="240" stroke="#a0204c" stroke-width="1"/><line x1="235" y1="185" x2="490" y2="255" stroke="#a0204c" stroke-width="1"/><line x1="490" y1="255" x2="815" y2="155" stroke="#a0204c" stroke-width="1"/><line x1="490" y1="255" x2="815" y2="240" stroke="#a0204c" stroke-width="1"/><circle cx="60" cy="169" r="6" fill="#ffffcc" stroke="#a0204c"/><path d="M60 175v18M50 181h20M60 193l-8 12M60 193l8 12" stroke="#a0204c" fill="none"/><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="60" y="223" text-anchor="middle" font-size="11" text-decoration="underline"><tspan x="60" dy="0">: Administrador</tspan></text><circle cx="235" cy="185" r="16" fill="#ffffcc" stroke="#a0204c"/><path d="M207 172v26M207 185h12" stroke="#a0204c" fill="none"/><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="235" y="223" text-anchor="middle" font-size="11" text-decoration="underline"><tspan x="235" dy="0">: IU: Gestionar</tspan><tspan x="235" dy="12">Periodos</tspan></text><circle cx="490" cy="55" r="16" fill="#ffffcc" stroke="#a0204c"/><path d="M493 32l-6 6 6 6" stroke="#a0204c" fill="none"/><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="490" y="93" text-anchor="middle" font-size="11" text-decoration="underline"><tspan x="490" dy="0">BC: Buscar</tspan><tspan x="490" dy="12">Convocatoria</tspan></text><circle cx="490" cy="155" r="16" fill="#ffffcc" stroke="#a0204c"/><path d="M493 132l-6 6 6 6" stroke="#a0204c" fill="none"/><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="490" y="193" text-anchor="middle" font-size="11" text-decoration="underline"><tspan x="490" dy="0">: Grabar</tspan></text><circle cx="490" cy="255" r="16" fill="#ffffcc" stroke="#a0204c"/><path d="M493 232l-6 6 6 6" stroke="#a0204c" fill="none"/><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="490" y="293" text-anchor="middle" font-size="11" text-decoration="underline"><tspan x="490" dy="0">: Cambiar Estado</tspan></text><circle cx="815" cy="155" r="16" fill="#ffffcc" stroke="#a0204c"/><path d="M799 176h32" stroke="#a0204c" fill="none"/><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="815" y="193" text-anchor="middle" font-size="11" text-decoration="underline"><tspan x="815" dy="0">: Convocatoria</tspan></text><circle cx="815" cy="240" r="16" fill="#ffffcc" stroke="#a0204c"/><path d="M799 261h32" stroke="#a0204c" fill="none"/><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="815" y="278" text-anchor="middle" font-size="11" text-decoration="underline"><tspan x="815" dy="0">: RegistroActividad</tspan></text><g class="m" data-n="1"><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="147.5" y="177" text-anchor="middle" font-size="10.5">1: Gestionar Periodos →</text></g><g class="m" data-n="2"><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="362.5" y="112" text-anchor="middle" font-size="10.5">2: BuscarConvocatoria(objconv) →</text></g><g class="m" data-n="4"><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="362.5" y="138" text-anchor="middle" font-size="10.5">← 4: objconv</text></g><g class="m" data-n="3"><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="587.5" y="77" text-anchor="middle" font-size="10.5">3: Leer() →</text></g><g class="m" data-n="5"><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="362.5" y="162" text-anchor="middle" font-size="10.5">5: InsertarConvocatoria(objconv) →</text></g><g class="m" data-n="8"><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="362.5" y="188" text-anchor="middle" font-size="10.5">← 8: VarResult</text></g><g class="m" data-n="6"><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="620" y="147" text-anchor="middle" font-size="10.5">6: Nuevo() →</text></g><g class="m" data-n="7"><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="620" y="181" text-anchor="middle" font-size="10.5">7: Registrar() →</text></g><g class="m" data-n="9"><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="362.5" y="212" text-anchor="middle" font-size="10.5">9: CambiarEstado(idConv, estado) →</text></g><g class="m" data-n="12"><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="362.5" y="238" text-anchor="middle" font-size="10.5">← 12: VarResult</text></g><g class="m" data-n="10"><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="756.5" y="165" text-anchor="middle" font-size="10.5">10: Modificar() →</text></g><g class="m" data-n="11"><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="756.5" y="234.7" text-anchor="middle" font-size="10.5">11: Registrar() →</text></g></svg>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 2.42.4 (0)
+ -->
+<!-- Title: CU14 Pages: 1 -->
+<svg width="1995pt" height="525pt"
+ viewBox="0.00 0.00 1995.00 525.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 521)">
+<title>CU14</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-521 1991,-521 1991,4 -4,4"/>
+<text text-anchor="middle" x="993.5" y="-501.8" font-family="Arial" font-size="14.00">CU14 — Gestionar convocatorias (modelo de colaboración BCE)</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="white" stroke="transparent" d="M65,-255C65,-255 12,-255 12,-255 6,-255 0,-249 0,-243 0,-243 0,-231 0,-231 0,-225 6,-219 12,-219 12,-219 65,-219 65,-219 71,-219 77,-225 77,-231 77,-231 77,-243 77,-243 77,-249 71,-255 65,-255"/>
+<text text-anchor="middle" x="38.5" y="-234.5" font-family="Arial" font-size="10.00">Administrador</text>
+</g>
+<!-- IU -->
+<g id="node2" class="node">
+<title>IU</title>
+<path fill="#ffffcc" stroke="#525457" d="M450,-255C450,-255 336,-255 336,-255 330,-255 324,-249 324,-243 324,-243 324,-231 324,-231 324,-225 330,-219 336,-219 336,-219 450,-219 450,-219 456,-219 462,-225 462,-231 462,-231 462,-243 462,-243 462,-249 456,-255 450,-255"/>
+<text text-anchor="middle" x="393" y="-234.5" font-family="Arial" font-size="10.00">«boundary»\nConvocatorias</text>
+</g>
+<!-- A&#45;&gt;IU -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;IU</title>
+<path fill="none" stroke="#525457" d="M77.15,-243.73C88.62,-245.49 101.29,-247.13 113,-248 190.56,-253.77 210.33,-252.1 288,-248 296.34,-247.56 305.04,-246.92 313.7,-246.17"/>
+<polygon fill="#525457" stroke="#525457" points="314.19,-249.64 323.83,-245.25 313.55,-242.67 314.19,-249.64"/>
+<text text-anchor="middle" x="200.5" y="-253.8" font-family="Arial" font-size="9.00">1: buscar por código, facultad o estado</text>
+</g>
+<!-- A&#45;&gt;IU -->
+<g id="edge6" class="edge">
+<title>A&#45;&gt;IU</title>
+<path fill="none" stroke="#525457" d="M77.22,-237C133.37,-237 240.19,-237 313.7,-237"/>
+<polygon fill="#525457" stroke="#525457" points="313.84,-240.5 323.84,-237 313.84,-233.5 313.84,-240.5"/>
+<text text-anchor="middle" x="200.5" y="-239.8" font-family="Arial" font-size="9.00">6: registrarNueva() / seleccionarExistente()</text>
+</g>
+<!-- A&#45;&gt;IU -->
+<g id="edge13" class="edge">
+<title>A&#45;&gt;IU</title>
+<path fill="none" stroke="#525457" d="M77.25,-224.67C88.62,-221.52 101.2,-218.58 113,-217 190.09,-206.7 210.57,-209.62 288,-217 296.35,-217.8 305.03,-218.94 313.66,-220.29"/>
+<polygon fill="#525457" stroke="#525457" points="313.3,-223.78 323.74,-221.96 314.44,-216.87 313.3,-223.78"/>
+<text text-anchor="middle" x="200.5" y="-219.8" font-family="Arial" font-size="9.00">13: cambiarEstado(id, estado) [existente]</text>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#ffffcc" stroke="#525457" d="M1168,-283C1168,-283 1033,-283 1033,-283 1027,-283 1021,-277 1021,-271 1021,-271 1021,-259 1021,-259 1021,-253 1027,-247 1033,-247 1033,-247 1168,-247 1168,-247 1174,-247 1180,-253 1180,-259 1180,-259 1180,-271 1180,-271 1180,-277 1174,-283 1168,-283"/>
+<text text-anchor="middle" x="1100.5" y="-262.5" font-family="Arial" font-size="10.00">«control»\nControlConvocatorias</text>
+</g>
+<!-- IU&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>IU&#45;&gt;C</title>
+<path fill="none" stroke="#525457" d="M407.01,-255.07C424.64,-277.83 458.48,-315.79 498,-331 689.57,-404.75 939.13,-327.46 1046.55,-286.74"/>
+<polygon fill="#525457" stroke="#525457" points="1048.1,-289.89 1056.18,-283.04 1045.59,-283.36 1048.1,-289.89"/>
+<text text-anchor="middle" x="561" y="-359.8" font-family="Arial" font-size="9.00">2: buscarConvocatorias(filtro)</text>
+</g>
+<!-- IU&#45;&gt;C -->
+<g id="edge7" class="edge">
+<title>IU&#45;&gt;C</title>
+<path fill="none" stroke="#525457" d="M432.08,-255.04C451.36,-263.19 475.42,-271.91 498,-276 677.74,-308.59 892.65,-291.52 1010.77,-277.43"/>
+<polygon fill="#525457" stroke="#525457" points="1011.34,-280.88 1020.85,-276.2 1010.5,-273.93 1011.34,-280.88"/>
+<text text-anchor="middle" x="561" y="-292.8" font-family="Arial" font-size="9.00">7: enviar datos / cargar(id)</text>
+</g>
+<!-- IU&#45;&gt;C -->
+<g id="edge14" class="edge">
+<title>IU&#45;&gt;C</title>
+<path fill="none" stroke="#525457" d="M462.29,-239.71C590.7,-244.81 868.03,-255.81 1010.72,-261.48"/>
+<polygon fill="#525457" stroke="#525457" points="1010.62,-264.98 1020.76,-261.87 1010.9,-257.98 1010.62,-264.98"/>
+<text text-anchor="middle" x="561" y="-248.8" font-family="Arial" font-size="9.00">14: cambiarEstado(id, estado)</text>
+</g>
+<!-- note -->
+<g id="node8" class="node">
+<title>note</title>
+<polygon fill="#ffffcc" stroke="#525457" points="1535,-107 660,-107 660,-71 1541,-71 1541,-101 1535,-107"/>
+<polyline fill="none" stroke="#525457" points="1535,-107 1535,-101 "/>
+<polyline fill="none" stroke="#525457" points="1541,-101 1535,-101 "/>
+<text text-anchor="middle" x="1100.5" y="-86.5" font-family="Arial" font-size="10.00">Alta valida campos, fechas, resolución y tabla vigente que cubra el período. En edición de existente solo se cambia estado; al cerrar, el expediente queda en consulta y se bloquean nuevos cambios.</text>
+</g>
+<!-- IU&#45;&gt;note -->
+<g id="edge19" class="edge">
+<title>IU&#45;&gt;note</title>
+<path fill="none" stroke="#525457" stroke-dasharray="1,5" d="M411.63,-218.75C430.92,-200.04 463.7,-171.77 498,-158 556.65,-134.45 620.92,-118.15 684.95,-107"/>
+</g>
+<!-- C&#45;&gt;IU -->
+<g id="edge5" class="edge">
+<title>C&#45;&gt;IU</title>
+<path fill="none" stroke="#525457" d="M1020.96,-246.91C905.93,-222.89 684.97,-186.13 498,-210 486.44,-211.48 474.32,-213.84 462.61,-216.57"/>
+<polygon fill="#525457" stroke="#525457" points="461.78,-213.17 452.89,-218.94 463.43,-219.97 461.78,-213.17"/>
+<text text-anchor="middle" x="561" y="-212.8" font-family="Arial" font-size="9.00">5: mostrar convocatorias</text>
+</g>
+<!-- C&#45;&gt;IU -->
+<g id="edge18" class="edge">
+<title>C&#45;&gt;IU</title>
+<path fill="none" stroke="#525457" d="M1052.86,-246.94C950.94,-210.01 701.24,-133.38 498,-183 473.6,-188.96 448.55,-201.73 429.15,-213.35"/>
+<polygon fill="#525457" stroke="#525457" points="427.06,-210.53 420.38,-218.76 430.73,-216.49 427.06,-210.53"/>
+<text text-anchor="middle" x="561" y="-185.8" font-family="Arial" font-size="9.00">18: confirmar o mostrar errores</text>
+</g>
+<!-- P -->
+<g id="node4" class="node">
+<title>P</title>
+<path fill="#ffffcc" stroke="#525457" d="M1975,-421C1975,-421 1833,-421 1833,-421 1827,-421 1821,-415 1821,-409 1821,-409 1821,-397 1821,-397 1821,-391 1827,-385 1833,-385 1833,-385 1975,-385 1975,-385 1981,-385 1987,-391 1987,-397 1987,-397 1987,-409 1987,-409 1987,-415 1981,-421 1975,-421"/>
+<text text-anchor="middle" x="1904" y="-400.5" font-family="Arial" font-size="10.00">«entity»\nColecciónConvocatorias</text>
+</g>
+<!-- C&#45;&gt;P -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;P</title>
+<path fill="none" stroke="#525457" d="M1131.51,-283.05C1204.52,-325.79 1398.6,-432.35 1577,-469 1667.55,-487.6 1695.54,-492.32 1785,-469 1816.42,-460.81 1848.34,-442.2 1871.04,-426.82"/>
+<polygon fill="#525457" stroke="#525457" points="1873.05,-429.69 1879.27,-421.12 1869.06,-423.94 1873.05,-429.69"/>
+<text text-anchor="middle" x="1681" y="-486.8" font-family="Arial" font-size="9.00">3: filtrar()</text>
+</g>
+<!-- C&#45;&gt;P -->
+<g id="edge12" class="edge">
+<title>C&#45;&gt;P</title>
+<path fill="none" stroke="#525457" d="M1143.73,-283.04C1225.51,-316.88 1411.96,-388.75 1577,-414 1655.11,-425.95 1744.92,-421.61 1810.47,-415.18"/>
+<polygon fill="#525457" stroke="#525457" points="1811.19,-418.63 1820.78,-414.13 1810.48,-411.66 1811.19,-418.63"/>
+<text text-anchor="middle" x="1681" y="-423.8" font-family="Arial" font-size="9.00">12: insertar nueva convocatoria [válida]</text>
+</g>
+<!-- C&#45;&gt;P -->
+<g id="edge15" class="edge">
+<title>C&#45;&gt;P</title>
+<path fill="none" stroke="#525457" d="M1180.32,-282.11C1274.42,-302.19 1436.71,-335.69 1577,-359 1655.48,-372.04 1745.07,-383.92 1810.45,-392.04"/>
+<polygon fill="#525457" stroke="#525457" points="1810.38,-395.55 1820.73,-393.31 1811.24,-388.61 1810.38,-395.55"/>
+<text text-anchor="middle" x="1681" y="-390.8" font-family="Arial" font-size="9.00">15: actualizar solo estado</text>
+</g>
+<!-- T -->
+<g id="node5" class="node">
+<title>T</title>
+<path fill="#ffffcc" stroke="#525457" d="M1949.5,-231C1949.5,-231 1858.5,-231 1858.5,-231 1852.5,-231 1846.5,-225 1846.5,-219 1846.5,-219 1846.5,-207 1846.5,-207 1846.5,-201 1852.5,-195 1858.5,-195 1858.5,-195 1949.5,-195 1949.5,-195 1955.5,-195 1961.5,-201 1961.5,-207 1961.5,-207 1961.5,-219 1961.5,-219 1961.5,-225 1955.5,-231 1949.5,-231"/>
+<text text-anchor="middle" x="1904" y="-210.5" font-family="Arial" font-size="10.00">«entity»\nTablaVersion</text>
+</g>
+<!-- C&#45;&gt;T -->
+<g id="edge8" class="edge">
+<title>C&#45;&gt;T</title>
+<path fill="none" stroke="#525457" d="M1180.18,-259.9C1337.62,-249.68 1688.91,-226.89 1836.1,-217.34"/>
+<polygon fill="#525457" stroke="#525457" points="1836.59,-220.82 1846.34,-216.68 1836.13,-213.83 1836.59,-220.82"/>
+<text text-anchor="middle" x="1681" y="-234.8" font-family="Arial" font-size="9.00">8: comprobar tabla vigente y período</text>
+</g>
+<!-- V -->
+<g id="node6" class="node">
+<title>V</title>
+<path fill="#ffffcc" stroke="#525457" d="M1973,-129C1973,-129 1835,-129 1835,-129 1829,-129 1823,-123 1823,-117 1823,-117 1823,-105 1823,-105 1823,-99 1829,-93 1835,-93 1835,-93 1973,-93 1973,-93 1979,-93 1985,-99 1985,-105 1985,-105 1985,-117 1985,-117 1985,-123 1979,-129 1973,-129"/>
+<text text-anchor="middle" x="1904" y="-108.5" font-family="Arial" font-size="10.00">«control»\nValidadorConvocatoria</text>
+</g>
+<!-- C&#45;&gt;V -->
+<g id="edge10" class="edge">
+<title>C&#45;&gt;V</title>
+<path fill="none" stroke="#525457" d="M1180.18,-249.88C1329.83,-221.13 1654.63,-158.72 1812.8,-128.33"/>
+<polygon fill="#525457" stroke="#525457" points="1813.82,-131.7 1822.98,-126.38 1812.5,-124.83 1813.82,-131.7"/>
+<text text-anchor="middle" x="1681" y="-172.8" font-family="Arial" font-size="9.00">10: validar convocatoria nueva</text>
+</g>
+<!-- L -->
+<g id="node7" class="node">
+<title>L</title>
+<path fill="#ffffcc" stroke="#525457" d="M1960.5,-36C1960.5,-36 1847.5,-36 1847.5,-36 1841.5,-36 1835.5,-30 1835.5,-24 1835.5,-24 1835.5,-12 1835.5,-12 1835.5,-6 1841.5,0 1847.5,0 1847.5,0 1960.5,0 1960.5,0 1966.5,0 1972.5,-6 1972.5,-12 1972.5,-12 1972.5,-24 1972.5,-24 1972.5,-30 1966.5,-36 1960.5,-36"/>
+<text text-anchor="middle" x="1904" y="-15.5" font-family="Arial" font-size="10.00">«entity»\nRegistroActividad</text>
+</g>
+<!-- C&#45;&gt;L -->
+<g id="edge17" class="edge">
+<title>C&#45;&gt;L</title>
+<path fill="none" stroke="#525457" d="M1180.19,-253.81C1272.78,-237.73 1428.18,-201.43 1541,-127 1561.52,-113.46 1555.82,-97.48 1577,-85 1653.63,-39.85 1755.97,-24.77 1825.4,-19.93"/>
+<polygon fill="#525457" stroke="#525457" points="1825.64,-23.42 1835.4,-19.28 1825.19,-16.43 1825.64,-23.42"/>
+<text text-anchor="middle" x="1681" y="-87.8" font-family="Arial" font-size="9.00">17: registrar responsable, transición, objeto y fecha</text>
+</g>
+<!-- P&#45;&gt;C -->
+<g id="edge4" class="edge">
+<title>P&#45;&gt;C</title>
+<path fill="none" stroke="#525457" d="M1871.51,-384.98C1848.33,-372.56 1815.64,-356.76 1785,-348 1675.28,-316.63 1349.02,-285.88 1190.26,-272.28"/>
+<polygon fill="#525457" stroke="#525457" points="1190.31,-268.77 1180.04,-271.41 1189.71,-275.75 1190.31,-268.77"/>
+<text text-anchor="middle" x="1681" y="-350.8" font-family="Arial" font-size="9.00">4: coincidencias</text>
+</g>
+<!-- P&#45;&gt;C -->
+<g id="edge16" class="edge">
+<title>P&#45;&gt;C</title>
+<path fill="none" stroke="#525457" d="M1890.27,-384.81C1870.96,-358.92 1831.52,-312.43 1785,-293 1680.18,-249.22 1350.35,-255.24 1190.32,-261.07"/>
+<polygon fill="#525457" stroke="#525457" points="1189.89,-257.59 1180.03,-261.46 1190.15,-264.58 1189.89,-257.59"/>
+<text text-anchor="middle" x="1681" y="-295.8" font-family="Arial" font-size="9.00">16: resultado</text>
+</g>
+<!-- T&#45;&gt;C -->
+<g id="edge9" class="edge">
+<title>T&#45;&gt;C</title>
+<path fill="none" stroke="#525457" d="M1846.37,-206.07C1826.95,-204 1805.05,-202.02 1785,-201 1692.67,-196.32 1669.24,-194.82 1577,-201 1441.34,-210.09 1285.37,-233.6 1190.14,-249.46"/>
+<polygon fill="#525457" stroke="#525457" points="1189.55,-246.01 1180.26,-251.11 1190.7,-252.91 1189.55,-246.01"/>
+<text text-anchor="middle" x="1681" y="-203.8" font-family="Arial" font-size="9.00">9: tabla y vigencia</text>
+</g>
+<!-- V&#45;&gt;C -->
+<g id="edge11" class="edge">
+<title>V&#45;&gt;C</title>
+<path fill="none" stroke="#525457" d="M1822.72,-106.2C1756.39,-103.73 1659.99,-103.6 1577,-117 1566.61,-118.68 1297.04,-203.39 1168.49,-243.88"/>
+<polygon fill="#525457" stroke="#525457" points="1167.23,-240.61 1158.74,-246.95 1169.33,-247.29 1167.23,-240.61"/>
+<text text-anchor="middle" x="1681" y="-119.8" font-family="Arial" font-size="9.00">11: errores o válido</text>
+</g>
+</g>
+</svg>

@@ -8,9 +8,9 @@ Actualización del 15/10/2026 a partir de los flujos remitidos por el equipo. La
 | CU07 | Evaluar/calificar legajo, clase magistral y entrevista | Comité evaluador | RF11, RF12, RF13 |
 | [[05-Diseño UML/Casos de uso/CU08 - Registrar recomendaciones de evaluación]] | Registrar recomendación fundamentada | Comité evaluador | RF14 |
 | [[05-Diseño UML/Casos de uso/CU09 - Generar informes de evaluación]] | Generar informes con parámetros y datos de evaluación | Comité evaluador | RF14 |
-| [[05-Diseño UML/Casos de uso/CU10 - Consultar resultados de evaluación]] | Consultar el detalle de la propia evaluación | Docente | RF07; consolidar catálogo antes de reasignar RF15 |
+| [[05-Diseño UML/Casos de uso/CU10 - Consultar resultados de evaluación]] | Consultar el detalle de la propia evaluación | Docente | RF15 según catálogo actual del informe |
 
-CU10 queda definido como consulta según el flujo recibido. Publicación se conserva como capacidad distinta de RDN-14; no se atribuye al docente ni se redefine RF15 sin consolidar requisitos.
+CU10 queda definido como «Consultar detalle de evaluación». El informe actual define RF15 como consulta según permisos; publicación se conserva como capacidad distinta de RDN-14 y no se atribuye al docente. El catálogo completo vigente CU00–CU14 está en [[05-Diseño UML/Índice de diagramas]].
 
 ## Especificaciones e interfaces
 

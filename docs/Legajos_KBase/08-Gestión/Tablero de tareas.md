@@ -13,10 +13,10 @@ Registro completo: [[02-Normativa/Dudas e inconsistencias del reglamento]].
 
 ## Pendientes de análisis y diseño
 
-- [ ] Consolidar requisitos RF01-RF15 con [[Requisitos derivados del reglamento|RDN-01 a RDN-18]].
+- [ ] Validar trazabilidad del catálogo RF01–RF19 del informe con [[Requisitos derivados del reglamento|RDN-01 a RDN-18]].
 - [ ] Acordar alcance de comisiones, plazas, aprobaciones, reclamaciones e impugnaciones.
 - [x] Confirmar CU10 como consulta personal según flujo del equipo del 15/10/2026.
-- [ ] Consolidar RF15/publicación y cobertura del mínimo en CU07.
+- [x] Contrastar RF15 del informe como consulta y ubicar el mínimo de 55 sin redondeo en RF13/CU07; publicación permanece separada.
 - [ ] Definir casos de uso prioritarios y vincular colaboración/secuencia por caso.
 - [ ] Revisar diagrama de clases con [[04-Análisis/Entidades del dominio]].
 - [ ] Definir permisos por actor y asignación.
@@ -68,3 +68,17 @@ Evidencia: [[06-Interfaces/Revisión de coherencia CU06 a CU10]].
 - [x] Build, lint, 33 pruebas y recorridos de navegador: [[07-Implementación/Frontend funcional con datos simulados]].
 - [ ] Integrar autenticación real y autorización de API al iniciar el backend.
 - [ ] Definir calendario institucional, reglas pendientes, firma y circuito de órganos competentes.
+
+## CU00, diagramas e informe — 15/10/2026
+
+- [x] Integrar inicio/cierre de sesión y Recuérdame como interfaz simulada.
+- [x] Agregar CU00 al informe y a los tres diagramas aplicables.
+- [x] Consolidar colaboración (11 páginas) y secuencia (14 páginas), ordenadas.
+- [x] Agregar CU10 al diagrama general y alinear títulos de CU12/CU13 en el informe.
+- [x] Actualizar catálogo RF01–RF19 y referencias de la bóveda a los archivos actuales.
+- [ ] Exportar CU00_colaboracion.svg y CU00_secuencia.svg a docs/assets y activar su inclusión en el .typ.
+- [ ] Reexportar DiagramaCasosUso.svg y regenerar el PDF después de revisar las figuras.
+- [ ] Revisar visualmente CU00 en Draw.io y el login en navegador, incluidos teclado y móvil.
+- [ ] Implementar autenticación/autorización real cuando se aborde el backend.
+
+La comprobación RF13 del mínimo está incluida en CU07; sigue pendiente validar las reglas e interpretaciones normativas del equipo. El catálogo del .typ ya define RF15 como consulta, no publicación. Véase [[09-Entregables/Sincronización del informe y CU00]].

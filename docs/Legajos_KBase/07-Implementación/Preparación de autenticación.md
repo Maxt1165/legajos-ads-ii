@@ -1,45 +1,43 @@
 ---
 tipo: decision-tecnica
-estado: preparado-para-integracion
+estado: interfaz-login-integrada-sin-backend
 fecha: 2026-10-15
-tags: [frontend, autenticacion, sesion, mock]
+tags: [frontend, autenticacion, sesion, mock, CU00]
 ---
 # Preparación de autenticación
 
-El frontend actual funciona sin login real, con un selector **Perfil de trabajo**. El acceso está centralizado para incorporar el login posteriormente sin repetir selectores ni lecturas de identidad en cada pantalla.
+CU00 ya incorpora formulario React + Tailwind + CSS y cierre de sesión. El usuario confirmó alcance de interfaz; backend para después. Sin sesión válida, SessionProvider presenta Login.tsx sin elegir una cuenta automáticamente. Se conserva Perfil de trabajo una vez dentro.
 
-## Contrato de sesión
+Especificación: [[05-Diseño UML/Casos de uso/CU00 - Iniciar sesión]].
 
-`frontend/src/auth/session.ts` define:
+## Contrato y comportamiento
 
-```ts
-type Session = { accountId: string; role: Role }
-interface SessionGateway {
-  readonly mode: 'demo' | 'server'
-  restore(): Promise<Session | null>
-  switchAccount(session: Session): Promise<void>
-}
-```
+SessionGateway en `frontend/src/auth/session.ts` define `mode`, `restore()`, `switchAccount(session)`, `signIn(email, password, accounts, remember)` y `signOut()`. Session contiene accountId y role. El contexto expone cuenta, rol, modo, cambio de perfil y cierre.
 
-`demoSessionGateway` restaura y guarda únicamente el perfil simulado, sin contraseñas ni tokens. `SessionProvider.tsx` recibe el adaptador por prop; el valor por defecto es la demo. `context.ts` expone `useSession()` con cuenta, rol, indicador de modo y cambio de perfil. El contexto está separado del componente para conservar su identidad durante la recarga de desarrollo.
+El proveedor usa `resolveSession(session, accounts, false)`: sesión inexistente, cuenta inactiva, cuenta sin roles o rol no asignado no conceden acceso. El fallback opcional de la función auxiliar se conserva por compatibilidad, pero el proveedor no lo activa.
 
-En modo demo se puede elegir una cuenta activa y uno de sus roles. Si el perfil ya no es válido, se selecciona una cuenta activa disponible. **En modo servidor no hay selección automática de cuenta ni rol**: una sesión inexistente, inactiva o con un rol no asignado no entra al espacio de trabajo. La interfaz de cambio de perfil se oculta y la acción de cambio de cuenta de demo se deshabilita.
+- Correo normalizado y campos requeridos con validación, errores asociados y foco.
+- Contraseña compartida de interfaz: `Legajos2026!`.
+- Cuentas representativas: `atorres@unp.edu.pe`, `comision.informatica@unp.edu.pe` y `legajos@unp.edu.pe`.
+- Cuenta existente, activa y con roles; el primero abre `/#/inicio` con su menú.
+- Sin Recuérdame se usa sessionStorage; con Recuérdame, localStorage. Clave: `legajos-login-session-v1`. Solo guarda ID y rol, nunca la contraseña.
+- Cerrar sesión elimina ambos registros y presenta el formulario en `/#/login`.
+- Recuperación: indicación de contactar con administración, sin envío de correo ni cambio de contraseña.
 
-## Integración prevista del login
+La clave antigua `legajos-demo-session-v1` no concede acceso. Esto no es autenticación segura.
 
-1. Implementar un `SessionGateway` con `mode: 'server'` que consulte la sesión validada por la API. El proveedor ya contempla carga, error y ausencia de sesión.
-2. Sustituir el aviso de ausencia de sesión por la pantalla de login y añadir el cierre de sesión real según el contrato de la API. No hay formulario de credenciales ficticias que deba conservarse.
-3. Proporcionar las cuentas/roles devueltos por el servidor en lugar de `state.administration.users` y pasar el adaptador al `SessionProvider` de `App.tsx`.
-4. Sustituir `useDemoStore` por repositorios/API para legajos, documentos, evaluación y administración. Los modelos y vistas quedan separados del almacenamiento local.
-5. Aplicar en cada endpoint permisos por identidad, rol, departamento, docente, convocatoria y etapa. Las comprobaciones de `canAccess`, `canEvaluate`, vínculo personal y estado del proceso en el frontend son ayudas de navegación, no controles seguros por sí solos.
-6. Retirar el selector de demo y las herramientas de generar/restablecer datos al activar el entorno institucional. No almacenar credenciales de producción en las claves de demostración.
+## Integración posterior
 
-El proveedor de sesión prepara el punto de conexión del login; no incluye todavía transporte HTTP, gestión de tokens/cookies, recuperación de contraseña, registro de credenciales ni autorización de servidor. Esas decisiones deben acordarse con el backend.
+1. Implementar el adaptador de servidor con restauración, acceso y cierre según API.
+2. Obtener identidad y roles del servidor y retirar selección libre de perfiles.
+3. Sustituir repositorios locales por servicios de legajos, documentos, evaluación y administración.
+4. Aplicar autorización por identidad, rol, departamento, docente, convocatoria y etapa en cada endpoint.
+5. Definir política de sesión y recuperación de contraseña.
 
-## Comprobaciones incluidas
+No hay transporte HTTP, tokens/cookies de servidor, registro de credenciales ni backend implementado. `backend/` contiene un marcador para Rust.
 
-Las pruebas verifican que el perfil docente no puede convertirse en administrador mediante un rol no asignado y que una sesión nula de servidor no obtiene la cuenta por defecto de demo. Las rutas directas sin permiso muestran un estado de acceso restringido. La comisión filtra por departamento y el portal docente usa su vínculo de cuenta.
+## Comprobaciones
 
-Véase [[07-Implementación/Frontend funcional con datos simulados]] para el mapa de funciones y los escenarios de prueba.
+En esta conversación pasaron build, lint y 42 pruebas del frontend. Las dos nuevas en `frontend/tests/login-session.test.ts` verifican acceso por rol, credenciales inválidas, cuentas sin permisos, persistencia, restauración, cambio de perfil y cierre sin guardar contraseñas. No se hizo una inspección visual nueva en navegador del login.
 
-Actualización de presentación y nombres institucionales: [[07-Implementación/Ajustes de interfaz y nomenclatura UNP]]. La denominación de los adaptadores internos no se muestra en la interfaz.
+Relacionados: [[07-Implementación/Frontend funcional con datos simulados]] · [[09-Entregables/Sincronización del informe y CU00]].

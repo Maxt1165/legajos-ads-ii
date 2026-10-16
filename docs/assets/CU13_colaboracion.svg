@@ -1,2 +1,237 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="370" viewBox="0 0 900 370" xmlns:c2pa="http://c2pa.org/manifest"><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpjYTM1OWM1NS0zOWFiLTRkZGItYWM2NS0xNjE0NDBhNTNlMDgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaEkhlxPyubk/5d2PfjfHKdgAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpkOTkyM2FiNy1hMGVjLTRkZjYtYmZlZi1kMzM4YThlOGFhZTBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNozCmlB2abYGGSdmJzpUCh0QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggRQZo3ofZWJYVE+tdUjIl5mDBWDnI05VoZSkEfe9FasOkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaJmRF1fe4UjMjjjeS07ron0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRNAAAAAAAAAAAAAAAAAGRoYXNoWCDWTufCi4kF0VFGdwojeopGrf6/x+eRM6B5a1GSHSWEFmRuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBi9Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmNhMzU5YzU1LTM5YWItNGRkYi1hYzY1LTE2MTQ0MGE1M2UwOC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjQ0MDE4ZTRmLWUzMWEtNDk2Ny1hMTc1LTFkNTI3Mzg2YmRjOHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBFBmjeh9lYlhUT611SMiXmYMFYOcjTlWhlKQR970Vqw6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggCjgbVANHoFNjYT0R6k+K10yhpMnHIIJl86O/l7NgVleiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgghTIVt2An+iByyF0Y9jUxALaNCHPFy0SVcoR2VdxH9uJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFLX0/2XbiIhZTZtZ+zLZgp0l5nXP9G/02JixZdGSRrhDOi3u1A8VRCK1ocujKu83shSuYGrZWT7DEdM6gnoJkk=</c2pa:manifest></metadata><rect width="100%" height="100%" fill="#fff"/><line x1="60" y1="185" x2="235" y2="185" stroke="#a0204c" stroke-width="1"/><line x1="235" y1="185" x2="490" y2="55" stroke="#a0204c" stroke-width="1"/><line x1="490" y1="55" x2="815" y2="55" stroke="#a0204c" stroke-width="1"/><line x1="235" y1="185" x2="490" y2="155" stroke="#a0204c" stroke-width="1"/><line x1="490" y1="155" x2="815" y2="205" stroke="#a0204c" stroke-width="1"/><line x1="490" y1="155" x2="815" y2="290" stroke="#a0204c" stroke-width="1"/><line x1="235" y1="185" x2="490" y2="255" stroke="#a0204c" stroke-width="1"/><line x1="490" y1="255" x2="815" y2="205" stroke="#a0204c" stroke-width="1"/><line x1="490" y1="255" x2="815" y2="290" stroke="#a0204c" stroke-width="1"/><circle cx="60" cy="169" r="6" fill="#ffffcc" stroke="#a0204c"/><path d="M60 175v18M50 181h20M60 193l-8 12M60 193l8 12" stroke="#a0204c" fill="none"/><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="60" y="223" text-anchor="middle" font-size="11" text-decoration="underline"><tspan x="60" dy="0">: Administrador</tspan></text><circle cx="235" cy="185" r="16" fill="#ffffcc" stroke="#a0204c"/><path d="M207 172v26M207 185h12" stroke="#a0204c" fill="none"/><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="235" y="223" text-anchor="middle" font-size="11" text-decoration="underline"><tspan x="235" dy="0">: IU: Configurar</tspan><tspan x="235" dy="12">Tabla</tspan></text><circle cx="490" cy="55" r="16" fill="#ffffcc" stroke="#a0204c"/><path d="M493 32l-6 6 6 6" stroke="#a0204c" fill="none"/><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="490" y="93" text-anchor="middle" font-size="11" text-decoration="underline"><tspan x="490" dy="0">BC: Buscar Rubro</tspan></text><circle cx="490" cy="155" r="16" fill="#ffffcc" stroke="#a0204c"/><path d="M493 132l-6 6 6 6" stroke="#a0204c" fill="none"/><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="490" y="193" text-anchor="middle" font-size="11" text-decoration="underline"><tspan x="490" dy="0">: Grabar Criterio</tspan></text><circle cx="490" cy="255" r="16" fill="#ffffcc" stroke="#a0204c"/><path d="M493 232l-6 6 6 6" stroke="#a0204c" fill="none"/><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="490" y="293" text-anchor="middle" font-size="11" text-decoration="underline"><tspan x="490" dy="0">: Modificar</tspan><tspan x="490" dy="12">Criterio</tspan></text><circle cx="815" cy="55" r="16" fill="#ffffcc" stroke="#a0204c"/><path d="M799 76h32" stroke="#a0204c" fill="none"/><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="815" y="93" text-anchor="middle" font-size="11" text-decoration="underline"><tspan x="815" dy="0">: Rubro</tspan></text><circle cx="815" cy="205" r="16" fill="#ffffcc" stroke="#a0204c"/><path d="M799 226h32" stroke="#a0204c" fill="none"/><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="815" y="243" text-anchor="middle" font-size="11" text-decoration="underline"><tspan x="815" dy="0">: Criterio</tspan></text><circle cx="815" cy="290" r="16" fill="#ffffcc" stroke="#a0204c"/><path d="M799 311h32" stroke="#a0204c" fill="none"/><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="815" y="328" text-anchor="middle" font-size="11" text-decoration="underline"><tspan x="815" dy="0">: RegistroActividad</tspan></text><g class="m" data-n="1"><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="147.5" y="177" text-anchor="middle" font-size="10.5">1: Configurar Tabla →</text></g><g class="m" data-n="2"><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="362.5" y="112" text-anchor="middle" font-size="10.5">2: BuscarRubro(objrub) →</text></g><g class="m" data-n="4"><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="362.5" y="138" text-anchor="middle" font-size="10.5">← 4: objrub</text></g><g class="m" data-n="3"><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="587.5" y="47" text-anchor="middle" font-size="10.5">3: Leer() →</text></g><g class="m" data-n="5"><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="362.5" y="162" text-anchor="middle" font-size="10.5">5: InsertarCriterio(objcri) →</text></g><g class="m" data-n="8"><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="362.5" y="188" text-anchor="middle" font-size="10.5">← 8: VarResult</text></g><g class="m" data-n="6"><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="620" y="167" text-anchor="middle" font-size="10.5">6: Nuevo() →</text></g><g class="m" data-n="7"><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="620" y="201" text-anchor="middle" font-size="10.5">7: Registrar() →</text></g><g class="m" data-n="9"><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="362.5" y="212" text-anchor="middle" font-size="10.5">9: ModificarCriterio(objcri) →</text></g><g class="m" data-n="12"><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="362.5" y="238" text-anchor="middle" font-size="10.5">← 12: VarResult</text></g><g class="m" data-n="10"><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="756.5" y="206" text-anchor="middle" font-size="10.5">10: Modificar() →</text></g><g class="m" data-n="11"><text fill="#222" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" x="756.5" y="275.7" text-anchor="middle" font-size="10.5">11: Registrar() →</text></g></svg>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 2.42.4 (0)
+ -->
+<!-- Title: CU13 Pages: 1 -->
+<svg width="2160pt" height="696pt"
+ viewBox="0.00 0.00 2160.00 696.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 692)">
+<title>CU13</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-692 2156,-692 2156,4 -4,4"/>
+<text text-anchor="middle" x="1076" y="-672.8" font-family="Arial" font-size="14.00">CU13 — Configurar tabla de calificaciones (modelo de colaboración BCE)</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="white" stroke="transparent" d="M65,-338C65,-338 12,-338 12,-338 6,-338 0,-332 0,-326 0,-326 0,-314 0,-314 0,-308 6,-302 12,-302 12,-302 65,-302 65,-302 71,-302 77,-308 77,-314 77,-314 77,-326 77,-326 77,-332 71,-338 65,-338"/>
+<text text-anchor="middle" x="38.5" y="-317.5" font-family="Arial" font-size="10.00">Administrador</text>
+</g>
+<!-- IU -->
+<g id="node2" class="node">
+<title>IU</title>
+<path fill="#ffffcc" stroke="#525457" d="M471,-338C471,-338 321,-338 321,-338 315,-338 309,-332 309,-326 309,-326 309,-314 309,-314 309,-308 315,-302 321,-302 321,-302 471,-302 471,-302 477,-302 483,-308 483,-314 483,-314 483,-326 483,-326 483,-332 477,-338 471,-338"/>
+<text text-anchor="middle" x="396" y="-317.5" font-family="Arial" font-size="10.00">«boundary»\nTabla de calificaciones</text>
+</g>
+<!-- A&#45;&gt;IU -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;IU</title>
+<path fill="none" stroke="#525457" d="M66.13,-338.19C79.55,-346.28 96.46,-354.88 113,-359 182.01,-376.17 202.74,-369.96 273,-359 295.57,-355.48 319.67,-348.5 340.44,-341.41"/>
+<polygon fill="#525457" stroke="#525457" points="341.76,-344.66 350.04,-338.05 339.45,-338.06 341.76,-344.66"/>
+<text text-anchor="middle" x="193" y="-371.8" font-family="Arial" font-size="9.00">1: consultarVersiones()</text>
+</g>
+<!-- A&#45;&gt;IU -->
+<g id="edge6" class="edge">
+<title>A&#45;&gt;IU</title>
+<path fill="none" stroke="#525457" d="M77.21,-320C129.52,-320 225.89,-320 298.85,-320"/>
+<polygon fill="#525457" stroke="#525457" points="298.98,-323.5 308.98,-320 298.98,-316.5 298.98,-323.5"/>
+<text text-anchor="middle" x="193" y="-322.8" font-family="Arial" font-size="9.00">6: seleccionarRubro() / editarCriterio()</text>
+</g>
+<!-- A&#45;&gt;IU -->
+<g id="edge11" class="edge">
+<title>A&#45;&gt;IU</title>
+<path fill="none" stroke="#525457" d="M77.25,-307.67C88.62,-304.52 101.2,-301.58 113,-300 183.48,-290.58 202.12,-294.23 273,-300 281.38,-300.68 290.05,-301.62 298.73,-302.73"/>
+<polygon fill="#525457" stroke="#525457" points="298.53,-306.23 308.9,-304.1 299.46,-299.3 298.53,-306.23"/>
+<text text-anchor="middle" x="193" y="-302.8" font-family="Arial" font-size="9.00">11: crearNuevaVersion() [si bloqueada]</text>
+</g>
+<!-- A&#45;&gt;IU -->
+<g id="edge15" class="edge">
+<title>A&#45;&gt;IU</title>
+<path fill="none" stroke="#525457" d="M61.09,-301.94C74.96,-291.54 93.9,-279.48 113,-274 181.35,-254.38 203.04,-261.25 273,-274 298.82,-278.71 326.27,-288.58 348.59,-297.98"/>
+<polygon fill="#525457" stroke="#525457" points="347.25,-301.22 357.82,-301.97 350.02,-294.79 347.25,-301.22"/>
+<text text-anchor="middle" x="193" y="-276.8" font-family="Arial" font-size="9.00">15: guardar borrador / publicar</text>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#ffffcc" stroke="#525457" d="M1267.5,-366C1267.5,-366 1172.5,-366 1172.5,-366 1166.5,-366 1160.5,-360 1160.5,-354 1160.5,-354 1160.5,-342 1160.5,-342 1160.5,-336 1166.5,-330 1172.5,-330 1172.5,-330 1267.5,-330 1267.5,-330 1273.5,-330 1279.5,-336 1279.5,-342 1279.5,-342 1279.5,-354 1279.5,-354 1279.5,-360 1273.5,-366 1267.5,-366"/>
+<text text-anchor="middle" x="1220" y="-345.5" font-family="Arial" font-size="10.00">«control»\nControlTabla</text>
+</g>
+<!-- IU&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>IU&#45;&gt;C</title>
+<path fill="none" stroke="#525457" d="M405.19,-338.13C421.37,-371.45 460.99,-441.52 519,-469 750.73,-578.76 1067.76,-430.44 1178.7,-370.83"/>
+<polygon fill="#525457" stroke="#525457" points="1180.44,-373.87 1187.56,-366.02 1177.1,-367.71 1180.44,-373.87"/>
+<text text-anchor="middle" x="602" y="-509.8" font-family="Arial" font-size="9.00">2: listarVersiones()</text>
+</g>
+<!-- IU&#45;&gt;C -->
+<g id="edge7" class="edge">
+<title>IU&#45;&gt;C</title>
+<path fill="none" stroke="#525457" d="M412.98,-338.14C434.43,-360.97 474.96,-399 519,-414 746.54,-491.49 1038.2,-410.72 1160.71,-369.31"/>
+<polygon fill="#525457" stroke="#525457" points="1161.96,-372.58 1170.29,-366.03 1159.69,-365.96 1161.96,-372.58"/>
+<text text-anchor="middle" x="602" y="-445.8" font-family="Arial" font-size="9.00">7: solicitar criterios y topes</text>
+</g>
+<!-- IU&#45;&gt;C -->
+<g id="edge12" class="edge">
+<title>IU&#45;&gt;C</title>
+<path fill="none" stroke="#525457" d="M441.96,-338.05C464.65,-346.21 492.85,-354.92 519,-359 747.94,-394.7 1024.1,-371.13 1150.18,-356.77"/>
+<polygon fill="#525457" stroke="#525457" points="1150.93,-360.2 1160.46,-355.58 1150.12,-353.25 1150.93,-360.2"/>
+<text text-anchor="middle" x="602" y="-376.8" font-family="Arial" font-size="9.00">12: duplicarVersion()</text>
+</g>
+<!-- IU&#45;&gt;C -->
+<g id="edge16" class="edge">
+<title>IU&#45;&gt;C</title>
+<path fill="none" stroke="#525457" d="M483.03,-322.93C646.76,-328.51 1000.19,-340.55 1149.83,-345.64"/>
+<polygon fill="#525457" stroke="#525457" points="1150.13,-349.16 1160.24,-346 1150.37,-342.16 1150.13,-349.16"/>
+<text text-anchor="middle" x="602" y="-331.8" font-family="Arial" font-size="9.00">16: guardarConfiguración(datos, acción)</text>
+</g>
+<!-- note -->
+<g id="node8" class="node">
+<title>note</title>
+<polygon fill="#ffffcc" stroke="#525457" points="1713,-135 721,-135 721,-99 1719,-99 1719,-129 1713,-135"/>
+<polyline fill="none" stroke="#525457" points="1713,-135 1713,-129 "/>
+<polyline fill="none" stroke="#525457" points="1719,-129 1713,-129 "/>
+<text text-anchor="middle" x="1220" y="-114.5" font-family="Arial" font-size="10.00">Versiones vigentes o vinculadas se bloquean para edición retroactiva. Publicación exige coherencia de 11 rubros, máximos total 100 y mínimo 55. La configuración no prueba por sí sola el uso completo por el motor de puntaje.</text>
+</g>
+<!-- IU&#45;&gt;note -->
+<g id="edge25" class="edge">
+<title>IU&#45;&gt;note</title>
+<path fill="none" stroke="#525457" stroke-dasharray="1,5" d="M408.58,-301.56C427.67,-272.96 468.69,-218.65 519,-194 581.44,-163.41 650.69,-142.61 720.64,-128.76"/>
+</g>
+<!-- C&#45;&gt;IU -->
+<g id="edge5" class="edge">
+<title>C&#45;&gt;IU</title>
+<path fill="none" stroke="#525457" d="M1160.35,-335.98C1039.94,-312.95 756.21,-267.07 519,-293 505.12,-294.52 490.5,-296.98 476.4,-299.81"/>
+<polygon fill="#525457" stroke="#525457" points="475.31,-296.47 466.24,-301.94 476.75,-303.32 475.31,-296.47"/>
+<text text-anchor="middle" x="602" y="-295.8" font-family="Arial" font-size="9.00">5: mostrar versión y rubros</text>
+</g>
+<!-- C&#45;&gt;IU -->
+<g id="edge10" class="edge">
+<title>C&#45;&gt;IU</title>
+<path fill="none" stroke="#525457" d="M1165.76,-329.87C1048.01,-292.36 757.09,-213.81 519,-265 489.92,-271.25 459.42,-285 436.19,-297.19"/>
+<polygon fill="#525457" stroke="#525457" points="434.5,-294.13 427.34,-301.94 437.81,-300.29 434.5,-294.13"/>
+<text text-anchor="middle" x="602" y="-267.8" font-family="Arial" font-size="9.00">10: mostrar criterios</text>
+</g>
+<!-- C&#45;&gt;IU -->
+<g id="edge24" class="edge">
+<title>C&#45;&gt;IU</title>
+<path fill="none" stroke="#525457" d="M1183.12,-329.96C1078.33,-279.77 764.69,-147.46 519,-229 480.25,-241.86 443.82,-272.35 421.04,-294.51"/>
+<polygon fill="#525457" stroke="#525457" points="418.47,-292.13 413.85,-301.66 423.41,-297.09 418.47,-292.13"/>
+<text text-anchor="middle" x="602" y="-231.8" font-family="Arial" font-size="9.00">24: confirmar o mostrar errores</text>
+</g>
+<!-- T -->
+<g id="node4" class="node">
+<title>T</title>
+<path fill="#ffffcc" stroke="#525457" d="M2131.5,-503C2131.5,-503 2000.5,-503 2000.5,-503 1994.5,-503 1988.5,-497 1988.5,-491 1988.5,-491 1988.5,-479 1988.5,-479 1988.5,-473 1994.5,-467 2000.5,-467 2000.5,-467 2131.5,-467 2131.5,-467 2137.5,-467 2143.5,-473 2143.5,-479 2143.5,-479 2143.5,-491 2143.5,-491 2143.5,-497 2137.5,-503 2131.5,-503"/>
+<text text-anchor="middle" x="2066" y="-482.5" font-family="Arial" font-size="10.00">«entity»\nTablaVersion / Criterio</text>
+</g>
+<!-- C&#45;&gt;T -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;T</title>
+<path fill="none" stroke="#525457" d="M1244.24,-366.01C1315.51,-419.97 1539.26,-579.86 1755,-634 1836.47,-654.44 1868.16,-670.11 1944,-634 1996.8,-608.86 2034.07,-548.16 2052.29,-512.48"/>
+<polygon fill="#525457" stroke="#525457" points="2055.62,-513.64 2056.93,-503.12 2049.35,-510.53 2055.62,-513.64"/>
+<text text-anchor="middle" x="1849.5" y="-657.8" font-family="Arial" font-size="9.00">3: obtener versiones, vigencia y criterios</text>
+</g>
+<!-- C&#45;&gt;T -->
+<g id="edge8" class="edge">
+<title>C&#45;&gt;T</title>
+<path fill="none" stroke="#525457" d="M1250.84,-366.17C1329.63,-412.94 1551.24,-536.82 1755,-579 1837.26,-596.03 1864.54,-606.24 1944,-579 1983.34,-565.52 2019.75,-533.45 2042.15,-510.52"/>
+<polygon fill="#525457" stroke="#525457" points="2044.82,-512.79 2049.19,-503.14 2039.75,-507.96 2044.82,-512.79"/>
+<text text-anchor="middle" x="1849.5" y="-597.8" font-family="Arial" font-size="9.00">8: obtenerCriteriosYTopes()</text>
+</g>
+<!-- C&#45;&gt;T -->
+<g id="edge13" class="edge">
+<title>C&#45;&gt;T</title>
+<path fill="none" stroke="#525457" d="M1261.09,-366.15C1348.54,-404.61 1563.93,-493.32 1755,-524 1837.94,-537.32 1861.02,-537.04 1944,-524 1966.4,-520.48 1990.31,-513.5 2010.9,-506.41"/>
+<polygon fill="#525457" stroke="#525457" points="2012.16,-509.68 2020.42,-503.05 2009.83,-503.08 2012.16,-509.68"/>
+<text text-anchor="middle" x="1849.5" y="-535.8" font-family="Arial" font-size="9.00">13: copiar como borrador</text>
+</g>
+<!-- C&#45;&gt;T -->
+<g id="edge21" class="edge">
+<title>C&#45;&gt;T</title>
+<path fill="none" stroke="#525457" d="M1279.66,-364.77C1377.32,-391.9 1579.85,-444.82 1755,-469 1829.84,-479.33 1915.68,-483.15 1978.03,-484.48"/>
+<polygon fill="#525457" stroke="#525457" points="1978.15,-487.99 1988.22,-484.68 1978.29,-480.99 1978.15,-487.99"/>
+<text text-anchor="middle" x="1849.5" y="-485.8" font-family="Arial" font-size="9.00">21: persistir borrador o versión vigente [válido]</text>
+</g>
+<!-- P -->
+<g id="node5" class="node">
+<title>P</title>
+<path fill="#ffffcc" stroke="#525457" d="M2140,-231C2140,-231 1992,-231 1992,-231 1986,-231 1980,-225 1980,-219 1980,-219 1980,-207 1980,-207 1980,-201 1986,-195 1992,-195 1992,-195 2140,-195 2140,-195 2146,-195 2152,-201 2152,-207 2152,-207 2152,-219 2152,-219 2152,-225 2146,-231 2140,-231"/>
+<text text-anchor="middle" x="2066" y="-210.5" font-family="Arial" font-size="10.00">«entity»\nConvocatorias vinculadas</text>
+</g>
+<!-- C&#45;&gt;P -->
+<g id="edge17" class="edge">
+<title>C&#45;&gt;P</title>
+<path fill="none" stroke="#525457" d="M1279.85,-333.41C1377.79,-309.68 1580.71,-262.88 1755,-238 1826.65,-227.77 1908.25,-221.4 1969.74,-217.65"/>
+<polygon fill="#525457" stroke="#525457" points="1970.05,-221.14 1979.82,-217.05 1969.63,-214.15 1970.05,-221.14"/>
+<text text-anchor="middle" x="1849.5" y="-240.8" font-family="Arial" font-size="9.00">17: comprobar vínculo con convocatoria</text>
+</g>
+<!-- V -->
+<g id="node6" class="node">
+<title>V</title>
+<path fill="#ffffcc" stroke="#525457" d="M2118,-129C2118,-129 2014,-129 2014,-129 2008,-129 2002,-123 2002,-117 2002,-117 2002,-105 2002,-105 2002,-99 2008,-93 2014,-93 2014,-93 2118,-93 2118,-93 2124,-93 2130,-99 2130,-105 2130,-105 2130,-117 2130,-117 2130,-123 2124,-129 2118,-129"/>
+<text text-anchor="middle" x="2066" y="-108.5" font-family="Arial" font-size="10.00">«control»\nValidadorTabla</text>
+</g>
+<!-- C&#45;&gt;V -->
+<g id="edge19" class="edge">
+<title>C&#45;&gt;V</title>
+<path fill="none" stroke="#525457" d="M1270.52,-329.94C1364.18,-296.22 1574.11,-222.82 1755,-175 1835.31,-153.77 1928.87,-135.3 1992.02,-123.73"/>
+<polygon fill="#525457" stroke="#525457" points="1992.68,-127.16 2001.89,-121.93 1991.42,-120.28 1992.68,-127.16"/>
+<text text-anchor="middle" x="1849.5" y="-177.8" font-family="Arial" font-size="9.00">19: validar vigencia, criterios y máximos</text>
+</g>
+<!-- L -->
+<g id="node7" class="node">
+<title>L</title>
+<path fill="#ffffcc" stroke="#525457" d="M2122.5,-36C2122.5,-36 2009.5,-36 2009.5,-36 2003.5,-36 1997.5,-30 1997.5,-24 1997.5,-24 1997.5,-12 1997.5,-12 1997.5,-6 2003.5,0 2009.5,0 2009.5,0 2122.5,0 2122.5,0 2128.5,0 2134.5,-6 2134.5,-12 2134.5,-12 2134.5,-24 2134.5,-24 2134.5,-30 2128.5,-36 2122.5,-36"/>
+<text text-anchor="middle" x="2066" y="-15.5" font-family="Arial" font-size="10.00">«entity»\nRegistroActividad</text>
+</g>
+<!-- C&#45;&gt;L -->
+<g id="edge23" class="edge">
+<title>C&#45;&gt;L</title>
+<path fill="none" stroke="#525457" d="M1279.73,-340.43C1381.97,-324.32 1593.69,-277.51 1719,-155 1748.92,-125.75 1722.18,-93.96 1755,-68 1820.58,-16.13 1918.85,-8.47 1987.11,-10.66"/>
+<polygon fill="#525457" stroke="#525457" points="1987.24,-14.16 1997.37,-11.07 1987.52,-7.17 1987.24,-14.16"/>
+<text text-anchor="middle" x="1849.5" y="-70.8" font-family="Arial" font-size="9.00">23: registrar operación</text>
+</g>
+<!-- T&#45;&gt;C -->
+<g id="edge4" class="edge">
+<title>T&#45;&gt;C</title>
+<path fill="none" stroke="#525457" d="M1988.35,-467.07C1973.67,-463.86 1958.39,-460.7 1944,-458 1704.94,-413.2 1418.82,-373.85 1289.92,-356.88"/>
+<polygon fill="#525457" stroke="#525457" points="1290.17,-353.39 1279.8,-355.55 1289.26,-360.33 1290.17,-353.39"/>
+<text text-anchor="middle" x="1849.5" y="-460.8" font-family="Arial" font-size="9.00">4: datos de tabla</text>
+</g>
+<!-- T&#45;&gt;C -->
+<g id="edge9" class="edge">
+<title>T&#45;&gt;C</title>
+<path fill="none" stroke="#525457" d="M2044.44,-466.88C2021.64,-447.98 1982.93,-419.3 1944,-406 1714.57,-327.61 1421.29,-334.33 1289.97,-342.47"/>
+<polygon fill="#525457" stroke="#525457" points="1289.42,-339 1279.66,-343.14 1289.87,-345.99 1289.42,-339"/>
+<text text-anchor="middle" x="1849.5" y="-408.8" font-family="Arial" font-size="9.00">9: criterios y topes</text>
+</g>
+<!-- T&#45;&gt;C -->
+<g id="edge14" class="edge">
+<title>T&#45;&gt;C</title>
+<path fill="none" stroke="#525457" d="M2055.71,-466.83C2038.57,-435.58 1998.67,-372.66 1944,-348 1828.75,-296.02 1447.17,-325.85 1289.79,-340.92"/>
+<polygon fill="#525457" stroke="#525457" points="1289.37,-337.44 1279.75,-341.89 1290.04,-344.41 1289.37,-337.44"/>
+<text text-anchor="middle" x="1849.5" y="-350.8" font-family="Arial" font-size="9.00">14: nueva versión</text>
+</g>
+<!-- T&#45;&gt;C -->
+<g id="edge22" class="edge">
+<title>T&#45;&gt;C</title>
+<path fill="none" stroke="#525457" d="M2059.7,-466.88C2047.12,-427.67 2011.39,-335.55 1944,-299 1832.48,-238.5 1447.88,-303.75 1289.74,-334.15"/>
+<polygon fill="#525457" stroke="#525457" points="1288.81,-330.77 1279.66,-336.11 1290.14,-337.64 1288.81,-330.77"/>
+<text text-anchor="middle" x="1849.5" y="-301.8" font-family="Arial" font-size="9.00">22: resultado</text>
+</g>
+<!-- P&#45;&gt;C -->
+<g id="edge18" class="edge">
+<title>P&#45;&gt;C</title>
+<path fill="none" stroke="#525457" d="M1979.76,-201.36C1917.27,-194.78 1830.53,-189.73 1755,-200 1577.36,-224.16 1375.38,-291.57 1278.63,-326.46"/>
+<polygon fill="#525457" stroke="#525457" points="1277.24,-323.24 1269.04,-329.94 1279.63,-329.82 1277.24,-323.24"/>
+<text text-anchor="middle" x="1849.5" y="-202.8" font-family="Arial" font-size="9.00">18: estado de vínculo</text>
+</g>
+<!-- V&#45;&gt;C -->
+<g id="edge20" class="edge">
+<title>V&#45;&gt;C</title>
+<path fill="none" stroke="#525457" d="M2001.76,-97.11C1936.71,-86.06 1834.01,-77.77 1755,-114 1732.96,-124.11 1738.88,-141.11 1719,-155 1581.82,-250.87 1390.53,-307.49 1289.62,-332.55"/>
+<polygon fill="#525457" stroke="#525457" points="1288.72,-329.17 1279.84,-334.95 1290.39,-335.97 1288.72,-329.17"/>
+<text text-anchor="middle" x="1849.5" y="-116.8" font-family="Arial" font-size="9.00">20: errores o válido</text>
+</g>
+</g>
+</svg>

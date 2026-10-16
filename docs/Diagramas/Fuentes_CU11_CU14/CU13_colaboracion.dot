@@ -1,0 +1,38 @@
+digraph CU13 {
+  graph [label="CU13 — Configurar tabla de calificaciones (modelo de colaboración BCE)", labelloc=t, rankdir=LR, splines=true, overlap=false, nodesep=0.55, ranksep=1.0, fontname="Arial"];
+  node [shape=box, style="rounded,filled", fillcolor="#ffffcc", color="#525457", fontname="Arial", fontsize=10];
+  edge [fontname="Arial", fontsize=9, color="#525457"];
+  A [label="Administrador", shape=plaintext, fillcolor=white];
+  IU [label="«boundary»\\nTabla de calificaciones"];
+  C [label="«control»\\nControlTabla"];
+  T [label="«entity»\\nTablaVersion / Criterio"];
+  P [label="«entity»\\nConvocatorias vinculadas"];
+  V [label="«control»\\nValidadorTabla"];
+  L [label="«entity»\\nRegistroActividad"];
+  A -> IU [label="1: consultarVersiones()"];
+  IU -> C [label="2: listarVersiones()"];
+  C -> T [label="3: obtener versiones, vigencia y criterios"];
+  T -> C [label="4: datos de tabla"];
+  C -> IU [label="5: mostrar versión y rubros"];
+  A -> IU [label="6: seleccionarRubro() / editarCriterio()"];
+  IU -> C [label="7: solicitar criterios y topes"];
+  C -> T [label="8: obtenerCriteriosYTopes()"];
+  T -> C [label="9: criterios y topes"];
+  C -> IU [label="10: mostrar criterios"];
+  A -> IU [label="11: crearNuevaVersion() [si bloqueada]"];
+  IU -> C [label="12: duplicarVersion()"];
+  C -> T [label="13: copiar como borrador"];
+  T -> C [label="14: nueva versión"];
+  A -> IU [label="15: guardar borrador / publicar"];
+  IU -> C [label="16: guardarConfiguración(datos, acción)"];
+  C -> P [label="17: comprobar vínculo con convocatoria"];
+  P -> C [label="18: estado de vínculo"];
+  C -> V [label="19: validar vigencia, criterios y máximos"];
+  V -> C [label="20: errores o válido"];
+  C -> T [label="21: persistir borrador o versión vigente [válido]"];
+  T -> C [label="22: resultado"];
+  C -> L [label="23: registrar operación"];
+  C -> IU [label="24: confirmar o mostrar errores"];
+  note [shape=note, label="Versiones vigentes o vinculadas se bloquean para edición retroactiva. Publicación exige coherencia de 11 rubros, máximos total 100 y mínimo 55. La configuración no prueba por sí sola el uso completo por el motor de puntaje."];
+  IU -> note [style=dotted, arrowhead=none];
+}

@@ -4,17 +4,19 @@ estado: documentado-con-prototipo-local
 actor-principal: Docente
 requisitos: [RF07, RDN-12]
 ---
-# CU10 - Consultar resultados de evaluación
+# CU10 - Consultar detalle de evaluación
+
+Nombre vigente en el informe y en el diagrama general. El nombre histórico del archivo se conserva para mantener los enlaces de Obsidian. CU11 se denomina «Consultar resultados de evaluación»; CU10 desarrolla el detalle de la evaluación propia.
 
 ## Objetivo y alcance confirmado
 
 El docente consulta **su propio** legajo, evaluación, puntajes por rubro y calificaciones. El flujo remitido por el equipo el 15/10/2026 resuelve la diferencia anterior: **CU10 es consulta**, no publicación de resultados.
 
-RF15 figuraba ligado a publicación en la tabla anterior. Su definición individual debe consolidarse antes de reasignarlo; no se cambia su significado de forma implícita. Consulta se relaciona con RF07 y con el resultado de RDN-12. Publicación sigue como capacidad RDN-14 distinta.
+El catálogo actual de `docs/InformeADS_II_Entrega_02.typ` define RF15 como consulta de resultados según permisos. CU10 detalla esa consulta; RF07 corresponde al seguimiento del legajo. La publicación se conserva como capacidad RDN-14 distinta.
 
 ## Actor y precondiciones
 
-Docente con evaluación disponible. En producción, identidad y autorización deben determinar el legajo accesible desde servidor. En la demo la vista docente corresponde únicamente a Ana Torres (D-001), sin selector de terceros; no implementa autenticación ni seguridad de backend.
+Docente con evaluación disponible. En producción, identidad y autorización deben determinar el legajo accesible desde servidor. En la interfaz integrada, la consulta corresponde al docente vinculado a la cuenta activa y a sus resultados publicados; Ana Torres y Luis Mendoza son escenarios precargados. CU00 implementa acceso simulado, sin autenticación ni autorización de backend.
 
 ## Flujo principal
 

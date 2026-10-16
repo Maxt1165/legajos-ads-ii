@@ -1,0 +1,40 @@
+sequenceDiagram
+    actor A as Administrador
+    participant IU as IU: Usuarios y roles
+    participant C as ControlUsuarios
+    participant U as ColeccionUsuarios
+    participant V as ValidadorUsuario
+    participant L as RegistroActividad
+    A->>IU: 1. Abrir Usuarios y roles
+    A->>IU: 2. Buscar por nombre/correo y filtrar rol
+    IU->>C: 3. buscarUsuarios(filtro, rol)
+    C->>U: 4. filtrarUsuarios()
+    U-->>C: 5. usuarios coincidentes
+    C-->>IU: 6. Mostrar resultados
+    alt Registrar usuario
+        A->>IU: 7. Nuevo usuario
+        IU-->>A: Formulario vacío
+    else Modificar usuario
+        A->>IU: 7. Seleccionar Editar usuario
+        IU->>C: 8. cargarUsuario(id)
+        C->>U: 9. obtenerUsuario(id)
+        U-->>C: 10. datos actuales
+        C-->>IU: 11. Mostrar formulario
+    end
+    A->>IU: 12. Completar datos, roles, estado y vínculos
+    A->>IU: 13. Guardar
+    IU->>C: 14. guardarUsuario(datos)
+    C->>V: 15. validar(datos, usuarioActual)
+    alt Datos inválidos
+        V-->>C: Errores de validación
+        C-->>IU: Mostrar errores; no guardar
+    else Datos válidos
+        V-->>C: Validación correcta
+        C->>U: 16. insertar o reemplazar usuario
+        U-->>C: 17. resultado
+        C->>L: 18. registrar responsable, operación, objeto y fecha
+        L-->>C: 19. actividad actualizada
+        C-->>IU: 20. Confirmar y mostrar usuario actualizado
+    end
+    Note over A,L: Validaciones: correo @unp.edu.pe único; al menos un rol; vínculo docente único si aplica; departamento para comisión; no auto-desactivarse ni quitarse rol Administrador.
+    Note over A,L: Comportamiento del prototipo local; no crea credenciales ni implementa autenticación real.

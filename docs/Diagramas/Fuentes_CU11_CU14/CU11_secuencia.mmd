@@ -1,0 +1,45 @@
+sequenceDiagram
+    actor D as Docente
+    participant IU as IU: Consultar resultados
+    participant C as ControlConsultaResultados
+    participant U as CuentaUsuario
+    participant T as DocenteVinculado
+    participant E as Evaluacion
+    participant P as Publicacion
+    participant R as InformeFinal
+    D->>IU: 1. Abrir Mis resultados
+    IU->>C: 2. solicitarConsulta(cuentaActual)
+    C->>U: 3. verificarCuentaActivaYRol()
+    U-->>C: 4. cuenta y roles
+    alt Cuenta inactiva o sin rol Docente
+        C-->>IU: Mostrar aviso de permiso
+    else Cuenta válida
+        C->>T: 5. obtenerDocenteVinculado()
+        alt Sin docente vinculado
+            T-->>C: Sin vínculo
+            C-->>IU: Mostrar "Sin legajo vinculado"
+        else Docente vinculado
+            T-->>C: 6. docente propio
+            C->>E: 7. consultarEstadoYPuntajes(docente)
+            E-->>C: 8. evaluación y puntajes
+            C->>P: 9. consultarPublicacion(docente)
+            P-->>C: 10. estado de publicación
+            alt Evaluación no concluida o no publicada
+                C-->>IU: Mostrar estado pendiente; no mostrar resultados
+            else Evaluación concluida y publicada
+                C->>R: 11. obtenerInformeFinal(docente)
+                R-->>C: 12. informe disponible, si existe
+                C-->>IU: 13. Mostrar puntaje, recomendación y rubros
+                D->>IU: 14. Abrir detalle / seleccionar rubro
+                IU->>C: 15. solicitarDetalle(rubro)
+                C->>E: 16. obtener detalle de evaluación
+                E-->>C: 17. calificaciones y ajustes disponibles
+                C-->>IU: 18. Mostrar detalle y evidencias
+                opt Informe final disponible
+                    D->>IU: Descargar informe
+                    IU->>R: Descargar instantánea HTML
+                end
+            end
+        end
+    end
+    Note over D,R: Consulta de solo lectura. Publicación y resolución institucional son procesos separados.

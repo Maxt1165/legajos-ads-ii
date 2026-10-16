@@ -6,7 +6,7 @@ tags: [proyecto, inicio]
 > [!info] Proyecto académico
 > Análisis y Diseño de Sistemas. Caso: ratificación y promoción docente de la Universidad Nacional de Piura.
 
-Base interna de consulta para entender el proceso, sus reglas y su relación con el análisis del sistema. Actualización documental: **14/10/2026**, a partir de las diez páginas de [[Reglamento.pdf]].
+Base interna de consulta para entender el proceso, sus reglas y su relación con el análisis del sistema. Base normativa revisada el **14/10/2026** a partir de las diez páginas de [[Reglamento.pdf]]. Implementación y entrega actualizadas el **15/10/2026**; véase [[09-Entregables/Sincronización del informe y CU00]].
 
 ## Ruta de lectura
 
@@ -37,7 +37,7 @@ Base interna de consulta para entender el proceso, sus reglas y su relación con
 - [[07-Implementación/Ajustes de interfaz y nomenclatura UNP|Presentación de campos requeridos y nombres institucionales verificados]].
 
 - [[07-Implementación/Frontend funcional con datos simulados|Frontend integrado: navegación, funciones mock y validación]].
-- [[07-Implementación/Preparación de autenticación|Punto de integración del futuro login]].
+- [[07-Implementación/Preparación de autenticación|Inicio de sesión simulado e integración futura de API]].
 
 - [[06-Interfaces/Identidad visual|Identidad visual y componentes reutilizables del frontend]].
 
@@ -78,5 +78,5 @@ Referencias: arts. 2-6, 12-13, 16, 18-19 y tabla pp. 8-10.
 - Identificar fuente por artículo y página; abrir el PDF mediante enlaces con `#page=`.
 - Separar regla expresa, derivación de software y duda por validar.
 - Mantener los identificadores RF/CU existentes; los RDN no los reemplazan.
-- Conservar editables de diagramas en `05-Diseño UML/Archivos/`.
+- Conservar los editables Draw.io en `docs/Diagramas/`; `05-Diseño UML/Archivos/` contiene esquemas Mermaid de referencia.
 - Registrar acuerdos del equipo sin presentarlos como decisiones de autoridad normativa.

@@ -19,18 +19,25 @@ Se conservan los identificadores previos. “Identificado” no significa implem
 | RF07 | Consultar estado y observaciones | Propuesta de seguimiento; art. 13.d-e y publicación de resultados |
 | RF08 | Subsanar en 3 días hábiles | Art. 13.d; cómputo y consecuencias pendientes de criterio |
 
-## Referencias presentes en casos de uso
+## Catálogo RF09–RF19 del informe actual
 
-La nota [[05-Diseño UML/Casos de uso/Casos de uso by MaxAl]] usa RF09-RF15. No contiene la especificación completa de cada RF; se registra la agrupación sin inventar una correspondencia individual.
+Fuente: sección Requisitos Funcionales de `docs/InformeADS_II_Entrega_02.typ`. Sustituye la anterior referencia agrupada del equipo; los RDN mantienen su numeración y carácter de propuesta normativa.
 
-| Identificadores referenciados | Función agrupada | Caso de uso existente |
+| ID | Resumen vigente | CU relacionado |
 | --- | --- | --- |
-| RF09, RF10 | Validar documentación | CU06 |
-| RF11, RF12, RF13 | Evaluar/calificar, clase/entrevista, mínimo | CU07 |
-| RF14 | Resultados/recomendaciones e informes | CU08 y CU09 |
-| RF15 | Publicación según referencia histórica; definición individual por consolidar | Se separa de CU10, confirmado como consulta por el equipo el 15/10/2026 |
+| RF09 | Consultar legajos y verificar manualmente autenticidad y pertinencia | CU05, CU06 |
+| RF10 | Registrar aprobación, rechazo u observación y justificación | CU06 |
+| RF11 | Calcular puntajes, límites, exclusiones y bonificaciones | CU07 |
+| RF12 | Registrar y ajustar puntajes, clase magistral y entrevista | CU07 |
+| RF13 | Verificar mínimo de 55 sin redondeo | CU07 |
+| RF14 | Registrar recomendaciones y generar informes | CU08, CU09 |
+| RF15 | Consultar resultados según permisos | CU10 (detalle), CU11 (resultados) |
+| RF16 | Administrar usuarios y asignar roles | CU12 |
+| RF17 | Configurar Tabla de Calificaciones | CU13 |
+| RF18 | Gestionar períodos/estados y consultar legajos según permisos | CU14, CU05 |
+| RF19 | Conservar historial y registrar operaciones, responsables y fechas | Transversal |
 
-El equipo confirmó CU10 como consulta personal; véase [[05-Diseño UML/Casos de uso/CU10 - Consultar resultados de evaluación]]. RF15 y el descarte del subcaso CU07d requieren consolidación del catálogo. El mínimo de 55 sin redondeo debe quedar cubierto por un criterio verificable de CU07 aunque no tenga caso de uso separado.
+CU00 se relaciona con RNF08 (autenticación) y no introduce ni renumera un RF. La implementación actual es de interfaz, sin backend. Publicación y reclamaciones RDN-14 no se confunden con RF15. La comprobación del mínimo permanece en CU07, aunque CU07d no sea un caso separado.
 
 ## Propuestas derivadas del PDF
 

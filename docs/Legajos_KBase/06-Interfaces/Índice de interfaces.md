@@ -22,7 +22,7 @@ Estado actual del frontend al **15/10/2026**: aplicación integrada con datos si
 | Convocatorias y estados | Administrador | `/#/procesos` | CU14 / RF18 |
 | Actividad | Administrador y comisión en su ámbito | `/#/actividad` | RF19 |
 | Identidad visual | Todos | `/#/sistema-visual` | Catálogo compartido |
-| Login real | Por integrar | Punto de entrada preparado en SessionProvider | [[07-Implementación/Preparación de autenticación]] |
+| Iniciar sesión y cerrar sesión | Los tres roles | Formulario sin sesión; `/#/login` al cerrar | CU00 / RNF08; sesión simulada, sin backend |
 
 ## Criterios conservados
 
@@ -34,6 +34,8 @@ Estado actual del frontend al **15/10/2026**: aplicación integrada con datos si
 - Rutas antiguas conservadas como alias; identificadores CU fuera del menú de la aplicación.
 
 ## Antecedentes de diseño
+
+Los acuerdos pendientes del **16/10/2026** se consolidan en [[06-Interfaces/Ajustes pendientes de interfaz]]. Son trabajo futuro y no sustituyen la descripción del frontend implementado. El TXT de entrega, generado desde esa nota, está en `docs/Ajustes_interfaz_pendientes.txt`.
 
 - [[06-Interfaces/Interfaces CU01 a CU05 y CU07]].
 - [[06-Interfaces/Interfaces CU06 a CU10]].
