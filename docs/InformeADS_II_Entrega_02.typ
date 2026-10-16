@@ -76,6 +76,41 @@
 #show figure.where(kind: image): set block(width: 100%)
 #show figure.where(kind: image): set figure.caption(position: top)
 
+// Capturas por caso de uso. Los tramos muestran la imagen original sin deformarla.
+// En vistas largas se reparten los fragmentos consecutivos en dos columnas.
+#let captura-interfaz(archivo, titulo, ancho-px: 653, alto-px: 0, tramos: ()) = {
+  pagebreak(weak: true)
+  set par(first-line-indent: 0pt, justify: false)
+  for (grupo, partes) in tramos.chunks(2).enumerate() {
+    pagebreak(weak: true)
+    set page(
+      paper: if partes.len() == 1 and partes.first().at(1) <= 1000 { "a4" } else { "a3" },
+      flipped: false,
+      margin: 2.5cm,
+    )
+    let ancho = if partes.len() == 1 { 13cm } else { 11.5cm }
+    let escala = ancho / ancho-px
+    let paneles = partes.enumerate().map(((i, tramo)) => {
+      let (inicio, alto) = tramo
+      stack(
+        dir: ttb,
+        spacing: 5pt,
+        block(width: ancho, height: alto * escala, clip: true)[
+          #place(top + left, dy: -inicio * escala, image(archivo, width: ancho, height: alto-px * escala, fit: "contain"))
+        ],
+        if tramos.len() > 1 { text(size: 9pt)[Parte #(grupo * 2 + i + 1) de #tramos.len()] },
+      )
+    })
+    figure(
+      align(center, if paneles.len() == 1 { paneles.first() } else {
+        grid(columns: (1fr, 1fr), gutter: 0.8cm, align: top + center, ..paneles)
+      }),
+      kind: image,
+      caption: [#titulo#if tramos.len() > 2 { [ Vista #(grupo + 1) de #tramos.chunks(2).len().] }],
+    )
+  }
+}
+
 // Título de tabla (numeración manual, como en el informe original)
 #let tabla-cap(n, t) = block(width: 100%)[
   #set par(first-line-indent: 0pt)
@@ -619,7 +654,7 @@ Los requisitos no funcionales establecen las condiciones técnicas y los atribut
 == Diagramas de Colaboración y de Secuencia  
 #linebreak()
 
-En esta sección se presentan los diagramas de colaboración y de secuencia correspondientes a los casos de uso del sistema. Las interfaces se encuentran implementadas en el frontend del proyecto.
+En esta sección se presentan los diagramas de colaboración y de secuencia correspondientes a los casos de uso del sistema. Las interfaces se encuentran implementadas en el frontend del proyecto. Después de los diagramas de cada caso de uso se presentan sus capturas; las vistas largas se muestran en fragmentos consecutivos para conservar la legibilidad.
 
 === CU_00: Iniciar sesión
 #linebreak()
@@ -638,6 +673,11 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   image("./assets/CU00_secuencia.svg", width: 95%),
   caption: [Diagrama de secuencia del caso de uso: Iniciar sesión],
 ) <fig-cu00-seq>
+
+// Interfaces del CU_00, después de todos sus diagramas.
+#captura-interfaz("./assets/interfaces/CU00-iniciar-sesion.jpg",
+  [Interfaz de inicio de sesión (CU00).], ancho-px: 653, alto-px: 635, tramos: ((0, 635),))
+
 
  #set page(
   paper: "a3",
@@ -677,6 +717,13 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
     caption: [Diagrama de secuencia del del CU_01 correspondiente a actualizacion],
   ) <fig-cu01-seq-b>
 
+// Interfaces del CU_01, después de todos sus diagramas.
+#captura-interfaz("./assets/interfaces/CU01-registrar-meritos-y-documentos.jpg",
+  [Interfaz de registro inicial de méritos y documentos (CU01).], ancho-px: 653, alto-px: 2477, tramos: ((0, 1238),(1238, 1239),))
+#captura-interfaz("./assets/interfaces/CU01-registrar-editar-meritos-y-documentos.jpg",
+  [Interfaz de actualización de un mérito y su evidencia (CU01).], ancho-px: 653, alto-px: 2749, tramos: ((0, 1378),(1378, 1371),))
+
+
   #pagebreak()
   #set page(
   paper: "a3",
@@ -697,6 +744,11 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
     caption: [Diagrama de secuencia del CU_02],
   ) <fig-cu02-seq>
 
+// Interfaces del CU_02, después de todos sus diagramas.
+#captura-interfaz("./assets/interfaces/CU02-presentar-legajo.jpg",
+  [Interfaz de comprobación y confirmación de la presentación del legajo (CU02).], ancho-px: 653, alto-px: 1838, tramos: ((0, 916),(916, 922),))
+
+
   #pagebreak()
 
 === CU_03: Consultar estado y observaciones del legajo
@@ -713,6 +765,11 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
     image("./assets/CU03_secuencia.svg",width:85%),
     caption: [Diagrama de secuencia del caso de uso: Consultar estado y observaciones del legajo],
   ) <fig-cu03-seq>
+
+// Interfaces del CU_03, después de todos sus diagramas.
+#captura-interfaz("./assets/interfaces/CU03-seguimiento-estado-y-observaciones.jpg",
+  [Interfaz de consulta del estado y las observaciones del legajo (CU03).], ancho-px: 653, alto-px: 1563, tramos: ((0, 1563),))
+
 
   #pagebreak()
 
@@ -731,6 +788,11 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
     caption: [Diagrama de secuencia del caso de uso: Subsanar observaciones documentales],
   ) <fig-cu04-seq>
 
+// Interfaces del CU_04, después de todos sus diagramas.
+#captura-interfaz("./assets/interfaces/CU04-subsanar-observaciones.jpg",
+  [Interfaz de respuesta a una observación documental (CU04).], ancho-px: 653, alto-px: 1817, tramos: ((0, 891),(891, 926),))
+
+
   #pagebreak()
 
 === CU_05: Consultar legajos docentes
@@ -748,6 +810,13 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
     caption: [Diagrama de secuencia del caso de uso: Consultar legajos docentes],
   ) <fig-cu05-seq>
 
+// Interfaces del CU_05, después de todos sus diagramas.
+#captura-interfaz("./assets/interfaces/CU05-consultar-legajos-docentes.jpg",
+  [Interfaz de búsqueda de legajos docentes asignados (CU05).], ancho-px: 653, alto-px: 867, tramos: ((0, 867),))
+#captura-interfaz("./assets/interfaces/CU05-detalle-documentos-y-observaciones.jpg",
+  [Interfaz de consulta de documentos y observaciones por rubro (CU05).], ancho-px: 653, alto-px: 1567, tramos: ((0, 1567),))
+
+
   #pagebreak()
 
 === CU_06: Validar documentación del legajo
@@ -764,6 +833,13 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
     image("./assets/CU06_secuencia.svg",width:80%),
     caption: [Diagrama de secuencia del caso de uso: Validar documentación del legajo],
   ) <fig-cu06-seq>
+
+// Interfaces del CU_06, después de todos sus diagramas.
+#captura-interfaz("./assets/interfaces/CU06-validar-documentacion-del-legajo.jpg",
+  [Interfaz de revisión de documentos y registro del veredicto (CU06).], ancho-px: 653, alto-px: 4592, tramos: ((0, 1510),(1510, 1551),(3061, 1531),))
+#captura-interfaz("./assets/interfaces/CU06-formulario-veredicto.jpg",
+  [Formulario de validación documental: veredicto, justificación y vencimiento comunicado (CU06).], ancho-px: 621, alto-px: 718, tramos: ((0, 718),))
+
 
   #pagebreak()
 
@@ -811,6 +887,21 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
     caption: [Diagrama de secuencia del CU_07 correspondiente a la clase magistral],
   ) <fig-cu07-seq-c>
 
+// Interfaces del CU_07, después de todos sus diagramas.
+#captura-interfaz("./assets/interfaces/CU07-a-calcular-y-ajustar-puntajes.jpg",
+  [Interfaz de valoración de méritos, puntajes y ajuste de la evaluación (CU07).], ancho-px: 653, alto-px: 4179, tramos: ((0, 1393),(1393, 1393),(2786, 1393),))
+#captura-interfaz("./assets/interfaces/CU07-a-formulario-ajuste-de-puntaje.jpg",
+  [Interfaz de cálculo y ajuste de puntaje por rubro (CU07).], ancho-px: 621, alto-px: 564, tramos: ((0, 564),))
+#captura-interfaz("./assets/interfaces/CU07-b-registrar-entrevista-personal.jpg",
+  [Vista completa de calificación con el registro de la entrevista personal (CU07).], ancho-px: 653, alto-px: 4183, tramos: ((0, 1394),(1394, 1395),(2789, 1394),))
+#captura-interfaz("./assets/interfaces/CU07-b-formulario-entrevista.jpg",
+  [Interfaz de registro de la entrevista personal (CU07).], ancho-px: 621, alto-px: 567, tramos: ((0, 567),))
+#captura-interfaz("./assets/interfaces/CU07-c-registrar-clase-magistral.jpg",
+  [Vista completa de calificación con el registro de la clase magistral (CU07).], ancho-px: 653, alto-px: 4465, tramos: ((0, 1488),(1488, 1487),(2975, 1490),))
+#captura-interfaz("./assets/interfaces/CU07-c-formulario-clase-magistral.jpg",
+  [Interfaz de registro de la clase magistral (CU07).], ancho-px: 621, alto-px: 849, tramos: ((0, 849),))
+
+
   #pagebreak()
 
 === CU_08: Registrar recomendaciones
@@ -827,6 +918,15 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
     image("./assets/CU08_secuencia.svg",width:85%),
     caption: [Diagrama de secuencia del caso de uso: Registrar recomendaciones],
   ) <fig-cu08-seq>
+
+// Interfaces del CU_08, después de todos sus diagramas.
+#captura-interfaz("./assets/interfaces/CU08-consultar-recomendacion-registrada.jpg",
+  [Interfaz de consulta de la recomendación registrada (CU08).], ancho-px: 653, alto-px: 2182, tramos: ((0, 1091),(1091, 1091),))
+#captura-interfaz("./assets/interfaces/CU08-registrar-recomendaciones.jpg",
+  [Interfaz de evaluación concluida y registro de una recomendación (CU08).], ancho-px: 653, alto-px: 2461, tramos: ((0, 1230),(1230, 1231),))
+#captura-interfaz("./assets/interfaces/CU08-formulario-recomendacion.jpg",
+  [Formulario de registro de una recomendación fundamentada (CU08).], ancho-px: 621, alto-px: 613, tramos: ((0, 613),))
+
 
   #pagebreak()
 
@@ -845,6 +945,15 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
     caption: [Diagrama de secuencia del caso de uso: Generar informe de evaluación],
   ) <fig-cu09-seq>
 
+// Interfaces del CU_09, después de todos sus diagramas.
+#captura-interfaz("./assets/interfaces/CU09-generar-informe-de-evaluacion.jpg",
+  [Vista completa de configuración, consulta y publicación del informe de evaluación (CU09).], ancho-px: 653, alto-px: 4106, tramos: ((0, 1369),(1369, 1367),(2736, 1370),))
+#captura-interfaz("./assets/interfaces/CU09-formulario-parametros-del-informe.jpg",
+  [Interfaz de configuración de parámetros del informe de evaluación (CU09).], ancho-px: 621, alto-px: 616, tramos: ((0, 616),))
+#captura-interfaz("./assets/interfaces/CU09-consultar-informe-generado.jpg",
+  [Interfaz de consulta y descarga del informe de evaluación generado (CU09).], ancho-px: 653, alto-px: 3605, tramos: ((0, 1213),(1213, 1191),(2404, 1201),))
+
+
   #pagebreak()
 
 // CU_10 incorporado al editable DiagramaCasosUso.drawio; reexportar el SVG general.
@@ -862,6 +971,11 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
     image("./assets/CU10_secuencia.svg",width:95%),
     caption: [Diagrama de secuencia del caso de uso: Consultar detalle de evaluación],
   ) <fig-cu10-seq>
+
+// Interfaces del CU_10, después de todos sus diagramas.
+#captura-interfaz("./assets/interfaces/CU10-consultar-detalle-de-evaluacion.jpg",
+  [Interfaz de consulta del detalle de la evaluación por rubro (CU10).], ancho-px: 653, alto-px: 2496, tramos: ((0, 1247),(1247, 1249),))
+
 
   #pagebreak()
 
@@ -885,6 +999,11 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
     caption: [Diagrama de secuencia del caso de uso: Consultar resultados de evaluación],
   ) <fig-cu11-seq>
 
+// Interfaces del CU_11, después de todos sus diagramas.
+#captura-interfaz("./assets/interfaces/CU11-consultar-resultados-de-evaluacion.jpg",
+  [Interfaz de consulta de los resultados publicados de la evaluación (CU11).], ancho-px: 653, alto-px: 1787, tramos: ((0, 894),(894, 893),))
+
+
   #pagebreak()
 
 === CU_12: Administrar usuarios y roles
@@ -907,6 +1026,13 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
     image("./assets/CU12_secuencia.svg",width:100%),
     caption: [Diagrama de secuencia del caso de uso: Administrar usuarios y roles],
   ) <fig-cu12-seq>
+
+// Interfaces del CU_12, después de todos sus diagramas.
+#captura-interfaz("./assets/interfaces/CU12-administrar-usuarios-y-roles.jpg",
+  [Interfaz de búsqueda y registro de usuarios y roles (CU12).], ancho-px: 653, alto-px: 2028, tramos: ((0, 1014),(1014, 1014),))
+#captura-interfaz("./assets/interfaces/CU12-editar-usuario-y-roles.jpg",
+  [Interfaz de modificación de una cuenta y sus roles (CU12).], ancho-px: 653, alto-px: 2028, tramos: ((0, 1014),(1014, 1014),))
+
 
  #set page(
   paper: "a3",
@@ -937,6 +1063,15 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
     caption: [Diagrama de secuencia del caso de uso: Configurar Tabla de Calificaciones],
   ) <fig-cu13-seq>
 
+// Interfaces del CU_13, después de todos sus diagramas.
+#captura-interfaz("./assets/interfaces/CU13-configurar-tabla-de-calificaciones.jpg",
+  [Interfaz de consulta de la Tabla de Calificaciones vigente (CU13).], ancho-px: 653, alto-px: 2238, tramos: ((0, 1119),(1119, 1119),))
+#captura-interfaz("./assets/interfaces/CU13-crear-version-de-tabla.jpg",
+  [Interfaz de creación de una versión de la Tabla de Calificaciones (CU13).], ancho-px: 653, alto-px: 2655, tramos: ((0, 1331),(1331, 1324),))
+#captura-interfaz("./assets/interfaces/CU13-editar-criterio-de-calificacion.jpg",
+  [Interfaz de edición de un criterio de calificación en una versión en borrador (CU13).], ancho-px: 653, alto-px: 2591, tramos: ((0, 1293),(1293, 1298),))
+
+
   #pagebreak()
 
 #set page(
@@ -965,6 +1100,13 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
     image("./assets/CU14_secuencia.svg",width:100%),
     caption: [Diagrama de secuencia del caso de uso: Administrar procesos de evaluación],
   ) <fig-cu14-seq>
+
+// Interfaces del CU_14, después de todos sus diagramas.
+#captura-interfaz("./assets/interfaces/CU14-administrar-procesos-de-evaluacion.jpg",
+  [Interfaz de búsqueda y registro de convocatorias de evaluación (CU14).], ancho-px: 653, alto-px: 1990, tramos: ((0, 996),(996, 994),))
+#captura-interfaz("./assets/interfaces/CU14-consultar-y-cambiar-estado-de-convocatoria.jpg",
+  [Interfaz de consulta y actualización del estado de una convocatoria (CU14).], ancho-px: 653, alto-px: 1990, tramos: ((0, 996),(996, 994),))
+
 
   #pagebreak()
 

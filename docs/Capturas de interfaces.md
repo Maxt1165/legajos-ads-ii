@@ -2,7 +2,33 @@
 
 Capturadas el **16/10/2026** sobre la interfaz de **`8ff5d56`** («modificaciones en el informe y en la interfazz»). Se incluyen **36 imágenes**: 30 capturas completas y 6 detalles de formularios, cubriendo **CU00–CU14**, las variantes de CU01/CU07 y las pantallas de apoyo.
 
-Las imágenes están en [assets/interfaces/](assets/interfaces/). Este archivo es la guía para que otra persona seleccione e incorpore las figuras; no se ha editado el informe `.typ` ni su PDF.
+Las imágenes están en [assets/interfaces/](assets/interfaces/). Este archivo relaciona las capturas con el modelo y su ubicación en el informe. El 16/10/2026 se incorporaron al `.typ` las 31 imágenes de CU00–CU14 y se regeneró el PDF; las cinco pantallas de apoyo permanecen disponibles en el catálogo.
+
+## Incorporación en el informe
+
+Las capturas están dentro de cada caso de uso, **después de todos sus diagramas de colaboración y secuencia**. CU01 conserva registro y edición; CU07 conserva ajuste, entrevista y clase magistral. Se incluyen tanto las vistas completas como los detalles de formulario disponibles. Las pantallas de inicio, actividad e identidad visual no se atribuyen a un CU.
+
+El [informe editable](InformeADS_II_Entrega_02.typ) utiliza `captura-interfaz()` para conservar la proporción de las imágenes y repartir las vistas largas en fragmentos consecutivos. La lectura es de izquierda a derecha y, cuando hay tres partes, continúa en la página siguiente. Los tramos cubren toda la captura original sin omitir contenido. Las páginas de capturas usan A4 o A3 vertical según su tamaño; se conserva el formato de los diagramas existentes.
+
+El [PDF actualizado](InformeADS_II_Entrega_02.pdf) tiene **96 páginas** y **37 figuras de interfaces**, procedentes de las **31 capturas** de casos de uso. Se revisaron la compilación, la continuidad de las partes, la numeración, la conservación de los diagramas, el orden por CU y el renderizado de las páginas.
+
+| Caso de uso | Páginas del PDF con interfaces |
+| --- | --- |
+| CU00 | 25 |
+| CU01 | 30–31 |
+| CU02 | 34 |
+| CU03 | 37 |
+| CU04 | 40 |
+| CU05 | 43–44 |
+| CU06 | 47–49 |
+| CU07 | 56–64 |
+| CU08 | 67–69 |
+| CU09 | 72–76 |
+| CU10 | 79 |
+| CU11 | 82 |
+| CU12 | 85–86 |
+| CU13 | 89–91 |
+| CU14 | 94–95 |
 
 ## Modelo de referencia
 
@@ -102,7 +128,7 @@ JPEG, captura del navegador a escala original, con 653 píxeles de ancho en las 
 
 Se comprobó que las 36 imágenes se pueden abrir, que todos los enlaces a capturas existen, que hay cobertura de CU00–CU14 y que la lista de páginas de colaboración/secuencia corresponde a los editables. La revisión de capturas no equivale a una prueba funcional completa.
 
-## Ejemplo de incorporación manual en Typst
+## Ejemplo de referencia para futuras figuras en Typst
 
 Desde el informe situado en `docs/`, utilizar una captura ya verificada:
 
@@ -113,4 +139,4 @@ Desde el informe situado en `docs/`, utilizar una captura ya verificada:
 )
 ```
 
-Para una figura de contexto general, reemplazar el archivo por su captura completa. Este bloque es una guía para la persona que edite el informe; no se ha insertado en el documento.
+Para una figura de contexto general, reemplazar el archivo por su captura completa. El ejemplo muestra la sintaxis básica; el informe ya utiliza `captura-interfaz()` para ajustar la paginación de las imágenes incorporadas.
