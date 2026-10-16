@@ -3,6 +3,8 @@ import { Badge, Button, EmptyState, Input, Notice, Panel, Select, Textarea } fro
 import { rubric } from '../evaluation/model'
 import { teachers } from '../evaluation/model'
 import { audit, processIssues, tableIssues } from './model'
+import { childItems, getRecordItem, recordItems } from '../records/items'
+import { criterionItem } from './relations'
 import type { Account, Administration, AdminView, Criterion, Process, Role, TableVersion } from './model'
 
 export type AdminProps = { state: Administration; save: (next: Administration) => void; actor: Account }
@@ -33,7 +35,8 @@ function Users({ state, save, actor }: AdminProps) {
     if (form.teacherId && state.users.some(u => u.id !== form.id && u.teacherId === form.teacherId)) { setError('Ese docente ya tiene una cuenta vinculada.'); return }
     if (form.roles.includes('Comisión de Evaluación') && !form.department) { setError('Selecciona el departamento de la comisión.'); return }
     const user = { ...form, name: form.name.trim(), email, teacherId: form.roles.includes('Docente') ? form.teacherId : undefined, department: form.roles.includes('Comisión de Evaluación') ? form.department : undefined }
-    save(audit({ ...state, users: [...state.users.filter(u => u.id !== form.id), user] }, actor.name, existing ? 'Modificar usuario y roles' : 'Registrar usuario', user.email))
+    try { save(audit({ ...state, users: [...state.users.filter(u => u.id !== form.id), user] }, actor.name, existing ? 'Modificar usuario y roles' : 'Registrar usuario', user.email)) }
+    catch (cause) { setError((cause as Error).message); return }
     setForm(user); setMessage(existing ? 'Usuario actualizado.' : 'Usuario registrado.')
   }}><Input label="Nombre" required value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} /><Input label="Correo institucional" required type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
     <fieldset className="rounded-md border border-[var(--color-border)] p-4"><legend>Roles asignados (al menos uno)</legend><div className="flex flex-wrap gap-4">{roles.map(r => <label className="flex items-center gap-2" key={r}><input type="checkbox" checked={form.roles.includes(r)} onChange={e => setForm({ ...form, roles: e.target.checked ? [...form.roles, r] : form.roles.filter(v => v !== r) })} />{r}</label>)}</div></fieldset>
@@ -52,12 +55,17 @@ function Tables({ state, save, actor }: AdminProps) {
   const [error, setError] = useState('')
   const locked = table.status === 'Vigente' || state.processes.some(p => p.tableId === table.id)
   const [max, setMax] = useState('')
-  function update(next: TableVersion, operation: string) { save(audit({ ...state, tables: state.tables.map(t => t.id === next.id ? next : t) }, actor.name, operation, next.name)) }
+  function update(next: TableVersion, operation: string) {
+    try { save(audit({ ...state, tables: state.tables.map(t => t.id === next.id ? next : t) }, actor.name, operation, next.name)); return true }
+    catch (cause) { setError((cause as Error).message); return false }
+  }
   return <div className="ui-stack"><Panel className="ui-stack"><h2>Versión y vigencia</h2><Select label="Tabla de Calificaciones" value={table.id} onChange={e => { setTableId(e.target.value); setIndex(0); setForm(blankCriterion(0)); setMessage(''); setError('') }}>{state.tables.map(t => <option key={t.id} value={t.id}>{t.name} · {t.status}</option>)}</Select><p>{table.from} a {table.to} · Mínimo {table.minimum} · <Badge>{table.status}</Badge></p>
     {locked && <Notice>Esta versión está vigente o vinculada a una convocatoria. Crea una nueva versión para conservar el historial de evaluaciones.</Notice>}
     <Button variant="secondary" onClick={() => {
       const next: TableVersion = { ...table, id: crypto.randomUUID(), name: `${table.name} · revisión ${state.tables.length}`, status: 'Borrador', criteria: table.criteria.map(c => ({ ...c })) }
-      save(audit({ ...state, tables: [...state.tables, next] }, actor.name, 'Crear versión de tabla', next.name)); setTableId(next.id); setMessage('Nueva versión en borrador.'); setError('')
+      try { save(audit({ ...state, tables: [...state.tables, next] }, actor.name, 'Crear versión de tabla', next.name)) }
+      catch (cause) { setError((cause as Error).message); return }
+      setTableId(next.id); setMessage('Nueva versión en borrador.'); setError('')
     }}>Crear nueva versión</Button>
     {!locked && <form key={table.id} className="ui-stack" onSubmit={e => {
       e.preventDefault()
@@ -66,7 +74,8 @@ function Tables({ state, save, actor }: AdminProps) {
       const next: TableVersion = { ...table, name: String(data.get('name')).trim(), from: String(data.get('from')), to: String(data.get('to')), status: publish ? 'Vigente' : 'Borrador' }
       const issues = tableIssues(next)
       if (issues.length) { setError(issues.join(' ')); return }
-      update(next, publish ? 'Publicar versión de tabla' : 'Guardar datos de tabla'); setError(''); setMessage(publish ? 'Tabla publicada para nuevas convocatorias.' : 'Datos de tabla guardados.')
+      if (!update(next, publish ? 'Publicar versión de tabla' : 'Guardar datos de tabla')) return
+      setError(''); setMessage(publish ? 'Tabla publicada para nuevas convocatorias.' : 'Datos de tabla guardados.')
     }}>
       <Input label="Nombre de versión" name="name" required defaultValue={table.name} />
       <div className="grid gap-4 md:grid-cols-2"><Input label="Vigencia desde" name="from" required type="date" defaultValue={table.from} /><Input label="Vigencia hasta" name="to" required type="date" defaultValue={table.to} /></div>
@@ -82,9 +91,10 @@ function Tables({ state, save, actor }: AdminProps) {
     const issues = tableIssues(next)
     const criterionIssues = issues.filter(issue => !issue.startsWith('La tabla debe'))
     if (criterionIssues.length) { setError(criterionIssues.join(' ')); return }
-    update(next, 'Guardar criterio de calificación'); setMessage('Criterio guardado en el borrador.'); setError(''); setForm(blankCriterion(index))
+    if (!update(next, 'Guardar criterio de calificación')) return
+    setMessage('Criterio guardado en el borrador.'); setError(''); setForm(blankCriterion(index))
   }}><fieldset className="m-0 min-w-0 border-0 p-0" disabled={locked}><div className="grid gap-4 md:grid-cols-2">
-    <Input label="Subítem" required value={form.subitem} onChange={e => setForm({ ...form, subitem: e.target.value })} /><Input label="Criterio" required value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
+    <Select label="Subítem" required value={criterionItem(form)?.id ?? ''} onChange={e => { const item = getRecordItem(e.target.value); setForm({ ...form, itemId: item?.id, subitem: item?.name ?? '' }) }}><option value="">Seleccionar ítem o subítem</option>{recordItems.filter(item => item.rubric === form.rubric && !childItems(item.id).length).map(item => <option key={item.id} value={item.id}>{item.parentId ? `${getRecordItem(item.parentId)?.name} / ${item.name}` : item.name}</option>)}</Select><Input label="Criterio" required value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
     <Input label="Puntaje unitario" type="number" min={0} step="any" required value={form.unit} onChange={e => setForm({ ...form, unit: Number(e.target.value) })} /><Input label="Tope del criterio" type="number" min={0} max={table.maxima[index]} step="any" required value={form.cap} onChange={e => setForm({ ...form, cap: Number(e.target.value) })} />
     <Input label="Grupo de acumulación o exclusión" required hint="Criterios con el mismo grupo comparten un tope." value={form.group} onChange={e => setForm({ ...form, group: e.target.value })} /><Input label="Tope del grupo" type="number" min={0} max={table.maxima[index]} step="any" required value={form.groupCap} onChange={e => setForm({ ...form, groupCap: Number(e.target.value) })} />
     <Input label="Bonificación por unidad" type="number" min={0} step="any" required value={form.bonus} onChange={e => setForm({ ...form, bonus: Number(e.target.value) })} /><Select label="Aplicación del grupo" value={String(form.exclusive)} onChange={e => setForm({ ...form, exclusive: e.target.value === 'true' })}><option value="false">Acumulativo</option><option value="true">Excluyente: tomar el mayor</option></Select>
@@ -105,10 +115,12 @@ function Processes({ state, save, actor }: AdminProps) {
       e.preventDefault(); setError(''); setMessage('')
       if (existing) {
         if (existing.status === form.status) { setError('Selecciona un estado diferente para guardar el cambio.'); return }
-        save(audit({ ...state, processes: state.processes.map(p => p.id === form.id ? { ...p, status: form.status } : p) }, actor.name, `Cambiar estado: ${existing.status} → ${form.status}`, form.code))
+        try { save(audit({ ...state, processes: state.processes.map(p => p.id === form.id ? { ...p, status: form.status } : p) }, actor.name, `Cambiar estado: ${existing.status} → ${form.status}`, form.code)) }
+        catch (cause) { setError((cause as Error).message); return }
       } else {
         const issues = processIssues(form, state); if (issues.length) { setError(issues.join(' ')); return }
-        save(audit({ ...state, processes: [...state.processes, form] }, actor.name, 'Registrar convocatoria', form.code))
+        try { save(audit({ ...state, processes: [...state.processes, form] }, actor.name, 'Registrar convocatoria', form.code)) }
+        catch (cause) { setError((cause as Error).message); return }
       }
       setMessage('Convocatoria guardada.')
     }}><fieldset className="m-0 min-w-0 border-0 p-0" disabled={!!existing}><div className="grid gap-4 md:grid-cols-2"><Input label="Código de convocatoria" required value={form.code} onChange={e => setForm({ ...form, code: e.target.value })} /><Input label="Facultad" required value={form.faculty} onChange={e => setForm({ ...form, faculty: e.target.value })} /><Select label="Tipo de proceso" value={form.type} onChange={e => setForm({ ...form, type: e.target.value as Process['type'] })}><option>Ratificación</option><option>Promoción</option></Select><Input label="Resolución de autorización" required value={form.resolution} onChange={e => setForm({ ...form, resolution: e.target.value })} /><Input label="Fecha de apertura" type="date" required value={form.start} onInput={e => setForm({ ...form, start: e.currentTarget.value })} /><Input label="Fecha de cierre" type="date" required value={form.end} onInput={e => setForm({ ...form, end: e.currentTarget.value })} /><Select label="Versión de tabla" required value={form.tableId} onChange={e => setForm({ ...form, tableId: e.target.value })}>{state.tables.filter(t => t.status === 'Vigente').map(t => <option key={t.id} value={t.id}>{t.name}</option>)}</Select></div></fieldset>

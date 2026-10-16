@@ -208,7 +208,7 @@ export function Recommendations({ teacher, workspace, commit, readOnly = false }
           </form>
         )}
       </Panel>
-      {recommendation && <a className="ui-button ui-button--secondary action-link" href={href('informes', teacher.id)}>Continuar con el informe →</a>}
+      {recommendation && <a className="ui-button ui-button--secondary action-link" href={href('informes', teacher.id)}>Continuar con el informe</a>}
     </div>
   )
 }

@@ -1,7 +1,7 @@
 import type { TableVersion } from '../admin/model.ts'
 import { totalScore } from '../evaluation/model.ts'
 
-export type MeritGrade = { meritId: string; criterionId: string; quantity: number; bonus: boolean; scope: string }
+export type MeritGrade = { meritId: string; criterionId: string; quantity: number; bonus: boolean; scope: string; id?: string; evaluationId?: string; tableId?: string; itemId?: string; versionId?: string; calculatedPoints?: number; conditionsConfirmed?: boolean }
 function multiply(a: number, b: number) {
   const decimal = (value: number) => {
     const [coefficient, exponent = '0'] = value.toString().split('e')

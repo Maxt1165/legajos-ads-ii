@@ -590,7 +590,7 @@ Los requisitos no funcionales establecen las condiciones técnicas y los atribut
 #linebreak()
 
 #figure(
-  image("./assets/DiagramaCasosUso.svg",width:85%),
+  image("./assets/DiagramaCasosUso.svg",width:80%),
   caption: [Diagrama general de casos de uso del Sistema de Legajos],
 ) <fig-casosUso>
 
@@ -622,36 +622,28 @@ Los requisitos no funcionales establecen las condiciones técnicas y los atribut
 En esta sección se presentan los diagramas de colaboración y de secuencia correspondientes a los casos de uso del sistema. Las interfaces se encuentran implementadas en el frontend del proyecto.
 
 === CU_00: Iniciar sesión
-
-Permite que el Docente, la Comisión de Evaluación y el Administrador accedan a su espacio de trabajo mediante correo electrónico y contraseña. La cuenta debe estar registrada, activa y contar con un rol autorizado.
-
-El usuario completa los campos, opcionalmente marca «Recuérdame» y presiona «Ingresar». El sistema valida los datos, comprueba las credenciales y permisos e inicia la sesión. Según el rol, presenta el espacio del Docente, de la Comisión de Evaluación o de Administración.
-
-Si los campos están incompletos, el correo no es válido, las credenciales son incorrectas o la cuenta no tiene permisos, el sistema informa el error y mantiene visible el formulario. Un fallo del servicio permite reintentar. La opción «Cerrar sesión» devuelve al formulario de acceso.
-
-La implementación actual corresponde exclusivamente a la interfaz con sesión simulada; la autenticación y autorización de servidor se desarrollarán posteriormente.
-
-// Exportar la primera página de cada documento consolidado a los nombres
-// indicados abajo y cambiar esta variable a true para incorporar los SVG.
-#let diagramas-cu00-exportados = false
-
+#linebreak()
+ 
 #figure(
-  if diagramas-cu00-exportados {
-    image("./assets/CU00_colaboracion.svg", width: 95%)
-  } else {
-    block(inset: 12pt, stroke: 0.5pt)[Diagrama editable disponible. Pendiente de exportar CU00_colaboracion.svg.]
-  },
+  image("./assets/CU00_colaboracion.svg", width: 95%),
   caption: [Diagrama de colaboración del caso de uso: Iniciar sesión],
 ) <fig-cu00-colab>
 
+#set page(
+  paper: "a3",
+  flipped: false,
+  margin: 2.5cm,
+)
 #figure(
-  if diagramas-cu00-exportados {
-    image("./assets/CU00_secuencia.svg", width: 95%)
-  } else {
-    block(inset: 12pt, stroke: 0.5pt)[Diagrama editable disponible. Pendiente de exportar CU00_secuencia.svg.]
-  },
+  image("./assets/CU00_secuencia.svg", width: 95%),
   caption: [Diagrama de secuencia del caso de uso: Iniciar sesión],
 ) <fig-cu00-seq>
+
+ #set page(
+  paper: "a3",
+  flipped: true,
+  margin: 2.5cm,
+  )
 
 #pagebreak()
  
@@ -659,18 +651,13 @@ La implementación actual corresponde exclusivamente a la interfaz con sesión s
   #linebreak()
 
   #figure(
-    image("./assets/CU01_colaboracion.svg",width:90%),
+    image("./assets/CU01_a_colaboracion.svg",width:90%),
     caption: [Diagrama de colaboraciones del CU_01 correspondiente a registro inicial],
   ) <fig-cu01-colab-a>
 
-  #set page(
-  paper: "a3",
-  flipped: true,
-  margin: 2.5cm,
-  )
 
   #figure(
-    image("./assets/CU01_secuencia.svg",width:80%),
+    image("./assets/CU01_a_secuencia.svg",width:80%),
     caption: [Diagrama de secuencia del CU_01 correspondiente a registro inicial],
   ) <fig-cu01-seq-a>
 
@@ -679,13 +666,23 @@ La implementación actual corresponde exclusivamente a la interfaz con sesión s
     caption: [Diagrama de colaboraciones del CU_01 correspondiente a actualizacion],
   ) <fig-cu01-colab-b>
 
+ #set page(
+  paper: "a3",
+  flipped: false,
+  margin: 2.5cm,
+  )
 
   #figure(
-    image("./assets/CU01_b_secuencia.svg",width:95%),
+    image("./assets/CU01_b_secuencia.svg",width:100%),
     caption: [Diagrama de secuencia del del CU_01 correspondiente a actualizacion],
   ) <fig-cu01-seq-b>
 
   #pagebreak()
+  #set page(
+  paper: "a3",
+  flipped: true,
+  margin: 2.5cm,
+  )
 
 === CU_02: Presentar legajo para evaluación
   #linebreak()
@@ -696,7 +693,7 @@ La implementación actual corresponde exclusivamente a la interfaz con sesión s
   ) <fig-cu02-colab>
 
   #figure(
-    image("./assets/CU02_secuencia.svg",width:95%),
+    image("./assets/CU02_secuencia.svg",width:85%),
     caption: [Diagrama de secuencia del CU_02],
   ) <fig-cu02-seq>
 
@@ -713,7 +710,7 @@ La implementación actual corresponde exclusivamente a la interfaz con sesión s
   #linebreak()
 
   #figure(
-    image("./assets/CU03_secuencia.svg",width:95%),
+    image("./assets/CU03_secuencia.svg",width:85%),
     caption: [Diagrama de secuencia del caso de uso: Consultar estado y observaciones del legajo],
   ) <fig-cu03-seq>
 
@@ -730,7 +727,7 @@ La implementación actual corresponde exclusivamente a la interfaz con sesión s
   #linebreak()
 
   #figure(
-    image("./assets/CU04_secuencia.svg",width:95%),
+    image("./assets/CU04_secuencia.svg",width:75%),
     caption: [Diagrama de secuencia del caso de uso: Subsanar observaciones documentales],
   ) <fig-cu04-seq>
 
@@ -764,7 +761,7 @@ La implementación actual corresponde exclusivamente a la interfaz con sesión s
   #linebreak()
 
   #figure(
-    image("./assets/CU06_secuencia.svg",width:95%),
+    image("./assets/CU06_secuencia.svg",width:80%),
     caption: [Diagrama de secuencia del caso de uso: Validar documentación del legajo],
   ) <fig-cu06-seq>
 
@@ -781,7 +778,7 @@ La implementación actual corresponde exclusivamente a la interfaz con sesión s
   #linebreak()
 
   #figure(
-    image("./assets/CU07_a_secuencia.svg",width:95%),
+    image("./assets/CU07_a_secuencia.svg",width:80%),
     caption: [Diagrama de secuencia del CU_07 correspondiente a ajustar puntaje],
   ) <fig-cu07-seq-a>
 
@@ -795,7 +792,7 @@ La implementación actual corresponde exclusivamente a la interfaz con sesión s
   #linebreak()
 
   #figure(
-    image("./assets/CU07_b_secuencia.svg",width:95%),
+    image("./assets/CU07_b_secuencia.svg",width:85%),
     caption: [Diagrama de secuencia del del CU_07 correspondiente a la entrevista],
   ) <fig-cu07-seq-b>
 
@@ -808,8 +805,9 @@ La implementación actual corresponde exclusivamente a la interfaz con sesión s
 
   #linebreak()
 
+
   #figure(
-    image("./assets/CU07_c_secuencia.svg",width:95%),
+    image("./assets/CU07_c_secuencia.svg",width:80%),
     caption: [Diagrama de secuencia del CU_07 correspondiente a la clase magistral],
   ) <fig-cu07-seq-c>
 
@@ -826,7 +824,7 @@ La implementación actual corresponde exclusivamente a la interfaz con sesión s
   #linebreak()
 
   #figure(
-    image("./assets/CU08_secuencia.svg",width:95%),
+    image("./assets/CU08_secuencia.svg",width:85%),
     caption: [Diagrama de secuencia del caso de uso: Registrar recomendaciones],
   ) <fig-cu08-seq>
 
@@ -867,18 +865,23 @@ La implementación actual corresponde exclusivamente a la interfaz con sesión s
 
   #pagebreak()
 
+  #set page(
+  paper: "a3",
+  flipped: true,
+  margin: 2.5cm,
+  )
 === CU_11: Consultar resultados de evaluación
   #linebreak()
 
   #figure(
-    image("./assets/CU11_colaboracion.svg",width:95%),
+    image("./assets/CU11_colaboracion.svg",width:75%),
     caption: [Diagrama de colaboraciones del caso de uso: Consultar resultados de evaluación],
   ) <fig-cu11-colab>
 
-  #linebreak()
+ 
 
   #figure(
-    image("./assets/CU11_secuencia.svg",width:95%),
+    image("./assets/CU11_secuencia.svg",width:80%),
     caption: [Diagrama de secuencia del caso de uso: Consultar resultados de evaluación],
   ) <fig-cu11-seq>
 
@@ -894,12 +897,24 @@ La implementación actual corresponde exclusivamente a la interfaz con sesión s
 
   #linebreak()
 
+ #set page(
+  paper: "a3",
+  flipped: false,
+  margin: 2.5cm,
+  )
+
   #figure(
-    image("./assets/CU12_secuencia.svg",width:95%),
+    image("./assets/CU12_secuencia.svg",width:100%),
     caption: [Diagrama de secuencia del caso de uso: Administrar usuarios y roles],
   ) <fig-cu12-seq>
 
+ #set page(
+  paper: "a3",
+  flipped: true,
+  margin: 2.5cm,
+  )
   #pagebreak()
+
 
 === CU_13: Configurar Tabla de Calificaciones
   #linebreak()
@@ -911,12 +926,24 @@ La implementación actual corresponde exclusivamente a la interfaz con sesión s
 
   #linebreak()
 
+  #set page(
+  paper: "a3",
+  flipped: false,
+  margin: 2.5cm,
+  )
+
   #figure(
-    image("./assets/CU13_secuencia.svg",width:95%),
+    image("./assets/CU13_secuencia.svg",width:100%),
     caption: [Diagrama de secuencia del caso de uso: Configurar Tabla de Calificaciones],
   ) <fig-cu13-seq>
 
   #pagebreak()
+
+#set page(
+  paper: "a3",
+  flipped: true,
+  margin: 2.5cm,
+  )
 
 === CU_14: Administrar procesos de evaluación
   #linebreak()
@@ -928,8 +955,14 @@ La implementación actual corresponde exclusivamente a la interfaz con sesión s
 
   #linebreak()
 
+  #set page(
+  paper: "a3",
+  flipped: false,
+  margin: 2.5cm,
+  )
+
   #figure(
-    image("./assets/CU14_secuencia.svg",width:95%),
+    image("./assets/CU14_secuencia.svg",width:100%),
     caption: [Diagrama de secuencia del caso de uso: Administrar procesos de evaluación],
   ) <fig-cu14-seq>
 

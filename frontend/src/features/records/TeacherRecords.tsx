@@ -3,16 +3,19 @@ import { Badge, Button, ButtonGroup, EmptyState, Input, Notice, Panel, Select, T
 import { date, getEvidence, latestValidation, rubric, shortDate, verdictLabels } from '../evaluation/model'
 import type { Teacher, Workspace } from '../evaluation/model'
 import type { Process } from '../admin/model'
-import { canPresent, canSendCorrections, instructions, missingRubrics, readAttachment, subitems } from './model'
+import { canSendCorrections, instructions, missingRubrics, presentationIssues, readAttachment, recordEditingAccess } from './model'
 import type { Attachment, Merit, Records, RecordView } from './model'
+import { childItems, getRecordItem, isMeritItem, resolveMeritItem, rootItems } from './items'
 import { href } from '../../app/navigation'
 
 export function FileList({ files }: { files: Attachment[] }) {
   const [preview, setPreview] = useState<Attachment | null>(null)
   return <div className="ui-stack">
     {files.map(file => <div className="dashboard-row" key={file.id}>
-      <span>{file.name} · v{file.version}
-      </span>
+      <div>
+        <strong>{file.name}</strong>
+        <p className="ui-muted">Versión {file.version} · {shortDate(file.date.slice(0, 10))}</p>
+      </div>
       <ButtonGroup label={`Acciones de ${file.name}`}>
         <Button variant="secondary" onClick={() => setPreview(file)}>Previsualizar</Button>
         <a className="ui-button ui-button--ghost" href={file.content} download={file.name}>Descargar</a>
@@ -33,12 +36,19 @@ export function FileList({ files }: { files: Attachment[] }) {
 }
 
 type Draft = { editing: string | null; form: Omit<Merit, 'id' | 'rubric' | 'files'>; files: Attachment[] }
-const blankDraft = (index: number): Draft => ({ editing: null, form: { subitem: subitems[index][0], description: '', date: '', institution: '', quantity: '' }, files: [] })
-function MeritEditor({ records, save }: { records: Records; save: (next: Records) => void }) {
+const blankDraft = (index: number): Draft => {
+  const first = rootItems(index)[0]
+  return { editing: null, form: { itemId: first.id, subitem: first.name, description: '', date: '', institution: '', quantity: '' }, files: [] }
+}
+function MeritEditor({ records, save, access }: { records: Records; save: (next: Records) => void; access: ReturnType<typeof recordEditingAccess> }) {
   const [index, setIndex] = useState(0)
   const [drafts, setDrafts] = useState<Record<number, Draft>>({})
   const draft = drafts[index] ?? blankDraft(index)
   const { editing, form, files } = draft
+  const options = rootItems(index)
+  const selectedItem = resolveMeritItem({ ...form, rubric: index })
+  const parent = selectedItem?.parentId ? getRecordItem(selectedItem.parentId) : selectedItem
+  const children = parent ? childItems(parent.id) : []
   const setDraft = (next: Draft) => setDrafts(current => ({ ...current, [index]: next }))
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
@@ -46,7 +56,8 @@ function MeritEditor({ records, save }: { records: Records; save: (next: Records
   const [deleteId, setDeleteId] = useState('')
   function navigate(destination: number) { setIndex(destination); setMessage(''); setError(''); setDeleteId('') }
   return <>
-    {records.presented && <Notice>Legajo presentado. Consulta tus documentos; las correcciones se realizan desde <a href={href('subsanacion')}>Subsanaciones</a>.</Notice>}
+    <Notice tone={access.allowed ? 'info' : 'warning'}>{access.reason}</Notice>
+    {records.presented && <Notice>Tu presentación está registrada. Las actualizaciones de este legajo no sustituyen el contenido presentado. Para responder observaciones, utiliza <a href={href('subsanacion')}>Subsanaciones</a>.</Notice>}
     <Panel className="ui-stack" aria-labelledby="rubric-editor-title">
       <div className="section-heading">
         <h2 id="rubric-editor-title">Méritos y documentos</h2>
@@ -57,18 +68,28 @@ function MeritEditor({ records, save }: { records: Records; save: (next: Records
       </Select>
       <Notice>{instructions[index]}
       </Notice>
-      {!records.presented && index !== 4 && <form className="ui-stack" onSubmit={e => {
+      {access.allowed && index !== 4 && <form className="ui-stack" onSubmit={e => {
         e.preventDefault(); setError('')
+        if (!isMeritItem(form.itemId, index)) { setError('Selecciona un ítem y, si tiene hijos, un subítem.'); return }
         if (!form.description.trim() || !form.institution.trim() || !form.date) { setError('Completa la descripción, institución y fecha.'); return }
         const merit: Merit = { ...form, description: form.description.trim(), institution: form.institution.trim(), id: editing ?? crypto.randomUUID(), rubric: index, files }
-        save({ ...records, merits: [...records.merits.filter(m => m.id !== editing), merit] })
+        try { save({ ...records, merits: [...records.merits.filter(m => m.id !== editing), merit] }) }
+        catch (cause) { setError((cause as Error).message); return }
         setDraft(blankDraft(index)); setMessage('Mérito guardado. Puedes añadir otro mérito o continuar con el siguiente rubro.')
       }}>
         <fieldset className="m-0 min-w-0 border-0 p-0 ui-stack" disabled={reading}>
           <div className="grid gap-4 md:grid-cols-2">
-            <Select label="Subítem" value={form.subitem} onChange={e => setDraft({ ...draft, form: { ...form, subitem: e.target.value } })}>{subitems[index].map(item => <option key={item}>{item}
-            </option>)}
+            <Select label="Ítem" required value={parent?.id ?? ''} onChange={e => {
+              const selected = options.find(option => option.id === e.target.value)
+              if (selected) setDraft({ ...draft, form: { ...form, itemId: selected.id, subitem: selected.name } })
+            }}><option value="">Seleccionar ítem</option>{options.map(option => <option key={option.id} value={option.id}>{option.name}</option>)}
             </Select>
+            {children.length > 0 && <Select label="Subítem" required value={selectedItem?.parentId ? selectedItem.id : ''} onChange={e => {
+              const selected = children.find(child => child.id === e.target.value)
+              setDraft({ ...draft, form: { ...form, itemId: selected?.id ?? parent?.id, subitem: selected?.name ?? parent?.name ?? '' } })
+            }}><option value="">Seleccionar subítem</option>
+              {children.map(child => <option key={child.id} value={child.id}>{child.name}</option>)}
+            </Select>}
             <Input label="Fecha del mérito" type="date" required value={form.date} onInput={e => setDraft({ ...draft, form: { ...form, date: e.currentTarget.value } })} />
             <Input label="Institución o entidad emisora" required value={form.institution} onChange={e => setDraft({ ...draft, form: { ...form, institution: e.target.value } })} />
             <Input label="Duración, cantidad o nivel" hint="Horas, años de ejercicio, número de tesis o nivel de idioma, según corresponda." value={form.quantity} onChange={e => setDraft({ ...draft, form: { ...form, quantity: e.target.value } })} />
@@ -91,7 +112,7 @@ function MeritEditor({ records, save }: { records: Records; save: (next: Records
       </form>}
       {reading && <Notice>Leyendo archivo…</Notice>}{error && <Notice tone="danger">{error}
       </Notice>}
-      {!records.presented && <>
+      {access.allowed && <>
         <FileList files={files} />{files.length > 0 && <Button variant="danger" onClick={() => { setDraft({ ...draft, files: [] }); setMessage('Evidencia retirada del formulario. Guarda el mérito para aplicar el cambio.') }}>Retirar evidencia del mérito</Button>}
       </>}
       {message && <Notice tone="success">{message}
@@ -99,7 +120,7 @@ function MeritEditor({ records, save }: { records: Records; save: (next: Records
       <ButtonGroup label="Navegar por rubros">
         <Button variant="secondary" disabled={index === 0 || reading} onClick={() => navigate(index - 1)}>Anterior</Button>
         <Button variant="secondary" disabled={index === 10 || reading} onClick={() => navigate(index + 1)}>Siguiente</Button>
-        <a className="ui-button ui-button--ghost" href={href('presentacion')}>Revisar presentación →</a>
+        <a className="ui-button ui-button--ghost" href={href('presentacion')}>Revisar presentación</a>
       </ButtonGroup>
     </Panel>
     <Panel className="ui-stack" aria-labelledby="saved-merits-title">
@@ -111,15 +132,19 @@ function MeritEditor({ records, save }: { records: Records; save: (next: Records
             </h3>
             <p className="ui-muted">{m.subitem} · {m.institution} · {shortDate(m.date)}
             </p>
-          </div>{!records.presented && <ButtonGroup label={`Modificar ${m.description}`}>
-            <Button variant="secondary" onClick={() => { setDraft({ editing: m.id, form: m, files: m.files }); setMessage('Mérito abierto para edición.'); setError('') }}>Editar mérito</Button>
+          </div>{access.allowed && <ButtonGroup label={`Modificar ${m.description}`}>
+            <Button variant="secondary" onClick={() => { setDraft({ editing: m.id, form: { ...m, itemId: resolveMeritItem(m)?.id }, files: m.files }); setMessage('Mérito abierto para edición.'); setError('') }}>Editar mérito</Button>
             <Button variant="danger" onClick={() => setDeleteId(m.id)}>Eliminar mérito</Button>
           </ButtonGroup>}
         </div>
         <FileList files={m.files} />{deleteId === m.id && <Notice tone="warning">
           <p>¿Eliminar este mérito y sus evidencias del borrador?</p>
           <ButtonGroup label="Confirmar eliminación">
-            <Button variant="danger" onClick={() => { save({ ...records, merits: records.merits.filter(item => item.id !== m.id) }); if (editing === m.id) setDraft(blankDraft(index)); setDeleteId(''); setMessage('Mérito eliminado.') }}>Confirmar eliminación</Button>
+            <Button variant="danger" disabled={!access.allowed} onClick={() => {
+              try { save({ ...records, merits: records.merits.filter(item => item.id !== m.id) }) }
+              catch (cause) { setError((cause as Error).message); return }
+              if (editing === m.id) setDraft(blankDraft(index)); setDeleteId(''); setMessage('Mérito eliminado.')
+            }}>Confirmar eliminación</Button>
             <Button variant="secondary" onClick={() => setDeleteId('')}>Cancelar</Button>
           </ButtonGroup>
         </Notice>}
@@ -131,6 +156,7 @@ function MeritEditor({ records, save }: { records: Records; save: (next: Records
 }
 
 function Presentation({ records, save, teacher, processes }: { records: Records; save: (next: Records) => void; teacher: Teacher; processes: Process[] }) {
+  const [error, setError] = useState('')
   const [confirmed, setConfirmed] = useState(false)
   const [reviewed, setReviewed] = useState(false)
   const missing = missingRubrics(records)
@@ -164,7 +190,7 @@ function Presentation({ records, save, teacher, processes }: { records: Records;
     </dl>
     {records.presented ? <>
       <Notice tone="success">Presentación registrada: {date(records.presented)}. Convocatoria {process?.code ?? records.processId}.</Notice>
-      <a href={href('estado')}>Consultar seguimiento →</a>
+      <a href={href('estado')}>Consultar seguimiento</a>
     </> : <>
       <Select label="Convocatoria de mi facultad" required value={processId} onChange={e => { setProcessId(e.target.value); setReviewed(false); setConfirmed(false) }}>
         <option value="">Seleccionar convocatoria</option>{eligible.map(p => <option value={p.id} key={p.id}>{p.code} · {p.type} · {p.start} a {p.end}
@@ -181,7 +207,11 @@ function Presentation({ records, save, teacher, processes }: { records: Records;
         <p className="ui-muted">La clase magistral y entrevista son registradas por la comisión. La recepción no implica aprobación de los méritos.</p>
         <label className="flex items-start gap-3">
           <input type="checkbox" checked={confirmed} onChange={e => setConfirmed(e.target.checked)} />He revisado el resumen y confirmo la presentación de mi legajo.</label>
-        <Button disabled={!confirmed || !canPresent(records) || !process || process.status !== 'Abierta' || process.faculty !== teacher.faculty} onClick={() => save({ ...records, processId, presented: new Date().toISOString() })}>Confirmar presentación</Button>
+        <Button disabled={!confirmed || presentationIssues(records, processes, processId, teacher.faculty).length > 0} onClick={() => {
+          try { save({ ...records, processId, presented: new Date().toISOString() }); setError('') }
+          catch (cause) { setError((cause as Error).message) }
+        }}>Confirmar presentación</Button>
+        {error && <Notice tone="danger">{error}</Notice>}
         {!hasFiles && <Notice tone="warning">Adjunta al menos una evidencia antes de presentar el legajo.</Notice>}
       </>}
       <a href={href('registro')}>Volver a mis méritos</a>
@@ -214,9 +244,17 @@ function Observations({ records, save, correction, locked = false }: { records: 
     </div>
     {records.correctionSent && <Notice>Última subsanación enviada: {date(records.correctionSent)}. Cada observación muestra la decisión de la comisión.</Notice>}
     {records.observations.length === 0 && <EmptyState title="No tienes observaciones documentales">Las observaciones de la comisión aparecerán aquí cuando sean registradas.</EmptyState>}
-    {records.observations.map(o => <Button key={o.id} variant={selected === o.id ? 'primary' : 'secondary'} onClick={() => setSelected(o.id)} aria-pressed={selected === o.id}>{o.title} · {o.resolved ? 'Revisada' : o.sent ? 'En revisión' : 'Pendiente'}
-    </Button>)}
+    {rubric.map(([label], index) => {
+      const observations = records.observations.filter(o => o.rubric === index)
+      return observations.length > 0 && <fieldset className="observation-group" key={label}>
+        <legend>{index + 1}. {label}</legend>
+        <div className="ui-inline">{observations.map(o => <Button key={o.id} variant={selected === o.id ? 'primary' : 'secondary'} onClick={() => setSelected(o.id)} aria-pressed={selected === o.id}>
+          {o.title} · {o.resolved ? 'Revisada' : o.sent ? 'Enviada · pendiente de revisión' : 'Pendiente'}
+        </Button>)}</div>
+      </fieldset>
+    })}
     {observation && current && <Panel className="ui-stack">
+      <p className="eyebrow">DOCUMENTO OBSERVADO</p>
       <h3>{observation.title}
       </h3>
       <p>{observation.detail}
@@ -226,26 +264,35 @@ function Observations({ records, save, correction, locked = false }: { records: 
       <p>Registro: {observation.registered} · Vencimiento comunicado: {observation.deadline || 'Por comunicar'}
       </p>
       {correction && !readOnly && <>
-        <Textarea label="Corrección realizada" required value={current.correction} onChange={e => setDraft({ ...draft, [observation.id]: { correction: e.target.value, files: current.files } })} />
-        <Input label="Adjuntar versión corregida" type="file" accept="application/pdf,image/png,image/jpeg" disabled={busy} onChange={async e => {
+        <Textarea label="Respuesta a la observación" hint="Describe la aclaración o la corrección que presentas para este documento." required value={current.correction} onChange={e => setDraft({ ...draft, [observation.id]: { correction: e.target.value, files: current.files } })} />
+        <Input label="Archivo de la respuesta" hint="Adjunta la versión que acompaña tu corrección." type="file" accept="application/pdf,image/png,image/jpeg" disabled={busy} onChange={async e => {
           const file = e.target.files?.[0]; if (!file) return
           setBusy(true); setError('')
           try { const attachment = await readAttachment(file, (current.files.at(-1)?.version ?? observation.evidenceVersion ?? 1) + 1); setDraft(v => ({ ...v, [observation.id]: { correction: v[observation.id]?.correction ?? observation.correction, files: [...(v[observation.id]?.files ?? observation.files), attachment] } })) }
           catch (cause) { setError((cause as Error).message) } finally { setBusy(false) }
         }} />
         <ButtonGroup label="Guardar respuesta">
-          <Button disabled={busy} onClick={() => { save({ ...records, observations: records.observations.map(o => o.id === observation.id ? { ...o, correction: current.correction, files: current.files } : o) }); setMessage('Borrador de correcciones guardado. Aún no se ha enviado.') }}>Guardar correcciones</Button>
+          <Button disabled={busy} onClick={() => {
+            try { save({ ...records, observations: records.observations.map(o => o.id === observation.id ? { ...o, correction: current.correction, files: current.files } : o) }) }
+            catch (cause) { setError((cause as Error).message); return }
+            setError(''); setMessage('Borrador de correcciones guardado. Aún no se ha enviado.')
+          }}>Guardar correcciones</Button>
         </ButtonGroup>
       </>}
       {observation.correction && readOnly && <p>Respuesta: {observation.correction}
       </p>}
       {observation.deadline && observation.deadline < today && !observation.sent && !observation.resolved && <Notice tone="warning">El plazo comunicado ha vencido. Consulta a la comisión evaluadora.</Notice>}
       <FileList files={current.files} />
-      {!correction && !observation.resolved && !observation.sent && <a href={href('subsanacion')}>Preparar subsanación →</a>}
+      {!correction && !observation.resolved && !observation.sent && <a href={href('subsanacion')}>Preparar subsanación</a>}
     </Panel>}
     {correction && pending.length > 0 && <>
       <p className="ui-muted">Guarda las correcciones de cada observación antes de enviarlas y revisa la fecha de vencimiento comunicada.</p>
-      <Button disabled={locked || !canSend || busy} onClick={() => { const sent = new Date().toISOString(); save({ ...records, correctionSent: sent, observations: records.observations.map(o => !o.resolved && !o.sent && !o.superseded ? { ...o, sent } : o) }); setDraft({}); setMessage('Subsanación enviada a la comisión. La nueva versión ya está disponible para revisión.') }}>Enviar subsanación</Button>
+      <Button disabled={locked || !canSend || busy} onClick={() => {
+        const sent = new Date().toISOString()
+        try { save({ ...records, correctionSent: sent, observations: records.observations.map(o => !o.resolved && !o.sent && !o.superseded ? { ...o, sent } : o) }) }
+        catch (cause) { setError((cause as Error).message); return }
+        setError(''); setDraft({}); setMessage('Subsanación enviada a la comisión para revisión.')
+      }}>Enviar subsanación</Button>
     </>}
     {error && <Notice tone="danger">{error}
     </Notice>}{message && <Notice tone="success">{message}
@@ -256,6 +303,8 @@ function Observations({ records, save, correction, locked = false }: { records: 
 export type RecordStore = { value: Records; save: (next: Records) => void; notice: string }
 export function TeacherRecords({ view, workspace, recordStore, teacher, processes, readOnly = false }: { view: RecordView; workspace: Workspace; recordStore: RecordStore; teacher: Teacher; processes: Process[]; readOnly?: boolean }) {
   const { value: records, save, notice } = recordStore
+  const process = processes.find(item => item.id === records.processId)
+  const editingAccess = recordEditingAccess(processes, teacher.faculty)
   return <div className="ui-stack page-sections">
     <Panel glass className="ui-stack">
       <p className="eyebrow">MI EXPEDIENTE · {teacher.id}
@@ -266,10 +315,14 @@ export function TeacherRecords({ view, workspace, recordStore, teacher, processe
       </p>
       <Badge tone={teacher.complete ? 'success' : records.presented ? 'info' : 'neutral'}>{teacher.complete ? 'Evaluación concluida' : records.presented ? 'Legajo presentado' : 'En preparación'}
       </Badge>
+      {process && <dl className="metadata-grid">
+        <div><dt>Convocatoria</dt><dd>{process.code} · {process.status}</dd></div>
+        <div><dt>Período de convocatoria</dt><dd>{shortDate(process.start)} al {shortDate(process.end)}</dd></div>
+      </dl>}
     </Panel>
     {notice && <Notice tone="warning">{notice}
-    </Notice>}{readOnly && <Notice>La convocatoria está cerrada. Puedes consultar tu expediente.</Notice>}
-    {view === 'registro' && <MeritEditor records={records} save={save} />}
+    </Notice>}{readOnly && view !== 'registro' && <Notice>La convocatoria está cerrada. Puedes consultar tu expediente.</Notice>}
+    {view === 'registro' && <MeritEditor records={records} save={save} access={editingAccess} />}
     {view === 'presentacion' && <Presentation records={records} save={save} teacher={teacher} processes={processes} />}
     {view === 'estado' && <Panel className="ui-stack">
       <h2>Historial del expediente</h2>

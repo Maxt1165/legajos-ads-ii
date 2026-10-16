@@ -1,140 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
 <mxfile host="Electron">
   <diagram id="casos-uso-legajos" name="Casos de uso general">
-    <mxGraphModel dx="3360" dy="1058" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1640" pageHeight="1490" math="0" shadow="0">
+    <mxGraphModel dx="5248" dy="2252" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1640" pageHeight="1490" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="system" parent="1" style="rounded=1;arcSize=10;html=1;whiteSpace=wrap;fillColor=none;strokeColor=#000000;strokeWidth=3;shadow=1;convertToSvg=1;svgWhiteSpace=wrap;" value="" vertex="1">
-          <mxGeometry height="960" width="1520" x="-1610" y="40" as="geometry" />
+        <mxCell id="qmM0vWI_Szza9nUbv1uX-8" edge="1" parent="1" style="rounded=0;orthogonalLoop=1;jettySize=auto;entryX=0.5;entryY=1;entryDx=0;entryDy=0;strokeColor=#000000;strokeWidth=1.6;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#222222;labelBackgroundColor=#FFFFFF;jumpStyle=arc;startArrow=none;endArrow=none;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;html=1;convertToSvg=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-828" y="1245.65" as="sourcePoint" />
+            <mxPoint x="-823" y="325" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="system-title" parent="1" style="text;html=1;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=DejaVu Sans;fontSize=24;fontStyle=1;textShadow=0;convertToSvg=1;" value="Sistema de Legajos para la Ratificación y Promoción Docente&lt;br&gt;Universidad Nacional de Piura" vertex="1">
-          <mxGeometry height="70" width="1070" x="-1370" y="60" as="geometry" />
+        <mxCell id="asoc-ce-CU00" edge="1" parent="1" source="ce" style="fontSize=13;strokeColor=#CC0066;fontColor=#222222;labelBackgroundColor=#FFFFFF;endArrow=open;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;rounded=0;jumpStyle=arc;exitX=0.5;exitY=0.5;entryX=1;entryY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryDx=0;entryDy=0;html=1;convertToSvg=1;" target="CU00" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-685.0000000000018" y="972.5" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="asoc-docente-CU01" edge="1" parent="1" source="docente" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;jumpStyle=arc;jumpSize=6;convertToSvg=1;" target="CU01" value="">
+        <mxCell id="asoc-docente-CU00" edge="1" parent="1" source="docente" style="fontSize=13;strokeColor=#CC0066;fontColor=#222222;labelBackgroundColor=#FFFFFF;endArrow=open;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;rounded=0;jumpStyle=arc;exitX=0.5;exitY=0.5;entryX=0;entryY=0.25;exitDx=0;exitDy=0;exitPerimeter=0;html=1;convertToSvg=1;" target="CU00" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="asoc-docente-CU02" edge="1" parent="1" source="docente" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;jumpStyle=arc;jumpSize=6;convertToSvg=1;" target="CU02" value="">
+        <mxCell id="system" parent="1" style="rounded=1;arcSize=10;whiteSpace=wrap;fillColor=none;strokeColor=#000000;strokeWidth=3;shadow=1;svgWhiteSpace=wrap;html=1;convertToSvg=1;" value="" vertex="1">
+          <mxGeometry height="1270" width="1590" x="-1620" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="system-title" parent="1" style="text;align=center;verticalAlign=middle;strokeColor=none;fillColor=none;fontFamily=DejaVu Sans;fontSize=24;fontStyle=1;textShadow=0;html=1;convertToSvg=1;" value="Sistema de Legajos para la Ratificación y Promoción Docente&lt;br&gt;Universidad Nacional de Piura" vertex="1">
+          <mxGeometry height="70" width="1070" x="-1380" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="asoc-docente-CU01" edge="1" parent="1" source="docente" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;jumpStyle=arc;jumpSize=6;html=1;convertToSvg=1;" target="CU01" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="asoc-docente-CU03" edge="1" parent="1" source="docente" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;jumpStyle=arc;jumpSize=6;convertToSvg=1;" target="CU03" value="">
+        <mxCell id="asoc-docente-CU02" edge="1" parent="1" source="docente" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;jumpStyle=arc;jumpSize=6;html=1;convertToSvg=1;" target="CU02" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="asoc-docente-CU04" edge="1" parent="1" source="docente" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;jumpStyle=arc;jumpSize=6;convertToSvg=1;" target="CU04" value="">
+        <mxCell id="asoc-docente-CU03" edge="1" parent="1" source="docente" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;jumpStyle=arc;jumpSize=6;html=1;convertToSvg=1;" target="CU03" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="asoc-ce-CU06" edge="1" parent="1" source="ce" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;jumpStyle=arc;jumpSize=6;convertToSvg=1;" target="CU06" value="">
+        <mxCell id="asoc-docente-CU04" edge="1" parent="1" source="docente" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;jumpStyle=arc;jumpSize=6;entryX=0.5;entryY=0;entryDx=0;entryDy=0;html=1;convertToSvg=1;" target="CU04" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-1217" y="890" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="asoc-ce-CU06" edge="1" parent="1" source="ce" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;jumpStyle=arc;jumpSize=6;html=1;convertToSvg=1;" target="CU06" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="asoc-ce-CU07" edge="1" parent="1" source="ce" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;jumpStyle=arc;jumpSize=6;convertToSvg=1;" target="CU07" value="">
+        <mxCell id="asoc-ce-CU07" edge="1" parent="1" source="ce" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;jumpStyle=arc;jumpSize=6;html=1;convertToSvg=1;" target="CU07" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="asoc-ce-CU09" edge="1" parent="1" source="ce" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;jumpStyle=arc;jumpSize=6;convertToSvg=1;" target="CU09" value="">
+        <mxCell id="asoc-ce-CU09" edge="1" parent="1" source="ce" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;jumpStyle=arc;jumpSize=6;entryX=0.5;entryY=0;entryDx=0;entryDy=0;html=1;convertToSvg=1;" target="CU09" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="asoc-admin-CU12" edge="1" parent="1" source="admin" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;jumpStyle=arc;jumpSize=6;entryDx=0;entryDy=0;convertToSvg=1;" target="CU12" value="">
+        <mxCell id="asoc-admin-CU12" edge="1" parent="1" source="admin" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;jumpStyle=arc;jumpSize=6;entryDx=0;entryDy=0;html=1;convertToSvg=1;" target="CU12" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="asoc-admin-CU13" edge="1" parent="1" source="admin" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.243;entryY=0.09;entryPerimeter=0;jumpStyle=arc;jumpSize=6;convertToSvg=1;entryDx=0;entryDy=0;" target="CU13" value="">
+        <mxCell id="asoc-admin-CU13" edge="1" parent="1" source="admin" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;jumpStyle=arc;jumpSize=6;entryDx=0;entryDy=0;html=1;convertToSvg=1;" target="CU13" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="asoc-admin-CU14" edge="1" parent="1" source="admin" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;jumpStyle=arc;jumpSize=6;convertToSvg=1;" target="CU14" value="">
+        <mxCell id="asoc-admin-CU14" edge="1" parent="1" source="admin" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;jumpStyle=arc;jumpSize=6;html=1;convertToSvg=1;" target="CU14" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="asoc-ce-CU05" edge="1" parent="1" source="ce" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;jumpStyle=arc;jumpSize=6;convertToSvg=1;" target="CU05" value="">
+        <mxCell id="asoc-ce-CU05" edge="1" parent="1" source="ce" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;jumpStyle=arc;jumpSize=6;html=1;convertToSvg=1;" target="CU05" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="asoc-docente-CU11" edge="1" parent="1" source="docente" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.082;entryY=0.27;jumpStyle=arc;jumpSize=6;entryDx=0;entryDy=0;entryPerimeter=0;convertToSvg=1;" target="CU11" value="">
+        <mxCell id="asoc-docente-CU11" edge="1" parent="1" source="docente" style="rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=0.082;entryY=0.27;jumpStyle=arc;jumpSize=6;entryDx=0;entryDy=0;entryPerimeter=0;html=1;convertToSvg=1;" target="CU11" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="asoc-admin-CU11" edge="1" parent="1" source="admin" style="html=1;rounded=0;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;exitX=0.5;exitY=0.5;exitPerimeter=0;entryX=1;entryY=0.5;entryPerimeter=0;jumpStyle=arc;jumpSize=6;convertToSvg=1;" target="CU11" value="">
+        <object label="Gestionar información&lt;br&gt;del legajo" tooltip="RF01, RF02, RF03, RF04&#xA;Cargar y previsualizar documentos; editar datos y reemplazar o eliminar documentos antes de presentar el legajo. Organización e instrucciones por rubro." rf="RF01, RF02, RF03, RF04" alcance="Cargar y previsualizar documentos; editar datos y reemplazar o eliminar documentos antes de presentar el legajo. Organización e instrucciones por rubro." id="CU01">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;shadow=1;spacing=6;svgWhiteSpace=wrap;html=1;convertToSvg=1;" vertex="1">
+            <mxGeometry height="90" width="305" x="-1320" y="430" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Presentar legajo&lt;br&gt;para evaluación" tooltip="RF05, RF06&#xA;Comprobar documentos faltantes y confirmar la presentación ante la facultad correspondiente, registrando fecha y hora." rf="RF05, RF06" alcance="Comprobar documentos faltantes y confirmar la presentación ante la facultad correspondiente, registrando fecha y hora." id="CU02">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;shadow=1;spacing=6;svgWhiteSpace=wrap;html=1;convertToSvg=1;" vertex="1">
+            <mxGeometry height="90" width="305" x="-1230" y="540" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Consultar estado y observaciones del legajo" tooltip="RF07&#xA;Consultar el estado y las observaciones registradas durante la evaluación del legajo." rf="RF07" alcance="Consultar el estado y las observaciones registradas durante la evaluación del legajo." id="CU03">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=19;fontStyle=1;shadow=1;spacing=6;svgWhiteSpace=wrap;html=1;convertToSvg=1;" vertex="1">
+            <mxGeometry height="95" width="305" x="-1145" y="650" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Subsanar observaciones&lt;br&gt;documentales" tooltip="RF08&#xA;Corregir las omisiones documentales observadas dentro del plazo reglamentario de tres días hábiles." rf="RF08" alcance="Corregir las omisiones documentales observadas dentro del plazo reglamentario de tres días hábiles." id="CU04">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;shadow=1;spacing=6;svgWhiteSpace=wrap;html=1;convertToSvg=1;" vertex="1">
+            <mxGeometry height="105" width="290" x="-1550" y="960" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Consultar legajos&lt;br&gt;docentes" tooltip="RF09, RF18&#xA;Buscar y abrir legajos según los permisos asignados. La búsqueda forma parte del flujo de consulta." rf="RF09, RF18" alcance="Buscar y abrir legajos según los permisos asignados. La búsqueda forma parte del flujo de consulta." id="CU05">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;shadow=1;spacing=6;svgWhiteSpace=wrap;html=1;convertToSvg=1;" vertex="1">
+            <mxGeometry height="90" width="275" x="-662" y="410" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Validar documentación&lt;br&gt;del legajo" tooltip="RF09, RF10&#xA;Verificar autenticidad y pertinencia; registrar aprobación, rechazo u observación con justificación." rf="RF09, RF10" alcance="Verificar autenticidad y pertinencia; registrar aprobación, rechazo u observación con justificación." id="CU06">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;shadow=1;spacing=6;svgWhiteSpace=wrap;html=1;convertToSvg=1;" vertex="1">
+            <mxGeometry height="90" width="280" x="-782" y="510" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Calificar legajo&lt;br&gt;docente" tooltip="RF11, RF12, RF13&#xA;Calcular y ajustar puntajes; registrar la calificación de clase magistral y entrevista, y comprobar el mínimo exigido." rf="RF11, RF12, RF13" alcance="Calcular y ajustar puntajes; registrar la calificación de clase magistral y entrevista, y comprobar el mínimo exigido." id="CU07">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;shadow=1;spacing=6;svgWhiteSpace=wrap;html=1;convertToSvg=1;" vertex="1">
+            <mxGeometry height="85" width="240" x="-812" y="615" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Generar informe&lt;br&gt;de evaluación" tooltip="RF14&#xA;Obtener el informe a partir de las calificaciones y conclusiones registradas." rf="RF14" alcance="Obtener el informe a partir de las calificaciones y conclusiones registradas." id="CU09">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;shadow=1;spacing=6;svgWhiteSpace=wrap;html=1;convertToSvg=1;" vertex="1">
+            <mxGeometry height="90" width="220" x="-400" y="850" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Consultar resultados&lt;br&gt;de evaluación" tooltip="RF15&#xA;Consultar los resultados que corresponden al usuario según sus permisos. El docente consulta sus propios resultados." rf="RF15" alcance="Consultar los resultados que corresponden al usuario según sus permisos. El docente consulta sus propios resultados." id="CU11">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;shadow=1;spacing=6;svgWhiteSpace=wrap;html=1;convertToSvg=1;" vertex="1">
+            <mxGeometry height="100" width="275" x="-1140" y="780" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Administrar usuarios&lt;br&gt;y roles" tooltip="RF16&#xA;Registrar y administrar usuarios y asignar roles según los permisos de administración." rf="RF16" alcance="Registrar y administrar usuarios y asignar roles según los permisos de administración." id="CU12">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;shadow=1;spacing=6;svgWhiteSpace=wrap;html=1;convertToSvg=1;" vertex="1">
+            <mxGeometry height="80" width="305" x="-507" y="1080" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Configurar Tabla&lt;br&gt;de Calificaciones" tooltip="RF17&#xA;Configurar rubros, subítems, puntajes y restricciones de la Tabla de Calificaciones." rf="RF17" alcance="Configurar rubros, subítems, puntajes y restricciones de la Tabla de Calificaciones." id="CU13">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;shadow=1;spacing=6;svgWhiteSpace=wrap;html=1;convertToSvg=1;" vertex="1">
+            <mxGeometry height="90" width="305" x="-1340" y="1195.65" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Administrar procesos&lt;br&gt;de evaluación" tooltip="RF18&#xA;Gestionar los periodos y el ciclo de estados del proceso de evaluación, respetando las transiciones y permisos definidos." rf="RF18" alcance="Gestionar los periodos y el ciclo de estados del proceso de evaluación, respetando las transiciones y permisos definidos." id="CU14">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;shadow=1;spacing=6;svgWhiteSpace=wrap;html=1;convertToSvg=1;" vertex="1">
+            <mxGeometry height="80" width="305" x="-520" y="1205.65" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="docente" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;svgWhiteSpace=wrap;html=1;convertToSvg=1;" value="Docente" vertex="1">
+          <mxGeometry height="120" width="80" x="-1600" y="595" as="geometry" />
+        </mxCell>
+        <mxCell id="0U7Tul_tCBNWi7lT2BZV-6" edge="1" parent="1" source="ce" style="rounded=0;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;strokeColor=#000000;strokeWidth=1.6;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;jumpStyle=arc;jumpSize=6;startArrow=none;endArrow=none;html=1;convertToSvg=1;" target="CU08">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <object label="Gestionar información&lt;br&gt;del legajo" tooltip="RF01, RF02, RF03, RF04&#xa;Cargar y previsualizar documentos; editar datos y reemplazar o eliminar documentos antes de presentar el legajo. Organización e instrucciones por rubro." rf="RF01, RF02, RF03, RF04" alcance="Cargar y previsualizar documentos; editar datos y reemplazar o eliminar documentos antes de presentar el legajo. Organización e instrucciones por rubro." id="CU01">
-          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;shadow=1;spacing=6;convertToSvg=1;svgWhiteSpace=wrap;" vertex="1">
-            <mxGeometry height="90" width="305" x="-1230" y="150" as="geometry" />
-          </mxCell>
-        </object>
-        <object label="Presentar legajo&lt;br&gt;para evaluación" tooltip="RF05, RF06&#xa;Comprobar documentos faltantes y confirmar la presentación ante la facultad correspondiente, registrando fecha y hora." rf="RF05, RF06" alcance="Comprobar documentos faltantes y confirmar la presentación ante la facultad correspondiente, registrando fecha y hora." id="CU02">
-          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;shadow=1;spacing=6;convertToSvg=1;svgWhiteSpace=wrap;" vertex="1">
-            <mxGeometry height="90" width="305" x="-1350" y="260" as="geometry" />
-          </mxCell>
-        </object>
-        <object label="Consultar estado y observaciones del legajo" tooltip="RF07&#xa;Consultar el estado y las observaciones registradas durante la evaluación del legajo." rf="RF07" alcance="Consultar el estado y las observaciones registradas durante la evaluación del legajo." id="CU03">
-          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=19;fontStyle=1;shadow=1;spacing=6;convertToSvg=1;svgWhiteSpace=wrap;" vertex="1">
-            <mxGeometry height="95" width="305" x="-1400" y="375" as="geometry" />
-          </mxCell>
-        </object>
-        <object label="Subsanar observaciones&lt;br&gt;documentales" tooltip="RF08&#xa;Corregir las omisiones documentales observadas dentro del plazo reglamentario de tres días hábiles." rf="RF08" alcance="Corregir las omisiones documentales observadas dentro del plazo reglamentario de tres días hábiles." id="CU04">
-          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;shadow=1;spacing=6;convertToSvg=1;svgWhiteSpace=wrap;" vertex="1">
-            <mxGeometry height="105" width="290" x="-1222.5" y="490" as="geometry" />
-          </mxCell>
-        </object>
-        <object label="Consultar legajos&lt;br&gt;docentes" tooltip="RF09, RF18&#xa;Buscar y abrir legajos según los permisos asignados. La búsqueda forma parte del flujo de consulta." rf="RF09, RF18" alcance="Buscar y abrir legajos según los permisos asignados. La búsqueda forma parte del flujo de consulta." id="CU05">
-          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;shadow=1;spacing=6;convertToSvg=1;svgWhiteSpace=wrap;" vertex="1">
-            <mxGeometry height="90" width="275" x="-710" y="160" as="geometry" />
-          </mxCell>
-        </object>
-        <object label="Validar documentación&lt;br&gt;del legajo" tooltip="RF09, RF10&#xa;Verificar autenticidad y pertinencia; registrar aprobación, rechazo u observación con justificación." rf="RF09, RF10" alcance="Verificar autenticidad y pertinencia; registrar aprobación, rechazo u observación con justificación." id="CU06">
-          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;shadow=1;spacing=6;convertToSvg=1;svgWhiteSpace=wrap;" vertex="1">
-            <mxGeometry height="90" width="305" x="-940" y="250" as="geometry" />
-          </mxCell>
-        </object>
-        <object label="Calificar legajo&lt;br&gt;docente" tooltip="RF11, RF12, RF13&#xa;Calcular y ajustar puntajes; registrar la calificación de clase magistral y entrevista, y comprobar el mínimo exigido." rf="RF11, RF12, RF13" alcance="Calcular y ajustar puntajes; registrar la calificación de clase magistral y entrevista, y comprobar el mínimo exigido." id="CU07">
-          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;shadow=1;spacing=6;convertToSvg=1;svgWhiteSpace=wrap;" vertex="1">
-            <mxGeometry height="85" width="305" x="-1060" y="360" as="geometry" />
-          </mxCell>
-        </object>
-        <object label="Generar informe&lt;br&gt;de evaluación" tooltip="RF14&#xa;Obtener el informe a partir de las calificaciones y conclusiones registradas." rf="RF14" alcance="Obtener el informe a partir de las calificaciones y conclusiones registradas." id="CU09">
-          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;shadow=1;spacing=6;convertToSvg=1;svgWhiteSpace=wrap;" vertex="1">
-            <mxGeometry height="90" width="270" x="-810" y="580" as="geometry" />
-          </mxCell>
-        </object>
-        <object label="Consultar resultados&lt;br&gt;de evaluación" tooltip="RF15&#xa;Consultar los resultados que corresponden al usuario según sus permisos. El docente consulta sus propios resultados." rf="RF15" alcance="Consultar los resultados que corresponden al usuario según sus permisos. El docente consulta sus propios resultados." id="CU11">
-          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;shadow=1;spacing=6;convertToSvg=1;svgWhiteSpace=wrap;" vertex="1">
-            <mxGeometry height="100" width="275" x="-1150" y="640" as="geometry" />
-          </mxCell>
-        </object>
-        <object label="Administrar usuarios&lt;br&gt;y roles" tooltip="RF16&#xa;Registrar y administrar usuarios y asignar roles según los permisos de administración." rf="RF16" alcance="Registrar y administrar usuarios y asignar roles según los permisos de administración." id="CU12">
-          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;shadow=1;spacing=6;convertToSvg=1;svgWhiteSpace=wrap;" vertex="1">
-            <mxGeometry height="80" width="305" x="-850" y="765" as="geometry" />
-          </mxCell>
-        </object>
-        <object label="Configurar Tabla&lt;br&gt;de Calificaciones" tooltip="RF17&#xa;Configurar rubros, subítems, puntajes y restricciones de la Tabla de Calificaciones." rf="RF17" alcance="Configurar rubros, subítems, puntajes y restricciones de la Tabla de Calificaciones." id="CU13">
-          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;shadow=1;spacing=6;convertToSvg=1;svgWhiteSpace=wrap;" vertex="1">
-            <mxGeometry height="90" width="305" x="-1060" y="845" as="geometry" />
-          </mxCell>
-        </object>
-        <object label="Administrar procesos&lt;br&gt;de evaluación" tooltip="RF18&#xa;Gestionar los periodos y el ciclo de estados del proceso de evaluación, respetando las transiciones y permisos definidos." rf="RF18" alcance="Gestionar los periodos y el ciclo de estados del proceso de evaluación, respetando las transiciones y permisos definidos." id="CU14">
-          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;shadow=1;spacing=6;convertToSvg=1;svgWhiteSpace=wrap;" vertex="1">
-            <mxGeometry height="80" width="305" x="-1400" y="855" as="geometry" />
-          </mxCell>
-        </object>
-        <mxCell id="docente" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;convertToSvg=1;svgWhiteSpace=wrap;" value="Docente" vertex="1">
-          <mxGeometry height="120" width="80" x="-1580" y="315" as="geometry" />
+        <mxCell id="qmM0vWI_Szza9nUbv1uX-3" edge="1" parent="1" source="ce" style="rounded=0;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;strokeColor=#000000;strokeWidth=1.6;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#222222;labelBackgroundColor=#FFFFFF;jumpStyle=arc;startArrow=none;endArrow=none;html=1;convertToSvg=1;" target="CU11">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-637" y="1100" as="targetPoint" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="0U7Tul_tCBNWi7lT2BZV-6" edge="1" parent="1" source="ce" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;strokeColor=#000000;strokeWidth=1.6;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=11;fontColor=default;labelBackgroundColor=default;jumpStyle=arc;jumpSize=6;startArrow=none;endArrow=none;convertToSvg=1;" target="CU08">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="ce" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;svgWhiteSpace=wrap;html=1;convertToSvg=1;" value="Comisión de&lt;br&gt;Evaluación" vertex="1">
+          <mxGeometry height="120" width="80" x="-162" y="550" as="geometry" />
         </mxCell>
-        <mxCell id="ce" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;convertToSvg=1;svgWhiteSpace=wrap;" value="Comisión de&lt;br&gt;Evaluación" vertex="1">
-          <mxGeometry height="120" width="80" x="-210" y="300" as="geometry" />
+        <mxCell id="admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;svgWhiteSpace=wrap;html=1;convertToSvg=1;" value="&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;Administrador" vertex="1">
+          <mxGeometry height="120" width="80" x="-885" y="1185.65" as="geometry" />
         </mxCell>
-        <mxCell id="admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;convertToSvg=1;svgWhiteSpace=wrap;" value="Administrador" vertex="1">
-          <mxGeometry height="120" width="80" x="-1560" y="700" as="geometry" />
-        </mxCell>
-        <object label="Registrar recomendaciones" tooltip="RF14&#xa;Registrar el resultado y las recomendaciones finales derivados de la evaluación. Se distingue de registrar los puntajes." rf="RF14" alcance="Registrar el resultado y las recomendaciones finales derivados de la evaluación. Se distingue de registrar los puntajes." id="CU08">
-          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;shadow=1;spacing=6;convertToSvg=1;svgWhiteSpace=wrap;" vertex="1">
-            <mxGeometry height="90" width="305" x="-850" y="460" as="geometry" />
+        <object label="Registrar&amp;nbsp;&lt;div&gt;recomendaciones&lt;/div&gt;" tooltip="RF14&#xA;Registrar el resultado y las recomendaciones finales derivados de la evaluación. Se distingue de registrar los puntajes." rf="RF14" alcance="Registrar el resultado y las recomendaciones finales derivados de la evaluación. Se distingue de registrar los puntajes." id="CU08">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;shadow=1;spacing=6;svgWhiteSpace=wrap;html=1;convertToSvg=1;" vertex="1">
+            <mxGeometry height="90" width="250" x="-637" y="760" as="geometry" />
           </mxCell>
         </object>
-<mxCell id="CU00" value="CU_00&#xa;Iniciar sesión" vertex="1" parent="1" style="html=1;whiteSpace=wrap;fontSize=14;ellipse;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;"><mxGeometry x="-540" y="860" width="270" height="85" as="geometry"/></mxCell><mxCell id="asoc-docente-CU00" value="" edge="1" parent="1" source="docente" target="CU00" style="html=1;fontSize=13;strokeColor=#CC0066;fontColor=#222222;labelBackgroundColor=#FFFFFF;endArrow=open;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=arc;exitX=0.5;exitY=1;entryX=0;entryY=0.25;"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="asoc-ce-CU00" value="" edge="1" parent="1" source="ce" target="CU00" style="html=1;fontSize=13;strokeColor=#CC0066;fontColor=#222222;labelBackgroundColor=#FFFFFF;endArrow=open;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=arc;exitX=0;exitY=1;entryX=1;entryY=0.5;"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="asoc-admin-CU00" value="" edge="1" parent="1" source="admin" target="CU00" style="html=1;fontSize=13;strokeColor=#CC0066;fontColor=#222222;labelBackgroundColor=#FFFFFF;endArrow=open;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=arc;exitX=0.5;exitY=1;entryX=0;entryY=0.75;"><mxGeometry relative="1" as="geometry"/></mxCell>
-        <object id="CU10" label="Consultar detalle&lt;br&gt;de evaluación" alcance="Consultar el detalle de la propia evaluación, puntajes por rubro, calificaciones y evidencias disponibles." tooltip="RF15&#xa;Consultar el detalle de la propia evaluación." rf="RF15">
-          <mxCell parent="1" vertex="1" style="ellipse;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;spacing=6;convertToSvg=1;svgWhiteSpace=wrap;">
-            <mxGeometry x="-520" y="650" width="305" height="95" as="geometry" />
+        <mxCell id="CU00" parent="1" style="whiteSpace=wrap;fontSize=14;ellipse;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;svgWhiteSpace=wrap;html=1;convertToSvg=1;" value="Iniciar sesión" vertex="1">
+          <mxGeometry height="85" width="270" x="-975" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="qmM0vWI_Szza9nUbv1uX-6" edge="1" parent="1" source="docente" style="rounded=0;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeColor=#000000;strokeWidth=1.6;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=13;fontColor=#222222;labelBackgroundColor=#FFFFFF;jumpStyle=none;startArrow=none;endArrow=none;html=1;convertToSvg=1;" target="CU10" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-1570" y="1229" as="sourcePoint" />
+            <mxPoint x="-945" y="943" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <object label="Consultar detalle&lt;br&gt;de evaluación" alcance="Consultar el detalle de la propia evaluación, puntajes por rubro, calificaciones y evidencias disponibles." tooltip="RF15&#xA;Consultar el detalle de la propia evaluación." rf="RF15" id="CU10">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;align=center;verticalAlign=middle;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.7;fontFamily=DejaVu Sans;fontSize=21;fontStyle=1;spacing=6;svgWhiteSpace=wrap;html=1;convertToSvg=1;" vertex="1">
+            <mxGeometry height="95" width="305" x="-1392" y="860" as="geometry" />
           </mxCell>
         </object>
-        <mxCell id="asoc-docente-CU10" edge="1" parent="1" source="docente" target="CU10" style="html=1;endArrow=none;startArrow=none;strokeColor=#000000;strokeWidth=1.6;edgeStyle=orthogonalEdgeStyle;rounded=0;jumpStyle=arc;exitX=0.5;exitY=1;entryX=0;entryY=0.5;">
-          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="-1490" y="620"/><mxPoint x="-550" y="620"/><mxPoint x="-550" y="697.5"/></Array></mxGeometry>
-        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

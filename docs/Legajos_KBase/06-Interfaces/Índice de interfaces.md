@@ -1,5 +1,9 @@
 # Índice de interfaces
 
+Implementación funcional del **16/10/2026**: [[06-Interfaces/Items y edición por convocatoria]]. Incluye identificadores de Item, recuperación de datos anteriores y control de edición por fechas.
+
+Actualización visual del **16/10/2026**: [[06-Interfaces/Ajustes visuales mínimos]]. Mantiene el estilo actual y documenta por separado las conexiones y reglas todavía pendientes.
+
 Estado actual del frontend al **15/10/2026**: aplicación integrada con datos simulados. La navegación utiliza nombres de tareas y un inicio por perfil. El detalle funcional y las pruebas están en [[07-Implementación/Frontend funcional con datos simulados]]. Los códigos CU se conservan aquí para trazabilidad académica.
 
 ## Interfaces de producto
@@ -35,7 +39,7 @@ Estado actual del frontend al **15/10/2026**: aplicación integrada con datos si
 
 ## Antecedentes de diseño
 
-Los acuerdos pendientes del **16/10/2026** se consolidan en [[06-Interfaces/Ajustes pendientes de interfaz]]. Son trabajo futuro y no sustituyen la descripción del frontend implementado. El TXT de entrega, generado desde esa nota, está en `docs/Ajustes_interfaz_pendientes.txt`.
+Los acuerdos del **16/10/2026** se consolidan en [[06-Interfaces/Ajustes pendientes de interfaz]]. Su implementación local y verificación se describen en [[06-Interfaces/Integración funcional de presentación y evaluación]]. El TXT de entrega, actualizado desde estas notas, está en `docs/Ajustes_interfaz_pendientes.txt`.
 
 - [[06-Interfaces/Interfaces CU01 a CU05 y CU07]].
 - [[06-Interfaces/Interfaces CU06 a CU10]].

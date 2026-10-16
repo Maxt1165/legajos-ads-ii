@@ -23,13 +23,13 @@ test('CU01 mantiene el borrador separado del legajo que puede presentarse', () =
   assert.equal(canPresent({ ...draft, draftMerits: undefined }), true)
 })
 
-test('CU04 exige correcciones guardadas, archivo y plazo comunicado vigente', () => {
+test('CU04 exige respuestas guardadas y plazo vigente; el archivo es opcional', () => {
   const corrected = { ...records, observations: [observation] }
   assert.equal(canSendCorrections(corrected, '2026-10-15', false), true)
   assert.equal(canSendCorrections(corrected, '2026-10-15', true), false)
   assert.equal(canSendCorrections(corrected, '2026-10-16', false), false)
-  for (const change of [{ deadline: '' }, { correction: ' ' }, { files: [] }, { sent: '2026-10-14' }, { resolved: true }]) {
+  for (const change of [{ deadline: '' }, { correction: ' ' }, { sent: '2026-10-14' }, { resolved: true }]) {
     assert.equal(canSendCorrections({ ...corrected, observations: [{ ...observation, ...change }] }, '2026-10-15', false), false)
   }
-  assert.equal(canSendCorrections({ ...corrected, observations: [observation, { ...observation, id: 'otra', files: [] }] }, '2026-10-15', false), false)
+  assert.equal(canSendCorrections({ ...corrected, observations: [observation, { ...observation, id: 'otra', files: [] }] }, '2026-10-15', false), true)
 })

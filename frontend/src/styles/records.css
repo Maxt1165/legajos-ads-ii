@@ -4,4 +4,12 @@
   .workspace-content fieldset:disabled { opacity: .7; }
   .workspace-content summary { cursor: pointer; color: var(--color-primary); padding-block: var(--space-3); }
   .workspace-content input[type="checkbox"] { min-width: 20px; min-height: 20px; accent-color: var(--color-primary); }
+  .observation-group {
+    min-width: 0;
+    margin: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-3);
+  }
+  .observation-group legend { padding-inline: var(--space-2); font-weight: 600; }
 }

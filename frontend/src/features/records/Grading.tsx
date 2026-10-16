@@ -7,6 +7,8 @@ import type { TableVersion } from '../admin/model'
 import type { Gradebook } from './gradingModel'
 import { calculateMerits } from './scoring'
 import type { MeritGrade } from './scoring'
+import { criterionItem } from '../admin/relations'
+import { resolveMeritItem } from './items'
 import { ScoresTable } from '../evaluation/shared'
 import { href } from '../../app/navigation'
 
@@ -23,7 +25,7 @@ type Props = {
   readOnly?: boolean
 }
 export function Grading({ teacher, workspace, records, table, gradebook, closureIssues, close, readOnly = false }: Props) {
-  const { value: book, save, notice } = gradebook
+  const { value: book, save: commitGrades, notice } = gradebook
   const [mode, setMode] = useState('ajuste')
   const [index, setIndex] = useState(0)
   const [score, setScore] = useState('')
@@ -44,13 +46,17 @@ export function Grading({ teacher, workspace, records, table, gradebook, closure
   const total = totalScore(scores)
   const locked = teacher.complete || readOnly
   const criteria = mode === 'clase' ? classCriteria : [['Entrevista personal', 2] as const]
+  function save(next: Gradebook) {
+    try { commitGrades(next); return true }
+    catch (cause) { setError((cause as Error).message); return false }
+  }
   function chooseMode(next: string) {
     setMode(next); setMessage(''); setError(''); setScore('')
     const exam = book.exams[`${teacher.id}-${next}`]
     setReason(exam?.observations ?? ''); setDate(exam?.date ?? ''); setValues(exam?.values.map(String) ?? ['', '', '', ''])
   }
   function record(next: number[], rubricIndex: number, justification: string, exams = book.exams) {
-    save({ ...book, scores: { ...book.scores, [teacher.id]: next }, exams, history: [...book.history, { id: crypto.randomUUID(), teacherId: teacher.id, rubric: rubricIndex, before: scores[rubricIndex], after: next[rubricIndex], reason: justification, date: new Date().toISOString() }] })
+    if (!save({ ...book, scores: { ...book.scores, [teacher.id]: next }, exams, history: [...book.history, { id: crypto.randomUUID(), teacherId: teacher.id, rubric: rubricIndex, before: scores[rubricIndex], after: next[rubricIndex], reason: justification, date: new Date().toISOString() }] })) return
     setMessage('Calificación guardada. El puntaje y el total se actualizaron.'); setError('')
   }
   return <div className="ui-stack page-sections">
@@ -71,9 +77,10 @@ export function Grading({ teacher, workspace, records, table, gradebook, closure
       <form className="ui-stack" onSubmit={e => {
         e.preventDefault(); setError(''); setMessage('')
         if (!selectedMerit || !criterion || criterion.rubric !== selectedMerit.rubric || !conditions || !Number.isFinite(item.quantity) || item.quantity <= 0) { setError('Selecciona un mérito, un criterio y una cantidad válida; confirma las condiciones de aplicación.'); return }
-        const nextItems = [...grades.filter(g => g.meritId !== item.meritId), item]
+        const nextItems = [...grades.filter(g => g.meritId !== item.meritId), { ...item, conditionsConfirmed: conditions, versionId: latestValidation(workspace, item.meritId)?.versionId }]
         try { calculateMerits(table, nextItems) } catch (cause) { setError((cause as Error).message); return }
-        save({ ...book, items: { ...book.items, [teacher.id]: nextItems } }); setMessage('Valoración guardada. Pulsa Calcular puntajes para aplicar las reglas.'); setConditions(false)
+        if (!save({ ...book, items: { ...book.items, [teacher.id]: nextItems } })) return
+        setMessage('Valoración guardada. Pulsa Calcular puntajes para aplicar las reglas.'); setConditions(false)
       }}>
         <div className="two-columns">
           <Select label="Mérito con evidencia aprobada" required value={item.meritId} onChange={e => { setItem({ meritId: e.target.value, criterionId: '', quantity: 1, bonus: false, scope: '' }); setConditions(false) }}>
@@ -81,7 +88,7 @@ export function Grading({ teacher, workspace, records, table, gradebook, closure
             </option>)}
           </Select>
           <Select label="Criterio de la tabla" required value={item.criterionId} onChange={e => { setItem({ ...item, criterionId: e.target.value, quantity: table.criteria.find(c => c.id === e.target.value)?.exclusive ? 1 : item.quantity }); setConditions(false) }}>
-            <option value="">Seleccionar criterio</option>{table.criteria.filter(c => c.rubric === selectedMerit?.rubric).map(c => <option value={c.id} key={c.id}>{c.name} · {c.unit} puntos</option>)}
+            <option value="">Seleccionar criterio</option>{table.criteria.filter(c => selectedMerit && c.rubric === selectedMerit.rubric && criterionItem(c)?.id === resolveMeritItem(selectedMerit)?.id).map(c => <option value={c.id} key={c.id}>{c.name} · {c.unit} puntos</option>)}
           </Select>
           <Input label="Cantidad acreditada" disabled={criterion?.exclusive} hint={criterion?.exclusive ? 'Un único grado, nivel o tramo excluyente.' : undefined} required type="number" min="0.0001" step="any" value={item.quantity} onChange={e => setItem({ ...item, quantity: Number(e.target.value) })} />{selectedMerit?.rubric === 7 && <Input label="Idioma evaluado" required value={item.scope} onChange={e => setItem({ ...item, scope: e.target.value })} />}
         </div>
@@ -103,7 +110,7 @@ export function Grading({ teacher, workspace, records, table, gradebook, closure
         </div>
         <ButtonGroup label="Modificar valoración">
           <Button variant="secondary" onClick={() => { setItem({ ...g }); setConditions(false) }}>Editar valoración</Button>
-          <Button variant="danger" onClick={() => { save({ ...book, items: { ...book.items, [teacher.id]: grades.filter(v => v.meritId !== g.meritId) } }); setMessage('Valoración retirada. Vuelve a calcular para actualizar los puntajes.') }}>Retirar valoración</Button>
+          <Button variant="danger" onClick={() => { if (save({ ...book, items: { ...book.items, [teacher.id]: grades.filter(v => v.meritId !== g.meritId) } })) setMessage('Valoración retirada. Vuelve a calcular para actualizar los puntajes.') }}>Retirar valoración</Button>
         </ButtonGroup>
       </div>)}
       {!grades.length && <EmptyState title="Aún no hay méritos valorados">Guarda una valoración para aplicar los criterios de la tabla.</EmptyState>}
@@ -113,7 +120,7 @@ export function Grading({ teacher, workspace, records, table, gradebook, closure
         if (grades.some(g => latestValidation(workspace, g.meritId)?.verdict !== 'aprobado')) { setError('Una evidencia valorada cambió o dejó de estar aprobada. Revísala antes de calcular.'); return }
         try {
           const next = calculateMerits(table, grades); next[4] = scores[4]
-          save({ ...book, scores: { ...book.scores, [teacher.id]: next }, history: [...book.history, ...rubric.flatMap((_, i) => i !== 4 && scores[i] !== next[i] ? [{ id: crypto.randomUUID(), teacherId: teacher.id, rubric: i, before: scores[i], after: next[i], reason: `Cálculo según ${table.name}`, date: new Date().toISOString() }] : [])] })
+          if (!save({ ...book, scores: { ...book.scores, [teacher.id]: next }, history: [...book.history, ...rubric.flatMap((_, i) => i !== 4 && scores[i] !== next[i] ? [{ id: crypto.randomUUID(), teacherId: teacher.id, rubric: i, before: scores[i], after: next[i], reason: `Cálculo según ${table.name}`, date: new Date().toISOString() }] : [])] })) return
           setMessage('Puntajes calculados con los criterios de la convocatoria.')
         } catch (cause) { setError((cause as Error).message) }
       }}>Calcular puntajes</Button>
@@ -179,7 +186,7 @@ export function Grading({ teacher, workspace, records, table, gradebook, closure
     <Panel className="ui-stack">
       <h2>Cierre de evaluación</h2>{teacher.complete ? <>
         <Notice tone="success">Evaluación concluida{teacher.evaluatedAt ? ` el ${formatDate(teacher.evaluatedAt)}` : ''}. Acta: {workspace.evaluations?.[teacher.id]?.acta ?? 'Acta registrada'}.</Notice>
-        <a href={href('recomendaciones', teacher.id)}>Continuar con la recomendación →</a>
+        <a href={href('recomendaciones', teacher.id)}>Continuar con la recomendación</a>
       </> : <>{closureIssues.length > 0 && <Notice tone="warning">{closureIssues.join(' ')}
       </Notice>}
         <Input label="Referencia del acta de evaluación" required value={acta} onChange={e => setActa(e.target.value)} hint="Identifica el acta de la sesión de evaluación." />
@@ -194,7 +201,7 @@ export function Grading({ teacher, workspace, records, table, gradebook, closure
     </Panel>
     <Panel className="ui-stack">
       <h2>Historial de calificaciones y ajustes</h2>{book.history.filter(h => h.teacherId === teacher.id).length === 0 && <p className="ui-muted">No se han registrado ajustes de calificación.</p>}{book.history.filter(h => h.teacherId === teacher.id).toReversed().map(h => <div key={h.id} className="record-note">
-        <strong>{rubric[h.rubric][0]} · {number(h.before)} → {number(h.after)}
+        <strong>{rubric[h.rubric][0]} · de {number(h.before)} a {number(h.after)}
         </strong>
         <p>{h.reason}
         </p>

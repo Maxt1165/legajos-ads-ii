@@ -16,10 +16,15 @@ import { TeacherSearch, TeacherSummary } from './features/evaluation/shared'
 import type { Workspace } from './features/evaluation/model'
 import { finalReportIssues } from './features/evaluation/model'
 import { AssignedRecords, TeacherRecords } from './features/records/TeacherRecords'
+import { applyMeritChanges, presentRecords } from './features/records/model'
 import type { RecordView } from './features/records/model'
 import type { Gradebook } from './features/records/gradingModel'
 import { Grading } from './features/records/Grading'
 import { canAccess } from './features/admin/model'
+import { administrationChanges } from './features/admin/relations'
+import { applyGradeChanges, evaluationDetails } from './app/evaluationRelations'
+import { registerValidation } from './app/validationActivity'
+import { saveCorrectionDrafts, submitCorrections } from './features/records/corrections'
 import type { AdminView, Administration } from './features/admin/model'
 import { AdminScreens } from './features/admin/AdminScreens'
 import { ResultsConsultation } from './features/admin/ResultsConsultation'
@@ -49,8 +54,8 @@ function WorkspaceApp({ state, update, notice }: Store) {
   const titleRef = useRef<HTMLHeadingElement>(null)
   const active = routes.find(r => r.id === route.id)
   const view = route.id
-  const permitted = !!view && canAccess(view, role)
-  const assigned = assignedTeachers(actor).filter(t => state.records[t.id].presented)
+  const permitted = !!view && canAccess(view, role, state.administration)
+  const assigned = assignedTeachers(actor, state).filter(t => state.records[t.id].presented)
   const selectedId = route.teacherId ?? assigned.find(t => !currentTeacher(state, t.id).complete)?.id ?? assigned[0]?.id
   const selected = assigned.find(t => t.id === selectedId)
   const teacher = selected ? currentTeacher(state, selected.id) : null
@@ -75,29 +80,54 @@ function WorkspaceApp({ state, update, notice }: Store) {
   }, [])
 
   function commit(change: (current: Workspace) => Workspace) {
-    if (!teacher || processClosed || !permitted || !canEvaluate(actor, role, teacher.id)) return
-    update(current => withAudit(
-      { ...current, workspace: change(current.workspace) }, actor,
-      'Actualizar evaluación', `${active?.title} · ${teacher.name}`,
-    ))
+    if (!teacher || processClosed || !permitted || !canEvaluate(actor, role, teacher.id, state)) return
+    update(current => {
+      const workspace = change(current.workspace)
+      const validations = workspace.validations.filter(validation => !current.workspace.validations.some(old => old.id === validation.id))
+      if (validations.length) return validations.reduce((state, validation) => registerValidation(state, actor, teacher.id, validation), current)
+      return withAudit({ ...current, workspace }, actor, 'Actualizar evaluación', `${active?.title} · ${teacher.name}`)
+    })
   }
   function saveAdministration(next: Administration) {
     if (role !== 'Administrador' || !actor.active) return
-    update(current => ({ ...current, administration: next }))
+    update(current => ({ ...current, administration: administrationChanges(current.administration, next, actor.id) }))
   }
   function saveRecord(next: DemoState['records'][string]) {
-    if (!ownTeacher || role !== 'Docente' || !permitted || (ownProcessClosed && state.records[ownTeacher.id].presented)) return
+    if (!ownTeacher || role !== 'Docente' || !permitted) return
+    if (view === 'registro') {
+      update(current => withAudit({
+        ...current,
+        records: { ...current.records, [ownTeacher.id]: applyMeritChanges(current.records[ownTeacher.id], next.merits, current.administration.processes, ownTeacher.faculty) },
+      }, actor, 'Actualizar méritos del legajo', ownTeacher.name))
+      return
+    }
+    if (view === 'presentacion') {
+      update(current => withAudit({ ...current, records: { ...current.records,
+        [ownTeacher.id]: presentRecords(current.records[ownTeacher.id], current.administration.processes, next.processId ?? '', ownTeacher.id, ownTeacher.faculty),
+      } }, actor, 'Presentar legajo', ownTeacher.name))
+      return
+    }
+    if (view === 'subsanacion') {
+      update(current => {
+        const record = current.records[ownTeacher.id]
+        if (current.administration.processes.find(process => process.id === record.processId)?.status === 'Cerrada') throw new Error('La convocatoria está cerrada y no admite subsanaciones.')
+        const updated = next.correctionSent !== record.correctionSent ? submitCorrections(record) : saveCorrectionDrafts(record, next.observations)
+        return withAudit({ ...current, records: { ...current.records, [ownTeacher.id]: updated } }, actor, next.correctionSent !== record.correctionSent ? 'Enviar subsanación' : 'Guardar respuesta documental', ownTeacher.name)
+      })
+      return
+    }
+    if (ownProcessClosed && state.records[ownTeacher.id].presented) return
     update(current => withAudit(
       { ...current, records: { ...current.records, [ownTeacher.id]: next } },
       actor, 'Actualizar legajo', active?.title ?? 'Mi legajo',
     ))
   }
   function saveGrades(next: Gradebook) {
-    if (!teacher || teacher.complete || processClosed || !canEvaluate(actor, role, teacher.id)) return
-    update(current => withAudit({ ...current, gradebook: next }, actor, 'Registrar calificación', teacher.name))
+    if (!teacher || teacher.complete || processClosed || !canEvaluate(actor, role, teacher.id, state)) return
+    update(current => withAudit(applyGradeChanges(current, teacher.id, next), actor, 'Registrar calificación', teacher.name))
   }
   function closeEvaluation(acta: string) {
-    if (!teacher || processClosed || !acta.trim() || !canEvaluate(actor, role, teacher.id)) return
+    if (!teacher || processClosed || !acta.trim() || !canEvaluate(actor, role, teacher.id, state)) return
     update(current => closureIssues(current, teacher.id).length ? current : withAudit({
       ...current,
       workspace: {
@@ -122,6 +152,7 @@ function WorkspaceApp({ state, update, notice }: Store) {
     if (view === 'resultados') return <ResultsConsultation
       key={actor.id} actor={actor} workspace={state.workspace}
       scores={state.gradebook.scores} gradebook={state.gradebook}
+      details={index => evaluationDetails(state, actor.teacherId ?? '', index)}
     />
     if (['usuarios', 'tabla', 'procesos', 'actividad'].includes(view)) return <AdminScreens
       key={`${view}-${actor.id}`} view={view as AdminView} actor={actor} save={saveAdministration}
@@ -159,9 +190,9 @@ function WorkspaceApp({ state, update, notice }: Store) {
         <nav className="task-tabs" aria-label="Expediente seleccionado">
           {evaluationTasks.map(task => <a key={task.id} href={href(task.id, teacher.id)} aria-current={view === task.id ? 'page' : undefined}>{task.label}</a>)}
         </nav>
-        {view === 'documentos' && <DocumentReview key={teacher.id} {...props} />}
+        {view === 'documentos' && <DocumentReview key={teacher.id} {...props} activity={state.administration.activity} />}
         {view === 'calificacion' && <Grading key={teacher.id} {...props}
-          records={state.records[teacher.id]}
+          records={{ ...state.records[teacher.id], merits: state.records[teacher.id].presentedMerits ?? state.records[teacher.id].merits }}
           table={state.administration.tables.find(table => table.id === process?.tableId) ?? state.administration.tables[0]}
           gradebook={{ value: state.gradebook, notice: '', save: saveGrades }}
           closureIssues={closureIssues(state, teacher.id)} close={closeEvaluation}

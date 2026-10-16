@@ -26,8 +26,10 @@ import type { EvaluationProps as Props } from './types'
 import { verdictTone } from './presentation'
 import { demoDeadline } from '../../app/demo'
 import { href } from '../../app/navigation'
+import { useSession } from '../../auth/context'
+import type { Activity } from '../admin/model'
 
-export function DocumentReview({ teacher, workspace, commit, readOnly = false }: Props) {
+export function DocumentReview({ teacher, workspace, commit, readOnly = false, activity = [] }: Props & { activity?: Activity[] }) {
   const documents = getEvidence(workspace).filter((item) => item.teacherId === teacher.id)
   const [selected, setSelected] = useState(
     documents[1]?.id ?? documents[0]?.id ?? '',
@@ -113,6 +115,7 @@ export function DocumentReview({ teacher, workspace, commit, readOnly = false }:
               workspace={workspace}
               commit={commit}
               locked={readOnly}
+              activity={activity}
             />
           </div>
         ) : (
@@ -125,7 +128,7 @@ export function DocumentReview({ teacher, workspace, commit, readOnly = false }:
           </EmptyState>
         )}
       </div>
-      <a className="ui-button ui-button--secondary action-link" href={href('calificacion', teacher.id)}>Continuar con la calificación →</a>
+      <a className="ui-button ui-button--secondary action-link" href={href('calificacion', teacher.id)}>Continuar con la calificación</a>
     </div>
   )
 }
@@ -144,7 +147,7 @@ function DocumentPreview({
           <p className="eyebrow">VISTA DEL DOCUMENTO</p>
           <h3 id="preview-title">{document.title}</h3>
         </div>
-        <Badge>Documento</Badge>
+        <Badge>Versión {document.version ?? 1}</Badge>
       </div>
       <div className="document-preview">
         <div className="document-preview__header">
@@ -170,6 +173,8 @@ function DocumentPreview({
       </p>
       {document.content && <details><summary>Ver archivo adjunto · versión {document.version ?? 1}</summary><object className="file-preview" data={document.content} type={document.content.startsWith('data:image/') ? document.content.split(';')[0].slice(5) : 'application/pdf'} aria-label={`Archivo de ${document.title}`}><p>Descarga el documento para abrirlo.</p></object><a className="ui-button ui-button--secondary" href={document.content} download={document.fileName ?? `${document.title}.${document.content.startsWith('data:image/png') ? 'png' : document.content.startsWith('data:image/jpeg') ? 'jpg' : 'pdf'}`}>Descargar documento</a></details>}
       <dl className="metadata-grid">
+        <div><dt>Documento</dt><dd>{document.id}</dd></div>
+        <div><dt>Versión disponible</dt><dd>{document.version ?? 1}</dd></div>
         <div>
           <dt>Rubro</dt>
           <dd>
@@ -191,18 +196,22 @@ function VerdictForm({
   workspace,
   commit,
   locked,
+  activity,
 }: {
   document: Evidence
   teacher: Teacher
   workspace: Workspace
   commit: Props['commit']
   locked: boolean
+  activity: Activity[]
 }) {
+  const { actor } = useSession()
   const previous = latestValidation(workspace, document.id)
   const [verdict, setVerdict] = useState<Verdict | ''>('')
   const [reason, setReason] = useState('')
   const [attempted, setAttempted] = useState(false)
   const [saved, setSaved] = useState(false)
+  const [error, setError] = useState('')
   const [deadline, setDeadline] = useState(demoDeadline)
   const selectRef = useRef<HTMLSelectElement>(null)
   const reasonRef = useRef<HTMLTextAreaElement>(null)
@@ -227,12 +236,15 @@ function VerdictForm({
       justification: reason.trim(),
       createdAt: new Date().toISOString(),
       evidenceVersion: document.version ?? 1,
+      ...(document.file ? { versionId: document.file.id } : {}),
+      ...(document.evaluationId ? { evaluationId: document.evaluationId } : {}),
       ...(verdict === 'observado' ? { deadline } : {}),
     }
-    commit((current) => ({
+    try { commit((current) => ({
       ...current,
       validations: [...current.validations, validation],
-    }))
+    })) } catch (cause) { setError((cause as Error).message); return }
+    setError('')
     setSaved(true)
     setAttempted(false)
     setVerdict('')
@@ -254,6 +266,10 @@ function VerdictForm({
         </Notice>
       ) : (
         <form className="ui-stack" noValidate onSubmit={submit}>
+          <dl className="metadata-grid">
+            <div><dt>Responsable de la revisión</dt><dd>{actor.name}</dd></div>
+            <div><dt>Versión en revisión</dt><dd>{document.version ?? 1}</dd></div>
+          </dl>
           <Select
             ref={selectRef}
             label="Veredicto"
@@ -312,6 +328,7 @@ function VerdictForm({
               Validación registrada. Se actualizó el estado del documento.
             </Notice>
           )}
+          {error && <Notice tone="danger">{error}</Notice>}
         </form>
       )}
       {previous && (
@@ -323,7 +340,7 @@ function VerdictForm({
           </p>
           <p className="preserve-lines">{previous.justification}</p>
           <p className="ui-field__hint">
-            Comité evaluador · {date(previous.createdAt)}
+            {activity.find(entry => entry.objectType === 'ValidacionDocumento' && entry.objectId === previous.id)?.actor ?? 'Autor no registrado'} · {date(previous.createdAt)}
           </p>
           <p className="ui-field__hint">
             {

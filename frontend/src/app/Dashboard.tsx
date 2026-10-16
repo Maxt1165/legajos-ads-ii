@@ -10,7 +10,7 @@ export function Dashboard({ state }: { state: DemoState }) {
   const { actor, role } = useSession()
   const teacher = actor.teacherId ? currentTeacher(state, actor.teacherId) : null
   const record = teacher ? state.records[teacher.id] : null
-  const assigned = assignedTeachers(actor).filter(t => state.records[t.id].presented)
+  const assigned = assignedTeachers(actor, state).filter(t => state.records[t.id].presented)
   const pending = record?.observations.filter(o => !o.resolved).length ?? 0
   const stats = role === 'Docente' ? [
     ['Méritos registrados', record?.merits.length ?? 0], ['Observaciones por resolver', pending], ['Estado', teacher?.complete ? 'Evaluación concluida' : record?.presented ? 'Presentado' : 'En preparación'],
@@ -69,7 +69,7 @@ export function Dashboard({ state }: { state: DemoState }) {
     {role === 'Comisión de Evaluación' && <Panel className="ui-stack">
       <div className="section-heading">
         <h2>Expedientes de tu comisión</h2>
-        <a href={href('consulta')}>Ver todos los legajos →</a>
+        <a href={href('consulta')}>Ver todos los legajos</a>
       </div>{assigned.map(t => {
         const current = currentTeacher(state, t.id); return <div className="dashboard-row" key={t.id}>
           <div>
@@ -87,7 +87,7 @@ export function Dashboard({ state }: { state: DemoState }) {
       </h2>
       <p className="ui-muted">{description}
       </p>
-      <a href={href(route as RouteId)}>Abrir {title.toLowerCase()} →</a>
+      <a href={href(route as RouteId)}>Abrir {title.toLowerCase()}</a>
     </Panel>)}
     </div>}
     {role !== 'Docente' && <Panel className="ui-stack">
@@ -97,7 +97,7 @@ export function Dashboard({ state }: { state: DemoState }) {
         <p className="ui-muted">{a.object} · {date(a.at)}
         </p>
       </div>)}
-      <a href={href('actividad')}>Consultar actividad →</a>
+      <a href={href('actividad')}>Consultar actividad</a>
     </Panel>}
 
   </div>

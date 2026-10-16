@@ -37,3 +37,49 @@ Comportamientos que deben conservarse
 - Conservar el contenido inicial, menús y estilo de cada rol.
 
 Esto debe aplicarse respetando el estilo visual existente y modificando lo menos posible 
+
+ACTUALIZACIÓN — ETAPA VISUAL DEL 16/10/2026
+Fuente: docs/Legajos_KBase/06-Interfaces/Ajustes visuales mínimos.md
+
+Aplicado solo a la presentación: selector Ítem/Subítem sobre el catálogo actual, archivos con versión y fecha, datos de convocatoria, observaciones agrupadas visualmente por rubro, responsable y versión en revisión e historial de ajustes con fecha y justificación.
+
+Los inicios por perfil y el estilo existente se conservan. Continúan pendientes los permisos por plazo, relaciones e identificadores del catálogo, versiones históricas por presentación, agrupaciones persistentes de subsanación, aclaraciones sin archivo y trazabilidad de autoría. Las validaciones y el almacenamiento actuales no se modificaron en esta etapa.
+
+ACTUALIZACIÓN FUNCIONAL POSTERIOR — ITEM/SUBÍTEM Y EDICIÓN POR PLAZO
+Fuente: docs/Legajos_KBase/06-Interfaces/Items y edición por convocatoria.md
+
+Implementado en el frontend local:
+- Catálogo jerárquico con identificadores estables; cada mérito nuevo/modificado guarda itemId. Seleccionar un padre con hijos exige escoger un subítem válido. Se conservan y migran los registros antiguos reconocibles.
+- Crear, modificar y eliminar méritos depende del período de una convocatoria activa de la facultad. Se usan apertura y cierre incluidos, con fecha de Lima. Sin convocatoria activa se permite actualizar; presentar no bloquea por sí solo. La regla se comprueba también al guardar.
+- Antes de editar un legajo presentado se conserva su contenido para que las consultas y la valoración de la comisión no cambien con las actualizaciones posteriores.
+
+Siguen pendientes la integración completa de presentación y postulaciones, Documento/VersionDocumento e historial, subsanaciones agrupadas y sin archivo, autoría por validación y las demás conexiones descritas anteriormente. La protección del contenido presentado no sustituye ese modelo completo.
+
+CIERRE FUNCIONAL POSTERIOR — 16/10/2026
+Fuente: docs/Legajos_KBase/06-Interfaces/Integración funcional de presentación y evaluación.md
+Este estado sustituye las menciones anteriores a tareas funcionales todavía pendientes; se conservan los acuerdos y anotaciones previos como antecedentes.
+
+Las diez tareas acordadas tienen implementación en el frontend simulado:
+1. Item/Subítem con identificadores, jerarquía y validación al guardar.
+2. Edición ordinaria por plazo de convocatoria; sin convocatoria activa permite actualizar. Se conserva la copia presentada.
+3. Presentación validada por facultad, estado, plazo y archivos; registra Postulación y versiones presentadas.
+4. Documento y VersionDocumento separados, con historial y protección contra sobrescritura; las ediciones ordinarias no reemplazan lo presentado.
+5. Observaciones agrupadas por evaluación y envíos de subsanación con respuestas por detalle; admite aclaración textual sin archivo y comprueba plazos. Un envío no resuelve automáticamente la observación.
+6. Autoría de cada validación por ID de usuario en RegistroActividad y referencia al objeto; validación ligada a versión y evaluación, con controles de asignación y permiso.
+7. Asignaciones de comisión por membresía y convocatoria, sin depender del nombre del usuario.
+8. Valoraciones vinculadas a mérito, Item, criterio, tabla, evaluación y versión aprobada; puntajes por rubro e historial de ajustes justificados.
+9. Detalle de resultados con contexto de docente, evaluación, rubro, documentos, valoraciones, ajustes e informe cuando existe.
+10. Roles y permisos en catálogos internos; relaciones administrativas y protección de tablas vigentes/utilizadas y convocatorias existentes.
+
+CAMBIOS SUSTANCIALES YA IMPLEMENTADOS
+- Presentar y editar son operaciones distintas: la comisión conserva el contenido presentado aunque se actualice el legajo.
+- Cada validación y valoración identifica la versión revisada; un archivo nuevo no hereda aprobación.
+- Una subsanación puede contener solo texto, conserva su vínculo con la observación y requiere revisión posterior.
+- La asignación de comisión y la autoría utilizan identificadores.
+- Cambio visual autorizado: «Subítem» de administración es un selector del catálogo del rubro en la misma ubicación; guarda ID y nombre y muestra el padre cuando corresponde.
+
+VERIFICACIÓN Y LO QUE SIGUE PENDIENTE
+- 54 pruebas seleccionadas aprobadas, incluidas cinco específicas de validaciones y subsanaciones. Build y lint correctos tras el cambio de selector.
+- No se afirma aprobación de toda la suite: existe una prueba de administración que referencia un HTML eliminado, documentada en Obsidian y fuera de las 54 pruebas seleccionadas.
+- Pendiente: comprobación interactiva final e implementación real de servidor, autorización y base de datos. El alcance actual utiliza datos simulados y almacenamiento local.
+- Los catálogos de permisos y asignaciones existen en el modelo local; no se agregaron pantallas nuevas para administrarlos.

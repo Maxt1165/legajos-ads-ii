@@ -1,5 +1,7 @@
 import { evidence, teachers } from './mockData.ts'
 import type { Teacher } from './mockData.ts'
+import { isDocumentStore } from '../records/documents.ts'
+import type { DocumentStore } from '../records/documents.ts'
 export {
   evidence,
   teachers,
@@ -45,6 +47,7 @@ export type Evidence = {
   file?: { id: string; name: string; content: string; version: number; date: string }
   previousFiles?: NonNullable<Evidence['file']>[]
   correction?: string
+  evaluationId?: string
 }
 export const verdictLabels: Record<Verdict, string> = {
   aprobado: 'Aprobado',
@@ -65,6 +68,7 @@ export type Validation = {
   evidenceVersion?: number
   deadline?: string
   versionId?: string
+  evaluationId?: string
 }
 export type Recommendation = {
   id: string
@@ -75,6 +79,7 @@ export type Recommendation = {
 }
 export type Report = {
   id: string
+  evaluationId?: string
   teacherId: string
   teacherName: string
   category: string
@@ -89,7 +94,7 @@ export type Report = {
   includeDetails: boolean
   includeValidation: boolean
   warnings?: string[]
-  validations: { title: string; status: string; justification: string }[]
+  validations: { title: string; status: string; justification: string; documentId?: string; versionId?: string; evaluationId?: string }[]
 }
 export type Workspace = {
   version: 1
@@ -97,7 +102,8 @@ export type Workspace = {
   recommendations: Recommendation[]
   reports: Report[]
   documents?: Evidence[]
-  evaluations?: Record<string, { complete: boolean; evaluatedAt: string | null; acta?: string }>
+  documentStore?: DocumentStore
+  evaluations?: Record<string, { id?: string; postulationId?: string; totalScore?: number; commissionId?: string; complete: boolean; evaluatedAt: string | null; acta?: string }>
   publications?: Record<string, string>
 }
 export const getEvidence = (workspace: Workspace) => workspace.documents ?? evidence
@@ -138,12 +144,15 @@ export function isWorkspace(v: unknown): v is Workspace {
   return (
     isRecord(v) &&
     v.version === 1 &&
+    (v.documentStore === undefined || isDocumentStore(v.documentStore)) &&
     Array.isArray(v.validations) &&
     v.validations.every(
       (item) =>
         isRecord(item) &&
         isText(item.id) &&
         isText(item.evidenceId) &&
+        (item.versionId === undefined || isText(item.versionId)) &&
+        (item.evaluationId === undefined || isText(item.evaluationId)) &&
         isText(item.verdict) &&
         Object.hasOwn(verdictLabels, item.verdict) &&
         isText(item.justification) &&
@@ -263,7 +272,14 @@ export const latestValidation = (workspace: Workspace, id: string) => {
   const document = getEvidence(workspace).find(e => e.id === id)
   const version = document?.version ?? 1
   return workspace.validations.findLast((item) => item.evidenceId === id &&
-    (document?.file ? item.versionId === document.file.id : (item.evidenceVersion ?? 1) === version))
+    (!item.evaluationId || !document?.evaluationId || item.evaluationId === document.evaluationId) &&
+    (item.versionId ? item.versionId === document?.file?.id : (item.evidenceVersion ?? 1) === version))
+}
+export function getEvidenceVersion(workspace: Workspace, documentId: string, versionId: string): Evidence | undefined {
+  const document = getEvidence(workspace).find(item => item.id === documentId)
+  if (!document) return undefined
+  const file = [document.file, ...(document.previousFiles ?? [])].find(item => item?.id === versionId)
+  return file ? { ...document, file, version: file.version, content: file.content, fileName: file.name } : undefined
 }
 /** Compatibilidad con el repositorio documental de la rama entrante. */
 export const allEvidence = (workspace: Workspace): Evidence[] => {

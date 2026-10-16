@@ -75,7 +75,7 @@ export function TeacherSearch({
               </span>
               <span className="teacher-option__action">
                 {selected === t.id ? 'Seleccionado' : 'Seleccionar'}
-                <span aria-hidden="true"> →</span>
+                
               </span>
             </button>
           ))}

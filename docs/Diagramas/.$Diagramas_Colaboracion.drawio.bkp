@@ -1,6 +1,6 @@
 <mxfile host="Electron" pages="15">
   <diagram id="C-page-0" name="CU00 - Iniciar sesión">
-    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1850" pageHeight="3000" background="#ffffff" math="0" shadow="0">
+    <mxGraphModel dx="2577" dy="1609" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1850" pageHeight="3000" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -418,13 +418,10 @@
     </mxGraphModel>
   </diagram>
   <diagram id="C-page-1" name="CU01">
-    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="2750" pageHeight="3232" background="#ffffff" math="0" shadow="0">
+    <mxGraphModel dx="2255" dy="1408" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2750" pageHeight="3232" background="#ffffff" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="s1-title" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=0;html=1;convertToSvg=1;" value="CU01 — Registro inicial" vertex="1">
-          <mxGeometry height="40" width="2440" x="60" y="20" as="geometry" />
-        </mxCell>
         <mxCell id="s1-A" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
           <mxGeometry height="96" width="96" x="52" y="672" as="geometry" />
         </mxCell>
@@ -501,7 +498,7 @@
           <mxGeometry height="45" width="220" x="-220" y="170" as="geometry" />
         </mxCell>
         <mxCell id="s1-R" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
-          <mxGeometry height="96" width="96" x="1907" y="104" as="geometry" />
+          <mxGeometry height="96" width="96" x="1786" y="103" as="geometry" />
         </mxCell>
         <mxCell id="s1-R-symbol-0" parent="s1-R" style="ellipse;strokeWidth=1;shadow=0;fillColor=#FFFFCC;strokeColor=#525457;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
           <mxGeometry height="70.244" width="70.244" x="12.439" y="12.439" as="geometry" />
@@ -516,7 +513,7 @@
           <mxGeometry height="45" width="240" x="-72" y="91" as="geometry" />
         </mxCell>
         <mxCell id="s1-L" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
-          <mxGeometry height="96" width="96" x="1907" y="656" as="geometry" />
+          <mxGeometry height="96" width="96" x="1786" y="655" as="geometry" />
         </mxCell>
         <mxCell id="s1-L-symbol-0" parent="s1-L" style="ellipse;strokeWidth=1;shadow=0;fillColor=#FFFFCC;strokeColor=#525457;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
           <mxGeometry height="70.244" width="70.244" x="5.439" y="12.439" as="geometry" />
@@ -531,7 +528,7 @@
           <mxGeometry height="45" width="240" x="-72" y="91" as="geometry" />
         </mxCell>
         <mxCell id="s1-M" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
-          <mxGeometry height="96" width="96" x="1907" y="840" as="geometry" />
+          <mxGeometry height="96" width="96" x="1786" y="839" as="geometry" />
         </mxCell>
         <mxCell id="s1-M-symbol-0" parent="s1-M" style="ellipse;strokeWidth=1;shadow=0;fillColor=#FFFFCC;strokeColor=#525457;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
           <mxGeometry height="70.244" width="70.244" x="12.439" y="12.439" as="geometry" />
@@ -546,7 +543,7 @@
           <mxGeometry height="45" width="240" x="-72" y="91" as="geometry" />
         </mxCell>
         <mxCell id="s1-D" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
-          <mxGeometry height="96" width="96" x="1907" y="1024" as="geometry" />
+          <mxGeometry height="96" width="96" x="1786" y="1023" as="geometry" />
         </mxCell>
         <mxCell id="s1-D-symbol-0" parent="s1-D" style="ellipse;strokeWidth=1;shadow=0;fillColor=#FFFFCC;strokeColor=#525457;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
           <mxGeometry height="70.244" width="70.244" x="12.439" y="12.439" as="geometry" />
@@ -561,7 +558,7 @@
           <mxGeometry height="45" width="240" x="-72" y="91" as="geometry" />
         </mxCell>
         <mxCell id="s1-F" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
-          <mxGeometry height="96" width="96" x="1907" y="1208" as="geometry" />
+          <mxGeometry height="96" width="96" x="1786" y="1207" as="geometry" />
         </mxCell>
         <mxCell id="s1-F-symbol-0" parent="s1-F" style="ellipse;strokeWidth=1;shadow=0;fillColor=#FFFFCC;strokeColor=#525457;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
           <mxGeometry height="70.244" width="70.244" x="12.439" y="12.439" as="geometry" />
@@ -576,7 +573,7 @@
           <mxGeometry height="45" width="240" x="-72" y="91" as="geometry" />
         </mxCell>
         <mxCell id="s1-I" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
-          <mxGeometry height="96" width="96" x="1907" y="288" as="geometry" />
+          <mxGeometry height="96" width="96" x="1786" y="287" as="geometry" />
         </mxCell>
         <mxCell id="s1-I-symbol-0" parent="s1-I" style="ellipse;strokeWidth=1;shadow=0;fillColor=#FFFFCC;strokeColor=#525457;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
           <mxGeometry height="70.244" width="70.244" x="12.439" y="12.439" as="geometry" />
@@ -591,7 +588,7 @@
           <mxGeometry height="45" width="240" x="-72" y="91" as="geometry" />
         </mxCell>
         <mxCell id="s1-O" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
-          <mxGeometry height="96" width="96" x="1907" y="472" as="geometry" />
+          <mxGeometry height="96" width="96" x="1786" y="471" as="geometry" />
         </mxCell>
         <mxCell id="s1-O-symbol-0" parent="s1-O" style="ellipse;strokeWidth=1;shadow=0;fillColor=#FFFFCC;strokeColor=#525457;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
           <mxGeometry height="70.244" width="70.244" x="12.439" y="12.439" as="geometry" />
@@ -654,12 +651,12 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="s1-messages-3-C" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=0;html=1;convertToSvg=1;" value="14: [con evidencia] asociarDocumentoAlMerito()" vertex="1">
-          <mxGeometry height="30" width="580" x="1321" y="1015" as="geometry" />
+          <mxGeometry height="30" width="580" x="1200" y="1014" as="geometry" />
         </mxCell>
         <mxCell id="s1-arrow-3-C" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1577" y="1058" as="sourcePoint" />
-            <mxPoint x="1645" y="1058" as="targetPoint" />
+            <mxPoint x="1456" y="1057" as="sourcePoint" />
+            <mxPoint x="1524" y="1057" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s1-link-4" edge="1" parent="1" source="s1-C" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=none;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" target="s1-F" value="">
@@ -672,12 +669,12 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="s1-messages-4-C" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=0;html=1;convertToSvg=1;" value="15: [con evidencia] registrarVersionInicial()" vertex="1">
-          <mxGeometry height="30" width="580" x="1321" y="1199" as="geometry" />
+          <mxGeometry height="30" width="580" x="1200" y="1198" as="geometry" />
         </mxCell>
         <mxCell id="s1-arrow-4-C" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1577" y="1242" as="sourcePoint" />
-            <mxPoint x="1645" y="1242" as="targetPoint" />
+            <mxPoint x="1456" y="1241" as="sourcePoint" />
+            <mxPoint x="1524" y="1241" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s1-link-5" edge="1" parent="1" source="s1-C" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=none;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" target="s1-I" value="">
@@ -690,21 +687,21 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="s1-messages-5-C" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=0;html=1;convertToSvg=1;" value="4.1: consultarItemsDelRubro()&lt;br&gt;4.3: consultarSubitemsDeItemsConHijos()" vertex="1">
-          <mxGeometry height="50" width="580" x="1321" y="259" as="geometry" />
+          <mxGeometry height="50" width="580" x="1200" y="258" as="geometry" />
         </mxCell>
         <mxCell id="s1-arrow-5-C" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1577" y="322" as="sourcePoint" />
-            <mxPoint x="1645" y="322" as="targetPoint" />
+            <mxPoint x="1456" y="321" as="sourcePoint" />
+            <mxPoint x="1524" y="321" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s1-messages-5-I" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=0;html=1;convertToSvg=1;" value="4.2: items&lt;br&gt;4.4: subitemsPorItem" vertex="1">
-          <mxGeometry height="50" width="580" x="1321" y="363" as="geometry" />
+          <mxGeometry height="50" width="580" x="1200" y="362" as="geometry" />
         </mxCell>
         <mxCell id="s1-arrow-5-I" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1645" y="350" as="sourcePoint" />
-            <mxPoint x="1577" y="350" as="targetPoint" />
+            <mxPoint x="1524" y="349" as="sourcePoint" />
+            <mxPoint x="1456" y="349" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s1-link-6" edge="1" parent="1" source="s1-C" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=none;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" target="s1-L" value="">
@@ -717,12 +714,12 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="s1-messages-6-C" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=0;html=1;convertToSvg=1;" value="16: incorporarMerito(merito)" vertex="1">
-          <mxGeometry height="30" width="580" x="1321" y="647" as="geometry" />
+          <mxGeometry height="30" width="580" x="1200" y="646" as="geometry" />
         </mxCell>
         <mxCell id="s1-arrow-6-C" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1577" y="690" as="sourcePoint" />
-            <mxPoint x="1645" y="690" as="targetPoint" />
+            <mxPoint x="1456" y="689" as="sourcePoint" />
+            <mxPoint x="1524" y="689" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s1-link-7" edge="1" parent="1" source="s1-C" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=none;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" target="s1-M" value="">
@@ -735,12 +732,12 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="s1-messages-7-C" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=0;html=1;convertToSvg=1;" value="13: registrarMeritoEnItemSeleccionado()" vertex="1">
-          <mxGeometry height="30" width="580" x="1321" y="831" as="geometry" />
+          <mxGeometry height="30" width="580" x="1200" y="830" as="geometry" />
         </mxCell>
         <mxCell id="s1-arrow-7-C" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1577" y="874" as="sourcePoint" />
-            <mxPoint x="1645" y="874" as="targetPoint" />
+            <mxPoint x="1456" y="873" as="sourcePoint" />
+            <mxPoint x="1524" y="873" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s1-link-8" edge="1" parent="1" source="s1-C" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=none;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" target="s1-O" value="">
@@ -753,21 +750,21 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="s1-messages-8-C" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=0;html=1;convertToSvg=1;" value="10.1: consultarConvocatoriaActivaYPlazoEdicion()" vertex="1">
-          <mxGeometry height="30" width="580" x="1321" y="463" as="geometry" />
+          <mxGeometry height="30" width="580" x="1200" y="462" as="geometry" />
         </mxCell>
         <mxCell id="s1-arrow-8-C" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1577" y="506" as="sourcePoint" />
-            <mxPoint x="1645" y="506" as="targetPoint" />
+            <mxPoint x="1456" y="505" as="sourcePoint" />
+            <mxPoint x="1524" y="505" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s1-messages-8-O" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=0;html=1;convertToSvg=1;" value="10.2: convocatoriaActivaYPlazo" vertex="1">
-          <mxGeometry height="30" width="580" x="1321" y="547" as="geometry" />
+          <mxGeometry height="30" width="580" x="1200" y="546" as="geometry" />
         </mxCell>
         <mxCell id="s1-arrow-8-O" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1645" y="534" as="sourcePoint" />
-            <mxPoint x="1577" y="534" as="targetPoint" />
+            <mxPoint x="1524" y="533" as="sourcePoint" />
+            <mxPoint x="1456" y="533" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s1-link-9" edge="1" parent="1" source="s1-C" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=none;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" target="s1-R" value="">
@@ -780,21 +777,21 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="s1-messages-9-C" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=0;html=1;convertToSvg=1;" value="3: obtenerRubrosEInstrucciones()" vertex="1">
-          <mxGeometry height="30" width="580" x="1321" y="95" as="geometry" />
+          <mxGeometry height="30" width="580" x="1200" y="94" as="geometry" />
         </mxCell>
         <mxCell id="s1-arrow-9-C" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1577" y="138" as="sourcePoint" />
-            <mxPoint x="1645" y="138" as="targetPoint" />
+            <mxPoint x="1456" y="137" as="sourcePoint" />
+            <mxPoint x="1524" y="137" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s1-messages-9-R" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=0;html=1;convertToSvg=1;" value="4: rubrosEInstrucciones" vertex="1">
-          <mxGeometry height="30" width="580" x="1321" y="179" as="geometry" />
+          <mxGeometry height="30" width="580" x="1200" y="178" as="geometry" />
         </mxCell>
         <mxCell id="s1-arrow-9-R" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1645" y="166" as="sourcePoint" />
-            <mxPoint x="1577" y="166" as="targetPoint" />
+            <mxPoint x="1524" y="165" as="sourcePoint" />
+            <mxPoint x="1456" y="165" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s2-A" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
@@ -873,7 +870,7 @@
           <mxGeometry height="45" width="220" x="-220" y="170" as="geometry" />
         </mxCell>
         <mxCell id="s2-R" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
-          <mxGeometry height="96" width="96" x="1974" y="1720" as="geometry" />
+          <mxGeometry height="96" width="96" x="1778" y="1719" as="geometry" />
         </mxCell>
         <mxCell id="s2-R-symbol-0" parent="s2-R" style="ellipse;strokeWidth=1;shadow=0;fillColor=#FFFFCC;strokeColor=#525457;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
           <mxGeometry height="70.244" width="70.244" x="12.439" y="12.439" as="geometry" />
@@ -888,7 +885,7 @@
           <mxGeometry height="45" width="240" x="-72" y="91" as="geometry" />
         </mxCell>
         <mxCell id="s2-L" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
-          <mxGeometry height="96" width="96" x="1974" y="2272" as="geometry" />
+          <mxGeometry height="96" width="96" x="1778" y="2271" as="geometry" />
         </mxCell>
         <mxCell id="s2-L-symbol-0" parent="s2-L" style="ellipse;strokeWidth=1;shadow=0;fillColor=#FFFFCC;strokeColor=#525457;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
           <mxGeometry height="70.244" width="70.244" x="12.439" y="12.439" as="geometry" />
@@ -903,7 +900,7 @@
           <mxGeometry height="45" width="240" x="-72" y="91" as="geometry" />
         </mxCell>
         <mxCell id="s2-M" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
-          <mxGeometry height="96" width="96" x="1974" y="2456" as="geometry" />
+          <mxGeometry height="96" width="96" x="1778" y="2455" as="geometry" />
         </mxCell>
         <mxCell id="s2-M-symbol-0" parent="s2-M" style="ellipse;strokeWidth=1;shadow=0;fillColor=#FFFFCC;strokeColor=#525457;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
           <mxGeometry height="70.244" width="70.244" x="12.439" y="12.439" as="geometry" />
@@ -918,7 +915,7 @@
           <mxGeometry height="45" width="240" x="-72" y="91" as="geometry" />
         </mxCell>
         <mxCell id="s2-D" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
-          <mxGeometry height="96" width="96" x="1974" y="2640" as="geometry" />
+          <mxGeometry height="96" width="96" x="1778" y="2639" as="geometry" />
         </mxCell>
         <mxCell id="s2-D-symbol-0" parent="s2-D" style="ellipse;strokeWidth=1;shadow=0;fillColor=#FFFFCC;strokeColor=#525457;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
           <mxGeometry height="70.244" width="70.244" x="12.439" y="12.439" as="geometry" />
@@ -933,7 +930,7 @@
           <mxGeometry height="45" width="240" x="-72" y="91" as="geometry" />
         </mxCell>
         <mxCell id="s2-F" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
-          <mxGeometry height="96" width="96" x="1974" y="2824" as="geometry" />
+          <mxGeometry height="96" width="96" x="1778" y="2823" as="geometry" />
         </mxCell>
         <mxCell id="s2-F-symbol-0" parent="s2-F" style="ellipse;strokeWidth=1;shadow=0;fillColor=#FFFFCC;strokeColor=#525457;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
           <mxGeometry height="70.244" width="70.244" x="12.439" y="12.439" as="geometry" />
@@ -948,7 +945,7 @@
           <mxGeometry height="45" width="240" x="-72" y="91" as="geometry" />
         </mxCell>
         <mxCell id="s2-I" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
-          <mxGeometry height="96" width="96" x="1974" y="1904" as="geometry" />
+          <mxGeometry height="96" width="96" x="1778" y="1903" as="geometry" />
         </mxCell>
         <mxCell id="s2-I-symbol-0" parent="s2-I" style="ellipse;strokeWidth=1;shadow=0;fillColor=#FFFFCC;strokeColor=#525457;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
           <mxGeometry height="70.244" width="70.244" x="12.439" y="12.439" as="geometry" />
@@ -963,7 +960,7 @@
           <mxGeometry height="45" width="240" x="-72" y="91" as="geometry" />
         </mxCell>
         <mxCell id="s2-O" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
-          <mxGeometry height="96" width="96" x="1974" y="2088" as="geometry" />
+          <mxGeometry height="96" width="96" x="1778" y="2087" as="geometry" />
         </mxCell>
         <mxCell id="s2-O-symbol-0" parent="s2-O" style="ellipse;strokeWidth=1;shadow=0;fillColor=#FFFFCC;strokeColor=#525457;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
           <mxGeometry height="70.244" width="70.244" x="12.439" y="12.439" as="geometry" />
@@ -1026,21 +1023,21 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="s2-messages-3-C" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=0;html=1;convertToSvg=1;" value="8.1: consultarEvidenciasDelMerito()&lt;br&gt;12: obtenerVersionVigente()&lt;br&gt;22: aplicarCambiosDocumentales()" vertex="1">
-          <mxGeometry height="70" width="580" x="1360" y="2591" as="geometry" />
+          <mxGeometry height="70" width="580" x="1239" y="2590" as="geometry" />
         </mxCell>
         <mxCell id="s2-arrow-3-C" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1616" y="2674" as="sourcePoint" />
-            <mxPoint x="1684" y="2674" as="targetPoint" />
+            <mxPoint x="1495" y="2673" as="sourcePoint" />
+            <mxPoint x="1563" y="2673" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s2-messages-3-D" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=0;html=1;convertToSvg=1;" value="8.2: documentos&lt;br&gt;13: archivoVigente" vertex="1">
-          <mxGeometry height="50" width="580" x="1360" y="2715" as="geometry" />
+          <mxGeometry height="50" width="580" x="1239" y="2714" as="geometry" />
         </mxCell>
         <mxCell id="s2-arrow-3-D" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1684" y="2702" as="sourcePoint" />
-            <mxPoint x="1616" y="2702" as="targetPoint" />
+            <mxPoint x="1563" y="2701" as="sourcePoint" />
+            <mxPoint x="1495" y="2701" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s2-link-4" edge="1" parent="1" source="s2-C" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=none;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" target="s2-F" value="">
@@ -1053,12 +1050,12 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="s2-messages-4-C" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=0;html=1;convertToSvg=1;" value="21: [si hay archivo nuevo] guardarNuevaVersion()" vertex="1">
-          <mxGeometry height="30" width="580" x="1360" y="2815" as="geometry" />
+          <mxGeometry height="30" width="580" x="1239" y="2814" as="geometry" />
         </mxCell>
         <mxCell id="s2-arrow-4-C" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1616" y="2858" as="sourcePoint" />
-            <mxPoint x="1684" y="2858" as="targetPoint" />
+            <mxPoint x="1495" y="2857" as="sourcePoint" />
+            <mxPoint x="1563" y="2857" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s2-link-5" edge="1" parent="1" source="s2-C" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=none;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" target="s2-I" value="">
@@ -1071,21 +1068,21 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="s2-messages-5-C" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=0;html=1;convertToSvg=1;" value="6.1: consultarItemsDelRubro()&lt;br&gt;6.3: consultarSubitemsDeItemsConHijos()" vertex="1">
-          <mxGeometry height="50" width="580" x="1360" y="1875" as="geometry" />
+          <mxGeometry height="50" width="580" x="1239" y="1874" as="geometry" />
         </mxCell>
         <mxCell id="s2-arrow-5-C" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1616" y="1938" as="sourcePoint" />
-            <mxPoint x="1684" y="1938" as="targetPoint" />
+            <mxPoint x="1495" y="1937" as="sourcePoint" />
+            <mxPoint x="1563" y="1937" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s2-messages-5-I" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=0;html=1;convertToSvg=1;" value="6.2: items&lt;br&gt;6.4: subitemsPorItem" vertex="1">
-          <mxGeometry height="50" width="580" x="1360" y="1979" as="geometry" />
+          <mxGeometry height="50" width="580" x="1239" y="1978" as="geometry" />
         </mxCell>
         <mxCell id="s2-arrow-5-I" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1684" y="1966" as="sourcePoint" />
-            <mxPoint x="1616" y="1966" as="targetPoint" />
+            <mxPoint x="1563" y="1965" as="sourcePoint" />
+            <mxPoint x="1495" y="1965" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s2-link-6" edge="1" parent="1" source="s2-C" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=none;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" target="s2-L" value="">
@@ -1098,21 +1095,21 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="s2-messages-6-C" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=0;html=1;convertToSvg=1;" value="3: obtenerLegajoEditable()" vertex="1">
-          <mxGeometry height="30" width="580" x="1360" y="2263" as="geometry" />
+          <mxGeometry height="30" width="580" x="1239" y="2262" as="geometry" />
         </mxCell>
         <mxCell id="s2-arrow-6-C" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1616" y="2306" as="sourcePoint" />
-            <mxPoint x="1684" y="2306" as="targetPoint" />
+            <mxPoint x="1495" y="2305" as="sourcePoint" />
+            <mxPoint x="1563" y="2305" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s2-messages-6-L" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=0;html=1;convertToSvg=1;" value="4: legajoEditable" vertex="1">
-          <mxGeometry height="30" width="580" x="1360" y="2347" as="geometry" />
+          <mxGeometry height="30" width="580" x="1239" y="2346" as="geometry" />
         </mxCell>
         <mxCell id="s2-arrow-6-L" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1684" y="2334" as="sourcePoint" />
-            <mxPoint x="1616" y="2334" as="targetPoint" />
+            <mxPoint x="1563" y="2333" as="sourcePoint" />
+            <mxPoint x="1495" y="2333" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s2-link-7" edge="1" parent="1" source="s2-C" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=none;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" target="s2-M" value="">
@@ -1125,21 +1122,21 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="s2-messages-7-C" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=0;html=1;convertToSvg=1;" value="7: consultarMeritosRegistrados()&lt;br&gt;20: actualizarDatosEItemDelMerito()" vertex="1">
-          <mxGeometry height="50" width="580" x="1360" y="2427" as="geometry" />
+          <mxGeometry height="50" width="580" x="1239" y="2426" as="geometry" />
         </mxCell>
         <mxCell id="s2-arrow-7-C" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1616" y="2490" as="sourcePoint" />
-            <mxPoint x="1684" y="2490" as="targetPoint" />
+            <mxPoint x="1495" y="2489" as="sourcePoint" />
+            <mxPoint x="1563" y="2489" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s2-messages-7-M" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=0;html=1;convertToSvg=1;" value="8: datosMeritosEItemDeclarado" vertex="1">
-          <mxGeometry height="30" width="580" x="1360" y="2531" as="geometry" />
+          <mxGeometry height="30" width="580" x="1239" y="2530" as="geometry" />
         </mxCell>
         <mxCell id="s2-arrow-7-M" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1684" y="2518" as="sourcePoint" />
-            <mxPoint x="1616" y="2518" as="targetPoint" />
+            <mxPoint x="1563" y="2517" as="sourcePoint" />
+            <mxPoint x="1495" y="2517" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s2-link-8" edge="1" parent="1" source="s2-C" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=none;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" target="s2-O" value="">
@@ -1152,21 +1149,21 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="s2-messages-8-C" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=0;html=1;convertToSvg=1;" value="18: consultarConvocatoriaActivaYPlazoEdicion()" vertex="1">
-          <mxGeometry height="30" width="580" x="1360" y="2079" as="geometry" />
+          <mxGeometry height="30" width="580" x="1239" y="2078" as="geometry" />
         </mxCell>
         <mxCell id="s2-arrow-8-C" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1616" y="2122" as="sourcePoint" />
-            <mxPoint x="1684" y="2122" as="targetPoint" />
+            <mxPoint x="1495" y="2121" as="sourcePoint" />
+            <mxPoint x="1563" y="2121" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s2-messages-8-O" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=0;html=1;convertToSvg=1;" value="19: convocatoriaActivaYPlazo" vertex="1">
-          <mxGeometry height="30" width="580" x="1360" y="2163" as="geometry" />
+          <mxGeometry height="30" width="580" x="1239" y="2162" as="geometry" />
         </mxCell>
         <mxCell id="s2-arrow-8-O" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1684" y="2150" as="sourcePoint" />
-            <mxPoint x="1616" y="2150" as="targetPoint" />
+            <mxPoint x="1563" y="2149" as="sourcePoint" />
+            <mxPoint x="1495" y="2149" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s2-link-9" edge="1" parent="1" source="s2-C" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=none;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" target="s2-R" value="">
@@ -1179,49 +1176,49 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="s2-messages-9-C" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=0;html=1;convertToSvg=1;" value="5: obtenerInstrucciones()" vertex="1">
-          <mxGeometry height="30" width="580" x="1360" y="1711" as="geometry" />
+          <mxGeometry height="30" width="580" x="1239" y="1710" as="geometry" />
         </mxCell>
         <mxCell id="s2-arrow-9-C" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1616" y="1754" as="sourcePoint" />
-            <mxPoint x="1684" y="1754" as="targetPoint" />
+            <mxPoint x="1495" y="1753" as="sourcePoint" />
+            <mxPoint x="1563" y="1753" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s2-messages-9-R" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=0;html=1;convertToSvg=1;" value="6: instrucciones" vertex="1">
-          <mxGeometry height="30" width="580" x="1360" y="1795" as="geometry" />
+          <mxGeometry height="30" width="580" x="1239" y="1794" as="geometry" />
         </mxCell>
         <mxCell id="s2-arrow-9-R" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1684" y="1782" as="sourcePoint" />
-            <mxPoint x="1616" y="1782" as="targetPoint" />
+            <mxPoint x="1563" y="1781" as="sourcePoint" />
+            <mxPoint x="1495" y="1781" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s2-link-10" edge="1" parent="1" source="s2-D" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=none;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" target="s2-F" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="2362" y="2688" />
-              <mxPoint x="2362" y="2872" />
+              <mxPoint x="1990" y="2687" />
+              <mxPoint x="1990" y="2870" />
             </Array>
-            <mxPoint x="2022" y="2688" as="sourcePoint" />
-            <mxPoint x="2022" y="2872" as="targetPoint" />
+            <mxPoint x="1826" y="2687" as="sourcePoint" />
+            <mxPoint x="1826" y="2871" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s2-messages-10-D" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=90;html=1;convertToSvg=1;" value="12.1: obtenerArchivoDeVersion(version)" vertex="1">
-          <mxGeometry height="50" width="170" x="2329" y="2755" as="geometry" />
+          <mxGeometry height="50" width="170" x="1964" y="2754" as="geometry" />
         </mxCell>
         <mxCell id="s2-arrow-10-D" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="2376" y="2746" as="sourcePoint" />
-            <mxPoint x="2376" y="2814" as="targetPoint" />
+            <mxPoint x="2011" y="2745" as="sourcePoint" />
+            <mxPoint x="2011" y="2813" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="s2-messages-10-F" parent="1" style="text;fillColor=none;strokeColor=none;svgWhiteSpace=wrap;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;rotation=90;html=1;convertToSvg=1;" value="12.2: archivoDeVersion" vertex="1">
-          <mxGeometry height="30" width="170" x="2235" y="2765" as="geometry" />
+          <mxGeometry height="30" width="170" x="1870" y="2764" as="geometry" />
         </mxCell>
         <mxCell id="s2-arrow-10-F" edge="1" parent="1" style="edgeStyle=none;curved=0;rounded=0;startArrow=none;endArrow=open;endFill=0;strokeColor=#CC0066;strokeWidth=1.5;svgWhiteSpace=wrap;fontFamily=Arial;fontSize=13;fontColor=#303c46;labelBackgroundColor=none;labelBorderColor=none;verticalAlign=bottom;spacingBottom=7;html=1;convertToSvg=1;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="2348" y="2814" as="sourcePoint" />
-            <mxPoint x="2348" y="2746" as="targetPoint" />
+            <mxPoint x="1983" y="2813" as="sourcePoint" />
+            <mxPoint x="1983" y="2745" as="targetPoint" />
           </mxGeometry>
         </mxCell>
       </root>
@@ -1688,7 +1685,7 @@
     </mxGraphModel>
   </diagram>
   <diagram id="C-page-3" name="CU03">
-    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="2750" pageHeight="1470" math="0" shadow="0">
+    <mxGraphModel dx="1289" dy="804" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2750" pageHeight="1470" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -1789,7 +1786,7 @@
           <mxGeometry height="45" width="240" x="-72" y="-90" as="geometry" />
         </mxCell>
         <mxCell id="s1-L" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
-          <mxGeometry height="96" width="96" x="1774" y="104" as="geometry" />
+          <mxGeometry height="96" width="96" x="1719" y="104" as="geometry" />
         </mxCell>
         <mxCell id="s1-L-symbol-0" parent="s1-L" style="ellipse;strokeWidth=1;shadow=0;fillColor=#FFFFCC;strokeColor=#525457;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
           <mxGeometry height="70.244" width="70.244" x="12.439" y="12.439" as="geometry" />
@@ -1804,7 +1801,7 @@
           <mxGeometry height="45" width="240" x="-72" y="91" as="geometry" />
         </mxCell>
         <mxCell id="s1-G" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
-          <mxGeometry height="96" width="96" x="1774" y="288" as="geometry" />
+          <mxGeometry height="96" width="96" x="1719" y="288" as="geometry" />
         </mxCell>
         <mxCell id="s1-G-symbol-0" parent="s1-G" style="ellipse;strokeWidth=1;shadow=0;fillColor=#FFFFCC;strokeColor=#525457;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
           <mxGeometry height="70.244" width="70.244" x="12.439" y="12.439" as="geometry" />
@@ -1819,7 +1816,7 @@
           <mxGeometry height="45" width="240" x="-72" y="91" as="geometry" />
         </mxCell>
         <mxCell id="s1-W" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
-          <mxGeometry height="96" width="96" x="1774" y="472" as="geometry" />
+          <mxGeometry height="96" width="96" x="1719" y="472" as="geometry" />
         </mxCell>
         <mxCell id="s1-W-symbol-0" parent="s1-W" style="ellipse;strokeWidth=1;shadow=0;fillColor=#FFFFCC;strokeColor=#525457;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
           <mxGeometry height="70.244" width="70.244" x="12.439" y="12.439" as="geometry" />
@@ -1975,7 +1972,7 @@
     </mxGraphModel>
   </diagram>
   <diagram id="C-page-4" name="CU04">
-    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="2750" pageHeight="1550" math="0" shadow="0">
+    <mxGraphModel dx="2255" dy="1408" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2750" pageHeight="1550" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -2055,7 +2052,7 @@
           <mxGeometry height="45" width="240" x="-72" y="-90" as="geometry" />
         </mxCell>
         <mxCell id="s1-G" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
-          <mxGeometry height="96" width="96" x="1988" y="104" as="geometry" />
+          <mxGeometry height="96" width="96" x="1820" y="104" as="geometry" />
         </mxCell>
         <mxCell id="s1-G-symbol-0" parent="s1-G" style="ellipse;strokeWidth=1;shadow=0;fillColor=#FFFFCC;strokeColor=#525457;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
           <mxGeometry height="70.244" width="70.244" x="12.439" y="12.439" as="geometry" />
@@ -2070,7 +2067,7 @@
           <mxGeometry height="45" width="240" x="-72" y="91" as="geometry" />
         </mxCell>
         <mxCell id="s1-Y" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
-          <mxGeometry height="96" width="96" x="1988" y="288" as="geometry" />
+          <mxGeometry height="96" width="96" x="1820" y="288" as="geometry" />
         </mxCell>
         <mxCell id="s1-Y-symbol-0" parent="s1-Y" style="ellipse;strokeWidth=1;shadow=0;fillColor=#FFFFCC;strokeColor=#525457;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
           <mxGeometry height="70.244" width="70.244" x="12.439" y="12.439" as="geometry" />
@@ -2085,7 +2082,7 @@
           <mxGeometry height="45" width="240" x="-72" y="91" as="geometry" />
         </mxCell>
         <mxCell id="s1-D" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
-          <mxGeometry height="96" width="96" x="1988" y="472" as="geometry" />
+          <mxGeometry height="96" width="96" x="1820" y="472" as="geometry" />
         </mxCell>
         <mxCell id="s1-D-symbol-0" parent="s1-D" style="ellipse;strokeWidth=1;shadow=0;fillColor=#FFFFCC;strokeColor=#525457;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
           <mxGeometry height="70.244" width="70.244" x="12.439" y="12.439" as="geometry" />
@@ -2100,7 +2097,7 @@
           <mxGeometry height="45" width="240" x="-72" y="91" as="geometry" />
         </mxCell>
         <mxCell id="s1-F" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
-          <mxGeometry height="96" width="96" x="1988" y="656" as="geometry" />
+          <mxGeometry height="96" width="96" x="1820" y="656" as="geometry" />
         </mxCell>
         <mxCell id="s1-F-symbol-0" parent="s1-F" style="ellipse;strokeWidth=1;shadow=0;fillColor=#FFFFCC;strokeColor=#525457;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
           <mxGeometry height="70.244" width="70.244" x="12.439" y="12.439" as="geometry" />
@@ -2115,7 +2112,7 @@
           <mxGeometry height="45" width="240" x="-72" y="91" as="geometry" />
         </mxCell>
         <mxCell id="s1-W" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
-          <mxGeometry height="96" width="96" x="1988" y="840" as="geometry" />
+          <mxGeometry height="96" width="96" x="1820" y="840" as="geometry" />
         </mxCell>
         <mxCell id="s1-W-symbol-0" parent="s1-W" style="ellipse;strokeWidth=1;shadow=0;fillColor=#FFFFCC;strokeColor=#525457;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
           <mxGeometry height="70.244" width="70.244" x="12.439" y="12.439" as="geometry" />
@@ -2130,7 +2127,7 @@
           <mxGeometry height="45" width="240" x="-72" y="91" as="geometry" />
         </mxCell>
         <mxCell id="s1-Z" parent="1" style="group;fillColor=none;strokeColor=none;foldable=0;connectable=1;recursiveResize=0;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
-          <mxGeometry height="96" width="96" x="1988" y="1024" as="geometry" />
+          <mxGeometry height="96" width="96" x="1820" y="1024" as="geometry" />
         </mxCell>
         <mxCell id="s1-Z-symbol-0" parent="s1-Z" style="ellipse;strokeWidth=1;shadow=0;fillColor=#FFFFCC;strokeColor=#525457;labelBackgroundColor=none;svgWhiteSpace=wrap;labelBorderColor=none;html=1;convertToSvg=1;" value="" vertex="1">
           <mxGeometry height="70.244" width="70.244" x="12.439" y="12.439" as="geometry" />

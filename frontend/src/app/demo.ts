@@ -2,7 +2,11 @@ import { audit, initialAdministration, isAdministration } from '../features/admi
 import type { Account, Administration, Role } from '../features/admin/model.ts'
 import { evidence, getEvidence, initialWorkspace, isWorkspace, latestValidation, rubric, teachers } from '../features/evaluation/model.ts'
 import type { Evidence, Teacher, Workspace } from '../features/evaluation/model.ts'
-import { isRecords, subitems } from '../features/records/model.ts'
+import { isRecords, migrateMeritItem, subitems } from '../features/records/model.ts'
+import { resolveMeritItem } from '../features/records/items.ts'
+import { documentVersionId, evaluationIdFor, synchronizeDocumentStore } from '../features/records/documents.ts'
+import { normalizeAdministration, validAdministrationRelations } from '../features/admin/relations.ts'
+import { groupDocumentObservations } from '../features/records/corrections.ts'
 import type { Attachment, Records } from '../features/records/model.ts'
 import { isGradebook } from '../features/records/gradingModel.ts'
 import type { Gradebook } from '../features/records/gradingModel.ts'
@@ -33,10 +37,14 @@ export function documentsFromRecords(records: DemoState['records']): Evidence[] 
   return teachers.flatMap(teacher => {
     const record = records[teacher.id]
     if (!record?.presented) return []
-    return record.merits.filter(m => m.files.length > 0).map(merit => {
-      const correction = record.observations.findLast(o => o.evidenceId === merit.id && o.sent && o.files.length)
+    return (record.presentedMerits ?? record.merits).filter(m => m.files.length > 0).map(merit => {
+      const correction = record.observations.findLast(o => o.evidenceId === merit.id && o.sent && (o.correction || o.files.length))
       const attachment = correction?.files.at(-1) ?? merit.files.at(-1)!
-      return { id: merit.id, teacherId: teacher.id, title: merit.description, rubricIndex: merit.rubric, issuer: merit.institution, issued: merit.date, description: merit.subitem, detail: correction ? `${merit.description}\nSubsanación: ${correction.correction}` : `${merit.description}. ${merit.quantity || 'Evidencia del legajo docente'}.`, content: attachment.content, fileName: attachment.name, version: attachment.version }
+      const history = [...merit.files, ...record.observations.filter(o => o.evidenceId === merit.id && o.sent).flatMap(o => o.files)]
+      const versions = [...new Map(history.map(file => [file.id, { ...file, id: documentVersionId(merit.id, file.id) }])).values()]
+      const file = { ...attachment, id: documentVersionId(merit.id, attachment.id) }
+      return { id: merit.id, teacherId: teacher.id, title: merit.description, rubricIndex: merit.rubric, issuer: merit.institution, issued: merit.date, description: merit.subitem, detail: correction ? `${merit.description}\nSubsanación: ${correction.correction}` : `${merit.description}. ${merit.quantity || 'Evidencia del legajo docente'}.`, content: attachment.content, fileName: attachment.name, version: attachment.version,
+        file, previousFiles: versions.filter(version => version.id !== file.id), ...(record.postulation ? { evaluationId: evaluationIdFor(record.postulation.id) } : {}) }
     })
   })
 }
@@ -52,7 +60,7 @@ export function createDemoState(): DemoState {
       const item = original.find(e => e.rubricIndex === index)
       return [{ id: item?.id ?? `${teacher.id}-${index + 1}`, rubric: index, subitem: index === 0 ? (teacher.id === 'D-001' ? 'Doctorado' : 'Maestría') : subitems[index][0], description: item?.title ?? name, date: item?.issued ?? '2026-08-20', institution: item?.issuer ?? 'Universidad Nacional de Piura', quantity: 'Mérito acreditado', files: [mockAttachment(`${teacher.name} - ${item?.title ?? name}`)] }]
     })
-    records[teacher.id] = { merits, observations: [], processId: teacher.faculty === 'Ciencias' ? 'P-CIENCIAS' : 'P-2026', ...(teacher.id !== 'D-004' ? { presented: '2026-10-01T09:00:00-05:00' } : {}) }
+    records[teacher.id] = { merits: merits.map(migrateMeritItem), observations: [], processId: teacher.faculty === 'Ciencias' ? 'P-CIENCIAS' : 'P-2026', ...(teacher.id !== 'D-004' ? { presented: '2026-10-01T09:00:00-05:00' } : {}) }
   }
   const documents = documentsFromRecords(records)
   const validations = documents.filter(d => teachers.find(t => t.id === d.teacherId)?.complete).map(d => ({ id: `VAL-DEMO-${d.id}`, evidenceId: d.id, evidenceVersion: 1, verdict: 'aprobado' as const, justification: 'Documentación revisada por la comisión.', createdAt: '2026-10-14T15:30:00-05:00' }))
@@ -67,33 +75,53 @@ export function createDemoState(): DemoState {
     gradebook.exams[`${t.id}-entrevista`] = { date: '2026-10-14', values: [t.id === 'D-001' ? 1.8 : t.id === 'D-002' ? 1 : 2], observations: 'Entrevista evaluada.' }
   }
   administration.activity = [{ id: 'ACT-DEMO', at: '2026-10-15T08:00:00-05:00', actor: 'Comisión de Ingeniería Informática', operation: 'Publicar resultados', object: 'Evaluación de Ana Torres Vásquez' }]
-  return { version: 2, records, workspace, gradebook, administration }
+  return syncWorkspace({ version: 2, records, workspace, gradebook, administration })
 }
 
 export function isDemoState(value: unknown): value is DemoState {
   if (!value || typeof value !== 'object') return false
   const state = value as DemoState
   try {
-    return state.version === 2 && !!state.records && teachers.every(t => isRecords(state.records[t.id])) && isWorkspace(state.workspace) && !!state.workspace.evaluations && teachers.every(t => { const e = state.workspace.evaluations?.[t.id]; return !!e && typeof e.complete === 'boolean' && (e.evaluatedAt === null || Number.isFinite(Date.parse(e.evaluatedAt))) }) && !!state.workspace.publications && Object.values(state.workspace.publications).every(v => Number.isFinite(Date.parse(v))) && isGradebook(state.gradebook) && isAdministration(state.administration) && state.administration.users.every(user => (!user.roles.includes('Docente') || teachers.some(t => t.id === user.teacherId)) && (!user.roles.includes('Comisión de Evaluación') || teachers.some(t => t.department === user.department)))
+    return state.version === 2 && !!state.records && teachers.every(t => isRecords(state.records[t.id])) && isWorkspace(state.workspace) && !!state.workspace.evaluations && teachers.every(t => { const e = state.workspace.evaluations?.[t.id]; return !!e && typeof e.complete === 'boolean' && (e.evaluatedAt === null || Number.isFinite(Date.parse(e.evaluatedAt))) }) && !!state.workspace.publications && Object.values(state.workspace.publications).every(v => Number.isFinite(Date.parse(v))) && isGradebook(state.gradebook) && isAdministration(state.administration) && validAdministrationRelations(state.administration) && state.administration.users.every(user => (!user.roles.includes('Docente') || teachers.some(t => t.id === user.teacherId)) && (!user.roles.includes('Comisión de Evaluación') || teachers.some(t => t.department === user.department)))
   } catch { return false }
 }
 
 export function currentTeacher(state: DemoState, id: string): Teacher {
   const teacher = teachers.find(t => t.id === id)!
-  return { ...teacher, ...state.workspace.evaluations?.[id], scores: state.gradebook.scores[id] ?? teacher.scores }
+  const evaluation = state.workspace.evaluations?.[id]
+  return { ...teacher, complete: evaluation?.complete ?? teacher.complete, evaluatedAt: evaluation ? evaluation.evaluatedAt : teacher.evaluatedAt, scores: state.gradebook.scores[id] ?? teacher.scores }
 }
-export function assignedTeachers(actor: Account) {
+export function assignedTeachers(actor: Account, state?: DemoState) {
+  if (state?.administration.members && state.administration.commissions) {
+    if (!actor.active || !state.administration.users.some(user => user.id === actor.id && user.active && user.roles.includes('Comisión de Evaluación'))) return []
+    const ids = new Set(state.administration.members.filter(member => member.userId === actor.id && member.active).map(member => member.commissionId))
+    return teachers.filter(teacher => state.administration.commissions!.some(commission => ids.has(commission.id) && commission.teacherIds.includes(teacher.id) && commission.processId === state.records[teacher.id]?.processId))
+  }
   return teachers.filter(t => !!actor.department && t.department === actor.department)
 }
-export function canEvaluate(actor: Account, role: Role, teacherId: string) {
-  return actor.active && role === 'Comisión de Evaluación' && actor.roles.includes(role) && assignedTeachers(actor).some(t => t.id === teacherId)
+export function canEvaluate(actor: Account, role: Role, teacherId: string, state?: DemoState) {
+  return actor.active && role === 'Comisión de Evaluación' && actor.roles.includes(role) && assignedTeachers(actor, state).some(t => t.id === teacherId)
 }
 
 // Mantiene versiones, observaciones y documentos en una única transacción local.
 export function syncWorkspace(state: DemoState): DemoState {
-  const documents = documentsFromRecords(state.records)
-  const workspace = { ...state.workspace, documents }
-  const records = { ...state.records }
+  const normalized = synchronizeDocumentStore(state.records, state.workspace.documentStore)
+  const records = normalized.records
+  const documents = documentsFromRecords(records)
+  const evaluations = { ...state.workspace.evaluations }
+  const administration = normalizeAdministration(state.administration)
+  for (const [teacherId, record] of Object.entries(records)) {
+    const commission = administration.commissions?.find(commission => commission.processId === record.processId && commission.teacherIds.includes(teacherId))
+    if (record.postulation) evaluations[teacherId] = { ...(evaluations[teacherId] ?? { complete: false, evaluatedAt: null }), id: evaluationIdFor(record.postulation.id), postulationId: record.postulation.id, commissionId: commission?.id }
+  }
+  const validations = state.workspace.validations.map(validation => {
+    const document = documents.find(doc => doc.id === validation.evidenceId)
+    const version = normalized.store.versions.find(file => file.documentId === validation.evidenceId &&
+      (validation.versionId ? file.id === validation.versionId || file.attachmentId === validation.versionId : file.version === (validation.evidenceVersion ?? 1)))
+    return { ...validation, ...(version ? { versionId: version.id, evidenceVersion: version.version } : {}),
+      ...(!validation.evaluationId && document?.evaluationId ? { evaluationId: document.evaluationId } : {}) }
+  })
+  const workspace = { ...state.workspace, documents, documentStore: normalized.store, validations, evaluations }
   for (const teacher of teachers) {
     const record = records[teacher.id]
     const observations = [...record.observations]
@@ -105,13 +133,13 @@ export function syncWorkspace(state: DemoState): DemoState {
         if (o.evidenceId === doc.id && validation && (validation.verdict !== 'observado' || o.id !== validation.id)) observations[i] = { ...o, resolved: true }
       }
     }
-    records[teacher.id] = { ...record, observations }
+    records[teacher.id] = groupDocumentObservations({ ...record, observations })
   }
-  return { ...state, records, workspace }
+  return { ...state, records, workspace, administration }
 }
 
-export function withAudit(state: DemoState, actor: Account, operation: string, object: string) {
-  return syncWorkspace({ ...state, administration: audit(state.administration, actor.name, operation, object) })
+export function withAudit(state: DemoState, actor: Account, operation: string, object: string, reference?: { objectId?: string; objectType?: string }) {
+  return syncWorkspace({ ...state, administration: audit(state.administration, actor.name, operation, object, { actorId: actor.id, ...reference }) })
 }
 
 export function closureIssues(state: DemoState, teacherId: string) {
@@ -145,6 +173,10 @@ export function migratePresentation(value: unknown): unknown {
     if (Array.isArray(node)) return node.map(visit)
     if (!node || typeof node !== 'object') return node
     const result = Object.fromEntries(Object.entries(node).map(([key, entry]) => [key, visit(entry)]))
+    if (result.itemId === undefined && typeof result.rubric === 'number' && typeof result.subitem === 'string' && typeof result.id === 'string' && Array.isArray(result.files)) {
+      const item = resolveMeritItem({ rubric: result.rubric, subitem: result.subitem })
+      if (item) result.itemId = item.id
+    }
     if (typeof result.content === 'string' && result.content.startsWith('data:application/pdf;base64,')) {
       try {
         const pdf = atob(result.content.split(',')[1])

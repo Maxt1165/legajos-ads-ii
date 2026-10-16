@@ -6,8 +6,9 @@ import type { Account } from './model'
 import { ScoresTable } from '../evaluation/shared'
 import { href } from '../../app/navigation'
 import type { Gradebook } from '../records/gradingModel'
+import type { evaluationDetails } from '../../app/evaluationRelations'
 
-export function ResultsConsultation({ actor, workspace, scores, gradebook }: { actor: Account; workspace: Workspace; scores: Record<string, number[]>; gradebook?: Gradebook }) {
+export function ResultsConsultation({ actor, workspace, scores, gradebook, details }: { actor: Account; workspace: Workspace; scores: Record<string, number[]>; gradebook?: Gradebook; details?: (rubric: number) => ReturnType<typeof evaluationDetails> }) {
   const [open, setOpen] = useState(false)
   const [selected, setSelected] = useState(0)
   const [downloaded, setDownloaded] = useState(false)
@@ -17,13 +18,15 @@ export function ResultsConsultation({ actor, workspace, scores, gradebook }: { a
   const complete = workspace.evaluations?.[teacher.id]?.complete ?? teacher.complete
   if (!complete || !workspace.publications?.[teacher.id]) return <EmptyState title={complete ? 'Resultados pendientes de publicación' : 'Tu evaluación está en curso'}>
     <p>Los resultados aparecerán cuando la comisión concluya y publique la evaluación.</p>
-    <a href={href('estado')}>Consultar seguimiento de mi legajo →</a>
+    <a href={href('estado')}>Consultar seguimiento de mi legajo</a>
   </EmptyState>
   const currentScores = scores[teacher.id] ?? teacher.scores
   const total = totalScore(currentScores)
   const recommendation = latestRecommendation(workspace, teacher.id)
-  const report = workspace.reports.findLast(r => r.teacherId === teacher.id && r.kind === 'final')
-  const docs = getEvidence(workspace).filter(item => item.teacherId === teacher.id && item.rubricIndex === selected)
+  const report = workspace.reports.findLast(r => r.teacherId === teacher.id && r.kind === 'final' && (!r.evaluationId || r.evaluationId === workspace.evaluations?.[teacher.id]?.id))
+  const detail = details?.(selected)
+  const adjustments = detail?.adjustments ?? gradebook?.history.filter(row => row.teacherId === teacher.id && row.rubric === selected) ?? []
+  const docs = detail?.documents ?? getEvidence(workspace).filter(item => item.teacherId === teacher.id && item.rubricIndex === selected)
   return <div className="ui-stack page-sections">
     <Panel glass className="ui-stack">
       <div className="section-heading">
@@ -66,7 +69,7 @@ export function ResultsConsultation({ actor, workspace, scores, gradebook }: { a
       </Button>)}
       </div>
       <h3>{rubric[selected][0]} · {number(currentScores[selected])} / {rubric[selected][1]}
-      </h3>{teacher.id === 'D-001' && !scores[teacher.id] && <ul>{studentEvaluationItems[selected].map(item => <li key={item.label}>{item.label}: <strong>{number(item.points)}
+      </h3>{detail && detail.valuations.length > 0 && <ul>{detail.valuations.map(valuation => <li key={valuation.meritId}>{valuation.merit.description} · {valuation.criterion.name}: <strong>{number(valuation.calculatedPoints ?? 0)}</strong></li>)}</ul>}{!detail?.valuations.length && teacher.id === 'D-001' && !scores[teacher.id] && <ul>{studentEvaluationItems[selected].map(item => <li key={item.label}>{item.label}: <strong>{number(item.points)}
       </strong>
       </li>)}
       </ul>}{selected === 4 && (['clase', 'entrevista'] as const).map(kind => {
@@ -75,11 +78,17 @@ export function ResultsConsultation({ actor, workspace, scores, gradebook }: { a
           <p>{exam.date} · {exam.observations}
           </p>
         </div> : null
-      })}{gradebook?.history.filter(h => h.teacherId === teacher.id && h.rubric === selected).map(h => <p key={h.id}>{number(h.before)} → {number(h.after)} · {h.reason}
-      </p>)}{docs.map(item => {
+      })}{adjustments.length > 0 && <section className="ui-stack" aria-labelledby="result-adjustments-title">
+        <h3 id="result-adjustments-title">Historial de ajustes</h3>
+        {adjustments.map(h => <div className="record-note" key={h.id}>
+          <strong>de {number(h.before)} a {number(h.after)} puntos</strong>
+          <p>{h.reason}</p><p className="ui-muted">{date(h.date)}</p>
+        </div>)}
+      </section>}{docs.map(item => {
         const validation = latestValidation(workspace, item.id); return <details key={item.id}>
           <summary>{item.title} · {validation ? verdictLabels[validation.verdict] : 'Pendiente'}
           </summary>
+          <p className="ui-muted">Versión disponible: {item.version ?? 1}</p>
           <p>{item.detail}
           </p>
           <p>{validation?.justification}

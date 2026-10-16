@@ -6,6 +6,7 @@ import '../styles/login.css'
 export function Login({ signIn }: { signIn: (email: string, password: string, remember: boolean) => Promise<void> }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [remember, setRemember] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -36,9 +37,12 @@ export function Login({ signIn }: { signIn: (email: string, password: string, re
         <Input label="Correo electrónico" name="email" type="email" autoComplete="username" required
           value={email} onChange={event => { setEmail(event.target.value); setError('') }}
           error={submitted ? !email.trim() ? 'Ingresa tu correo electrónico.' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ? 'Ingresa un correo válido.' : undefined : undefined} />
-        <Input label="Contraseña" name="password" type="password" autoComplete="current-password" required
+        <Input label="Contraseña" name="password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" required
           value={password} onChange={event => { setPassword(event.target.value); setError('') }}
           error={submitted && !password ? 'Ingresa tu contraseña.' : undefined} />
+        <div className="login-options">
+          <label className="ui-inline"><input type="checkbox" checked={showPassword} onChange={event => setShowPassword(event.target.checked)} />Mostrar contraseña</label>
+        </div>
         <div className="login-options">
           <label className="ui-inline"><input type="checkbox" checked={remember} onChange={event => setRemember(event.target.checked)} />Recuérdame</label>
           <Button variant="ghost" onClick={() => setHelp(!help)} aria-expanded={help} aria-controls="login-help">¿Olvidaste tu contraseña?</Button>

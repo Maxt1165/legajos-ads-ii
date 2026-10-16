@@ -58,6 +58,7 @@ export function Reports({ teacher, workspace, commit, readOnly = false }: Props)
     if (kind === 'final' && !finalAllowed) return
     const report: Report = {
       id: createId('INF'),
+      evaluationId: workspace.evaluations?.[teacher.id]?.id,
       teacherId: teacher.id,
       teacherName: teacher.name,
       category: teacher.category,
@@ -79,6 +80,9 @@ export function Reports({ teacher, workspace, commit, readOnly = false }: Props)
           const validation = latestValidation(workspace, item.id)
           return {
             title: item.title,
+            documentId: item.id,
+            versionId: item.file?.id,
+            evaluationId: item.evaluationId,
             status: validation
               ? verdictLabels[validation.verdict]
               : 'Pendiente',

@@ -1,9 +1,9 @@
 import { rubric } from '../evaluation/model.ts'
 import type { MeritGrade } from './scoring.ts'
 
-type Adjustment = { id: string; teacherId: string; rubric: number; before: number; after: number; reason: string; date: string }
+type Adjustment = { id: string; teacherId: string; rubric: number; before: number; after: number; reason: string; date: string; evaluationId?: string; rubricId?: string; tableId?: string }
 type Exam = { date: string; values: number[]; observations: string }
-export type Gradebook = { scores: Record<string, number[]>; history: Adjustment[]; exams: Record<string, Exam>; items?: Record<string, MeritGrade[]> }
+export type Gradebook = { scores: Record<string, number[]>; history: Adjustment[]; exams: Record<string, Exam>; items?: Record<string, MeritGrade[]>; rubricScores?: Record<string, { id: string; evaluationId: string; rubricId: string; calculated: number; assigned: number }[]> }
 export const isGradebook = (value: unknown): value is Gradebook => {
   if (!value || typeof value !== 'object') return false
   const v = value as Gradebook

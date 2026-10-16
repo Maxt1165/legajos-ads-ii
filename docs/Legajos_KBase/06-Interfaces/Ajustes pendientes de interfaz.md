@@ -1,8 +1,10 @@
 # Ajustes pendientes de interfaz
 
-Fecha: **16/10/2026**. Estado: **pendientes de implementación**. Esta nota reúne los acuerdos de [[05-Diseño UML/Diagramas de colaboración]], [[04-Análisis/Clases]] y las notas de interfaces. Es la fuente del archivo de entrega `docs/Ajustes_interfaz_pendientes.txt`.
+> Estado actualizado del 16/10/2026: las diez tareas funcionales acordadas se incorporaron al frontend local. Véase [[06-Interfaces/Integración funcional de presentación y evaluación]] para el alcance, las 54 pruebas aprobadas y los límites pendientes. Las descripciones siguientes conservan los acuerdos originales; su redacción como pendiente corresponde a la etapa previa.
 
-La implementación comenzará cuando la usuaria lo indique. Conservar el contenido inicial, estadísticas, textos, menús, estilo y funcionalidades visibles de cada rol. Los nombres conceptuales de interfaces y controles no obligan a crear componentes físicos con esos nombres.
+Fecha: **16/10/2026**. Estado: **implementadas en el frontend simulado; integración de servidor pendiente**. Esta nota reúne los acuerdos de [[05-Diseño UML/Diagramas de colaboración]], [[04-Análisis/Clases]] y las notas de interfaces. Junto con la nota de integración funcional, es fuente del archivo de entrega `docs/Ajustes_interfaz_pendientes.txt`.
+
+La implementación fue autorizada y realizada por etapas. Se conserva el contenido inicial, menús y estilo de cada rol. Los nombres conceptuales de interfaces y controles no obligan a crear componentes físicos con esos nombres.
 
 ## Cambios sustanciales pendientes
 
@@ -12,9 +14,13 @@ Después del acceso, resolver Usuario y Sesion y cargar el perfil Docente o Admi
 
 ### 2. CU01: seleccionar Item y ofrecer Subítem cuando corresponda
 
+**Implementado en el frontend local:** catálogo con identificadores, selección de hijos, validación y recuperación de méritos antiguos. Véase [[06-Interfaces/Items y edición por convocatoria]].
+
 Mostrar primero Item y ofrecer el selector de Subítem únicamente si el Item seleccionado tiene hijos. Ambos pertenecen al catálogo jerárquico Item. Guardar el destino declarado en RegistroMerito. Al cambiar de padre, limpiar cualquier hijo incompatible. La precarga del catálogo no implica mostrar siempre el selector de subítem.
 
 ### 3. CU01–CU02: permitir edición según el plazo de convocatoria
+
+**Implementada la edición ordinaria:** apertura y cierre inclusivos, control al guardar y actualización permitida sin convocatoria activa. La validación completa de presentación se mantiene como tarea posterior. Véase [[06-Interfaces/Items y edición por convocatoria]].
 
 Reemplazar los bloqueos basados exclusivamente en `records.presented` por la regla del plazo de una Convocatoria activa. Sin convocatoria activa se permite actualizar. Presentar no bloquea por sí solo la edición ordinaria. Precisar qué fecha del proceso determina el permiso y comprobarlo también al guardar; mostrar el motivo cuando corresponda bloquear.
 
