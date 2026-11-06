@@ -5,7 +5,8 @@ use sqlx::PgPool;
 use crate::auth::rate_limit::RateLimiter;
 use crate::repositories::{
     actividad::ActividadRepository, comision::ComisionRepository, convocatoria::ConvocatoriaRepository,
-    documento::DocumentoRepository, evaluacion::EvaluacionRepository, legajo::LegajoRepository,
+    criterio_calificacion::CriterioRepository, documento::DocumentoRepository,
+    evaluacion::EvaluacionRepository, item::ItemRepository, legajo::LegajoRepository,
     merito::MeritoRepository, sesion::SesionRepository, tabla::TablaRepository,
     usuario::UsuarioRepository, validacion::{ObservacionRepository, ValidacionRepository},
 };
@@ -25,6 +26,8 @@ pub struct AppState {
     pub comision_repository: ComisionRepository,
     pub validacion_repository: ValidacionRepository,
     pub observacion_repository: ObservacionRepository,
+    pub item_repository: ItemRepository,
+    pub criterio_repository: CriterioRepository,
     pub login_rate_limiter: RateLimiter,
 }
 
@@ -45,6 +48,8 @@ pub async fn crear(pool: PgPool) -> Arc<AppState> {
         comision_repository: ComisionRepository::new(pool.clone()),
         validacion_repository: ValidacionRepository::new(pool.clone()),
         observacion_repository: ObservacionRepository::new(pool.clone()),
+        item_repository: ItemRepository::new(pool.clone()),
+        criterio_repository: CriterioRepository::new(pool.clone()),
         login_rate_limiter: RateLimiter::new(5, 900), // 5 intentos por 15 minutos
     })
 }

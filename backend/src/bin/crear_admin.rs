@@ -1,84 +1,75 @@
-//! Crea el primer administrador desde la terminal:  cargo run --bin crear_admin
-//! (el servidor debe haberse ejecutado antes al menos una vez para crear las tablas).
-use std::io::{self, Write};
+use std::sync::Arc;
 
-use backend::auth::password::generar_hash;
-use backend::config::database::conectar;
-use uuid::Uuid;
-
-fn leer(etiqueta: &str) -> String {
-    print!("{etiqueta}: ");
-    io::stdout().flush().unwrap();
-    let mut linea = String::new();
-    io::stdin().read_line(&mut linea).unwrap();
-    linea.trim().to_string()
-}
+use argon2::{
+    password_hash::{rand_core::OsRng, PasswordHasher, SaltString},
+    Argon2,
+};
+use dotenvy::dotenv;
+use sqlx::{postgres::PgPoolOptions, PgPool};
+use std::env;
 
 #[tokio::main]
-async fn main() {
-    let pool = match conectar().await {
-        Ok(pool) => pool,
-        Err(e) => {
-            eprintln!("Error al conectar con PostgreSQL: {e}");
-            std::process::exit(1);
-        }
-    };
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    dotenv().ok();
 
-    let nombre = leer("Nombre completo");
-    let correo = leer("Correo institucional (@unp.edu.pe)").to_lowercase();
-    if nombre.is_empty() || !correo.ends_with("@unp.edu.pe") {
-        eprintln!("Ingresa un nombre y un correo @unp.edu.pe.");
-        std::process::exit(1);
-    }
+    let database_url = env::var("DATABASE_URL").expect("DATABASE_URL no encontrada en .env");
+    let pool: PgPool = PgPoolOptions::new()
+        .max_connections(5)
+        .connect(&database_url)
+        .await?;
 
-    let password = rpassword::prompt_password("Contraseña (mínimo 8 caracteres): ").unwrap();
-    if password.chars().count() < 8 {
-        eprintln!("La contraseña debe tener al menos 8 caracteres.");
-        std::process::exit(1);
-    }
-    let hash = match generar_hash(&password) {
-        Ok(h) => h,
-        Err(e) => {
-            eprintln!("Error al generar el hash: {e}");
-            std::process::exit(1);
-        }
-    };
+    // Crear el esquema si no existe
+    sqlx::query("CREATE SCHEMA IF NOT EXISTS app").execute(&pool).await?;
 
-    let id: Uuid = match sqlx::query_scalar(
-        "INSERT INTO usuario (nombre, correo_institucional, password_hash) VALUES ($1, $2, $3) RETURNING id",
+    // Solicitar datos del administrador por consola
+    let nombre: String = rpassword::prompt_password_stdout("Nombre del administrador: ")?;
+    let correo: String = rpassword::prompt_password_stdout("Correo institucional (@unp.edu.pe): ")?;
+    let password: String = rpassword::prompt_password_stdout("Contraseña: ")?;
+
+    // Hashear contraseña con Argon2
+    let salt = SaltString::generate(&mut OsRng);
+    let argon2 = Argon2::default();
+    let password_hash = argon2
+        .hash_password(password.as_bytes(), &salt)?
+        .to_string();
+
+    // Insertar rol Administrador si no existe
+    let rol_id: uuid::Uuid = sqlx::query_scalar(
+        "INSERT INTO app.rol (nombre)
+         VALUES ('Administrador')
+         ON CONFLICT (nombre) DO UPDATE SET nombre = EXCLUDED.nombre
+         RETURNING id",
+    )
+    .fetch_one(&pool)
+    .await?;
+
+    // Insertar usuario
+    let usuario_id: uuid::Uuid = sqlx::query_scalar(
+        "INSERT INTO app.usuario (nombre, correo_institucional, password_hash, activo, docente_id)
+         VALUES ($1, $2, $3, TRUE, NULL)
+         RETURNING id",
     )
     .bind(&nombre)
-    .bind(&correo)
-    .bind(&hash)
+    .bind(&correo.to_lowercase())
+    .bind(&password_hash)
     .fetch_one(&pool)
-    .await
-    {
-        Ok(id) => id,
-        Err(e) => {
-            eprintln!("Error al insertar el usuario: {e}");
-            std::process::exit(1);
-        }
-    };
+    .await?;
 
-    if let Err(e) = sqlx::query(
-        "INSERT INTO usuariorol (usuario_id, rol_id) SELECT $1, id FROM rol WHERE nombre = 'Administrador'",
+    // Asignar rol
+    sqlx::query(
+        "INSERT INTO app.usuariorol (usuario_id, rol_id)
+         VALUES ($1, $2)
+         ON CONFLICT DO NOTHING",
     )
-    .bind(id)
+    .bind(usuario_id)
+    .bind(rol_id)
     .execute(&pool)
-    .await
-    {
-        eprintln!("Error al asignar el rol: {e}");
-        std::process::exit(1);
-    }
+    .await?;
 
-    let _ = sqlx::query(
-        "INSERT INTO registroactividad (usuario_id, operacion, objeto_afectado, objeto_id)
-         VALUES ($1, 'Crear administrador inicial', $2, $1)",
-    )
-    .bind(id)
-    .bind(&correo)
-    .execute(&pool)
-    .await;
+    println!("\n✅ Administrador creado correctamente:");
+    println!("   Nombre: {}", nombre);
+    println!("   Correo: {}", correo);
+    println!("   ID: {}", usuario_id);
 
-    println!("Administrador '{correo}' creado correctamente.");
+    Ok(())
 }

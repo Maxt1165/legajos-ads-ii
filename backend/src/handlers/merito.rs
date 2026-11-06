@@ -78,7 +78,7 @@ pub async fn eliminar_merito(
     Ok(StatusCode::NO_CONTENT)
 }
 
-#[derive(Debug, serde::Deserialize)]
+#[derive(Debug, Deserialize)]
 pub struct ListarMeritosFiltro {
     pub legajo_id: Uuid,
 }

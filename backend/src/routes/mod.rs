@@ -2,10 +2,13 @@ pub mod actividad;
 pub mod auth;
 pub mod comision;
 pub mod convocatoria;
+pub mod criterio_calificacion;
 pub mod documento;
 pub mod evaluacion;
+pub mod item;
 pub mod legajo;
 pub mod merito;
+pub mod resultado;
 pub mod tabla;
 pub mod usuario;
 pub mod validacion;
@@ -27,6 +30,9 @@ pub fn router(state: Arc<AppState>) -> Router<Arc<AppState>> {
                 .merge(crate::routes::evaluacion::router())
                 .merge(crate::routes::comision::router())
                 .merge(crate::routes::validacion::router())
+                .merge(crate::routes::item::router())
+                .merge(crate::routes::criterio_calificacion::router())
+                .merge(crate::routes::resultado::router())
                 .merge(crate::routes::usuario::router())
                 .merge(crate::routes::convocatoria::router())
                 .merge(crate::routes::tabla::router())

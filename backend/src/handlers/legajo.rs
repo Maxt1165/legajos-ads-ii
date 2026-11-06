@@ -13,7 +13,6 @@ use crate::{
     config::app_state::AppState,
     entities::legajo::{CambioEstadoLegajo, LegajoDocente, NuevaLegajo},
     error::AppError,
-    repositories::actividad,
 };
 
 /// GET /api/legajos — listar legajos (admin y comisión ven todos; docente, sus propios)

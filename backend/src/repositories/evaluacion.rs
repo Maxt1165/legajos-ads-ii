@@ -4,6 +4,7 @@ use uuid::Uuid;
 
 use crate::{
     entities::evaluacion::{Evaluacion, NuevaEvaluacion, PuntajeEntrada, PuntajeRubro},
+    entities::resultado::{PuntajeRubroResultado, ResultadoLegajo},
     repositories::actividad,
 };
 
@@ -173,5 +174,98 @@ impl EvaluacionRepository {
 
         tx.commit().await?;
         self.obtener(id).await
+    }
+
+    /// CU11 — Consultar resultados de evaluaciones con sus puntajes por rubro.
+    pub async fn consultar_resultados(
+        &self,
+        docente_id: Option<Uuid>,
+        convocatoria_id: Option<Uuid>,
+    ) -> Result<Vec<ResultadoLegajo>, sqlx::Error> {
+        let consulta = r#"
+            SELECT
+                ld.id AS legajo_id,
+                ld.docente_id,
+                ld.convocatoria_id,
+                c.codigo AS codigo_convocatoria,
+                ld.estado::text AS estado_legajo,
+                e.estado::text AS estado_evaluacion,
+                e.total_puntaje::float8 AS total_puntaje,
+                e.evaluado_en
+            FROM legajodocente ld
+            JOIN convocatoria c ON c.id = ld.convocatoria_id
+            LEFT JOIN evaluacion e ON e.legajo_id = ld.id
+            WHERE ($1::uuid IS NULL OR ld.docente_id = $1)
+              AND ($2::uuid IS NULL OR ld.convocatoria_id = $2)
+            ORDER BY ld.creado_en DESC
+        "#;
+
+        let filas = sqlx::query_as::<_, ResultadoLegajo>(consulta)
+            .bind(docente_id)
+            .bind(convocatoria_id)
+            .fetch_all(&self.pool)
+            .await?;
+
+        // Cargar puntajes por rubro para cada resultado
+        let mut resultados = Vec::new();
+        for fila in filas {
+            let puntajes = self.listar_puntajes_evaluacion_por_legajo(fila.legajo_id).await?;
+            resultados.push(ResultadoLegajo {
+                puntajes_por_rubro: puntajes,
+                ..fila
+            });
+        }
+
+        Ok(resultados)
+    }
+
+    /// CU11 — Obtener resultado de un legajo específico con sus puntajes.
+    pub async fn obtener_resultado_legajo(
+        &self,
+        legajo_id: Uuid,
+    ) -> Result<ResultadoLegajo, sqlx::Error> {
+        let consulta = r#"
+            SELECT
+                ld.id AS legajo_id,
+                ld.docente_id,
+                ld.convocatoria_id,
+                c.codigo AS codigo_convocatoria,
+                ld.estado::text AS estado_legajo,
+                e.estado::text AS estado_evaluacion,
+                e.total_puntaje::float8 AS total_puntaje,
+                e.evaluado_en
+            FROM legajodocente ld
+            JOIN convocatoria c ON c.id = ld.convocatoria_id
+            LEFT JOIN evaluacion e ON e.legajo_id = ld.id
+            WHERE ld.id = $1
+        "#;
+
+        let mut fila: ResultadoLegajo = sqlx::query_as(consulta)
+            .bind(legajo_id)
+            .fetch_one(&self.pool)
+            .await?;
+
+        fila.puntajes_por_rubro = self.listar_puntajes_evaluacion_por_legajo(legajo_id).await?;
+
+        Ok(fila)
+    }
+
+    /// Puntajes de evaluación agrupados por legajo (para resultados).
+    async fn listar_puntajes_evaluacion_por_legajo(
+        &self,
+        legajo_id: Uuid,
+    ) -> Result<Vec<PuntajeRubroResultado>, sqlx::Error> {
+        sqlx::query_as::<_, PuntajeRubroResultado>(
+            r#"
+            SELECT pr.rubro, pr.puntaje::float8 AS puntaje, pr.observaciones
+            FROM puntuerubro pr
+            JOIN evaluacion e ON e.id = pr.evaluacion_id
+            WHERE e.legajo_id = $1
+            ORDER BY pr.rubro
+        "#,
+        )
+        .bind(legajo_id)
+        .fetch_all(&self.pool)
+        .await
     }
 }
