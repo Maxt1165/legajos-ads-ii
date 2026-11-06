@@ -51,7 +51,19 @@ fn configurar_cors() -> CorsLayer {
     // allow_credentials(true) es necesario para que el navegador envíe la cookie de sesión.
     CorsLayer::new()
         .allow_origin(origen)
-        .allow_methods([Method::GET, Method::POST, Method::PUT, Method::DELETE, Method::OPTIONS])
-        .allow_headers([header::CONTENT_TYPE])
+        .allow_methods([
+            Method::GET,
+            Method::POST,
+            Method::PUT,
+            Method::PATCH,
+            Method::DELETE,
+            Method::OPTIONS,
+        ])
+        .allow_headers([
+            header::CONTENT_TYPE,
+            header::AUTHORIZATION,
+            header::ACCEPT,
+            header::COOKIE,
+        ])
         .allow_credentials(true)
 }

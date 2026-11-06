@@ -1,7 +1,13 @@
 pub mod actividad;
+pub mod comision;
 pub mod convocatoria;
 pub mod docente;
+pub mod evaluacion;
+pub mod legajo;
+pub mod merito;
+pub mod documento;
 pub mod rol;
 pub mod sesion;
 pub mod tabla;
 pub mod usuario;
+pub mod validacion;
