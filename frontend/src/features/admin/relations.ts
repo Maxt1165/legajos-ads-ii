@@ -1,4 +1,5 @@
-import { rubric, teachers } from '../evaluation/model.ts'
+import type { Teacher } from '../evaluation/model.ts'
+import { rubric } from '../evaluation/model.ts'
 import { childItems, getRecordItem, recordItems } from '../records/items.ts'
 import { canAccess, isAdministration, processIssues, tableIssues } from './model.ts'
 import type { Administration, Criterion, Permission, Role, RoleDefinition } from './model.ts'
@@ -19,22 +20,13 @@ export function normalizeAdministration(state: Administration): Administration {
     criteria: table.criteria.map(criterion => ({ ...criterion, tableId: table.id, rubricId: `RUBRO-${table.id}-${criterion.rubric + 1}`, ...(criterionItem(criterion) ? { itemId: criterionItem(criterion)!.id } : {}) })),
   }))
   const commissions = [...(state.commissions ?? [])]
-  for (const process of state.processes) for (const department of new Set(teachers.filter(teacher => teacher.faculty === process.faculty).map(teacher => teacher.department))) {
-    if (!commissions.some(commission => commission.processId === process.id && commission.department === department)) commissions.push({
-      id: `COM-${process.id}-${department}`, processId: process.id, department,
-      teacherIds: teachers.filter(teacher => teacher.faculty === process.faculty && teacher.department === department).map(teacher => teacher.id),
-    })
-  }
   const members = (state.members ?? []).map(member => {
     const user = state.users.find(user => user.id === member.userId), commission = commissions.find(commission => commission.id === member.commissionId)
     return member.userId ? { ...member, active: member.active && !!user && user.roles.includes('Comisión de Evaluación') && user.department === commission?.department } : member
   })
-  for (const user of state.users.filter(user => user.active && user.roles.includes('Comisión de Evaluación'))) for (const commission of commissions.filter(commission => commission.department === user.department)) {
-    if (!members.some(member => member.userId === user.id && member.commissionId === commission.id)) members.push({ id: `MIEMBRO-${user.id}-${commission.id}`, userId: user.id, teacherId: user.teacherId, commissionId: commission.id, active: true })
-  }
   return { ...state, tables, permissions, roleDefinitions, commissions, members }
 }
-export function administrationChanges(current: Administration, next: Administration, actorId: string): Administration {
+export function administrationChanges(current: Administration, next: Administration, actorId: string, teachers: Teacher[]): Administration {
   const actor = current.users.find(user => user.id === actorId)
   if (!actor?.active || !actor.roles.includes('Administrador')) throw new Error('No tienes permiso para administrar estos datos.')
   if (!isAdministration(next)) throw new Error('Los datos administrativos no son válidos.')
@@ -60,11 +52,11 @@ export function administrationChanges(current: Administration, next: Administrat
   const self = next.users.find(user => user.id === actorId)
   if (!self?.active || !self.roles.includes('Administrador')) throw new Error('No puedes retirar tu propio acceso de administración.')
   const normalized = normalizeAdministration(next)
-  if (!validAdministrationRelations(normalized)) throw new Error('Hay referencias inválidas entre roles, permisos, comisiones y miembros.')
+  if (!validAdministrationRelations(normalized, teachers)) throw new Error('Hay referencias inválidas entre roles, permisos, comisiones y miembros.')
   return normalized
 }
 
-export function validAdministrationRelations(state: Administration) {
+export function validAdministrationRelations(state: Administration, teachers: Teacher[]) {
   const permissionIds = new Set((state.permissions ?? []).map(permission => permission.id))
   if (state.permissions && permissionIds.size !== state.permissions.length) return false
   if (state.roleDefinitions?.some(role => !roles.includes(role.id) || !Array.isArray(role.permissionIds) || role.permissionIds.some(id => !permissionIds.has(id)))) return false

@@ -1,23 +1,23 @@
 import { Badge, Panel } from '../components/ui'
 import { useSession } from '../auth/context'
-import { assignedTeachers, currentTeacher } from './demo'
-import type { DemoState } from './demo'
+import { assignedTeachers, currentTeacher } from './state'
+import type { ApplicationState } from './state'
 import { href } from './navigation'
 import type { RouteId } from './navigation'
 import { date, latestRecommendation, number, totalScore } from '../features/evaluation/model'
 
-export function Dashboard({ state }: { state: DemoState }) {
+export function Dashboard({ state }: { state: ApplicationState }) {
   const { actor, role } = useSession()
   const teacher = actor.teacherId ? currentTeacher(state, actor.teacherId) : null
   const record = teacher ? state.records[teacher.id] : null
-  const assigned = assignedTeachers(actor, state).filter(t => state.records[t.id].presented)
+  const assigned = assignedTeachers(actor, state).filter(t => state.records[t.id]?.presented)
   const pending = record?.observations.filter(o => !o.resolved).length ?? 0
   const stats = role === 'Docente' ? [
     ['Méritos registrados', record?.merits.length ?? 0], ['Observaciones por resolver', pending], ['Estado', teacher?.complete ? 'Evaluación concluida' : record?.presented ? 'Presentado' : 'En preparación'],
   ] : role === 'Administrador' ? [
     ['Usuarios activos', state.administration.users.filter(u => u.active).length], ['Convocatorias abiertas', state.administration.processes.filter(p => p.status !== 'Cerrada').length], ['Versiones de tabla', state.administration.tables.length],
   ] : [
-    ['Legajos recibidos', assigned.length], ['En evaluación', assigned.filter(t => !currentTeacher(state, t.id).complete).length], ['Informes generados', state.workspace.reports.filter(r => assigned.some(t => t.id === r.teacherId)).length],
+    ['Legajos recibidos', assigned.length], ['En evaluación', assigned.filter(t => !currentTeacher(state, t.id)?.complete).length], ['Informes generados', state.workspace.reports.filter(r => assigned.some(t => t.id === r.teacherId)).length],
   ]
   return <div className="ui-stack page-sections">
     <Panel glass className="welcome-panel">
@@ -28,7 +28,7 @@ export function Dashboard({ state }: { state: DemoState }) {
         <p className="ui-muted">{role === 'Docente' ? 'Mantén tu información al día y sigue el avance de tu evaluación.' : role === 'Administrador' ? 'Organiza las cuentas y las convocatorias del sistema.' : `Revisa los legajos de ${actor.department ?? 'tu departamento'} y continúa las evaluaciones pendientes.`}
         </p>
       </div>
-      <Badge tone="info">Facultad de Ingeniería Industrial</Badge>
+      {teacher && <Badge tone="info">Facultad de {teacher.faculty}</Badge>}
     </Panel>
     <div className="dashboard-stats">{stats.map(([label, value]) => <Panel key={label}>
       <p className="ui-muted">{label}
@@ -75,10 +75,10 @@ export function Dashboard({ state }: { state: DemoState }) {
           <div>
             <strong>{t.name}
             </strong>
-            <p className="ui-muted">{t.category} · {latestRecommendation(state.workspace, t.id) ? 'Recomendación registrada' : current.complete ? 'Listo para recomendar' : 'Revisión pendiente'}
+            <p className="ui-muted">{t.category} · {latestRecommendation(state.workspace, t.id) ? 'Recomendación registrada' : current?.complete ? 'Listo para recomendar' : 'Revisión pendiente'}
             </p>
           </div>
-          <a className="ui-button ui-button--secondary" href={href(current.complete ? 'recomendaciones' : 'documentos', t.id)}>Abrir expediente</a>
+          <a className="ui-button ui-button--secondary" href={href(current?.complete ? 'recomendaciones' : 'documentos', t.id)}>Abrir expediente</a>
         </div>
       })}{!assigned.length && <p>No hay legajos presentados en tu departamento.</p>}
     </Panel>}

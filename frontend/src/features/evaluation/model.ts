@@ -1,14 +1,19 @@
-import { evidence, teachers } from './mockData.ts'
-import type { Teacher } from './mockData.ts'
 import { isDocumentStore } from '../records/documents.ts'
 import type { DocumentStore } from '../records/documents.ts'
-export {
-  evidence,
-  teachers,
-  studentTeacherId,
-  studentEvaluationItems,
-} from './mockData.ts'
-export type { Teacher } from './mockData.ts'
+export type Teacher = {
+  id: string
+  name: string
+  initials: string
+  department: string
+  faculty: string
+  category: string
+  since: string
+  process: string
+  complete: boolean
+  evaluatedAt: string | null
+  promotionEligible: boolean
+  scores: number[]
+}
 
 export type Verdict = 'aprobado' | 'observado' | 'rechazado'
 export type RecommendationKind =
@@ -106,26 +111,11 @@ export type Workspace = {
   evaluations?: Record<string, { id?: string; postulationId?: string; totalScore?: number; commissionId?: string; complete: boolean; evaluatedAt: string | null; acta?: string }>
   publications?: Record<string, string>
 }
-export const getEvidence = (workspace: Workspace) => workspace.documents ?? evidence
-export const storageKey = 'legajos-evaluacion-demo-v1'
-export const initialWorkspace: Workspace = {
-  version: 1,
-  validations: evidence
-    .filter(
-      (item) =>
-        teachers.find((teacher) => teacher.id === item.teacherId)?.complete,
-    )
-    .map((item) => ({
-      id: item.id === 'D-001-01' ? 'VAL-MUESTRA-01' : `VAL-MUESTRA-${item.id}`,
-      evidenceId: item.id,
-      verdict: 'aprobado' as const,
-      justification:
-        'Documentación revisada antes del cierre de la evaluación.',
-      createdAt: '2026-10-14T15:30:00-05:00',
-    })),
-  recommendations: [],
-  reports: [],
-}
+export const getEvidence = (workspace: Workspace) => workspace.documents ?? []
+export const createEmptyWorkspace = (): Workspace => ({
+  version: 1, validations: [], recommendations: [], reports: [], documents: [],
+  evaluations: {}, publications: {},
+})
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null
@@ -135,7 +125,7 @@ const isDate = (value: unknown) =>
 const isRecommendation = (v: unknown): v is Recommendation =>
   isRecord(v) &&
   isText(v.id) &&
-  teachers.some((t) => t.id === v.teacherId) &&
+  isText(v.teacherId) &&
   isText(v.kind) &&
   Object.hasOwn(recommendationLabels, v.kind) &&
   isText(v.reason) &&
@@ -202,41 +192,6 @@ export function isWorkspace(v: unknown): v is Workspace {
     )
   )
 }
-export function loadWorkspace(): { workspace: Workspace; notice: string } {
-  try {
-    const raw = localStorage.getItem(storageKey)
-    if (!raw) return { workspace: initialWorkspace, notice: '' }
-    const parsed: unknown = JSON.parse(raw)
-    if (!isWorkspace(parsed)) throw new Error('Invalid local data')
-    // Completar antecedentes de muestra sin borrar validaciones ni informes previos.
-    const ids = new Set(parsed.validations.map((item) => item.id))
-    return {
-      workspace: {
-        ...parsed,
-        validations: [
-          ...initialWorkspace.validations.filter((item) => !ids.has(item.id)),
-          ...parsed.validations.map((item) =>
-            item.id.startsWith('VAL-MUESTRA-') &&
-            item.justification ===
-              'Evidencia de muestra revisada antes del cierre de la evaluación.'
-              ? {
-                  ...item,
-                  justification: 'Documentación revisada antes del cierre de la evaluación.',
-                }
-              : item,
-          ),
-        ],
-      },
-      notice: '',
-    }
-  } catch {
-    return {
-      workspace: initialWorkspace,
-      notice:
-        'No se pudo recuperar la información guardada.',
-    }
-  }
-}
 export function totalScore(scores: number[]) {
   // Sumar los decimales expresados sin redondear cada ítem ni el umbral de 55.
   const parts = scores.map((value) => {
@@ -281,12 +236,7 @@ export function getEvidenceVersion(workspace: Workspace, documentId: string, ver
   const file = [document.file, ...(document.previousFiles ?? [])].find(item => item?.id === versionId)
   return file ? { ...document, file, version: file.version, content: file.content, fileName: file.name } : undefined
 }
-/** Compatibilidad con el repositorio documental de la rama entrante. */
-export const allEvidence = (workspace: Workspace): Evidence[] => {
-  const documents = workspace.documents ?? []
-  const ids = new Set(documents.map(document => document.id))
-  return [...evidence.filter(document => !ids.has(document.id)), ...documents]
-}
+export const allEvidence = getEvidence
 export const latestRecommendation = (workspace: Workspace, id: string) =>
   workspace.recommendations.findLast((item) => item.teacherId === id)
 export const canReviewEvidence = (teacher: Teacher, document?: Evidence) =>

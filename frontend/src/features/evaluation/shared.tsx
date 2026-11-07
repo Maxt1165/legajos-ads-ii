@@ -1,16 +1,16 @@
 import { useState } from 'react'
 import { Badge, Button, EmptyState, Input, Panel, Select } from '../../components/ui'
-import { evaluationIssues, number, rubric, teachers, totalScore } from './model'
+import { evaluationIssues, number, rubric, totalScore } from './model'
 import type { Teacher, Workspace } from './model'
 
 export function TeacherSearch({
   selected,
   onSelect,
-  options = teachers,
+  options,
 }: {
   selected: string
   onSelect: (id: string) => void
-  options?: Teacher[]
+  options: Teacher[]
 }) {
   const [query, setQuery] = useState('')
   const [faculty, setFaculty] = useState('')
@@ -122,7 +122,7 @@ export function TeacherSummary({
         </div>
       </div>
       <div className="summary-meta">
-        <span className="ui-muted">Proceso 2026</span>
+        <span className="ui-muted">Proceso de evaluación</span>
         <strong>{teacher.process}</strong>
         <Badge tone={teacher.complete && !inconsistent ? 'success' : 'warning'}>
           {inconsistent

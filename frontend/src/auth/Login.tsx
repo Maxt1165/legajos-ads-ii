@@ -3,7 +3,7 @@ import type { FormEvent } from 'react'
 import { Button, Input, Notice, Panel } from '../components/ui'
 import '../styles/login.css'
 
-export function Login({ signIn }: { signIn: (email: string, password: string, remember: boolean) => Promise<void> }) {
+export function Login({ signIn }: { signIn?: (email: string, password: string, remember: boolean) => Promise<void> }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -14,7 +14,7 @@ export function Login({ signIn }: { signIn: (email: string, password: string, re
   const [help, setHelp] = useState(false)
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (busy) return
+    if (busy || !signIn) return
     setSubmitted(true)
     setError('')
     if (!email.trim() || !password || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
@@ -33,6 +33,7 @@ export function Login({ signIn }: { signIn: (email: string, password: string, re
         <div><strong>Legajos</strong><p className="ui-muted">Universidad Nacional de Piura</p></div>
       </div>
       <div><h1 id="login-title">Iniciar sesión</h1><p className="ui-muted">Accede a tu espacio de trabajo.</p></div>
+      {!signIn && <Notice>El acceso no está disponible por el momento.</Notice>}
       <form onSubmit={submit} noValidate className="ui-stack" aria-busy={busy}>
         <Input label="Correo electrónico" name="email" type="email" autoComplete="username" required
           value={email} onChange={event => { setEmail(event.target.value); setError('') }}
@@ -49,7 +50,7 @@ export function Login({ signIn }: { signIn: (email: string, password: string, re
         </div>
         {help && <Notice id="login-help">Solicita al administrador de Legajos el restablecimiento de tu contraseña.</Notice>}
         {error && <Notice tone="danger">{error}</Notice>}
-        <Button type="submit" disabled={busy}>{busy ? 'Ingresando…' : 'Ingresar'}</Button>
+        <Button type="submit" disabled={busy || !signIn}>{busy ? 'Ingresando…' : 'Ingresar'}</Button>
       </form>
     </Panel>
   </main>

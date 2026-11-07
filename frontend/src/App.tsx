@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { Badge, Button, EmptyState, Notice, Panel, Select } from './components/ui'
+import { Badge, Button, EmptyState, Notice, Panel } from './components/ui'
 import { ComponentCatalog } from './ComponentCatalog'
 import { SessionProvider } from './auth/SessionProvider'
 import { useSession } from './auth/context'
-import { useDemoStore } from './app/useDemoStore'
-import { assignedTeachers, canEvaluate, closureIssues, currentTeacher, withAudit } from './app/demo'
-import type { DemoState } from './app/demo'
+import { disconnectedStore } from './app/store'
+import type { ApplicationStore } from './app/store'
+import type { SessionGateway } from './auth/session'
+import { assignedTeachers, canEvaluate, closureIssues, currentTeacher, withAudit } from './app/state'
+import type { ApplicationState } from './app/state'
 import { Dashboard } from './app/Dashboard'
 import { href, menuFor, readRoute, routes } from './app/navigation'
 import type { RouteId } from './app/navigation'
@@ -32,7 +34,7 @@ import './styles/workbench.css'
 import './styles/records.css'
 import './styles/application.css'
 
-type Store = ReturnType<typeof useDemoStore>
+type Store = ApplicationStore
 const evaluationViews: RouteId[] = ['documentos', 'calificacion', 'recomendaciones', 'informes']
 const teacherTasks = [
   { id: 'registro', label: 'Méritos y documentos' },
@@ -48,15 +50,15 @@ const evaluationTasks = [
 ] as const
 
 function WorkspaceApp({ state, update, notice }: Store) {
-  const { actor, role, isDemo, switchProfile, signOut } = useSession()
+  const { actor, role, signOut } = useSession()
   const [route, setRoute] = useState(readRoute)
   const [mobileMenu, setMobileMenu] = useState(false)
   const titleRef = useRef<HTMLHeadingElement>(null)
   const active = routes.find(r => r.id === route.id)
   const view = route.id
   const permitted = !!view && canAccess(view, role, state.administration)
-  const assigned = assignedTeachers(actor, state).filter(t => state.records[t.id].presented)
-  const selectedId = route.teacherId ?? assigned.find(t => !currentTeacher(state, t.id).complete)?.id ?? assigned[0]?.id
+  const assigned = assignedTeachers(actor, state).filter(t => state.records[t.id]?.presented)
+  const selectedId = route.teacherId ?? assigned.find(t => !currentTeacher(state, t.id)?.complete)?.id ?? assigned[0]?.id
   const selected = assigned.find(t => t.id === selectedId)
   const teacher = selected ? currentTeacher(state, selected.id) : null
   const ownTeacher = actor.teacherId ? currentTeacher(state, actor.teacherId) : null
@@ -90,9 +92,9 @@ function WorkspaceApp({ state, update, notice }: Store) {
   }
   function saveAdministration(next: Administration) {
     if (role !== 'Administrador' || !actor.active) return
-    update(current => ({ ...current, administration: administrationChanges(current.administration, next, actor.id) }))
+    update(current => ({ ...current, administration: administrationChanges(current.administration, next, actor.id, current.teachers) }))
   }
-  function saveRecord(next: DemoState['records'][string]) {
+  function saveRecord(next: ApplicationState['records'][string]) {
     if (!ownTeacher || role !== 'Docente' || !permitted) return
     if (view === 'registro') {
       update(current => withAudit({
@@ -150,18 +152,18 @@ function WorkspaceApp({ state, update, notice }: Store) {
     if (view === 'inicio') return <Dashboard key={actor.id} state={state} />
     if (view === 'componentes') return <ComponentCatalog />
     if (view === 'resultados') return <ResultsConsultation
-      key={actor.id} actor={actor} workspace={state.workspace}
+      key={actor.id} actor={actor} teachers={state.teachers} workspace={state.workspace}
       scores={state.gradebook.scores} gradebook={state.gradebook}
       details={index => evaluationDetails(state, actor.teacherId ?? '', index)}
     />
     if (['usuarios', 'tabla', 'procesos', 'actividad'].includes(view)) return <AdminScreens
-      key={`${view}-${actor.id}`} view={view as AdminView} actor={actor} save={saveAdministration}
+      key={`${view}-${actor.id}`} view={view as AdminView} actor={actor} teachers={state.teachers} save={saveAdministration}
       state={role === 'Administrador' ? state.administration : {
         ...state.administration, activity: state.administration.activity.filter(a => a.actor === actor.name),
       }}
     />
     if (teacherTasks.some(task => task.id === view)) {
-      if (!ownTeacher) return <EmptyState title="Tu cuenta aún no tiene un docente vinculado">
+      if (!ownTeacher || !state.records[ownTeacher.id]) return <EmptyState title="Tu cuenta aún no tiene un docente vinculado">
         Solicita a administración el vínculo de tu cuenta con un docente.
       </EmptyState>
       return <div className="ui-stack">
@@ -191,12 +193,12 @@ function WorkspaceApp({ state, update, notice }: Store) {
           {evaluationTasks.map(task => <a key={task.id} href={href(task.id, teacher.id)} aria-current={view === task.id ? 'page' : undefined}>{task.label}</a>)}
         </nav>
         {view === 'documentos' && <DocumentReview key={teacher.id} {...props} activity={state.administration.activity} />}
-        {view === 'calificacion' && <Grading key={teacher.id} {...props}
+        {view === 'calificacion' && (state.administration.tables.some(table => table.id === process?.tableId) ? <Grading key={teacher.id} {...props}
           records={{ ...state.records[teacher.id], merits: state.records[teacher.id].presentedMerits ?? state.records[teacher.id].merits }}
-          table={state.administration.tables.find(table => table.id === process?.tableId) ?? state.administration.tables[0]}
+          table={state.administration.tables.find(table => table.id === process?.tableId)!}
           gradebook={{ value: state.gradebook, notice: '', save: saveGrades }}
           closureIssues={closureIssues(state, teacher.id)} close={closeEvaluation}
-        />}
+        /> : <EmptyState title="Sin tabla de calificación">La convocatoria no tiene una tabla disponible.</EmptyState>)}
         {view === 'recomendaciones' && <Recommendations key={teacher.id} {...props} />}
         {view === 'informes' && <>
           <Reports key={teacher.id} {...props} />
@@ -255,18 +257,7 @@ function WorkspaceApp({ state, update, notice }: Store) {
             onClick={() => setMobileMenu(!mobileMenu)}>{mobileMenu ? 'Cerrar menú' : 'Menú'}</Button>
           <p><a href={href('inicio')}>Legajos</a><span aria-hidden="true"> / </span>{active?.title ?? 'Página no encontrada'}</p>
         </div>
-        {isDemo && <div className="profile-switcher">
-          <Select label="Perfil de trabajo" value={actor.id} onChange={async event => {
-            await switchProfile(event.target.value)
-            window.location.hash = href('inicio'); setRoute(readRoute(href('inicio'))); setMobileMenu(false)
-          }}>
-            {state.administration.users.filter(user => user.active && user.roles.length).map(user =>
-              <option key={user.id} value={user.id}>{user.name}</option>)}
-          </Select>
-          {actor.roles.length > 1 && <Select label="Rol activo" value={role} onChange={async event => {
-            await switchProfile(actor.id, event.target.value as typeof role); window.location.hash = href('inicio')
-          }}>{actor.roles.map(r => <option key={r}>{r}</option>)}</Select>}
-        </div>}
+
       </header>
       <main id="main-content" className="workspace-content" tabIndex={-1}>
         <div className="page-heading">
@@ -275,7 +266,7 @@ function WorkspaceApp({ state, update, notice }: Store) {
             <h1 ref={titleRef} tabIndex={-1}>{active?.title ?? 'Página no encontrada'}</h1>
             <p className="ui-muted">{active?.description}</p>
           </div>
-          <span className="process-label">UNP / 2026</span>
+          <span className="process-label">UNP</span>
         </div>
         {notice && <Notice tone="warning">{notice}</Notice>}
         {renderContent()}
@@ -287,7 +278,6 @@ function WorkspaceApp({ state, update, notice }: Store) {
     </div>
   </div>
 }
-export default function App() {
-  const store = useDemoStore()
-  return <SessionProvider accounts={store.state.administration.users}><WorkspaceApp {...store} /></SessionProvider>
+export default function App({ store = disconnectedStore, gateway }: { store?: ApplicationStore; gateway?: SessionGateway }) {
+  return <SessionProvider gateway={gateway}><WorkspaceApp {...store} /></SessionProvider>
 }

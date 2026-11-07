@@ -1,20 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {
-  canReviewEvidence,
-  evaluationIssues,
-  finalReportIssues,
-  latestValidation,
-  number,
-  recommendationAllowed,
-  initialWorkspace,
-  loadWorkspace,
-  reportHtml,
-  rubric,
-  studentEvaluationItems,
-  teachers,
-  totalScore,
-} from '../src/features/evaluation/model.ts'
+import { canReviewEvidence, evaluationIssues, finalReportIssues, number, recommendationAllowed, reportHtml, rubric, totalScore } from '../src/features/evaluation/model.ts'
+import { initialWorkspace } from './fixtures/workspace.ts'
+import { teachers } from './fixtures/evaluation.ts'
 import type { Report } from '../src/features/evaluation/model.ts'
 
 test('los máximos suman 100 y los ejemplos respetan cada rubro', () => {
@@ -36,43 +24,6 @@ test('el umbral distingue 54.99 de 55 y suma centésimas sin ruido binario', () 
   assert.ok(totalScore([25, 10, 10, 9.99]) < 55)
   assert.equal(totalScore([25, 10, 10, 10]), 55)
   assert.equal(totalScore([0.1, 0.2]), 0.3)
-})
-
-test('la recuperación local tolera datos ilegibles, incompletos y versiones ajenas', () => {
-  const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
-  try {
-    for (const raw of [
-      '{',
-      '{"version":2}',
-      '{"version":1,"validations":[],"recommendations":[],"reports":[{}]}',
-    ]) {
-      Object.defineProperty(globalThis, 'localStorage', {
-        configurable: true,
-        value: { getItem: () => raw },
-      })
-      const loaded = loadWorkspace()
-      assert.deepEqual(loaded.workspace, initialWorkspace)
-      assert.ok(loaded.notice)
-    }
-    Object.defineProperty(globalThis, 'localStorage', {
-      configurable: true,
-      value: { getItem: () => JSON.stringify(initialWorkspace) },
-    })
-    assert.deepEqual(loadWorkspace(), {
-      workspace: initialWorkspace,
-      notice: '',
-    })
-    Object.defineProperty(globalThis, 'localStorage', {
-      configurable: true,
-      get() {
-        throw new Error('Storage unavailable')
-      },
-    })
-    assert.ok(loadWorkspace().notice)
-  } finally {
-    if (previous) Object.defineProperty(globalThis, 'localStorage', previous)
-    else Reflect.deleteProperty(globalThis, 'localStorage')
-  }
 })
 
 test('la serialización HTML escapa texto libre y respeta las secciones opcionales', () => {
@@ -121,16 +72,6 @@ test('la serialización HTML escapa texto libre y respeta las secciones opcional
   assert.ok(!summary.includes('<table>'))
   assert.ok(!summary.includes('<h2>Revisión documental</h2>'))
   assert.ok(summary.includes('Pendiente de emisión'))
-})
-
-test('el detalle por ítem coincide con los once puntajes de la consulta docente', () => {
-  assert.equal(studentEvaluationItems.length, rubric.length)
-  studentEvaluationItems.forEach((items, index) => {
-    assert.equal(
-      totalScore(items.map((item) => item.points)),
-      teachers[0].scores[index],
-    )
-  })
 })
 
 test('no redondea a 55 valores de más de dos decimales ni notación científica', () => {
@@ -225,45 +166,4 @@ test('el informe final requiere evaluación coherente y recomendación vigente d
     ],
   }
   assert.ok(finalReportIssues(teachers[0], changed).length)
-})
-
-test('la actualización de datos precargados conserva el historial guardado y sus informes', () => {
-  const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
-  const legacy = {
-    ...initialWorkspace,
-    validations: [
-      {
-        ...initialWorkspace.validations[0],
-        justification: 'Evidencia de muestra revisada antes del cierre de la evaluación.',
-      },
-      {
-        id: 'VAL-LEGACY',
-        evidenceId: 'D-001-02',
-        verdict: 'observado' as const,
-        justification: 'Observación previa que se conserva',
-        createdAt: '2026-10-15T11:00:00-05:00',
-      },
-    ],
-  }
-  try {
-    Object.defineProperty(globalThis, 'localStorage', {
-      configurable: true,
-      value: { getItem: () => JSON.stringify(legacy) },
-    })
-    const loaded = loadWorkspace().workspace
-    assert.ok(loaded.validations.some((item) => item.id === 'VAL-LEGACY'))
-    assert.equal(
-      loaded.validations.find((item) => item.id === 'VAL-MUESTRA-01')?.justification,
-      'Documentación revisada antes del cierre de la evaluación.',
-    )
-    assert.equal(
-      loaded.validations.find((item) => item.id === 'VAL-LEGACY')?.justification,
-      'Observación previa que se conserva',
-    )
-    assert.deepEqual(loaded.reports, legacy.reports)
-    assert.equal(latestValidation(loaded, 'D-001-02')?.verdict, 'observado')
-  } finally {
-    if (previous) Object.defineProperty(globalThis, 'localStorage', previous)
-    else Reflect.deleteProperty(globalThis, 'localStorage')
-  }
 })

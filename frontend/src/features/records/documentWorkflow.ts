@@ -2,8 +2,8 @@ import { allEvidence, latestValidation } from '../evaluation/model.ts'
 import type { Evidence, Workspace } from '../evaluation/model.ts'
 import type { Records } from './model.ts'
 
-/** Repositorio mock compartido. Solo se publican archivos presentados o subsanaciones enviadas. */
-export function publishDocuments(workspace: Workspace, records: Records, teacherId = 'D-001'): Workspace {
+/** Proyección documental. Solo se publican archivos presentados o subsanaciones enviadas. */
+export function publishDocuments(workspace: Workspace, records: Records, teacherId: string): Workspace {
   if (!records.presented) return workspace
   const documents = [...(workspace.documents ?? [])]
   for (const merit of records.merits) {
@@ -32,7 +32,7 @@ export function publishDocuments(workspace: Workspace, records: Records, teacher
 }
 
 /** La vista docente refleja la última decisión sin perder borradores ni respuestas anteriores. */
-export function observationsForRecords(records: Records, workspace: Workspace, teacherId = 'D-001'): Records {
+export function observationsForRecords(records: Records, workspace: Workspace, teacherId: string): Records {
   const documents = allEvidence(workspace).filter(item => item.teacherId === teacherId)
   const observations = records.observations.map(observation => {
     const original = workspace.validations.find(item => item.id === observation.id)

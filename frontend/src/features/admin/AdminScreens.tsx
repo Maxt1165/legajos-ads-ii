@@ -1,18 +1,18 @@
 import { useState } from 'react'
 import { Badge, Button, EmptyState, Input, Notice, Panel, Select, Textarea } from '../../components/ui'
 import { rubric } from '../evaluation/model'
-import { teachers } from '../evaluation/model'
+import type { Teacher } from '../evaluation/model'
 import { audit, processIssues, tableIssues } from './model'
 import { childItems, getRecordItem, recordItems } from '../records/items'
 import { criterionItem } from './relations'
 import type { Account, Administration, AdminView, Criterion, Process, Role, TableVersion } from './model'
 
-export type AdminProps = { state: Administration; save: (next: Administration) => void; actor: Account }
+export type AdminProps = { state: Administration; save: (next: Administration) => void; actor: Account; teachers: Teacher[] }
 const roles: Role[] = ['Docente', 'Comisión de Evaluación', 'Administrador']
 const blankUser = (): Account => ({ id: crypto.randomUUID(), name: '', email: '', active: true, roles: ['Docente'] })
 const blankCriterion = (index: number): Criterion => ({ id: crypto.randomUUID(), rubric: index, name: '', subitem: '', unit: 0, cap: rubric[index][1], group: '', groupCap: rubric[index][1], exclusive: false, bonus: 0, restriction: '' })
 
-function Users({ state, save, actor }: AdminProps) {
+function Users({ state, save, actor, teachers }: AdminProps) {
   const [query, setQuery] = useState('')
   const [role, setRole] = useState('')
   const [form, setForm] = useState(blankUser)
@@ -104,7 +104,7 @@ function Tables({ state, save, actor }: AdminProps) {
 }
 
 function Processes({ state, save, actor }: AdminProps) {
-  const blank = (): Process => ({ id: crypto.randomUUID(), code: '', faculty: 'Ingeniería Industrial', type: 'Ratificación', start: '', end: '', resolution: '', tableId: state.tables.find(t => t.status === 'Vigente')?.id ?? '', status: 'Abierta' })
+  const blank = (): Process => ({ id: crypto.randomUUID(), code: '', faculty: '', type: 'Ratificación', start: '', end: '', resolution: '', tableId: state.tables.find(t => t.status === 'Vigente')?.id ?? '', status: 'Abierta' })
   const [query, setQuery] = useState('')
   const [form, setForm] = useState(blank)
   const [error, setError] = useState('')
@@ -130,7 +130,7 @@ function Processes({ state, save, actor }: AdminProps) {
 export function AdminScreens({ view, ...props }: AdminProps & { view: AdminView }) {
   const [query, setQuery] = useState('')
   if (view === 'usuarios') return <Users {...props} />
-  if (view === 'tabla') return <Tables {...props} />
+  if (view === 'tabla') return props.state.tables.length ? <Tables {...props} /> : <EmptyState title="Sin tablas de calificación">No hay versiones de tabla disponibles.</EmptyState>
   if (view === 'procesos') return <Processes {...props} />
   const entries = props.state.activity.filter(a => `${a.actor} ${a.operation} ${a.object}`.toLowerCase().includes(query.trim().toLowerCase())).slice().reverse()
   return <Panel className="ui-stack"><h2>Operaciones registradas</h2><Input label="Buscar por responsable, operación u objeto" type="search" value={query} onChange={e => setQuery(e.target.value)} />{entries.map(entry => <div className="border-b border-[var(--color-border)] py-3" key={entry.id}><strong>{entry.operation}</strong><p>{entry.object}</p><p className="ui-muted">{entry.actor} · {new Date(entry.at).toLocaleString('es-PE')}</p></div>)}{!entries.length && <EmptyState title="Sin operaciones para mostrar">Los cambios confirmados aparecerán aquí con su responsable y fecha.</EmptyState>}</Panel>

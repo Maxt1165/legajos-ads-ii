@@ -3,9 +3,10 @@ import assert from 'node:assert/strict'
 import { applyMeritChanges, isRecords, recordEditingAccess } from '../src/features/records/model.ts'
 import type { Merit, Records } from '../src/features/records/model.ts'
 import { childItems, getRecordItem, recordItems, resolveMeritItem } from '../src/features/records/items.ts'
-import { initialAdministration } from '../src/features/admin/model.ts'
+import { initialAdministration } from './fixtures/administration.ts'
 import type { Process } from '../src/features/admin/model.ts'
-import { createDemoState, documentsFromRecords, isDemoState, migratePresentation, syncWorkspace } from '../src/app/demo.ts'
+import { documentsFromRecords, isApplicationState, syncWorkspace } from '../src/app/state.ts'
+import { createTestState } from './fixtures/application.ts'
 
 const process: Process = { ...initialAdministration.processes[0], start: '2026-10-01', end: '2026-10-30' }
 const faculty = process.faculty
@@ -32,20 +33,6 @@ test('guardar usa el identificador de la hoja y rechaza padres, otro rubro y eti
     { ...child, itemId: 'inexistente' },
   ]) assert.throws(() => applyMeritChanges(records, [invalid], [], faculty), /ítem válido/)
   assert.equal(records.merits[0].itemId, 'titulo-profesional')
-})
-
-test('la recuperación admite datos antiguos y migra los reconocidos sin perder campos ni archivos', () => {
-  const state = createDemoState()
-  const old = state.records['D-003'].merits[0]
-  delete old.itemId
-  const unknown = { ...old, id: 'MER-ANTIGUO', subitem: 'Clasificación antigua personal' }
-  state.records['D-003'].merits.push(unknown)
-  const migrated = migratePresentation(JSON.parse(JSON.stringify(state))) as typeof state
-  assert.equal(isDemoState(migrated), true)
-  assert.equal(migrated.records['D-003'].merits[0].itemId, 'maestria')
-  assert.deepEqual(migrated.records['D-003'].merits[0].files, old.files)
-  assert.deepEqual(migrated.records['D-003'].merits.at(-1), unknown)
-  assert.equal(isRecords({ ...records, merits: [{ ...merit, itemId: 'jurado-tesis' }] }), false)
 })
 
 test('sin convocatoria activa de su facultad permite editar, incluidas las cerradas', () => {
@@ -75,15 +62,15 @@ test('fuera del plazo bloquea altas, modificaciones y bajas también al guardar'
 })
 
 test('editar un legajo presentado conserva el contenido que consulta la comisión, incluso al eliminar un mérito', () => {
-  const state = createDemoState()
+  const state = createTestState()
   const before = structuredClone(state.records['D-003'])
-  const originalDocuments = documentsFromRecords(state.records).filter(doc => doc.teacherId === 'D-003')
+  const originalDocuments = documentsFromRecords(state.records, state.teachers).filter(doc => doc.teacherId === 'D-003')
   state.records['D-003'] = applyMeritChanges(before, before.merits.slice(1), [process], faculty, '2026-10-16')
   const next = syncWorkspace(state)
   assert.deepEqual(next.records['D-003'].presentedMerits, before.merits)
-  assert.deepEqual(documentsFromRecords(next.records).filter(doc => doc.teacherId === 'D-003'), originalDocuments)
+  assert.deepEqual(documentsFromRecords(next.records, next.teachers).filter(doc => doc.teacherId === 'D-003'), originalDocuments)
   const second = applyMeritChanges(next.records['D-003'], [], [process], faculty, '2026-10-17')
   assert.deepEqual(second.presentedMerits, before.merits)
-  assert.equal(isDemoState({ ...next, records: { ...next.records, 'D-003': second } }), true)
+  assert.equal(isApplicationState({ ...next, records: { ...next.records, 'D-003': second } }), true)
   assert.equal(isRecords({ ...second, presentedMerits: [{ itemId: 'inexistente' }] }), false)
 })

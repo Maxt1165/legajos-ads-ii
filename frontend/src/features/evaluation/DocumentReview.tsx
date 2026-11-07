@@ -24,7 +24,6 @@ import {
 import type { Evidence, Teacher, Verdict, Workspace } from './model'
 import type { EvaluationProps as Props } from './types'
 import { verdictTone } from './presentation'
-import { demoDeadline } from '../../app/demo'
 import { href } from '../../app/navigation'
 import { useSession } from '../../auth/context'
 import type { Activity } from '../admin/model'
@@ -212,7 +211,7 @@ function VerdictForm({
   const [attempted, setAttempted] = useState(false)
   const [saved, setSaved] = useState(false)
   const [error, setError] = useState('')
-  const [deadline, setDeadline] = useState(demoDeadline)
+  const [deadline, setDeadline] = useState('')
   const selectRef = useRef<HTMLSelectElement>(null)
   const reasonRef = useRef<HTMLTextAreaElement>(null)
   const readOnly = locked || !canReviewEvidence(teacher)

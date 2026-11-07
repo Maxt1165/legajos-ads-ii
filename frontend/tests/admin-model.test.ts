@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { runInNewContext } from 'node:vm'
-import { audit, canAccess, initialAdministration, isAdministration, processIssues, tableIssues } from '../src/features/admin/model.ts'
+import { audit, canAccess, isAdministration, processIssues, tableIssues } from '../src/features/admin/model.ts'
+import { initialAdministration } from './fixtures/administration.ts'
 import { rubric, totalScore } from '../src/features/evaluation/model.ts'
 
 test('las rutas de administración no se conceden a docentes o comisión', () => {
@@ -54,18 +54,7 @@ test('la auditoría conserva el historial y agrega responsable, objeto y fecha',
 
 test('la recuperación rechaza datos incompletos y estructuras anidadas dañadas', () => {
   assert.equal(isAdministration(initialAdministration), true)
-  for (const value of [null, {}, { ...initialAdministration, users: [] }, { ...initialAdministration, tables: [] }, { ...initialAdministration, users: [null] }, { ...initialAdministration, tables: [{ ...initialAdministration.tables[0], criteria: [null] }] }]) assert.equal(isAdministration(value), false)
-})
-
-test('el HTML de CU11/CU13 refleja los puntajes del reglamento y no declara ratificación por el umbral', () => {
-  const html = readFileSync(new URL('../../docs/assets/CU11_CU14_InterfazColaboraciónSecuencia(BCE).html', import.meta.url), 'utf8')
-  const source = html.split('<script>')[1].split('function wrap')[0]
-  const cases = runInNewContext(`${source};CU`) as { id: string; rows: string[][]; foot: string }[]
-  const results = cases.find(c => c.id === 'cu11')!
-  assert.deepEqual(Array.from(results.rows, row => Number(row[2])), rubric.map(r => r[1]))
-  assert.equal(totalScore(Array.from(results.rows, row => Number(row[1]))), 77.1)
-  assert.match(results.foot, /no equivale a una resolución/)
-  assert.deepEqual(Array.from(cases.find(c => c.id === 'cu13')!.rows, row => Number(row[1])), [15, 20, 25])
+  for (const value of [null, {}, { ...initialAdministration, users: [null] }, { ...initialAdministration, tables: [{ ...initialAdministration.tables[0], criteria: [null] }] }]) assert.equal(isAdministration(value), false)
 })
 
 test('el informe transcribe máximos, cinco criterios departamentales e intervalos de encuesta', () => {

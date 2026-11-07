@@ -1,13 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createDemoState, isDemoState, mockAttachment, syncWorkspace } from '../src/app/demo.ts'
+import { isApplicationState, syncWorkspace } from '../src/app/state.ts'
+import { createTestState, mockAttachment } from './fixtures/application.ts'
 import { registerValidation } from '../src/app/validationActivity.ts'
 import { saveCorrectionDrafts, submitCorrections } from '../src/features/records/corrections.ts'
 import { latestValidation } from '../src/features/evaluation/model.ts'
 
 const now = new Date('2026-10-16T12:00:00-05:00')
 function fixture() {
-  const state = createDemoState(), actor = state.administration.users.find(user => user.id === 'U-002')!
+  const state = createTestState(), actor = state.administration.users.find(user => user.id === 'U-002')!
   const document = state.workspace.documents!.find(doc => doc.teacherId === 'D-003')!
   const validation = { id: 'VAL-PRUEBA', evidenceId: document.id, versionId: document.file!.id, evaluationId: document.evaluationId, verdict: 'aprobado' as const, justification: 'Documento verificado', createdAt: now.toISOString() }
   return { state, actor, document, validation }
@@ -26,7 +27,7 @@ test('validación registra autor por ID y objeto sin depender del nombre; persis
   assert.equal(entry.actorId, actor.id); assert.equal(entry.objectType, 'ValidacionDocumento')
   assert.equal(entry.actor, 'Nombre actualizado')
   assert.equal(next.workspace.validations.at(-1)?.versionId, validation.versionId)
-  assert.equal(isDemoState(JSON.parse(JSON.stringify(next))), true)
+  assert.equal(isApplicationState(JSON.parse(JSON.stringify(next))), true)
   assert.throws(() => registerValidation(next, actor, 'D-003', validation), /ya está registrada/)
 })
 
@@ -53,7 +54,7 @@ test('subsanación solo textual conserva versión, agrupa respuesta y no resuelv
   assert.equal(sent.observations[0].resolved, false)
   const next = syncWorkspace({ ...state, records: { ...state.records, 'D-003': sent } })
   assert.equal(next.workspace.documentStore!.versions.length, before)
-  assert.equal(isDemoState(JSON.parse(JSON.stringify(next))), true)
+  assert.equal(isApplicationState(JSON.parse(JSON.stringify(next))), true)
   assert.throws(() => submitCorrections(sent, now), /Guarda una respuesta/)
 })
 

@@ -1,4 +1,4 @@
-import type { Evidence } from './model.ts'
+import type { Evidence } from '../../src/features/evaluation/model.ts'
 
 export const teachers = [
   {
@@ -51,47 +51,6 @@ export const teachers = [
     scores: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   },
 ]
-export type Teacher = (typeof teachers)[number]
-export const studentTeacherId = 'D-001'
-
-// Desglose ficticio de la evaluación consultada en el portal docente.
-// Son calificaciones registradas; no constituyen un motor de cálculo de CU07.
-export const studentEvaluationItems = [
-  [{ label: 'Grado académico de Doctor (excluyente)', points: 25 }],
-  [
-    { label: 'Dos ponencias internacionales', points: 3 },
-    { label: 'Dos capacitaciones de más de un año', points: 3 },
-    { label: 'Cuatro capacitaciones de 40 horas', points: 2 },
-  ],
-  [{ label: 'Dos trabajos de investigación', points: 7 }],
-  [
-    { label: 'Asistencia a clases', points: 1.2 },
-    { label: 'Asistencia a reuniones', points: 1.2 },
-    { label: 'Cumplimiento en reuniones', points: 1 },
-    { label: 'Tareas y entrega de actas', points: 1 },
-    { label: 'Desempeño docente', points: 1 },
-  ],
-  [
-    { label: 'Personalidad y dominio del auditorio', points: 0.8 },
-    { label: 'Dominio de la asignatura', points: 2.6 },
-    { label: 'Respuesta al jurado', points: 2.5 },
-    { label: 'Recursos didácticos', points: 0.8 },
-    { label: 'Entrevista personal', points: 1.8 },
-  ],
-  [
-    { label: 'Jefatura de Departamento: cuatro años', points: 1.2 },
-    { label: 'Organización de cuatro eventos', points: 2 },
-  ],
-  [{ label: 'Dos módulos de enseñanza', points: 2 }],
-  [{ label: 'Inglés avanzado', points: 3 }],
-  [
-    { label: 'Consejería acreditada al 100 %', points: 4 },
-    { label: 'Patrocinio de dos tesis sustentadas', points: 2 },
-  ],
-  [{ label: 'Encuesta de alumnos: 82 puntos', points: 6 }],
-  [{ label: 'Tres actividades de responsabilidad social', points: 3 }],
-] satisfies { label: string; points: number }[][]
-
 export const evidence: Evidence[] = teachers.flatMap((teacher) => [
   {
     id: `${teacher.id}-01`,

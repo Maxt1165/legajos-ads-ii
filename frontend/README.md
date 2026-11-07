@@ -1,43 +1,29 @@
 # Legajos UNP — frontend
 
-Aplicación React 19 + TypeScript + Vite con datos ficticios para recorrer el proceso docente completo. Conserva los tokens visuales del proyecto y su catálogo de identidad visual.
+React + TypeScript + Vite. Conserva las pantallas, componentes y validaciones del proceso docente; la integración con backend está pendiente del modelo de datos y del contrato de API.
 
 ## Ejecutar
 
-Requiere Node >= 22.12 y pnpm (también se pueden ejecutar los scripts con npm).
+Node >= 22.12 y pnpm:
 
 ```sh
 pnpm install
 pnpm dev
 ```
 
-Abrir la dirección local que indique Vite. Sin sesión activa aparece **Iniciar sesión**; al ingresar se abre `/#/inicio` con el rol de la cuenta. Se conserva el selector **Perfil de trabajo** en la barra superior.
+Sin un servicio de sesión conectado se muestra el formulario de acceso con el ingreso deshabilitado. No existen cuentas de demostración, selección libre de perfiles, datos precargados ni persistencia simulada. Las antiguas claves de almacenamiento del navegador no se leen ni se migran.
 
-Credenciales de interfaz: contraseña `Legajos2026!`; correos `atorres@unp.edu.pe` (Docente), `comision.informatica@unp.edu.pe` (Comisión) y `legajos@unp.edu.pe` (Administrador). «Recuérdame» conserva la sesión entre visitas; «Cerrar sesión» vuelve al formulario. Es un flujo simulado sin backend. Véase [CU_00](../docs/Login/CU_00-Iniciar-sesion.md).
+## Límites de integración
 
-## Escenarios
+- `src/auth/session.ts`: contrato de sesión de la interfaz. El adaptador futuro deberá aportar identidad y roles; no se han fijado endpoints ni estructuras de base de datos.
+- `src/app/store.ts`: frontera de estado y acciones de las pantallas. Sin conexión, el estado está vacío y guardar produce un error; no se simula un guardado exitoso.
+- `src/app/state.ts`: estado vacío, selectores y funciones puras de coordinación del proceso.
+- `src/features/`: pantallas, tipos de vista y reglas existentes. No son un esquema definitivo de base de datos.
+- `src/components/ui/` y `src/styles/`: componentes y estilos compartidos.
 
-- **Diego Castillo:** preparar, editar y presentar un legajo con evidencias de muestra.
-- **Elena García:** responder una observación y enviar la versión corregida.
-- **Comisión de Ingeniería de Sistemas:** revisar los documentos presentados, valorar/calcular/ajustar, registrar clase y entrevista, cerrar con acta, recomendar, generar informe y publicar resultados.
-- **Ana Torres:** consultar resultados publicados, desglose y un informe ya generado.
-- **Luis Mendoza:** consultar los resultados de otro docente.
-- **Administración:** gestionar usuarios y ámbitos, versiones de tabla y convocatorias.
+Se conservan los catálogos de ítems, etiquetas y máximos del reglamento como reglas de interfaz. No se precarga una tabla vigente ni una convocatoria. Las asignaciones de comisión deben recibirse explícitamente; no se generan a partir del departamento de una cuenta. Los plazos de observación se ingresan expresamente, sin calendario ficticio.
 
-Los méritos incluyen evidencias precargadas. Se pueden adjuntar archivos PDF, PNG o JPG de hasta 2 MB. Los cambios se comparten entre perfiles y persisten en este navegador. La interfaz utiliza nombres de tareas y no muestra avisos sobre el origen de los datos.
-
-## Estructura
-
-- `src/app/navigation.ts`: rutas por tareas, menús y alias anteriores.
-- `src/app/demo.ts` y `useDemoStore.ts`: datos iniciales y transacciones compartidas en `legajos-demo-v2`.
-- `src/auth/`: formulario de acceso, sesión simulada, persistencia opcional y cierre de sesión; adaptador preparado para incorporar el backend posteriormente.
-- `src/features/records/`: legajo, presentación, seguimiento, correcciones y calificación.
-- `src/features/records/scoring.ts`: criterios, unidades, topes, exclusiones y bonificaciones.
-- `src/features/evaluation/`: validación documental, recomendaciones e informes.
-- `src/features/admin/`: usuarios, convocatorias, tablas y resultados personales.
-- `src/components/ui/` y `src/styles/`: identidad visual compartida.
-
-Los datos anteriores de los prototipos v1 se conservan en sus claves, separados de la demo integrada. No hay backend ni autenticación real. Las guardas de perfil del cliente deben replicarse con autorización segura en el servidor al integrar la API.
+Los datos sintéticos de `tests/fixtures/` se usan exclusivamente para comprobar reglas e historial. Ningún módulo de `src` los importa y no se incluyen en el bundle de producción. Las pruebas de login simulado, migración de demos y el HTML de prototipo eliminado se retiraron junto con esas funciones; se conservan las pruebas de negocio y se comprueban los estados vacíos.
 
 ## Verificar
 
@@ -47,11 +33,4 @@ pnpm run lint
 pnpm test
 ```
 
-La suite ejecuta 34 pruebas de modelos e integración. La nota de Obsidian documenta además el recorrido verificado en navegador y los límites de simulación.
-
-## Documentación en Obsidian
-
-- `docs/Legajos_KBase/07-Implementación/Frontend funcional con datos simulados.md`
-- `docs/Legajos_KBase/07-Implementación/Preparación de autenticación.md`
-- `docs/Legajos_KBase/06-Interfaces/Índice de interfaces.md`
-- `docs/Legajos_KBase/06-Interfaces/Identidad visual.md`
+Las notas anteriores de Obsidian describen entregas históricas con simulación. El estado actual está documentado en `docs/Legajos_KBase/07-Implementación/Limpieza del frontend.md`.

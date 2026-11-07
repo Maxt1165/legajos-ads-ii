@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import { Badge, Button, EmptyState, Notice, Panel } from '../../components/ui'
-import { date, downloadReport, getEvidence, latestRecommendation, latestValidation, number, recommendationLabels, rubric, studentEvaluationItems, teachers, totalScore, verdictLabels } from '../evaluation/model'
-import type { Workspace } from '../evaluation/model'
+import { date, downloadReport, getEvidence, latestRecommendation, latestValidation, number, recommendationLabels, rubric, totalScore, verdictLabels } from '../evaluation/model'
+import type { Teacher, Workspace } from '../evaluation/model'
 import type { Account } from './model'
 import { ScoresTable } from '../evaluation/shared'
 import { href } from '../../app/navigation'
 import type { Gradebook } from '../records/gradingModel'
 import type { evaluationDetails } from '../../app/evaluationRelations'
 
-export function ResultsConsultation({ actor, workspace, scores, gradebook, details }: { actor: Account; workspace: Workspace; scores: Record<string, number[]>; gradebook?: Gradebook; details?: (rubric: number) => ReturnType<typeof evaluationDetails> }) {
+export function ResultsConsultation({ actor, teachers, workspace, scores, gradebook, details }: { actor: Account; teachers: Teacher[]; workspace: Workspace; scores: Record<string, number[]>; gradebook?: Gradebook; details?: (rubric: number) => ReturnType<typeof evaluationDetails> }) {
   const [open, setOpen] = useState(false)
   const [selected, setSelected] = useState(0)
   const [downloaded, setDownloaded] = useState(false)
@@ -69,10 +69,7 @@ export function ResultsConsultation({ actor, workspace, scores, gradebook, detai
       </Button>)}
       </div>
       <h3>{rubric[selected][0]} · {number(currentScores[selected])} / {rubric[selected][1]}
-      </h3>{detail && detail.valuations.length > 0 && <ul>{detail.valuations.map(valuation => <li key={valuation.meritId}>{valuation.merit.description} · {valuation.criterion.name}: <strong>{number(valuation.calculatedPoints ?? 0)}</strong></li>)}</ul>}{!detail?.valuations.length && teacher.id === 'D-001' && !scores[teacher.id] && <ul>{studentEvaluationItems[selected].map(item => <li key={item.label}>{item.label}: <strong>{number(item.points)}
-      </strong>
-      </li>)}
-      </ul>}{selected === 4 && (['clase', 'entrevista'] as const).map(kind => {
+      </h3>{detail && detail.valuations.length > 0 && <ul>{detail.valuations.map(valuation => <li key={valuation.meritId}>{valuation.merit.description} · {valuation.criterion.name}: <strong>{number(valuation.calculatedPoints ?? 0)}</strong></li>)}</ul>}{selected === 4 && (['clase', 'entrevista'] as const).map(kind => {
         const exam = gradebook?.exams[`${teacher.id}-${kind}`]; return exam ? <div key={kind}>
           <strong>{kind === 'clase' ? 'Clase magistral' : 'Entrevista'} · {number(totalScore(exam.values))} puntos</strong>
           <p>{exam.date} · {exam.observations}

@@ -1,12 +1,12 @@
 import { criterionItem } from '../features/admin/relations.ts'
-import { getEvidence, latestValidation, teachers, totalScore } from '../features/evaluation/model.ts'
+import { getEvidence, latestValidation, totalScore } from '../features/evaluation/model.ts'
 import { resolveMeritItem } from '../features/records/items.ts'
 import { calculateMerits } from '../features/records/scoring.ts'
 import { isGradebook } from '../features/records/gradingModel.ts'
 import type { Gradebook } from '../features/records/gradingModel.ts'
-import type { DemoState } from './demo.ts'
+import type { ApplicationState } from './state.ts'
 
-export function applyGradeChanges(state: DemoState, teacherId: string, next: Gradebook): DemoState {
+export function applyGradeChanges(state: ApplicationState, teacherId: string, next: Gradebook): ApplicationState {
   if (!isGradebook(next)) throw new Error('Revisa los puntajes, las fechas y las valoraciones.')
   const record = state.records[teacherId], evaluation = state.workspace.evaluations?.[teacherId]
   const process = state.administration.processes.find(process => process.id === record.processId)
@@ -22,7 +22,7 @@ export function applyGradeChanges(state: DemoState, teacherId: string, next: Gra
     const calculatedPoints = calculateMerits(table, [grade])[merit.rubric]
     return { ...grade, id: grade.id ?? `VALORACION-${evaluation.id}-${merit.id}`, tableId: table.id, evaluationId: evaluation.id, itemId: item.id, versionId: validation.versionId, calculatedPoints }
   })
-  const calculated = calculateMerits(table, grades), assigned = next.scores[teacherId] ?? state.gradebook.scores[teacherId] ?? teachers.find(teacher => teacher.id === teacherId)!.scores
+  const calculated = calculateMerits(table, grades), assigned = next.scores[teacherId] ?? state.gradebook.scores[teacherId] ?? state.teachers.find(teacher => teacher.id === teacherId)?.scores
   const changes = next.history.filter(row => row.teacherId === teacherId && !state.gradebook.history.some(old => old.id === row.id)).map(row => {
     if (!row.reason.trim() || row.after < 0 || row.after > table.maxima[row.rubric]) throw new Error('El ajuste requiere justificación y debe respetar el máximo del rubro.')
     return { ...row, evaluationId: evaluation.id, rubricId: `RUBRO-${table.id}-${row.rubric + 1}`, tableId: table.id }
@@ -36,7 +36,7 @@ export function applyGradeChanges(state: DemoState, teacherId: string, next: Gra
   return { ...state, gradebook, workspace: { ...state.workspace, evaluations: { ...state.workspace.evaluations, [teacherId]: { ...evaluation, totalScore: totalScore(assigned ?? []) } } } }
 }
 
-export function evaluationDetails(state: DemoState, teacherId: string, rubric: number) {
+export function evaluationDetails(state: ApplicationState, teacherId: string, rubric: number) {
   const record = state.records[teacherId], evaluationId = state.workspace.evaluations?.[teacherId]?.id
   const tableId = state.administration.processes.find(process => process.id === record?.processId)?.tableId
   const table = state.administration.tables.find(table => table.id === tableId), merits = record?.presentedMerits ?? record?.merits ?? []
