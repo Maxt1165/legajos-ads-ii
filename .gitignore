@@ -1,7 +1,5 @@
-# Estado local de Obsidian (escritorio y móvil)
-/docs/MPC_Workspace/.obsidian/workspace.json
-**/.obsidian/workspace*.json
-**/.obsidian/cache/
+# Configuración y estado local de Obsidian
+**/.obsidian/
 
 # Archivos temporales de bloqueo de LibreOffice
 .~lock.*#
