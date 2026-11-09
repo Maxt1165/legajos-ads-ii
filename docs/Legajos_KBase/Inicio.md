@@ -6,55 +6,58 @@ tags: [proyecto, inicio]
 > [!info] Proyecto académico
 > Análisis y Diseño de Sistemas. Caso: ratificación y promoción docente de la Universidad Nacional de Piura.
 
-Base interna de consulta para entender el proceso, sus reglas y su relación con el análisis del sistema. Base normativa revisada el **14/10/2026** a partir de las diez páginas de [[Reglamento.pdf]]. Implementación y entrega actualizadas el **15/10/2026**; véase [[09-Entregables/Sincronización del informe y CU00]].
+Base interna de consulta para entender el proceso, sus reglas y su relación con el análisis del sistema. Base normativa revisada el **14/10/2026** a partir de las diez páginas de [[Reglamento.pdf]]. Los objetivos, módulos, RF01–RF19, RNF01–RNF21 y la arquitectura prevista se contrastaron con el **texto** de `docs/InformeADS_II_Entrega_02.typ`; las imágenes de diagramas no se usaron para esta actualización. El estado del prototipo se documenta por separado en [[04-Implementación/Frontend funcional con datos simulados]].
 
 ## Ruta de lectura
 
-1. [[01-Contexto/Descripción del proyecto|Entender el proyecto]] y [[01-Contexto/Alcance y supuestos|su alcance]].
-2. [[04-Análisis/Procesos del negocio|Recorrer el proceso]] y [[04-Análisis/Actores y responsabilidades|sus responsables]].
-3. [[02-Normativa/Elegibilidad y modalidades del proceso|Distinguir ratificación y promoción]].
-4. [[02-Normativa/Tabla de calificaciones|Consultar rubros y puntajes]] y [[02-Normativa/Plazos y calendario|los plazos]].
-5. [[Índice de requisitos|Conectar con requisitos]], [[Matriz de trazabilidad|trazabilidad]] y [[05-Diseño UML/Índice de diagramas|UML]].
+1. [[01-Contexto/Descripción del proyecto|Entender el proyecto]] y [[01-Contexto/Descripción del proyecto#Alcance y supuestos|su alcance]].
+2. [[02-Análisis/Procesos del negocio|Recorrer el proceso]] y [[02-Análisis/Actores y responsabilidades|sus responsables]].
+3. [[01-Contexto/Normativa del proceso#Elegibilidad y modalidades del proceso|Distinguir ratificación y promoción]].
+4. [[01-Contexto/Tabla_de_Calificaciones#Tabla de calificaciones|Consultar rubros y puntajes]] y [[01-Contexto/Normativa del proceso#Plazos y calendario|los plazos]].
+5. [[02-Análisis/Requisitos/Catálogo de requisitos#Índice de requisitos|Conectar con requisitos]], [[02-Análisis/Requisitos/Trazabilidad y validación#Matriz de trazabilidad|trazabilidad]] y [[03-Diseño UML/Índice de diagramas|UML]].
 
 ## Contexto y normativa
 
-- [[01-Contexto/Problemática|Problemática sustentada y datos por validar]].
-- [[02-Normativa/Reglamento de ratificación y promoción|Mapa de artículos y resoluciones]].
-- [[02-Normativa/Ficha de la fuente y cobertura|Fuente, método y cobertura]].
-- [[02-Normativa/Reglas de negocio|Catálogo de reglas RN-01 a RN-42]].
-- [[02-Normativa/Dudas e inconsistencias del reglamento|Dudas normativas DN-01 a DN-28]].
+- [[01-Contexto/Descripción del proyecto#Objetivos del informe|Objetivos de la segunda entrega]].
+- [[01-Contexto/Descripción del proyecto#Módulos previstos en la segunda entrega|Cinco módulos del alcance propuesto]].
+- [[01-Contexto/Descripción del proyecto#Problemática|Problemática sustentada y datos por validar]].
+- [[01-Contexto/Normativa del proceso#Reglamento de ratificación y promoción docente|Mapa de artículos y resoluciones]].
+- [[01-Contexto/Normativa del proceso#Ficha de la fuente y cobertura|Fuente, método y cobertura]].
+- [[01-Contexto/Normativa del proceso#Reglas de negocio|Catálogo de reglas RN-01 a RN-42]].
+- [[01-Contexto/Normativa del proceso#Dudas e inconsistencias del reglamento|Dudas normativas DN-01 a DN-28]].
 
 ## Proceso y análisis
 
-- [[04-Análisis/Modelo de negocio|Modelo de negocio]].
-- [[04-Análisis/Documentos y evidencias|Documentos y acreditaciones]].
-- [[04-Análisis/Estados del expediente|Estados propuestos del expediente]].
-- [[04-Análisis/Entidades del dominio|Entidades y relaciones candidatas]].
-- [[04-Análisis/Glosario del dominio|Glosario]].
+- [[02-Análisis/Modelo de negocio|Modelo de negocio]].
+- [[02-Análisis/Documentos y evidencias|Documentos y acreditaciones]].
+- [[02-Análisis/Estados del expediente|Estados propuestos del expediente]].
+- [[02-Análisis/Entidades del dominio|Entidades y relaciones candidatas]].
+- [[02-Análisis/Glosario del dominio|Glosario]].
 
 ## Requisitos y diseño
 
-- [[07-Implementación/Ajustes de interfaz y nomenclatura UNP|Presentación de campos requeridos y nombres institucionales verificados]].
+- [[04-Implementación/Ajustes de interfaz y nomenclatura UNP|Presentación de campos requeridos y nombres institucionales verificados]].
 
-- [[07-Implementación/Frontend funcional con datos simulados|Frontend integrado: navegación, funciones mock y validación]].
-- [[07-Implementación/Preparación de autenticación|Inicio de sesión simulado e integración futura de API]].
+- [[04-Implementación/Frontend funcional con datos simulados|Frontend integrado: navegación, funciones mock y validación]].
+- [[04-Implementación/Preparación de autenticación|Inicio de sesión simulado e integración futura de API]].
 
-- [[06-Interfaces/Identidad visual|Identidad visual y componentes reutilizables del frontend]].
+- [[04-Implementación/Interfaces/Identidad visual#Identidad visual|Identidad visual y componentes reutilizables del frontend]].
 
-- [[Requisitos derivados del reglamento|18 requisitos propuestos RDN]].
-- [[Requisitos no funcionales|Calidad y decisiones pendientes]].
-- [[Escenarios de validación normativa|Escenarios de validación; no ejecutados]].
-- [[05-Diseño UML/Casos de uso/Casos de uso by MaxAl|Casos de uso del equipo]].
-- [[06-Interfaces/Índice de interfaces|Interfaces]].
-- [[06-Interfaces/Interfaces CU06 a CU10|Pantallas y flujos CU06, CU08, CU09 y CU10]].
-- [[06-Interfaces/Revisión de coherencia CU06 a CU10|Revisión de coherencia y cobertura real]].
-- [[07-Implementación/Decisiones técnicas|Implementación]].
+- [[02-Análisis/Requisitos/Catálogo de requisitos#Requisitos derivados del reglamento|18 requisitos propuestos RDN]].
+- [[02-Análisis/Requisitos/Catálogo de requisitos#Requisitos no funcionales|RNF01–RNF21 de calidad y decisiones pendientes]].
+- [[04-Implementación/Decisiones técnicas#Capas propuestas y estado|Arquitectura prevista y estado de implementación]].
+- [[02-Análisis/Requisitos/Trazabilidad y validación#Escenarios de validación normativa|Escenarios de validación; no ejecutados]].
+- [[03-Diseño UML/Casos de uso/Casos de uso by MaxAl|Casos de uso del equipo]].
+- [[04-Implementación/Interfaces/Índice de interfaces#Índice de interfaces (estado actualizado)|Interfaces]].
+- [[04-Implementación/Interfaces/Índice de interfaces#Interfaces CU06 a CU10|Pantallas y flujos CU06, CU08, CU09 y CU10]].
+- [[04-Implementación/Interfaces/Validación de interfaces#Revisión de coherencia CU06 a CU10|Revisión de coherencia y cobertura real]].
+- [[04-Implementación/Decisiones técnicas|Implementación]].
 
 ## Gestión
 
-- [[08-Gestión/Tablero de tareas|Tareas]].
-- [[08-Gestión/Registro de decisiones|Decisiones]].
-- [[09-Entregables/Control de entregas|Entregables]].
+- [[01-Contexto/Tablero de tareas|Tareas]].
+- [[01-Contexto/Registro de decisiones|Decisiones]].
+- [[05-Entregables/Control de entregas|Entregables]].
 
 ## Datos esenciales de referencia
 
@@ -78,5 +81,5 @@ Referencias: arts. 2-6, 12-13, 16, 18-19 y tabla pp. 8-10.
 - Identificar fuente por artículo y página; abrir el PDF mediante enlaces con `#page=`.
 - Separar regla expresa, derivación de software y duda por validar.
 - Mantener los identificadores RF/CU existentes; los RDN no los reemplazan.
-- Conservar los editables Draw.io en `docs/Diagramas/`; `05-Diseño UML/Archivos/` contiene esquemas Mermaid de referencia.
+- Conservar los editables Draw.io en `docs/Diagramas/`; `03-Diseño UML/Archivos/` contiene esquemas Mermaid de referencia.
 - Registrar acuerdos del equipo sin presentarlos como decisiones de autoridad normativa.
