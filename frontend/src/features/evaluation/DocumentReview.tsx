@@ -1,32 +1,33 @@
-import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import {
-  Badge,
-  Button,
-  ButtonGroup,
-  EmptyState,
-  Input,
-  Notice,
-  Panel,
-  Select,
-  Textarea,
-} from '../../components/ui'
-import {
-  createId,
-  canReviewEvidence,
-  date,
-  getEvidence,
-  latestValidation,
-  rubric,
-  shortDate,
-  verdictLabels,
-} from './model'
-import type { Evidence, Teacher, Verdict, Workspace } from './model'
-import type { EvaluationProps as Props } from './types'
-import { verdictTone } from './presentation'
+import { useRef, useState } from 'react'
 import { href } from '../../app/navigation'
 import { useSession } from '../../auth/context'
+import { FilePreview } from '../../components/files/FilePreview'
+import {
+ActionLink,Badge,
+Button,
+ButtonGroup,
+EmptyState,
+Input,
+Notice,
+Panel,
+Select,
+Textarea
+} from '../../components/ui'
 import type { Activity } from '../admin/model'
+import type { Evidence, Teacher, Verdict, Workspace } from './model'
+import {
+canReviewEvidence,
+createId,
+date,
+getEvidence,
+latestValidation,
+rubric,
+shortDate,
+verdictLabels,
+} from './model'
+import { verdictTone } from './presentation'
+import type { EvaluationProps as Props } from './types'
 
 export function DocumentReview({ teacher, workspace, commit, readOnly = false, activity = [] }: Props & { activity?: Activity[] }) {
   const documents = getEvidence(workspace).filter((item) => item.teacherId === teacher.id)
@@ -127,7 +128,7 @@ export function DocumentReview({ teacher, workspace, commit, readOnly = false, a
           </EmptyState>
         )}
       </div>
-      <a className="ui-button ui-button--secondary action-link" href={href('calificacion', teacher.id)}>Continuar con la calificación</a>
+      <ActionLink variant="secondary" className="action-link" href={href('calificacion', teacher.id)}>Continuar con la calificación</ActionLink>
     </div>
   )
 }
@@ -170,7 +171,7 @@ function DocumentPreview({
       <p className="ui-field__hint">
         La autenticidad y la pertinencia requieren revisión del comité.
       </p>
-      {document.content && <details><summary>Ver archivo adjunto · versión {document.version ?? 1}</summary><object className="file-preview" data={document.content} type={document.content.startsWith('data:image/') ? document.content.split(';')[0].slice(5) : 'application/pdf'} aria-label={`Archivo de ${document.title}`}><p>Descarga el documento para abrirlo.</p></object><a className="ui-button ui-button--secondary" href={document.content} download={document.fileName ?? `${document.title}.${document.content.startsWith('data:image/png') ? 'png' : document.content.startsWith('data:image/jpeg') ? 'jpg' : 'pdf'}`}>Descargar documento</a></details>}
+      {document.content && <details><summary>Ver archivo adjunto · versión {document.version ?? 1}</summary><FilePreview file={{ name: document.fileName ?? document.title, content: document.content }} /><ActionLink variant="secondary" href={document.content} download={document.fileName ?? `${document.title}.${document.content.startsWith('data:image/png') ? 'png' : document.content.startsWith('data:image/jpeg') ? 'jpg' : 'pdf'}`}>Descargar documento</ActionLink></details>}
       <dl className="metadata-grid">
         <div><dt>Documento</dt><dd>{document.id}</dd></div>
         <div><dt>Versión disponible</dt><dd>{document.version ?? 1}</dd></div>

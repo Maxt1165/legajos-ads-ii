@@ -1,32 +1,31 @@
-import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
+import { useRef, useState } from 'react'
 import {
-  Badge,
-  Button,
-  ButtonGroup,
-  EmptyState,
-  Input,
-  Notice,
-  Panel,
-  Select,
+Badge,
+Button,
+ButtonGroup,Checkbox,EmptyState,
+Input,
+Notice,
+Panel,
+Select
 } from '../../components/ui'
-import {
-  createId,
-  date,
-  downloadReport,
-  getEvidence,
-  evaluationIssues,
-  finalReportIssues,
-  latestRecommendation,
-  latestValidation,
-  number,
-  recommendationLabels,
-  totalScore,
-  verdictLabels,
-} from './model'
 import type { Report, ReportKind } from './model'
-import type { EvaluationProps as Props } from './types'
+import {
+createId,
+date,
+downloadReport,
+evaluationIssues,
+finalReportIssues,
+getEvidence,
+latestRecommendation,
+latestValidation,
+number,
+recommendationLabels,
+totalScore,
+verdictLabels,
+} from './model'
 import { ScoresTable } from './shared'
+import type { EvaluationProps as Props } from './types'
 
 export function Reports({ teacher, workspace, commit, readOnly = false }: Props) {
   const [configure, setConfigure] = useState(false)
@@ -173,22 +172,10 @@ export function Reports({ teacher, workspace, commit, readOnly = false }: Props)
             </div>
             <fieldset className="checkbox-group">
               <legend>Contenido adicional</legend>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={includeDetails}
-                  onChange={(e) => setIncludeDetails(e.target.checked)}
-                />{' '}
-                Desglose de los once rubros
-              </label>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={includeValidation}
-                  onChange={(e) => setIncludeValidation(e.target.checked)}
-                />{' '}
-                Estado y justificación de la revisión documental
-              </label>
+              <Checkbox label={<> Desglose de los once rubros </>} checked={includeDetails}
+                  onChange={(e) => setIncludeDetails(e.target.checked)} />
+              <Checkbox label={<> Estado y justificación de la revisión documental </>} checked={includeValidation}
+                  onChange={(e) => setIncludeValidation(e.target.checked)} />
             </fieldset>
             {kind === 'final' && !finalAllowed && (
               <Notice tone="warning">

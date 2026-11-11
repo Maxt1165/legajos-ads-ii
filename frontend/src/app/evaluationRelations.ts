@@ -1,9 +1,9 @@
 import { criterionItem } from '../features/admin/relations.ts'
 import { getEvidence, latestValidation, totalScore } from '../features/evaluation/model.ts'
+import type { Gradebook } from '../features/records/gradingModel.ts'
+import { isGradebook } from '../features/records/gradingModel.ts'
 import { resolveMeritItem } from '../features/records/items.ts'
 import { calculateMerits } from '../features/records/scoring.ts'
-import { isGradebook } from '../features/records/gradingModel.ts'
-import type { Gradebook } from '../features/records/gradingModel.ts'
 import type { ApplicationState } from './state.ts'
 
 export function applyGradeChanges(state: ApplicationState, teacherId: string, next: Gradebook): ApplicationState {

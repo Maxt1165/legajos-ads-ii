@@ -1,28 +1,28 @@
-import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
-import {
-  Badge,
-  Button,
-  ButtonGroup,
-  EmptyState,
-  Notice,
-  Panel,
-  Select,
-  Textarea,
-} from '../../components/ui'
-import {
-  createId,
-  date,
-  evaluationIssues,
-  finalReportIssues,
-  latestRecommendation,
-  recommendationLabels,
-  recommendationAllowed,
-} from './model'
-import type { RecommendationKind } from './model'
-import type { EvaluationProps as Props } from './types'
-import { ScoreSummary } from './shared'
+import { useRef, useState } from 'react'
 import { href } from '../../app/navigation'
+import {
+ActionLink,Badge,
+Button,
+ButtonGroup,
+EmptyState,
+Notice,
+Panel,
+Select,
+Textarea
+} from '../../components/ui'
+import type { RecommendationKind } from './model'
+import {
+createId,
+date,
+evaluationIssues,
+finalReportIssues,
+latestRecommendation,
+recommendationAllowed,
+recommendationLabels,
+} from './model'
+import { ScoreSummary } from './shared'
+import type { EvaluationProps as Props } from './types'
 
 export function Recommendations({ teacher, workspace, commit, readOnly = false }: Props) {
   const [open, setOpen] = useState(false)
@@ -208,7 +208,7 @@ export function Recommendations({ teacher, workspace, commit, readOnly = false }
           </form>
         )}
       </Panel>
-      {recommendation && <a className="ui-button ui-button--secondary action-link" href={href('informes', teacher.id)}>Continuar con el informe</a>}
+      {recommendation && <ActionLink variant="secondary" className="action-link" href={href('informes', teacher.id)}>Continuar con el informe</ActionLink>}
     </div>
   )
 }

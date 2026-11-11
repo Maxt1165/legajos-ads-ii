@@ -1,5 +1,5 @@
-import { allEvidence, latestValidation } from '../evaluation/model.ts'
 import type { Evidence, Workspace } from '../evaluation/model.ts'
+import { allEvidence, latestValidation } from '../evaluation/model.ts'
 import type { Records } from './model.ts'
 
 /** Proyección documental. Solo se publican archivos presentados o subsanaciones enviadas. */

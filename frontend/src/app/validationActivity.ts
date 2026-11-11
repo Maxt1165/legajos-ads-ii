@@ -1,10 +1,10 @@
-import { canAccess } from '../features/admin/model.ts'
 import type { Account } from '../features/admin/model.ts'
-import { getEvidenceVersion } from '../features/evaluation/model.ts'
+import { canAccess } from '../features/admin/model.ts'
 import type { Validation } from '../features/evaluation/model.ts'
+import { getEvidenceVersion } from '../features/evaluation/model.ts'
 import { todayInLima } from '../features/records/model.ts'
-import { canEvaluate, withAudit } from './state.ts'
 import type { ApplicationState } from './state.ts'
+import { canEvaluate, withAudit } from './state.ts'
 
 export function registerValidation(state: ApplicationState, actor: Account, teacherId: string, validation: Validation): ApplicationState {
   if (!canEvaluate(actor, 'Comisión de Evaluación', teacherId, state) || !canAccess('documentos', 'Comisión de Evaluación', state.administration)) throw new Error('No tienes asignado este expediente para revisión.')

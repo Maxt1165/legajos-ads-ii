@@ -1,16 +1,16 @@
 import { useState } from 'react'
-import { Badge, Button, ButtonGroup, EmptyState, Input, Notice, Panel, Select, Textarea } from '../../components/ui'
-import { date as formatDate, latestValidation, number, rubric, totalScore } from '../evaluation/model'
-import type { Teacher, Workspace } from '../evaluation/model'
-import type { Records } from './model'
-import type { TableVersion } from '../admin/model'
-import type { Gradebook } from './gradingModel'
-import { calculateMerits } from './scoring'
-import type { MeritGrade } from './scoring'
-import { criterionItem } from '../admin/relations'
-import { resolveMeritItem } from './items'
-import { ScoresTable } from '../evaluation/shared'
 import { href } from '../../app/navigation'
+import { Badge, Button, ButtonGroup, Checkbox, EmptyState, FormFeedback, Input, Notice, Panel, Select, Textarea } from '../../components/ui'
+import type { TableVersion } from '../admin/model'
+import { criterionItem } from '../admin/relations'
+import type { Teacher, Workspace } from '../evaluation/model'
+import { date as formatDate, latestValidation, number, rubric, totalScore } from '../evaluation/model'
+import { ScoresTable } from '../evaluation/shared'
+import type { Gradebook } from './gradingModel'
+import { resolveMeritItem } from './items'
+import type { Records } from './model'
+import type { MeritGrade } from './scoring'
+import { calculateMerits } from './scoring'
 
 const classCriteria = [['Personalidad, presencia y dominio del auditorio', 1], ['Conocimiento y dominio de la asignatura', 3], ['Respuesta a preguntas del jurado', 3], ['Uso apropiado de recursos didácticos', 1]] as const
 
@@ -93,10 +93,8 @@ export function Grading({ teacher, workspace, records, table, gradebook, closure
           <Input label="Cantidad acreditada" disabled={criterion?.exclusive} hint={criterion?.exclusive ? 'Un único grado, nivel o tramo excluyente.' : undefined} required type="number" min="0.0001" step="any" value={item.quantity} onChange={e => setItem({ ...item, quantity: Number(e.target.value) })} />{selectedMerit?.rubric === 7 && <Input label="Idioma evaluado" required value={item.scope} onChange={e => setItem({ ...item, scope: e.target.value })} />}
         </div>
         {criterion && <>
-          <Notice>{criterion.restriction || 'Confirma la pertinencia de la evidencia para el criterio seleccionado.'} Tope del criterio: {criterion.cap}; tope de grupo: {criterion.groupCap}.</Notice>{criterion.bonus > 0 && <label className="ui-inline">
-            <input type="checkbox" checked={item.bonus} onChange={e => setItem({ ...item, bonus: e.target.checked })} />Corresponde bonificación de {criterion.bonus} por unidad.</label>}
-          <label className="ui-inline">
-            <input type="checkbox" required checked={conditions} onChange={e => setConditions(e.target.checked)} />Verifiqué los requisitos y restricciones de este criterio.</label>
+          <Notice>{criterion.restriction || 'Confirma la pertinencia de la evidencia para el criterio seleccionado.'} Tope del criterio: {criterion.cap}; tope de grupo: {criterion.groupCap}.</Notice>{criterion.bonus > 0 && <Checkbox label={<> Corresponde bonificación de {criterion.bonus} por unidad. </>} checked={item.bonus} onChange={e => setItem({ ...item, bonus: e.target.checked })} />}
+          <Checkbox label={<> Verifiqué los requisitos y restricciones de este criterio. </>} required checked={conditions} onChange={e => setConditions(e.target.checked)} />
         </>}
         <Button disabled={!eligible.length} type="submit">Guardar valoración</Button>
         {!eligible.length && <Notice tone="warning">Aprueba la evidencia desde <a href={href('documentos', teacher.id)}>Documentación</a> para poder valorarla.</Notice>}
@@ -166,9 +164,7 @@ export function Grading({ teacher, workspace, records, table, gradebook, closure
           <Button type="submit">Guardar {mode === 'ajuste' ? 'ajuste' : mode === 'clase' ? 'clase magistral' : 'entrevista'}
           </Button>
         </form>
-      </>}{error && <Notice tone="danger">{error}
-      </Notice>}{message && <Notice tone="success">{message}
-      </Notice>}
+      </>}<FormFeedback error={error} message={message} />
     </Panel>
     <Panel className="ui-stack">
       <h2>Clase magistral y entrevista registradas</h2>{(['clase', 'entrevista'] as const).map(key => {

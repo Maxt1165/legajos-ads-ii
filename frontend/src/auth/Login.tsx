@@ -1,7 +1,6 @@
-import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { Button, Input, Notice, Panel } from '../components/ui'
-import '../styles/login.css'
+import { useState } from 'react'
+import { Button, Checkbox, Input, Notice, Panel } from '../components/ui'
 
 export function Login({ signIn }: { signIn?: (email: string, password: string, remember: boolean) => Promise<void> }) {
   const [email, setEmail] = useState('')
@@ -42,10 +41,10 @@ export function Login({ signIn }: { signIn?: (email: string, password: string, r
           value={password} onChange={event => { setPassword(event.target.value); setError('') }}
           error={submitted && !password ? 'Ingresa tu contraseña.' : undefined} />
         <div className="login-options">
-          <label className="ui-inline"><input type="checkbox" checked={showPassword} onChange={event => setShowPassword(event.target.checked)} />Mostrar contraseña</label>
+          <Checkbox label="Mostrar contraseña" checked={showPassword} onChange={event => setShowPassword(event.target.checked)} />
         </div>
         <div className="login-options">
-          <label className="ui-inline"><input type="checkbox" checked={remember} onChange={event => setRemember(event.target.checked)} />Recuérdame</label>
+          <Checkbox label="Recuérdame" checked={remember} onChange={event => setRemember(event.target.checked)} />
           <Button variant="ghost" onClick={() => setHelp(!help)} aria-expanded={help} aria-controls="login-help">¿Olvidaste tu contraseña?</Button>
         </div>
         {help && <Notice id="login-help">Solicita al administrador de Legajos el restablecimiento de tu contraseña.</Notice>}

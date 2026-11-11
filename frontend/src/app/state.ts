@@ -1,14 +1,14 @@
-import { audit, createEmptyAdministration, isAdministration } from '../features/admin/model.ts'
 import type { Account, Administration, Role } from '../features/admin/model.ts'
-import { createEmptyWorkspace, getEvidence, isWorkspace, latestValidation } from '../features/evaluation/model.ts'
-import type { Evidence, Teacher, Workspace } from '../features/evaluation/model.ts'
-import { isRecords } from '../features/records/model.ts'
-import { documentVersionId, evaluationIdFor, synchronizeDocumentStore } from '../features/records/documents.ts'
+import { audit, createEmptyAdministration, isAdministration } from '../features/admin/model.ts'
 import { normalizeAdministration, validAdministrationRelations } from '../features/admin/relations.ts'
+import type { Evidence, Teacher, Workspace } from '../features/evaluation/model.ts'
+import { createEmptyWorkspace, getEvidence, isWorkspace, latestValidation } from '../features/evaluation/model.ts'
 import { groupDocumentObservations } from '../features/records/corrections.ts'
-import type { Records } from '../features/records/model.ts'
-import { isGradebook } from '../features/records/gradingModel.ts'
+import { documentVersionId, evaluationIdFor, synchronizeDocumentStore } from '../features/records/documents.ts'
 import type { Gradebook } from '../features/records/gradingModel.ts'
+import { isGradebook } from '../features/records/gradingModel.ts'
+import type { Records } from '../features/records/model.ts'
+import { isRecords } from '../features/records/model.ts'
 
 export type ApplicationState = { version: 2; teachers: Teacher[]; records: Record<string, Records>; workspace: Workspace; gradebook: Gradebook; administration: Administration }
 

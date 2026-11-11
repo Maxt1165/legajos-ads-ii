@@ -1,5 +1,9 @@
-import { isDocumentStore } from '../records/documents.ts'
+import { date, number } from '../../lib/format.ts'
+import { totalScore } from '../../lib/scores.ts'
 import type { DocumentStore } from '../records/documents.ts'
+import { isDocumentStore } from '../records/documents.ts'
+export { date, number, shortDate } from '../../lib/format.ts'
+export { totalScore } from '../../lib/scores.ts'
 export type Teacher = {
   id: string
   name: string
@@ -192,37 +196,6 @@ export function isWorkspace(v: unknown): v is Workspace {
     )
   )
 }
-export function totalScore(scores: number[]) {
-  // Sumar los decimales expresados sin redondear cada ítem ni el umbral de 55.
-  const parts = scores.map((value) => {
-    if (!Number.isFinite(value)) throw new RangeError('Puntaje no finito')
-    const [coefficient, exponent = '0'] = value.toString().split('e')
-    const [whole, fraction = ''] = coefficient.split('.')
-    return {
-      units: BigInt(whole + fraction),
-      places: fraction.length - Number(exponent),
-    }
-  })
-  const places = Math.max(0, ...parts.map((part) => part.places))
-  const units = parts.reduce(
-    (sum, part) => sum + part.units * 10n ** BigInt(places - part.places),
-    0n,
-  )
-  return Number(`${units}e-${places}`)
-}
-export const number = (value: number) =>
-  new Intl.NumberFormat('es-PE', { maximumFractionDigits: 20 }).format(value)
-export const date = (value: string) =>
-  new Intl.DateTimeFormat('es-PE', {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-    timeZone: 'America/Lima',
-  }).format(new Date(value))
-export const shortDate = (value: string) =>
-  new Intl.DateTimeFormat('es-PE', {
-    dateStyle: 'medium',
-    timeZone: 'America/Lima',
-  }).format(new Date(`${value}T12:00:00-05:00`))
 export const latestValidation = (workspace: Workspace, id: string) => {
   const document = getEvidence(workspace).find(e => e.id === id)
   const version = document?.version ?? 1

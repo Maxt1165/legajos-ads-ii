@@ -1,7 +1,7 @@
-import { rubric } from '../evaluation/model.ts'
 import type { Process } from '../admin/model.ts'
-import { childItems, getRecordItem, isMeritItem, recordItems, resolveMeritItem } from './items.ts'
+import { rubric } from '../evaluation/model.ts'
 import { documentVersionId } from './documents.ts'
+import { childItems, getRecordItem, isMeritItem, recordItems, resolveMeritItem } from './items.ts'
 
 export type RecordView = 'registro' | 'presentacion' | 'estado' | 'subsanacion' | 'consulta' | 'calificacion'
 export type Attachment = { id: string; name: string; content: string; version: number; date: string }

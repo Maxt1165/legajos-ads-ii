@@ -1,6 +1,6 @@
 import { documentVersionId, evaluationIdFor } from './documents.ts'
-import { canSendCorrections, todayInLima } from './model.ts'
 import type { CorrectionDetail, CorrectionSubmission, Observation, Records } from './model.ts'
+import { canSendCorrections, todayInLima } from './model.ts'
 
 /** ObservacionDocumental agrupa DetalleObservacion; el historial anterior se conserva. */
 export function groupDocumentObservations(record: Records): Records {

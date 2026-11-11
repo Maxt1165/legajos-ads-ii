@@ -105,3 +105,21 @@ Navegación y comportamiento actual: [[07-Implementación/Frontend funcional con
 ## Limpieza de textos y nomenclatura institucional
 
 Se retiraron del producto los avisos de demostración, generadores de evidencia de muestra y herramientas de restablecimiento. El selector se llama **Perfil de trabajo** y se conserva la navegación existente. Los nombres institucionales se contrastaron con fuentes oficiales; se distingue Facultad de Ingeniería Industrial de Departamento Académico de Ingeniería Informática. Véase [[07-Implementación/Ajustes de interfaz y nomenclatura UNP]].
+
+## Componentes modulares — 07/11/2026
+
+`components/ui/index.tsx` es ahora un punto de exportación. Cada control tiene un archivo propio; `Field` centraliza etiqueta, obligatoriedad, ayuda y error para `Input`, `Select` y `Textarea`. `Button` conserva sus variantes y acepta la referencia nativa.
+
+| Componente | API | Uso |
+| --- | --- | --- |
+| `ActionLink` | `variant` y atributos nativos de enlace | Navegación y descargas con la apariencia compartida de botones |
+| `Checkbox` | `label`, `hint?`, `error?` y atributos nativos | Casilla con etiqueta visible, IDs estables y mensajes asociados |
+| `FormFeedback` | `error?`, `message?` | Error o confirmación; un error tiene prioridad sobre una confirmación anterior |
+| `TaskTabs` | `label`, `active`, `items: { id, label, href }[]` | Navegación entre páginas mediante enlaces y `aria-current` |
+| `TableContainer` | `label`, `children` | Región de tabla desplazable y accesible por teclado |
+
+`components/files/AttachmentList` y `FilePreview` comparten descarga, versiones y previsualización de PDF/imágenes entre méritos, subsanaciones y revisión documental. Reciben archivos explícitos; no generan evidencia.
+
+`components/layout/WorkspaceLayout` contiene navegación lateral, cabecera, foco de título y contenido. `App.tsx` compone sesión y aplicación; `app/WorkspaceApp` selecciona la pantalla, `workspaceActions` agrupa acciones y `useWorkspaceNavigation` gestiona navegación y foco. Las pantallas administrativas, de legajo y los resúmenes de evaluación están separados por tarea. `lib` reúne clases CSS, normalización de búsqueda, iniciales, fechas, números y suma de puntajes.
+
+El catálogo `ComponentCatalog.tsx` incluye los nuevos controles. Se mantienen los tokens y el diseño existente. Las menciones anteriores a perfiles demo y datos iniciales son históricas: ver [[07-Implementación/Limpieza del frontend]].

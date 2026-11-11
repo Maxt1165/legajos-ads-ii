@@ -1,17 +1,8 @@
 import { useState } from 'react'
-import {
-  Badge,
-  Button,
-  ButtonGroup,
-  EmptyState,
-  Input,
-  Notice,
-  Panel,
-  Select,
-  Textarea,
-} from './components/ui'
+import { ActionLink, Badge, Button, ButtonGroup, Checkbox, EmptyState, FormFeedback, Input, Notice, Panel, Select, TableContainer, TaskTabs, Textarea } from './components/ui'
 
 export function ComponentCatalog() {
+  const [accepted, setAccepted] = useState(false)
   const [name, setName] = useState('')
   const [attempted, setAttempted] = useState(false)
   const [saved, setSaved] = useState(false)
@@ -138,6 +129,22 @@ export function ComponentCatalog() {
             Los registros aparecerán aquí cuando completes la primera operación.
           </p>
         </EmptyState>
+      </Panel>
+      <Panel className="ui-stack" aria-labelledby="shared-controls-title">
+        <h2 id="shared-controls-title">Controles compartidos</h2>
+        <Checkbox label="Confirmar revisión" checked={accepted} onChange={event => setAccepted(event.target.checked)}
+          hint="La etiqueta también activa la casilla." />
+        <FormFeedback message={accepted ? 'Revisión confirmada en el catálogo.' : undefined} />
+        <TaskTabs label="Secciones del catálogo" active="controls" items={[
+          { id: 'controls', label: 'Controles', href: '#/sistema-visual' },
+          { id: 'home', label: 'Inicio', href: '#/inicio' },
+        ]} />
+        <ActionLink variant="secondary" href="#/inicio">Volver al inicio</ActionLink>
+        <TableContainer label="Tabla de componentes, desplazable">
+          <table className="data-table"><caption>Semántica compartida</caption><thead><tr><th scope="col">Componente</th><th scope="col">Uso</th></tr></thead>
+            <tbody><tr><th scope="row">Button</th><td>Ejecutar acciones</td></tr><tr><th scope="row">ActionLink</th><td>Navegar o descargar</td></tr></tbody>
+          </table>
+        </TableContainer>
       </Panel>
       <footer className="showcase__footer ui-muted">
         Legajos · Guía de componentes. Los estados ilustrados no definen el

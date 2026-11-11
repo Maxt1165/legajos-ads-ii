@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @import "./styles/tokens.css";
 @import "./styles/components.css";
+@import "./styles/workbench.css";
+@import "./styles/records.css";
+@import "./styles/application.css";
+@import "./styles/login.css";
 
 @layer base {
   * { box-sizing: border-box; }

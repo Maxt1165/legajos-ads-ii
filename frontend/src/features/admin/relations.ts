@@ -1,8 +1,8 @@
 import type { Teacher } from '../evaluation/model.ts'
 import { rubric } from '../evaluation/model.ts'
 import { childItems, getRecordItem, recordItems } from '../records/items.ts'
-import { canAccess, isAdministration, processIssues, tableIssues } from './model.ts'
 import type { Administration, Criterion, Permission, Role, RoleDefinition } from './model.ts'
+import { canAccess, isAdministration, processIssues, tableIssues } from './model.ts'
 
 const roles: Role[] = ['Docente', 'Comisión de Evaluación', 'Administrador']
 const views = ['inicio', 'componentes', 'registro', 'presentacion', 'estado', 'subsanacion', 'resultados', 'consulta-resultados', 'usuarios', 'tabla', 'procesos', 'actividad', 'consulta', 'documentos', 'calificacion', 'recomendaciones', 'informes']

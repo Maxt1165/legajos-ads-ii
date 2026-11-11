@@ -5,10 +5,6 @@
   .sidebar-bottom { padding-top: var(--space-5); }
   .nav-dot { width: 7px; height: 7px; border: 1px solid currentColor; border-radius: 50%; flex-shrink: 0; }
   .nav-link.is-active .nav-dot { background: currentColor; }
-  .profile-switcher { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); }
-  .profile-switcher .ui-field { max-width: 280px; }
-  .profile-switcher .ui-field__label { font-size: .75rem; }
-  .profile-switcher select { font-size: .8125rem; }
   .task-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: var(--space-2); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
   .task-tabs a { padding: var(--space-3); min-height: 44px; color: var(--color-text-muted); text-decoration: none; border-radius: var(--radius-sm); font-size: .875rem; }
   .task-tabs a:hover { background: var(--color-surface-muted); }
@@ -36,8 +32,6 @@
     .sidebar-bottom { margin-top: var(--space-3); }
     .workspace-content { padding: var(--space-4); }
     .topbar { padding: var(--space-3) var(--space-4); }
-    .profile-switcher { width: 100%; }
-    .profile-switcher .ui-field { max-width: none; width: 100%; }
     .welcome-panel { flex-direction: column; }
     .task-tabs a { flex: 1 1 42%; }
     .file-preview { height: 320px; }

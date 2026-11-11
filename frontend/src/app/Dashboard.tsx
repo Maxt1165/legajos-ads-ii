@@ -1,10 +1,10 @@
-import { Badge, Panel } from '../components/ui'
 import { useSession } from '../auth/context'
-import { assignedTeachers, currentTeacher } from './state'
-import type { ApplicationState } from './state'
-import { href } from './navigation'
-import type { RouteId } from './navigation'
+import { ActionLink, Badge, Panel } from '../components/ui'
 import { date, latestRecommendation, number, totalScore } from '../features/evaluation/model'
+import type { RouteId } from './navigation'
+import { href } from './navigation'
+import type { ApplicationState } from './state'
+import { assignedTeachers, currentTeacher } from './state'
 
 export function Dashboard({ state }: { state: ApplicationState }) {
   const { actor, role } = useSession()
@@ -46,8 +46,8 @@ export function Dashboard({ state }: { state: ApplicationState }) {
         </div>
         <p>{teacher.complete ? `Tu puntaje registrado es ${number(totalScore(teacher.scores))} de 100. Consulta el detalle y la recomendación publicada.` : pending ? 'La comisión ha registrado observaciones. Revisa el detalle y prepara tu respuesta.' : record.presented ? 'Tu legajo fue recibido. Puedes consultar su seguimiento mientras la comisión realiza la evaluación.' : 'Completa tus méritos y revisa el resumen antes de presentar tu legajo.'}
         </p>
-        <a className="ui-button ui-button--primary action-link" href={href(teacher.complete ? 'resultados' : pending ? 'subsanacion' : record.presented ? 'estado' : 'registro')}>{teacher.complete ? 'Ver mis resultados' : pending ? 'Revisar observaciones' : record.presented ? 'Ver seguimiento' : 'Continuar mi legajo'}
-        </a>
+        <ActionLink variant="primary" className="action-link" href={href(teacher.complete ? 'resultados' : pending ? 'subsanacion' : record.presented ? 'estado' : 'registro')}>{teacher.complete ? 'Ver mis resultados' : pending ? 'Revisar observaciones' : record.presented ? 'Ver seguimiento' : 'Continuar mi legajo'}
+        </ActionLink>
       </Panel>
       <Panel className="ui-stack">
         <h2>Mi expediente</h2>
@@ -78,7 +78,7 @@ export function Dashboard({ state }: { state: ApplicationState }) {
             <p className="ui-muted">{t.category} · {latestRecommendation(state.workspace, t.id) ? 'Recomendación registrada' : current?.complete ? 'Listo para recomendar' : 'Revisión pendiente'}
             </p>
           </div>
-          <a className="ui-button ui-button--secondary" href={href(current?.complete ? 'recomendaciones' : 'documentos', t.id)}>Abrir expediente</a>
+          <ActionLink variant="secondary" href={href(current?.complete ? 'recomendaciones' : 'documentos', t.id)}>Abrir expediente</ActionLink>
         </div>
       })}{!assigned.length && <p>No hay legajos presentados en tu departamento.</p>}
     </Panel>}

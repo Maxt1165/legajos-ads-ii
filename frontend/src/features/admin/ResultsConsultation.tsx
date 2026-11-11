@@ -1,12 +1,12 @@
 import { useState } from 'react'
-import { Badge, Button, EmptyState, Notice, Panel } from '../../components/ui'
-import { date, downloadReport, getEvidence, latestRecommendation, latestValidation, number, recommendationLabels, rubric, totalScore, verdictLabels } from '../evaluation/model'
-import type { Teacher, Workspace } from '../evaluation/model'
-import type { Account } from './model'
-import { ScoresTable } from '../evaluation/shared'
-import { href } from '../../app/navigation'
-import type { Gradebook } from '../records/gradingModel'
 import type { evaluationDetails } from '../../app/evaluationRelations'
+import { href } from '../../app/navigation'
+import { ActionLink, Badge, Button, EmptyState, Notice, Panel } from '../../components/ui'
+import type { Teacher, Workspace } from '../evaluation/model'
+import { date, downloadReport, getEvidence, latestRecommendation, latestValidation, number, recommendationLabels, rubric, totalScore, verdictLabels } from '../evaluation/model'
+import { ScoresTable } from '../evaluation/shared'
+import type { Gradebook } from '../records/gradingModel'
+import type { Account } from './model'
 
 export function ResultsConsultation({ actor, teachers, workspace, scores, gradebook, details }: { actor: Account; teachers: Teacher[]; workspace: Workspace; scores: Record<string, number[]>; gradebook?: Gradebook; details?: (rubric: number) => ReturnType<typeof evaluationDetails> }) {
   const [open, setOpen] = useState(false)
@@ -89,7 +89,7 @@ export function ResultsConsultation({ actor, teachers, workspace, scores, gradeb
           <p>{item.detail}
           </p>
           <p>{validation?.justification}
-          </p>{item.content && <a className="ui-button ui-button--secondary" href={item.content} download={item.fileName ?? `${item.title}.pdf`}>Descargar evidencia</a>}
+          </p>{item.content && <ActionLink variant="secondary" href={item.content} download={item.fileName ?? `${item.title}.pdf`}>Descargar evidencia</ActionLink>}
         </details>
       })}{!docs.length && <p className="ui-muted">{selected === 4 ? 'La clase magistral y entrevista fueron registradas por la comisión.' : 'Puntaje registrado por la comisión en este rubro.'}
       </p>}

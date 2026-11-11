@@ -1,5 +1,5 @@
-import { createEmptyState } from './state'
 import type { ApplicationState } from './state'
+import { createEmptyState } from './state'
 
 /** View state boundary. Supply persisted data and actions when the API is defined. */
 export type ApplicationStore = {
