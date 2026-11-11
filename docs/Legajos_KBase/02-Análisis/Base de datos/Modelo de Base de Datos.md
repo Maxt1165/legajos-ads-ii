@@ -105,7 +105,7 @@ WHERE esAdministrador = TRUE AND activo = TRUE ;
 | PK  | id              | BIGINT         | 1        | 1      |                       |       |
 | FK  | idUsuario       | INT            | 1        | 0      |                       |       |
 | FK  | idSesionUsuario | BIGINT         | 1        | 0      |                       |       |
-| FK  | idVersionDoc    | SMALLINT       | 0        | 0      |                       |       |
+| FK  | idVersionDoc    | INT            | 0        | 0      |                       |       |
 |     | accion          | VARCHAR        | 1        | 0      |                       |       |
 |     | fechaHora       | TIMESTAMPTZ(3) | 1        | 0      | CURRENT_<br>TIMESTAMP |       |
 |     | antes           | JSONB          | 0        | 0      |                       |       |
@@ -198,15 +198,15 @@ WHERE esAdministrador = TRUE AND activo = TRUE ;
 
 ### Convocatoria
 
-| *   | Atributo      | Tipo de Dato   | NOT NULL | UNIQUE | DEFAULT | CHECK        |
-| --- | ------------- | -------------- | -------- | ------ | ------- | ------------ |
-| PK  | id            | INT            | 1        | 1      |         |              |
-| FK  | idFacultad    | SMALLINT       | 1        | 0      |         |              |
-|     | tipoProceso   | BOOLEAN        | 1        | 0      |         |              |
-|     | numResolucion | VARCHAR        | 0        | 0      |         |              |
-|     | fechaApertura | TIMESTAMPTZ(0) | 1        | 0      |         |              |
-|     | fechaCierre   | TIMESTAMPTZ(0) | 0        | 0      |         |              |
-|     | estado        | CHAR(1)        | 1        | 0      |         | `IN (0,1,2)` |
+| *   | Atributo      | Tipo de Dato   | NOT NULL | UNIQUE | DEFAULT | CHECK      |
+| --- | ------------- | -------------- | -------- | ------ | ------- | ---------- |
+| PK  | id            | INT            | 1        | 1      |         |            |
+| FK  | idFacultad    | SMALLINT       | 1        | 0      |         |            |
+|     | tipoProceso   | BOOLEAN        | 1        | 0      |         |            |
+|     | numResolucion | VARCHAR        | 0        | 0      |         |            |
+|     | fechaApertura | TIMESTAMPTZ(0) | 1        | 0      |         |            |
+|     | fechaCierre   | TIMESTAMPTZ(0) | 0        | 0      |         |            |
+|     | estado        | CHAR(1)        | 1        | 0      |         | IN (0,1,2) |
 
 
 **Checks compuestos** 
@@ -224,7 +224,7 @@ WHERE esAdministrador = TRUE AND activo = TRUE ;
 | FK  | idConvocatoria      | INT            | 1        | 0      |                       |                                          |
 | FK  | idLegajo            | INT            | 1        | 0      |                       |                                          |
 |     | fechaHora           | TIMESTAMPTZ(0) | 1        | 0      | CURRENT_<br>TIMESTAMP |                                          |
-|     | estado              | CHAR(1)        |          | 0      |                       | `IN (0,1,2)`                             |
+|     | estado              | CHAR(1)        |          | 0      |                       | IN (0,1,2)                               |
 |     | categoriaSolicitada | CATEGORIA      | 0        | 0      |                       | IS NULL OR  IN ('ASOCIADO', 'PRINCIPAL') |
 
 **Uniques y Checks compuestos**
@@ -368,17 +368,17 @@ WHERE esAdministrador = TRUE AND activo = TRUE ;
 
 ### EvaluacionLegajo
 
-| *   | Atributo           | Tipo de Dato   | NOT NULL | UNIQUE | DEFAULT | CHECK |
-| --- | ------------------ | -------------- | -------- | ------ | ------- | ----- |
-| PK  | id                 | INT            | 1        | 1      |         |       |
-| FK  | idComisionAsignada | INT            | 1        | 0      |         |       |
-|     | fechaInicio        | TIMESTAMPTZ(0) | 1        | 0      |         |       |
-|     | fechaConclusion    | TIMESTAMPTZ(0) | 0        | 0      |         |       |
-|     | estado             | CHAR(1)        | 1        | 0      |         |       |
-|     | puntajeTotal       | DECIMAL(6,3)   | 0        | 0      |         | >=0   |
-|     | cumpleMinimo       | BOOLEAN        | 0        | 0      |         |       |
-|     | puntajePorRubro    | JSON           | 0        | 0      |         |       |
-|     | recomendacion      | VARCHAR(3000)  | 0        | 0      |         |       |
+| *   | Atributo           | Tipo de Dato   | NOT NULL | UNIQUE | DEFAULT | CHECK      |
+| --- | ------------------ | -------------- | -------- | ------ | ------- | ---------- |
+| PK  | id                 | INT            | 1        | 1      |         |            |
+| FK  | idComisionAsignada | INT            | 1        | 0      |         |            |
+|     | fechaInicio        | TIMESTAMPTZ(0) | 1        | 0      |         |            |
+|     | fechaConclusion    | TIMESTAMPTZ(0) | 0        | 0      |         |            |
+|     | estado             | CHAR(1)        | 1        | 0      |         | IN (0,1,2) |
+|     | puntajeTotal       | DECIMAL(6,3)   | 0        | 0      |         | >=0        |
+|     | cumpleMinimo       | BOOLEAN        | 0        | 0      |         |            |
+|     | puntajePorRubro    | JSON           | 0        | 0      |         |            |
+|     | recomendacion      | VARCHAR(3000)  | 0        | 0      |         |            |
 
 **Checks compuestos**
 
@@ -387,17 +387,17 @@ WHERE esAdministrador = TRUE AND activo = TRUE ;
 
 ### PresentacionMerito
 
-| *   | Atributo          | Tipo de Dato   | NOT NULL | UNIQUE | DEFAULT | CHECK |
-| --- | ----------------- | -------------- | -------- | ------ | ------- | ----- |
-| PK  | id                | INT            | 1        | 1      |         |       |
-| FK  | idPostulacion     | INT            | 1        | 0      |         |       |
-| FK  | idRegistroMerito  | INT            | 1        | 0      |         |       |
-| FK  | idVersionDoc      | SMALLINT       | 1        | 0      |         |       |
-| FK  | idSubRubro        | SMALLINT       | 0        | 0      |         |       |
-| FK  | idItem            | SMALLINT       | 0        | 0      |         |       |
-|     | cantidadDeclarada | SMALLINT       | 1        | 0      |         | >0    |
-|     | estado            | BOOLEAN        | 0        | 0      |         |       |
-|     | fechaPresentacion | TIMESTAMPTZ(0) | 1        | 0      |         |       |
+| *   | Atributo          | Tipo de Dato   | NOT NULL | UNIQUE | DEFAULT | CHECK      |
+| --- | ----------------- | -------------- | -------- | ------ | ------- | ---------- |
+| PK  | id                | INT            | 1        | 1      |         |            |
+| FK  | idPostulacion     | INT            | 1        | 0      |         |            |
+| FK  | idRegistroMerito  | INT            | 1        | 0      |         |            |
+| FK  | idVersionDoc      | INT            | 1        | 0      |         |            |
+| FK  | idSubRubro        | SMALLINT       | 0        | 0      |         |            |
+| FK  | idItem            | SMALLINT       | 0        | 0      |         |            |
+|     | cantidadDeclarada | SMALLINT       | 1        | 0      |         | >0         |
+|     | estado            | BOOLEAN        | 1        | 0      | 0       | IN (0,1,2) |
+|     | fechaPresentacion | TIMESTAMPTZ(0) | 1        | 0      |         |            |
 
 **Unique y Check compuestos**
 
@@ -409,7 +409,7 @@ WHERE esAdministrador = TRUE AND activo = TRUE ;
 | *   | Atributo           | Tipo de Dato   | NOT NULL | UNIQUE | DEFAULT | CHECK |
 | --- | ------------------ | -------------- | -------- | ------ | ------- | ----- |
 | PK  | id                 | INT            | 1        | 1      |         |       |
-| FK  | idEvaluacionLejajo | INT            | 1        | 0      |         |       |
+| FK  | idEvaluacionLegajo | INT            | 1        | 0      |         |       |
 | FK  | idPresentacionM    | INT            | 1        | 0      |         |       |
 |     | cantidadAcreditada | SMALLINT       | 0        | 0      |         | >=0   |
 |     | aplicaBonificacion | BOOLEAN        | 0        | 0      |         |       |
@@ -427,17 +427,19 @@ WHERE esAdministrador = TRUE AND activo = TRUE ;
 | *     | Atributo           | Tipo de Dato   | NOT NULL | UNIQUE | DEFAULT | CHECK |
 | ----- | ------------------ | -------------- | -------- | ------ | ------- | ----- |
 | PK    | id                 | INT            | 1        | 1      |         |       |
-| FK NN | idEvaluacionLegajo | INT            | 1        | 1      |         |       |
+| FK NN | idEvaluacionLegajo | INT            | 1        | 0      |         |       |
 |       | numero             | SMALLINT       | 1        | 0      |         | >0    |
 |       | version            | SMALLINT       | 1        | 0      |         | >0    |
 |       | fechaEmision       | TIMESTAMPTZ(0) | 0        | 0      |         |       |
 |       | contenido          | JSONB          | 0        | 0      |         |       |
-|       | estadoPublicacion  | BOOLEAN        | 1        | 0      |         |       |
+|       | estadoPublicacion  | BOOLEAN        | 1        | 0      | 0       |       |
 |       | fechaPublicacion   | TIMESTAMPTZ(0) | 0        | 0      |         |       |
 
 **Uniques y Checks compuestos**
 
+* `UNIQUE (idEvaluacionLegajo, version)` | Mas de un informe por evaluacion ante posibilidad de correcciones 
 * `CHECK (fechaPublicacion IS NULL OR (fechaEmision IS NOT NULL AND contenido IS NOT NULL AND (fechaPublicacion >= fechaEmision))` | La publicación requiere una fecha de emisión y una referencia al contenido.   
+* `CHECK (estadoPublicacion = (fechaPublicacion IS NOT NULL))` | Asegura que si estadoPublicacion es TRUE, fechaPublicacion tenga un valor
 ### EvaluacionPrueba
 
 | *   | Atributo           | Tipo de Dato   | NOT NULL | UNIQUE | DEFAULT | CHECK                                        |
@@ -493,9 +495,9 @@ WHERE esAdministrador = TRUE AND activo = TRUE ;
 | SubRubro → PresentacionMerito.idSubRubro                      | 0..1 : 0..N  | Subrubro declarado                                                   |
 | Item → PresentacionMerito.idItem                              | 0..1 : 0..N  | Permite presentar un mérito a nivel de subrubro sin ítem específico  |
 | PresentacionMerito → EvaluacionMerito.idPresentacionM         | 1 : 0..N     | Evaluaciones del mérito presentado                                   |
-| EvaluacionLegajo → EvaluacionMerito.idEvaluacionLejajo        | 1 : 0..N     | Evaluación de legajo asociada                                        |
+| EvaluacionLegajo → EvaluacionMerito.idEvaluacionLegajo        | 1 : 0..N     | Evaluación de legajo asociada                                        |
 | EvaluacionLegajo → EvaluacionPrueba.idEvaluacionLegajo        | 1 : 0..N     | Pruebas de la evaluación de legajo                                   |
-| EvaluacionLegajo → InformeEvaluacion.idEvaluacionLegajo       | 1 : 0..1     | Una evaluación debe tener un informe, pero al inicio aun no existe.  |
+| EvaluacionLegajo → InformeEvaluacion.idEvaluacionLegajo       | 1 : 0..N     | Una evaluación puede tener varias versiones de informe o ninguna al inicio; no se repite la versión dentro de la misma evaluación. |
 | SubRubro → PruebaEvaluacionDetalle.idSubRubro                 | 0..1 : 0..N  | Subrubro evaluado en la prueba registrado en PruebaEvalaucionDetalle |
 | EvaluacionPrueba → PruebaEvaluacionDetalle.idPruebaEvaluacion | 1 : 0..N     | Detalle de la prueba                                                 |
 | Item → PruebaEvaluacionDetalle.idItem                         | 0..1 : 0..N  | Ítem evaluado en la prueba                                           |
@@ -515,7 +517,7 @@ WHERE esAdministrador = TRUE AND activo = TRUE ;
 
 | *   | Atributo          | Tipo de Dato   | NOT NULL | UNIQUE | DEFAULT               | CHECK |
 | --- | ----------------- | -------------- | -------- | ------ | --------------------- | ----- |
-| PK  | id                | SMALLINT       | 1        | 1      |                       |       |
+| PK  | id                | INT            | 1        | 1      |                       |       |
 | FK  | idRegistroMerito  | INT            | 1        | 0      |                       |       |
 |     | numeroVersion     | SMALLINT       | 1        | 0      |                       | >0    |
 |     | nombreArchivo     | VARCHAR        | 1        | 0      |                       |       |
@@ -555,7 +557,7 @@ WHERE esAdministrador = TRUE AND activo = TRUE ;
 | *   | Atributo                | Tipo de Dato   | NOT NULL | UNIQUE | DEFAULT               | CHECK |
 | --- | ----------------------- | -------------- | -------- | ------ | --------------------- | ----- |
 | PK  | id                      | INT            | 1        | 1      |                       |       |
-| FK  | idVersionDocumento      | SMALLINT       | 1        | 1      |                       |       |
+| FK  | idVersionDocumento      | INT            | 1        | 1      |                       |       |
 | FK  | idObservacionDocumental | INT            | 1        | 1      |                       |       |
 |     | descripcionRespuesta    | VARCHAR        | 1        | 0      |                       |       |
 |     | fechaHoraPresentacion   | TIMESTAMPTZ(0) | 1        | 0      | CURRENT_<br>TIMESTAMP |       |

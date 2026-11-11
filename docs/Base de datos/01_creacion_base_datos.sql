@@ -1,70 +1,54 @@
--- Fuente: Modelo de Base de Datos.md (32 tablas y una enumeración).
--- Ejecutar con psql, conectado inicialmente a postgres y con permiso CREATEDB:
---   psql -U postgres -d postgres -f 01_creacion_base_datos.sql
--- Después ejecutar 02_indices.sql. No usar --single-transaction con este archivo:
--- CREATE DATABASE debe ejecutarse fuera de una transacción.
--- Este script es de instalación inicial: la base legajos no debe existir.
--- Las órdenes que comienzan por barra inversa son instrucciones de psql.
--- En pgAdmin, ejecutar CREATE DATABASE por separado, conectarse a legajos
--- y ejecutar desde BEGIN hasta COMMIT, omitiendo las instrucciones de psql.
--- Se conservan los nombres del modelo sin comillas: PostgreSQL los convierte
--- a minúsculas. Los identificadores numéricos se asignan explícitamente,
--- porque el modelo no especifica autoincremento.
--- Las PK y UNIQUE generan sus índices automáticamente en este archivo.
--- Las reglas entre tablas pendientes del documento requieren desarrollo aparte.
--- No se añaden eliminaciones en cascada ni reglas de negocio no definidas.
-\set ON_ERROR_STOP on
+-- Detener si hay error --> usar UTF-8 --> crear BD --> entrar a la BD
+-- "\"" indica comando de psql y debe ejecutarse en dicha terminal
+ 
+\set ON_ERROR_STOP on 
 \encoding UTF8
 
 CREATE DATABASE legajos WITH ENCODING = 'UTF8' TEMPLATE = template0;
-\connect legajos
+\connect legajos 
 
-BEGIN;
-SET LOCAL search_path TO public;
 
--- Se normalizan las etiquetas a mayúsculas para que coincidan con el CHECK
--- de Postulacion.categoriaSolicitada (los ENUM distinguen mayúsculas).
 CREATE TYPE Categoria AS ENUM ('AUXILIAR', 'ASOCIADO', 'PRINCIPAL');
 
--- Seguridad y accesos.
+-- GRUPO: SEGURIDAD Y ACCESOS (Usuario y sesion usuario se crean después de las clases que necesitan referenciar)
 CREATE TABLE Rol (
-    id SMALLINT PRIMARY KEY,
+    id SMALLINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     nombre VARCHAR NOT NULL UNIQUE,
     descripcion VARCHAR(100),
     activo BOOLEAN NOT NULL DEFAULT FALSE
 );
 
 CREATE TABLE Permiso (
-    id SMALLINT PRIMARY KEY,
+    id SMALLINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     nombre VARCHAR(40) NOT NULL UNIQUE,
     descripcion VARCHAR,
     activo BOOLEAN NOT NULL DEFAULT FALSE
 );
 
 CREATE TABLE RolPermiso (
-    id SMALLINT PRIMARY KEY,
+    id SMALLINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idRol SMALLINT NOT NULL REFERENCES Rol (id),
     idPermiso SMALLINT NOT NULL REFERENCES Permiso (id),
     activo BOOLEAN NOT NULL DEFAULT FALSE,
     UNIQUE (idRol, idPermiso)
 );
 
--- Facultad se crea antes de DepartamentoAcademico por su dependencia.
+-- GRUPO: ASIGNACION.
 CREATE TABLE Facultad (
-    id SMALLINT PRIMARY KEY,
+    id SMALLINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     codigoFacultad CHAR(3) NOT NULL UNIQUE,
     nombre VARCHAR(80) NOT NULL UNIQUE
 );
 
--- Docente.
+-- GRUPO: DOCENTE
 CREATE TABLE DepartamentoAcademico (
-    id SMALLINT PRIMARY KEY,
+    id SMALLINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idFacultad SMALLINT NOT NULL REFERENCES Facultad (id),
     nombre VARCHAR(80) NOT NULL UNIQUE
 );
 
 CREATE TABLE Docente (
-    id INT PRIMARY KEY,
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idDepartamento SMALLINT NOT NULL REFERENCES DepartamentoAcademico (id),
     categoria Categoria NOT NULL,
     dni CHAR(8) NOT NULL UNIQUE,
@@ -75,9 +59,9 @@ CREATE TABLE Docente (
     regimen VARCHAR(80),
     fechaNombramiento DATE NOT NULL
 );
-
+-- GRUPO: SEGURIDAD Y ACCESOS  
 CREATE TABLE Usuario (
-    id INT PRIMARY KEY,
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idRol SMALLINT NOT NULL REFERENCES Rol (id),
     idDocente INT REFERENCES Docente (id),
     nombreUsuario VARCHAR NOT NULL UNIQUE,
@@ -88,7 +72,7 @@ CREATE TABLE Usuario (
 );
 
 CREATE TABLE SesionUsuario (
-    id BIGINT PRIMARY KEY,
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idUsuario INT NOT NULL REFERENCES Usuario (id),
     iniciadaEn TIMESTAMPTZ(0) NOT NULL,
     cerradaEn TIMESTAMPTZ(0),
@@ -97,19 +81,22 @@ CREATE TABLE SesionUsuario (
     UNIQUE (id, idUsuario)
 );
 
+-- GRUPO: DOCENTE
 CREATE TABLE Legajo (
-    id INT PRIMARY KEY,
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idDocente INT NOT NULL UNIQUE REFERENCES Docente (id),
     fechaApertura DATE NOT NULL
 );
 
+-- GRUPO: DOCUMENTACION
 CREATE TABLE tipoDocumento (
-    id SMALLINT PRIMARY KEY,
+    id SMALLINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL UNIQUE
 );
 
+-- GRUPO: DOCENTE
 CREATE TABLE RegistroMerito (
-    id INT PRIMARY KEY,
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idLegajo INT NOT NULL REFERENCES Legajo (id),
     descripcion VARCHAR NOT NULL,
     fechaMerito DATE NOT NULL,
@@ -117,8 +104,9 @@ CREATE TABLE RegistroMerito (
     datosEspecíficos JSON
 );
 
+-- GRUPO: DOCUMENTACION
 CREATE TABLE VersionDocumento (
-    id SMALLINT PRIMARY KEY,
+    id SMALLINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idRegistroMerito INT NOT NULL REFERENCES RegistroMerito (id),
     numeroVersion SMALLINT NOT NULL CHECK (numeroVersion > 0),
     nombreArchivo VARCHAR NOT NULL,
@@ -127,8 +115,9 @@ CREATE TABLE VersionDocumento (
     UNIQUE (idRegistroMerito, numeroVersion)
 );
 
+-- GRUPO: SEGURIDAD Y ACCESOS
 CREATE TABLE Auditoria (
-    id BIGINT PRIMARY KEY,
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idUsuario INT NOT NULL,
     idSesionUsuario BIGINT NOT NULL,
     idVersionDoc SMALLINT REFERENCES VersionDocumento (id),
@@ -136,14 +125,13 @@ CREATE TABLE Auditoria (
     fechaHora TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     antes JSONB,
     despues JSONB,
-    -- La FK compuesta garantiza que la sesión pertenezca al autor.
     FOREIGN KEY (idSesionUsuario, idUsuario)
         REFERENCES SesionUsuario (id, idUsuario)
 );
 
--- Asignación.
+-- GRUPO: ASIGNACION.
 CREATE TABLE Convocatoria (
-    id INT PRIMARY KEY,
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idFacultad SMALLINT NOT NULL REFERENCES Facultad (id),
     tipoProceso BOOLEAN NOT NULL,
     numResolucion VARCHAR,
@@ -156,7 +144,7 @@ CREATE TABLE Convocatoria (
 );
 
 CREATE TABLE Postulacion (
-    id INT PRIMARY KEY,
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idConvocatoria INT NOT NULL REFERENCES Convocatoria (id),
     idLegajo INT NOT NULL REFERENCES Legajo (id),
     fechaHora TIMESTAMPTZ(0) NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -168,14 +156,14 @@ CREATE TABLE Postulacion (
 );
 
 CREATE TABLE ComisionEvaluadora (
-    id INT PRIMARY KEY,
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idConvocatoria INT NOT NULL REFERENCES Convocatoria (id),
     idDepartamento SMALLINT NOT NULL REFERENCES DepartamentoAcademico (id),
     fechaInstalacion DATE
 );
 
 CREATE TABLE AsignacionComision (
-    id INT PRIMARY KEY,
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idPostulacion INT NOT NULL REFERENCES Postulacion (id),
     idComision INT NOT NULL REFERENCES ComisionEvaluadora (id),
     fecha DATE NOT NULL,
@@ -183,7 +171,7 @@ CREATE TABLE AsignacionComision (
 );
 
 CREATE TABLE MiembroComision (
-    id INT PRIMARY KEY,
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idComision INT NOT NULL REFERENCES ComisionEvaluadora (id),
     idUsuario INT NOT NULL REFERENCES Usuario (id),
     cargo VARCHAR NOT NULL,
@@ -193,9 +181,9 @@ CREATE TABLE MiembroComision (
     UNIQUE (idComision, idUsuario, fechaIncorporacion)
 );
 
--- Tabla de calificaciones.
+-- GRUPO: TABLA DE CALIFICACIONES
 CREATE TABLE TablaCalificaciones (
-    id SMALLINT PRIMARY KEY,
+    id SMALLINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     resolucion VARCHAR NOT NULL UNIQUE,
     fechaEnVigencia DATE NOT NULL UNIQUE,
     fechaCese DATE UNIQUE,
@@ -207,7 +195,7 @@ CREATE TABLE TablaCalificaciones (
 );
 
 CREATE TABLE Rubro (
-    id SMALLINT PRIMARY KEY,
+    id SMALLINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idTablaCalificacion SMALLINT NOT NULL REFERENCES TablaCalificaciones (id),
     numero INTEGER NOT NULL CHECK (numero > 0),
     denominacion VARCHAR(100) NOT NULL,
@@ -218,7 +206,7 @@ CREATE TABLE Rubro (
 );
 
 CREATE TABLE SubRubro (
-    id SMALLINT PRIMARY KEY,
+    id SMALLINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idRubro SMALLINT NOT NULL REFERENCES Rubro (id),
     descripcion VARCHAR(250) NOT NULL,
     orden SMALLINT NOT NULL CHECK (orden > 0),
@@ -229,7 +217,7 @@ CREATE TABLE SubRubro (
 );
 
 CREATE TABLE Item (
-    id SMALLINT PRIMARY KEY,
+    id SMALLINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idSubRubro SMALLINT NOT NULL REFERENCES SubRubro (id),
     unidad CHAR(1) NOT NULL CHECK (unidad IN ('0', '1', '2')),
     descripcion VARCHAR NOT NULL,
@@ -238,13 +226,13 @@ CREATE TABLE Item (
     bonificacionPorUnidad DECIMAL(5,3) CHECK (bonificacionPorUnidad >= 0)
 );
 
--- Evaluación.
+-- GRUPO: EVALUACION.
 CREATE TABLE EvaluacionLegajo (
-    id INT PRIMARY KEY,
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idComisionAsignada INT NOT NULL REFERENCES AsignacionComision (id),
     fechaInicio TIMESTAMPTZ(0) NOT NULL,
     fechaConclusion TIMESTAMPTZ(0),
-    estado CHAR(1) NOT NULL,
+    estado CHAR(1) NOT NULL CHECK (estado IN ('0', '1', '2')),
     puntajeTotal DECIMAL(6,3) CHECK (puntajeTotal >= 0),
     cumpleMinimo BOOLEAN,
     puntajePorRubro JSON,
@@ -257,7 +245,7 @@ CREATE TABLE EvaluacionLegajo (
 );
 
 CREATE TABLE PresentacionMerito (
-    id INT PRIMARY KEY,
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idPostulacion INT NOT NULL REFERENCES Postulacion (id),
     idRegistroMerito INT NOT NULL REFERENCES RegistroMerito (id),
     idVersionDoc SMALLINT NOT NULL REFERENCES VersionDocumento (id),
@@ -272,16 +260,15 @@ CREATE TABLE PresentacionMerito (
 );
 
 CREATE TABLE EvaluacionMerito (
-    id INT PRIMARY KEY,
-    -- Se conserva idEvaluacionLejajo tal como figura en el documento.
-    idEvaluacionLejajo INT NOT NULL REFERENCES EvaluacionLegajo (id),
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    idEvaluacionLegajo INT NOT NULL REFERENCES EvaluacionLegajo (id),
     idPresentacionM INT NOT NULL REFERENCES PresentacionMerito (id),
     cantidadAcreditada SMALLINT CHECK (cantidadAcreditada >= 0),
     aplicaBonificacion BOOLEAN,
     puntajeCalculado DECIMAL(5,3) CHECK (puntajeCalculado >= 0),
     puntajeAsignado DECIMAL(5,3) CHECK (puntajeAsignado >= 0),
     fechaEvaluacion TIMESTAMPTZ(0),
-    UNIQUE (idEvaluacionLejajo, idPresentacionM),
+    UNIQUE (idEvaluacionLegajo, idPresentacionM),
     CHECK (fechaEvaluacion IS NULL OR (
         cantidadAcreditada IS NOT NULL AND aplicaBonificacion IS NOT NULL
         AND puntajeCalculado IS NOT NULL AND puntajeAsignado IS NOT NULL
@@ -289,23 +276,24 @@ CREATE TABLE EvaluacionMerito (
 );
 
 CREATE TABLE InformeEvaluacion (
-    id INT PRIMARY KEY,
-    idEvaluacionLegajo INT NOT NULL UNIQUE REFERENCES EvaluacionLegajo (id),
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    idEvaluacionLegajo INT NOT NULL REFERENCES EvaluacionLegajo (id),
     numero SMALLINT NOT NULL CHECK (numero > 0),
     version SMALLINT NOT NULL CHECK (version > 0),
     fechaEmision TIMESTAMPTZ(0),
     contenido JSONB,
-    estadoPublicacion BOOLEAN NOT NULL,
+    estadoPublicacion BOOLEAN NOT NULL DEFAULT FALSE,
     fechaPublicacion TIMESTAMPTZ(0),
-    -- Se completa el paréntesis faltante en el CHECK del documento.
+    UNIQUE (idEvaluacionLegajo, version),
     CHECK (fechaPublicacion IS NULL OR (
         fechaEmision IS NOT NULL AND contenido IS NOT NULL
         AND fechaPublicacion >= fechaEmision
-    ))
+    )),
+    CHECK (estadoPublicacion = (fechaPublicacion IS NOT NULL))
 );
 
 CREATE TABLE EvaluacionPrueba (
-    id INT PRIMARY KEY,
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idEvaluacionLegajo INT NOT NULL REFERENCES EvaluacionLegajo (id),
     denominacion VARCHAR NOT NULL
         CHECK (denominacion IN ('CLASE MAGISTRAL', 'ENTREVISTA PERSONAL')),
@@ -314,7 +302,7 @@ CREATE TABLE EvaluacionPrueba (
 );
 
 CREATE TABLE PruebaEvaluacionDetalle (
-    id INT PRIMARY KEY,
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idSubRubro SMALLINT REFERENCES SubRubro (id),
     idItem SMALLINT REFERENCES Item (id),
     idPruebaEvaluacion INT NOT NULL REFERENCES EvaluacionPrueba (id),
@@ -327,7 +315,7 @@ CREATE TABLE PruebaEvaluacionDetalle (
 );
 
 CREATE TABLE AjustePuntaje (
-    id INT PRIMARY KEY,
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idEPruebaDetalle INT REFERENCES PruebaEvaluacionDetalle (id),
     idEvalMerito INT REFERENCES EvaluacionMerito (id),
     puntajeAnterior DECIMAL(5,3) NOT NULL CHECK (puntajeAnterior >= 0),
@@ -339,9 +327,9 @@ CREATE TABLE AjustePuntaje (
     CHECK (puntajeNuevo <> puntajeAnterior)
 );
 
--- Documentación (tipoDocumento y VersionDocumento se crearon antes por las FK).
+-- GRUPO: DOCUMENTACION  
 CREATE TABLE ValidacionDocumento (
-    id INT PRIMARY KEY,
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idPresentacionM INT NOT NULL UNIQUE REFERENCES PresentacionMerito (id),
     decision BOOLEAN,
     fechaHora TIMESTAMPTZ(0),
@@ -350,7 +338,7 @@ CREATE TABLE ValidacionDocumento (
 );
 
 CREATE TABLE ObservacionDocumental (
-    id INT PRIMARY KEY,
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idValidacion INT NOT NULL UNIQUE REFERENCES ValidacionDocumento (id),
     justificacion VARCHAR NOT NULL,
     fechaLimite TIMESTAMPTZ(0),
@@ -358,12 +346,10 @@ CREATE TABLE ObservacionDocumental (
 );
 
 CREATE TABLE Subsanacion (
-    id INT PRIMARY KEY,
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idVersionDocumento SMALLINT NOT NULL UNIQUE REFERENCES VersionDocumento (id),
     idObservacionDocumental INT NOT NULL UNIQUE REFERENCES ObservacionDocumental (id),
     descripcionRespuesta VARCHAR NOT NULL,
     fechaHoraPresentacion TIMESTAMPTZ(0) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     estadoRevision BOOLEAN NOT NULL DEFAULT FALSE
 );
-
-COMMIT;

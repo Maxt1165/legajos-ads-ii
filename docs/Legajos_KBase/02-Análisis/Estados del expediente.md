@@ -18,20 +18,20 @@ Tener documento observado no equivale a no ratificación; obtener 55 no equivale
 
 ## Estados candidatos
 
-| Estado propuesto | Entrada o evidencia | Avance permitido / validación |
-| --- | --- | --- |
-| Preparación | Legajo en actualización y solicitud en preparación | Docente completa información; política de edición a acordar |
-| Inicio autorizado | Actuación de inicio según ratificación/promoción | Comprobar autoridad y requisitos de inicio |
-| Comisión instalada | Designación, citación e instalación | Presidente solicita legajo |
-| Legajo recibido | Fecha de recepción por comisión | Abrir revisión y ventana del art. 13.c |
-| En revisión documental | Revisión de integridad | Evaluar o registrar omisiones |
-| En subsanación | Omisiones y otorgamiento de 3 días hábiles | Recibir respuesta y decisión de comisión |
-| En evaluación | Documentos de oficio comunicados y evidencias disponibles | Registrar tabla, clase y entrevista |
-| Resultados registrados | Puntajes y acta de sesión | Publicar y tramitar actuaciones posteriores |
-| Resultados publicados | Fecha y soporte de publicación | Gestionar reclamaciones; coordinación temporal pendiente |
-| Informe elevado | Informe, recomendación y actuados enviados | Consejo de Facultad revisa |
-| Aprobado por Consejo de Facultad | Acuerdo por mayoría simple | Remitir al Consejo Universitario |
-| Resuelto por Consejo Universitario | Resolución y resultado | Registrar efectos y, si procede, ejecución de promoción |
+| Estado propuesto                   | Entrada o evidencia                                       | Avance permitido / validación                               |
+| ---------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------- |
+| Preparación                        | Legajo en actualización y solicitud en preparación        | Docente completa información; política de edición a acordar |
+| Inicio autorizado                  | Actuación de inicio según ratificación/promoción          | Comprobar autoridad y requisitos de inicio                  |
+| Comisión instalada                 | Designación, citación e instalación                       | Presidente solicita legajo                                  |
+| Legajo recibido                    | Fecha de recepción por comisión                           | Abrir revisión y ventana del art. 13.c                      |
+| En revisión documental             | Revisión de integridad                                    | Evaluar o registrar omisiones                               |
+| En subsanación                     | Omisiones y otorgamiento de 3 días hábiles                | Recibir respuesta y decisión de comisión                    |
+| En evaluación                      | Documentos de oficio comunicados y evidencias disponibles | Registrar tabla, clase y entrevista                         |
+| Resultados registrados             | Puntajes y acta de sesión                                 | Publicar y tramitar actuaciones posteriores                 |
+| Resultados publicados              | Fecha y soporte de publicación                            | Gestionar reclamaciones; coordinación temporal pendiente    |
+| Informe elevado                    | Informe, recomendación y actuados enviados                | Consejo de Facultad revisa                                  |
+| Aprobado por Consejo de Facultad   | Acuerdo por mayoría simple                                | Remitir al Consejo Universitario                            |
+| Resuelto por Consejo Universitario | Resolución y resultado                                    | Registrar efectos y, si procede, ejecución de promoción     |
 
 ## Trámites y banderas separados
 
