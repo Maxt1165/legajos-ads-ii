@@ -1,9 +1,8 @@
-use chrono::{DateTime, Utc};
 use sqlx::PgPool;
 use uuid::Uuid;
 
 use crate::{
-    entities::legajo::{CambioEstadoLegajo, LegajoDocente, NuevaLegajo},
+    entities::legajo::{LegajoDocente, NuevaLegajo},
     repositories::actividad,
 };
 

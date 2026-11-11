@@ -1,9 +1,8 @@
-use chrono::{DateTime, Utc};
 use sqlx::PgPool;
 use uuid::Uuid;
 
 use crate::{
-    entities::evaluacion::{Evaluacion, NuevaEvaluacion, PuntajeEntrada, PuntajeRubro},
+    entities::evaluacion::{Evaluacion, NuevaEvaluacion, PuntajeRubro},
     entities::resultado::{PuntajeRubroResultado, ResultadoLegajo},
     repositories::actividad,
 };

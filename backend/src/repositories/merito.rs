@@ -1,4 +1,3 @@
-use chrono::NaiveDate;
 use sqlx::PgPool;
 use uuid::Uuid;
 
@@ -85,7 +84,7 @@ impl MeritoRepository {
         let mut sets = Vec::new();
         let mut bind_count = 1;
 
-        if let Some(rubro) = datos.rubro {
+        if let Some(_rubro) = datos.rubro {
             sets.push(format!("rubro = ${bind_count}"));
             bind_count += 1;
         }
