@@ -5,7 +5,6 @@ use axum::{
     http::StatusCode,
     Extension, Json,
 };
-use sqlx;
 use uuid::Uuid;
 
 use crate::{

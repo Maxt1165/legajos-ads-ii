@@ -1,5 +1,3 @@
-use std::sync::Arc;
-
 use argon2::{
     password_hash::{rand_core::OsRng, PasswordHasher, SaltString},
     Argon2,
@@ -22,15 +20,16 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     sqlx::query("CREATE SCHEMA IF NOT EXISTS app").execute(&pool).await?;
 
     // Solicitar datos del administrador por consola
-    let nombre: String = rpassword::prompt_password_stdout("Nombre del administrador: ")?;
-    let correo: String = rpassword::prompt_password_stdout("Correo institucional (@unp.edu.pe): ")?;
-    let password: String = rpassword::prompt_password_stdout("Contraseña: ")?;
+    let nombre: String = rpassword::prompt_password("Nombre del administrador: ")?;
+    let correo: String = rpassword::prompt_password("Correo institucional (@unp.edu.pe): ")?;
+    let password: String = rpassword::prompt_password("Contraseña: ")?;
 
     // Hashear contraseña con Argon2
     let salt = SaltString::generate(&mut OsRng);
     let argon2 = Argon2::default();
     let password_hash = argon2
-        .hash_password(password.as_bytes(), &salt)?
+        .hash_password(password.as_bytes(), &salt)
+        .map_err(|e| e.to_string())?
         .to_string();
 
     // Insertar rol Administrador si no existe
