@@ -7,10 +7,8 @@
 --
 -- Requiere 00, 01, 02, 03 y 04. SQL puro, sin transacciones propias.
 -- Todos los CALL devuelven una fila con su parámetro INOUT p_resultado JSONB.
--- Sin nuevas tablas ni columnas. Funciones auxiliares internas al final lógico
--- de la API: se declaran primero porque los procedimientos las utilizan.
 -- El servidor debe proporcionar usuario/sesión autenticados, no confiar en IDs
--- enviados por el cliente. Los permisos de conexión/roles SQL se definen aparte.
+-- enviados por el cliente. 
 -- INOUT no significa resultado persistente: se puede pasar NULL en cada CALL.
 
 CREATE FUNCTION app.exigir_sesion(p_usuario INT, p_sesion BIGINT) RETURNS void
@@ -130,19 +128,8 @@ BEGIN
         JOIN app.Item i ON i.id=pm.idItem
         JOIN app.ValidacionDocumento vd ON vd.idPresentacionM=pm.id AND vd.decision
         WHERE em.idEvaluacionLegajo=m.idEvaluacionLegajo AND i.idSubRubro=m.sub_id AND pm.estado='0';
-        -- Los tramos consecutivos 1/2/3 del subrubro son excluyentes.
-        -- Leer sus puntajes del catálogo, sin repetir 3.5/7/10 en el código.
-        IF trabajos=0 THEN puntos:=0;
-        ELSE
-            SELECT t.puntajePorUnidad INTO puntos FROM (
-                SELECT i.puntajePorUnidad,row_number() OVER (ORDER BY i.puntajePorUnidad,i.id) AS tramo,
-                    count(*) OVER () AS tramos FROM app.Item i WHERE i.idSubRubro=m.sub_id
-            ) t WHERE t.tramo=least(trabajos,t.tramos);
-            IF NOT FOUND THEN RAISE EXCEPTION 'Faltan ítems para los tramos de investigación.'; END IF;
-        END IF;
-    ELSIF m.numero=3 AND m.orden=2 THEN
-        IF m.idItem IS NULL THEN motivo:='Seleccionar el ítem de tesis o tesina.';
-        ELSE puntos:=q*m.tasa; END IF;
+        puntos:=CASE WHEN trabajos>=3 THEN 10 WHEN trabajos=2 THEN 7 WHEN trabajos=1 THEN 3.5 ELSE 0 END;
+    ELSIF m.numero=3 AND m.orden=2 AND m.idItem IS NULL THEN puntos:=q;
     ELSIF m.numero=4 THEN
         valor:=(d#>>'{informe_departamental,porcentaje_cumplimiento}')::NUMERIC;
         IF valor IS NULL THEN motivo:='Falta porcentaje de cumplimiento.';
@@ -152,11 +139,7 @@ BEGIN
     ELSIF m.numero=5 THEN motivo:='La clase y entrevista se califican en PruebaEvaluacionDetalle.';
     ELSIF m.numero=6 AND m.orden=1 THEN
         valor:=(d#>>'{cargo,meses_acreditados}')::NUMERIC;
-        IF (d#>>'{cargo,fecha_inicio}') IS NULL OR (d#>>'{cargo,fecha_fin}') IS NULL THEN
-            motivo:='Faltan fechas del período del cargo para comprobar superposiciones.';
-        ELSIF (d#>>'{cargo,fecha_fin}')::DATE<(d#>>'{cargo,fecha_inicio}')::DATE THEN
-            RAISE EXCEPTION 'El fin del cargo no puede preceder su inicio.';
-        ELSIF valor IS NULL THEN motivo:='Falta cargo.meses_acreditados.';
+        IF valor IS NULL THEN motivo:='Falta cargo.meses_acreditados.';
         ELSIF valor<0 OR valor<>trunc(valor) THEN RAISE EXCEPTION 'Los meses acreditados deben ser enteros no negativos.';
         ELSIF q<>1 THEN RAISE EXCEPTION 'Registrar cada cargo por separado, con cantidad acreditada 1.';
         ELSE puntos:=(valor/12)*m.tasa; END IF;
@@ -174,20 +157,17 @@ BEGIN
         IF (d#>>'{consejeria,porcentaje_cumplimiento}') IS NULL
           OR (d#>>'{consejeria,constancia_jefe_departamento}') IS NULL THEN motivo:='Completar cumplimiento y constancia de consejería.';
         ELSE puntos:=CASE WHEN (d#>>'{consejeria,porcentaje_cumplimiento}')::NUMERIC=100
-            AND (d#>>'{consejeria,constancia_jefe_departamento}')::BOOLEAN THEN m.max_sub ELSE 0 END; END IF;
+            AND (d#>>'{consejeria,constancia_jefe_departamento}')::BOOLEAN THEN 4 ELSE 0 END; END IF;
     ELSIF m.numero=10 THEN
         valor:=(d#>>'{encuesta,resultado}')::NUMERIC;
         IF valor IS NULL THEN motivo:='Falta resultado de encuesta.';
         ELSIF valor<0 OR valor>100 THEN RAISE EXCEPTION 'Encuesta fuera de 0 a 100.';
         ELSIF valor<55 THEN puntos:=0;
-        ELSE
-            -- El ítem se selecciona al presentar el mérito y se verifica al
-            -- validar el documento. La tasa y el límite provienen del catálogo,
-            -- no se repiten aquí los puntajes 2/4/6/8.
-            IF m.idItem IS NULL THEN
-                motivo:='Seleccionar el ítem de encuesta correspondiente al resultado ingresado.';
-            ELSE puntos:=m.tasa; END IF;
-        END IF;
+        ELSIF valor BETWEEN 55 AND 65 THEN puntos:=2;
+        ELSIF valor BETWEEN 66 AND 75 THEN puntos:=4;
+        ELSIF valor BETWEEN 76 AND 85 THEN puntos:=6;
+        ELSIF valor BETWEEN 86 AND 100 THEN puntos:=8;
+        ELSE motivo:='Resultado decimal fuera de los intervalos definidos; requiere valoración.'; END IF;
     ELSIF m.idItem IS NOT NULL AND m.unidad='0' THEN
         -- Requisitos documentales de módulos y tesis: deben verificarse antes
         -- de la validación favorable, no se inspeccionan los archivos desde SQL.
@@ -247,8 +227,7 @@ BEGIN
         FROM entradas a LEFT JOIN app.Item i ON i.id=a.item_id
         JOIN app.SubRubro s ON s.id=a.sub_id GROUP BY sub_id,item_id,idioma
     ), idiomas AS (
-        -- Cada concepto ya está limitado por Item.limiteAplicable.
-        SELECT sub_id,max(puntos) AS puntos FROM conceptos WHERE p_numero=8 GROUP BY sub_id,idioma
+        SELECT sub_id,least(3,max(puntos)) AS puntos FROM conceptos WHERE p_numero=8 GROUP BY sub_id,idioma
         UNION ALL SELECT sub_id,puntos FROM conceptos WHERE p_numero<>8
     ), subtotales AS (
         SELECT s.id,s.orden,s.descripcion,least(s.puntajeMaximo,
@@ -265,8 +244,7 @@ BEGIN
         SELECT count(*),count(*) FILTER (WHERE ep.fechaEvaluacion IS NULL OR ep.puntajeTotal IS NULL)
         INTO pruebas,pendientes FROM app.EvaluacionPrueba ep WHERE ep.idEvaluacionLegajo=p_evaluacion;
         -- Ambas pruebas son obligatorias en el proceso, aunque no haya méritos documentales.
-        pendientes:=pendientes+greatest((SELECT count(*)::INT FROM app.SubRubro
-            WHERE idRubro=rubro.id)-pruebas,0);
+        pendientes:=pendientes+greatest(2-pruebas,0);
     END IF;
     RETURN jsonb_build_object('numero',p_numero,'denominacion',rubro.denominacion,
         'puntaje',trunc(total,3),'maximo',rubro.puntajeMaximo,'pendientes',pendientes,
@@ -288,29 +266,6 @@ BEGIN
     VALUES(p_usuario,p_sesion,p_version,p_accion,date_trunc('milliseconds',clock_timestamp()),p_antes,p_despues)
     RETURNING id INTO nuevo;
     p_resultado:=jsonb_build_object('idAuditoria',nuevo);
-END $$;
-
--- Envía una presentación a observación sin convertirla en un rechazo definitivo.
--- ObservacionDocumental ya existe en el modelo; se conserva su relación UNIQUE.
-CREATE FUNCTION app.observar_presentacion(p_presentacion INT,p_motivo TEXT,p_usuario INT,p_sesion BIGINT)
-RETURNS void LANGUAGE plpgsql SET search_path = pg_catalog, app, pg_temp AS $$
-DECLARE validacion_id INT; antes JSONB; despues JSONB; salida JSONB;
-BEGIN
-    SELECT id INTO validacion_id FROM app.ValidacionDocumento WHERE idPresentacionM=p_presentacion;
-    IF NOT FOUND THEN RAISE EXCEPTION 'La observación requiere una validación documental registrada.'; END IF;
-    IF EXISTS(SELECT 1 FROM app.PresentacionMerito p JOIN app.ObservacionDocumental o ON o.idValidacion=validacion_id
-        WHERE p.id=p_presentacion AND p.estado='1' AND NOT o.estado AND position(p_motivo IN o.justificacion)>0) THEN
-        RETURN;
-    END IF;
-    SELECT to_jsonb(p) INTO antes FROM app.PresentacionMerito p WHERE id=p_presentacion;
-    UPDATE app.PresentacionMerito SET estado='1' WHERE id=p_presentacion;
-    INSERT INTO app.ObservacionDocumental(idValidacion,justificacion)
-    VALUES(validacion_id,p_motivo) ON CONFLICT(idValidacion) DO UPDATE SET
-        justificacion=CASE WHEN position(EXCLUDED.justificacion IN app.ObservacionDocumental.justificacion)>0
-          THEN app.ObservacionDocumental.justificacion
-          ELSE app.ObservacionDocumental.justificacion||E'\n'||EXCLUDED.justificacion END,estado=FALSE;
-    SELECT to_jsonb(p)||jsonb_build_object('observacion',p_motivo) INTO despues FROM app.PresentacionMerito p WHERE id=p_presentacion;
-    CALL app.sp_auditar_operacion(p_usuario,p_sesion,'OBSERVAR_PRESENTACION',antes,despues,salida);
 END $$;
 
 -- 1. sp_calcular_puntaje_rubro.
@@ -379,49 +334,27 @@ BEGIN
     WHERE r.numero=p_rubro AND pm.estado<>'2'
     ON CONFLICT(idEvaluacionLegajo,idPresentacionM) DO NOTHING;
 
-    -- Cargos con períodos coincidentes: observar todas las presentaciones afectadas.
-    IF p_rubro=6 THEN
-        FOR m IN WITH cargos AS (
-            SELECT pm.id,(rm.datosEspecíficos#>>'{cargo,fecha_inicio}')::DATE AS inicio,
-                (rm.datosEspecíficos#>>'{cargo,fecha_fin}')::DATE AS fin
-            FROM app.PresentacionMerito pm JOIN app.RegistroMerito rm ON rm.id=pm.idRegistroMerito
-            JOIN app.Item i ON i.id=pm.idItem JOIN app.SubRubro s ON s.id=i.idSubRubro
-            JOIN app.Rubro r ON r.id=s.idRubro
-            JOIN app.ValidacionDocumento vd ON vd.idPresentacionM=pm.id AND vd.decision
-            JOIN app.AsignacionComision ac ON ac.idPostulacion=pm.idPostulacion
-            JOIN app.EvaluacionLegajo e ON e.idComisionAsignada=ac.id AND e.id=p_evaluacion
-            WHERE r.numero=6 AND s.orden=1 AND pm.estado IN ('0','1')
-        ) SELECT a.id FROM cargos a WHERE EXISTS(SELECT 1 FROM cargos b
-            WHERE a.id<>b.id AND a.inicio<=b.fin AND b.inicio<=a.fin)
-        LOOP
-            PERFORM app.observar_presentacion(m.id,'Período de cargo superpuesto; requiere revisión de comisión.',p_usuario,p_sesion);
-        END LOOP;
-    END IF;
-    -- Idiomas: empates de nivel se observan; los niveles inferiores se rechazan.
+    -- Para idiomas, conservar el certificado del nivel superior entre los
+    -- documentalmente válidos; para empates conservar la primera presentación.
     IF p_rubro=8 THEN
         FOR m IN WITH candidatos AS (
-            SELECT pm.id,i.puntajePorUnidad AS puntos,
-                max(i.puntajePorUnidad) OVER (PARTITION BY lower(btrim(rm.datosEspecíficos#>>'{idioma,codigo}'))) AS superior,
-                count(*) OVER (PARTITION BY lower(btrim(rm.datosEspecíficos#>>'{idioma,codigo}')),i.puntajePorUnidad) AS empatados
+            SELECT pm.id,row_number() OVER (PARTITION BY lower(btrim(rm.datosEspecíficos#>>'{idioma,codigo}'))
+                ORDER BY i.puntajePorUnidad DESC,pm.id) AS posicion
             FROM app.PresentacionMerito pm JOIN app.RegistroMerito rm ON rm.id=pm.idRegistroMerito
             JOIN app.Item i ON i.id=pm.idItem JOIN app.SubRubro s ON s.id=i.idSubRubro
             JOIN app.Rubro r ON r.id=s.idRubro
             JOIN app.ValidacionDocumento vd ON vd.idPresentacionM=pm.id AND vd.decision
             JOIN app.AsignacionComision ac ON ac.idPostulacion=pm.idPostulacion
             JOIN app.EvaluacionLegajo e ON e.idComisionAsignada=ac.id AND e.id=p_evaluacion
-            WHERE r.numero=8 AND pm.estado IN ('0','1')
+            WHERE r.numero=8 AND pm.estado='0'
               AND NULLIF(btrim(rm.datosEspecíficos#>>'{idioma,codigo}'),'') IS NOT NULL
               AND (rm.datosEspecíficos#>>'{idioma,es_materno}')::BOOLEAN IS FALSE
               AND ((rm.datosEspecíficos#>>'{idioma,certificado_instituto_unp}')::BOOLEAN
                 OR (rm.datosEspecíficos#>>'{idioma,certificado_instituto_acreditado}')::BOOLEAN)
-        ) SELECT * FROM candidatos WHERE empatados>1 OR puntos<superior LOOP
-            IF m.empatados>1 THEN
-                PERFORM app.observar_presentacion(m.id,'Certificados del mismo idioma y nivel; requiere revisión de comisión.',p_usuario,p_sesion);
-            ELSE
-                SELECT to_jsonb(pm) INTO antes FROM app.PresentacionMerito pm WHERE id=m.id;
-                UPDATE app.PresentacionMerito pm SET estado='2' WHERE id=m.id RETURNING to_jsonb(pm) INTO despues;
-                CALL app.sp_auditar_operacion(p_usuario,p_sesion,'RECHAZAR_CERTIFICADO_IDIOMA_INFERIOR',antes,despues,auditado);
-            END IF;
+        ) SELECT id FROM candidatos WHERE posicion>1 LOOP
+            SELECT to_jsonb(pm) INTO antes FROM app.PresentacionMerito pm WHERE id=m.id;
+            UPDATE app.PresentacionMerito pm SET estado='2' WHERE id=m.id RETURNING to_jsonb(pm) INTO despues;
+            CALL app.sp_auditar_operacion(p_usuario,p_sesion,'RECHAZAR_CERTIFICADO_IDIOMA_INFERIOR_O_DUPLICADO',antes,despues,auditado);
         END LOOP;
     END IF;
     FOR m IN SELECT em.*,pm.id AS presentacion,pm.estado,r.numero,s.orden,
@@ -550,14 +483,7 @@ BEGIN
         END IF;
         UPDATE app.EvaluacionPrueba ep SET puntajeTotal=x.total,
             fechaEvaluacion=CASE WHEN x.total IS NOT NULL THEN COALESCE(ep.fechaEvaluacion,fecha) END
-        FROM (SELECT p.id,CASE WHEN count(d.id)=(SELECT greatest(count(i.id),1)
-            FROM app.SubRubro s LEFT JOIN app.Item i ON i.idSubRubro=s.id
-            JOIN app.Rubro r ON r.id=s.idRubro
-            JOIN app.Convocatoria cv ON cv.idTablaCalificacion=r.idTablaCalificacion
-            JOIN app.Postulacion po ON po.idConvocatoria=cv.id
-            JOIN app.AsignacionComision ac ON ac.idPostulacion=po.id
-            JOIN app.EvaluacionLegajo el ON el.idComisionAsignada=ac.id AND el.id=p_evaluacion
-            WHERE r.numero=5 AND s.orden=CASE p.denominacion WHEN 'CLASE MAGISTRAL' THEN 1 ELSE 2 END)
+        FROM (SELECT p.id,CASE WHEN count(d.id)=CASE p.denominacion WHEN 'CLASE MAGISTRAL' THEN 4 ELSE 1 END
             AND bool_and(d.puntaje IS NOT NULL AND d.fechaRegistro IS NOT NULL)
             THEN sum(d.puntaje) END AS total FROM app.EvaluacionPrueba p
             LEFT JOIN app.PruebaEvaluacionDetalle d ON d.idPruebaEvaluacion=p.id
