@@ -1,14 +1,8 @@
-import type { InputHTMLAttributes, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { useId } from 'react'
-import { classes } from '../../lib/classes'
+import type { ControlProps } from './control'
 
 export type FieldProps = { label: string; hint?: string; error?: string; required?: boolean }
-type ControlProps = {
-  id?: string
-  className?: string
-  'aria-describedby'?: string
-  'aria-invalid'?: InputHTMLAttributes<HTMLInputElement>['aria-invalid']
-}
 
 /** Etiqueta visible e IDs estables; ayuda y error asociados al control. */
 export function Field({
@@ -45,16 +39,3 @@ export function Field({
     </div>
   )
 }
-
-export function controlProps(native: ControlProps, field: ControlProps) {
-  return {
-    ...field,
-    'aria-describedby':
-      [field['aria-describedby'], native['aria-describedby']]
-        .filter(Boolean)
-        .join(' ') || undefined,
-    'aria-invalid': field['aria-invalid'] ?? native['aria-invalid'],
-    className: classes('ui-control', native.className),
-  }
-}
-
