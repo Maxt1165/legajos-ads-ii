@@ -64,7 +64,8 @@
 | b) Conocimiento y dominio de la asignatura           | Máximo 03 puntos |
 | c) Capacidad de respuesta a las preguntas del Jurado | Máximo 03 puntos |
 | d) Uso apropiado de recursos didácticos              | Máximo 01 puntos |
-| 5.2. Entrevista personal                             | Máximo 02 puntos |
+| 5.2. Entrevista personalen                           | Máximo 02 puntos |
+|                                                      |                  |
 
 | CONCEPTO                                                                 | PUNTAJE               |
 | ------------------------------------------------------------------------ | --------------------- |
@@ -135,26 +136,26 @@
 
 ---
 
-## Tabla de calificaciones
+## EXPLICACION DE DECISIONES PARA SCRIPT 5
 
 Fuente: [[Reglamento.pdf#page=8|tabla, pp. 8-10]] y arts. 14 y 18. Máximo **100**, mínimo **55 sin redondeo**. Superar el umbral no acredita por sí solo todos los requisitos de promoción.
 
 ### Distribución verificada
 
-| N.º | Rubro | Máximo | Página |
-| --- | --- | ---: | ---: |
-| 1 | Grados y títulos | 25 | 8 |
-| 2 | Actualizaciones y capacitaciones | 10 | 8 |
-| 3 | Trabajos de investigación | 10 | 8 |
-| 4 | Informes del Departamento Académico | 6 | 8 |
-| 5 | Clase magistral y entrevista personal | 10 | 8-9 |
-| 6 | Cargos directivos o apoyo administrativo | 7 | 9 |
-| 7 | Elaboración de materiales de enseñanza | 3 | 9 |
-| 8 | Idiomas | 6 | 9 |
-| 9 | Asesoría a alumnos | 9 | 9-10 |
-| 10 | Evaluación de los alumnos | 8 | 9 |
-| 11 | Responsabilidad social universitaria | 6 | 9 |
-| **Total** | | **100** | |
+| N.º       | Rubro                                    |  Máximo | Página |
+| --------- | ---------------------------------------- | ------: | -----: |
+| 1         | Grados y títulos                         |      25 |      8 |
+| 2         | Actualizaciones y capacitaciones         |      10 |      8 |
+| 3         | Trabajos de investigación                |      10 |      8 |
+| 4         | Informes del Departamento Académico      |       6 |      8 |
+| 5         | Clase magistral y entrevista personal    |      10 |    8-9 |
+| 6         | Cargos directivos o apoyo administrativo |       7 |      9 |
+| 7         | Elaboración de materiales de enseñanza   |       3 |      9 |
+| 8         | Idiomas                                  |       6 |      9 |
+| 9         | Asesoría a alumnos                       |       9 |   9-10 |
+| 10        | Evaluación de los alumnos                |       8 |      9 |
+| 11        | Responsabilidad social universitaria     |       6 |      9 |
+| **Total** |                                          | **100** |        |
 
 El art. 14.k dice **proyección social**; la tabla dice **responsabilidad social universitaria**. Se conserva la diferencia para validación, sin crear un duodécimo rubro.
 
@@ -183,14 +184,14 @@ Solo se evalúan eventos obtenidos en la categoría. Se adicionan **0.5 por íte
 
 #### 2.2 Capacitaciones con nivel universitario: máximo 6
 
-| Capacitación | Puntos |
-| --- | ---: |
-| Menos de 40 horas | 0.3 por capacitación |
-| De 40 horas hasta 3 meses | 0.5 por capacitación |
-| De 3 meses a menos de 1 año académico | 1.0 por capacitación |
-| Más de 1 año académico, como diplomados o similares | 1.5 por capacitación |
+| Capacitación                                         |                                       Puntos |
+| ---------------------------------------------------- | -------------------------------------------: |
+| Menos de 40 horas                                    |                         0.3 por capacitación |
+| De 40 horas hasta 3 meses                            |                         0.5 por capacitación |
+| De 3 meses a menos de 1 año académico                |                         1.0 por capacitación |
+| Más de 1 año académico, como diplomados o similares  |                         1.5 por capacitación |
 | Estudios de maestría o doctorado: semestre concluido | 0.5 por semestre; máximo 3.0 en ese concepto |
-
+3.
 Solo cuentan capacitaciones realizadas después de obtener la categoría cuya ratificación se evalúa. Se adicionan **0.5 a cada ítem** si se realizó en el extranjero e implica calificación en instituciones públicas o universidades acreditadas. Tope del subrubro: 6. Fuente: p. 8.
 
 > [!warning] Casos sin criterio cerrado
@@ -249,7 +250,7 @@ Las fracciones de año se puntúan proporcionalmente. Solo cuentan cargos ejerci
 
 #### 6.2 Organización de eventos: máximo 2
 
-Directivo u organizador de seminario, simposio, congreso o similar: **0.5 por evento**, realizado durante la categoría sujeta a ratificación. Es distinto de la participación del rubro 2. No se define si un mismo evento con roles distintos puede sustentar ambos rubros. Fuente: p. 9.
+Directivo u organizador de seminario, simposio, congreso o similar: **0.5 por evento**, realizado durante la categoría sujeta a ratificación. Es distinto de la participación del rubro 2. No se define si un mismo evento con roles distintos puede sustentar ambos rubros. Fuente4. : p. 9.
 
 ### 7. Materiales de enseñanza: máximo 3
 
@@ -287,7 +288,7 @@ Según la nota de p. 10 basta constancia del Jefe de Departamento para consejer�
 | 66 a 75 | 4 |
 | 76 a 85 | 6 |
 | 86 a 100 | 8 |
-
+3. 
 La Comisión Académica UNP elabora la encuesta; cada Facultad la aplica al final de cada semestre. No se determina puntuación para menos de 55, decimales entre intervalos ni agregación de semestres. No convertir esos vacíos tácitamente en cero. Fuente: p. 9.
 
 ### 11. Responsabilidad social universitaria: máximo 6
