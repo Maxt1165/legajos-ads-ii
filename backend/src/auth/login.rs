@@ -13,7 +13,6 @@ use crate::{
         session::{hash_token, COOKIE_SESION},
     },
     config::app_state::AppState,
-    entities::rol::{ADMINISTRADOR, COMISION, DOCENTE},
     error::AppError,
 };
 
@@ -24,19 +23,9 @@ pub struct LoginDatos {
     /// "Recuérdame": cookie persistente de 30 días en vez de cookie de sesión.
     #[serde(default)]
     pub recordar: bool,
-    /// Opcional: rol con el que entrar (debe estar asignado al usuario).
+    /// Opcional: rol con el que entrar. En el modelo nuevo la cuenta tiene un
+    /// solo rol; solo se acepta si coincide con el de la cuenta.
     pub rol: Option<String>,
-}
-
-/// Rol con el que se abre la sesión: el solicitado (si lo tiene) o, por defecto,
-/// Administrador > Comisión de Evaluación > Docente.
-pub fn elegir_rol(roles: &[String], solicitado: Option<&str>) -> Option<String> {
-    if let Some(rol) = solicitado {
-        return roles.iter().find(|r| r.as_str() == rol).cloned();
-    }
-    [ADMINISTRADOR, COMISION, DOCENTE]
-        .iter()
-        .find_map(|preferido| roles.iter().find(|r| r.as_str() == *preferido).cloned())
 }
 
 fn ip_cliente(headers: &HeaderMap) -> String {
@@ -56,6 +45,9 @@ fn ip_cliente(headers: &HeaderMap) -> String {
 }
 
 /// POST /api/auth/login  (CU00 - Iniciar sesión)
+///
+/// La identidad puede ser el nombreUsuario de la cuenta o el correo
+/// institucional del docente vinculado (el correo vive en app.Docente).
 pub async fn login(
     State(state): State<Arc<AppState>>,
     jar: CookieJar,
@@ -66,25 +58,30 @@ pub async fn login(
         return Err(AppError::DemasiadosIntentos);
     }
 
-    let correo = datos.correo.trim().to_lowercase();
-    if correo.is_empty() || datos.password.is_empty() {
-        return Err(AppError::Validacion("Ingresa tu correo y tu contraseña.".into()));
+    let identidad = datos.correo.trim().to_lowercase();
+    if identidad.is_empty() || datos.password.is_empty() {
+        return Err(AppError::Validacion("Ingresa tu usuario y tu contraseña.".into()));
     }
 
     // Mismo error para "usuario no existe" y "contraseña incorrecta".
     let cuenta = state
         .sesion_repository
-        .credenciales_por_correo(&correo)
+        .credenciales_por_identidad(&identidad)
         .await?
         .ok_or(AppError::NoAutenticado)?;
 
-    if !cuenta.activo || !verificar(datos.password, cuenta.password_hash.clone()).await {
+    if !cuenta.activo || !verificar(datos.password, cuenta.contrasena_hash.clone()).await {
         return Err(AppError::NoAutenticado);
     }
 
-    let rol_activo = elegir_rol(&cuenta.roles, datos.rol.as_deref()).ok_or_else(|| {
-        AppError::Prohibido("La cuenta no tiene un rol asignado para ingresar.".into())
-    })?;
+    if let Some(rol_solicitado) = datos.rol.as_deref() {
+        if rol_solicitado != cuenta.rol {
+            return Err(AppError::Prohibido(format!(
+                "La cuenta no tiene el rol solicitado ({rol_solicitado})."
+            )));
+        }
+    }
+    let rol_activo = cuenta.rol.clone();
 
     // Token aleatorio de 256 bits; al cliente va el token, a la BD solo su hash.
     let mut bytes = [0u8; 32];
@@ -94,7 +91,7 @@ pub async fn login(
     let duracion = if datos.recordar { Duration::days(30) } else { Duration::hours(12) };
     state
         .sesion_repository
-        .crear(cuenta.id, &hash_token(&token), &rol_activo, datos.recordar, Utc::now() + duracion)
+        .crear(cuenta.id, &hash_token(&token), datos.recordar, Utc::now() + duracion)
         .await?;
 
     let es_produccion = std::env::var("COOKIE_SECURE")
@@ -116,29 +113,7 @@ pub async fn login(
         Json(json!({
             "usuario": { "id": cuenta.id, "nombre": cuenta.nombre },
             "rol_activo": rol_activo,
-            "roles": cuenta.roles,
+            "roles": [rol_activo],
         })),
     ))
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    fn roles(r: &[&str]) -> Vec<String> {
-        r.iter().map(|s| s.to_string()).collect()
-    }
-
-    #[test]
-    fn rol_por_defecto_prioriza_administrador_luego_comision() {
-        assert_eq!(elegir_rol(&roles(&["Docente", "Administrador"]), None).as_deref(), Some("Administrador"));
-        assert_eq!(elegir_rol(&roles(&["Docente", "Comisión de Evaluación"]), None).as_deref(), Some("Comisión de Evaluación"));
-        assert_eq!(elegir_rol(&roles(&["Docente"]), None).as_deref(), Some("Docente"));
-    }
-
-    #[test]
-    fn rol_solicitado_debe_estar_asignado() {
-        assert_eq!(elegir_rol(&roles(&["Docente"]), Some("Administrador")), None);
-        assert_eq!(elegir_rol(&roles(&["Docente", "Administrador"]), Some("Docente")).as_deref(), Some("Docente"));
-    }
 }

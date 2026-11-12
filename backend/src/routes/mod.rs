@@ -1,41 +1,18 @@
-pub mod actividad;
 pub mod auth;
-pub mod comision;
-pub mod convocatoria;
-pub mod criterio_calificacion;
-pub mod documento;
-pub mod evaluacion;
-pub mod item;
-pub mod legajo;
-pub mod merito;
-pub mod resultado;
-pub mod tabla;
 pub mod usuario;
-pub mod validacion;
 
 use axum::{routing::get, Router};
 use std::sync::Arc;
 
 use crate::config::app_state::AppState;
 
+/// FASE 1 de la migración al modelo de BD de Lesly (scripts 00-05):
+/// solo auth + administración de usuarios están activos. Los demás módulos
+/// (legajo, merito, evaluación, etc.) se portan por fases: sus archivos
+/// siguen en src/ pero fuera de compilación hasta adaptarlos al modelo nuevo.
 pub fn router(state: Arc<AppState>) -> Router<Arc<AppState>> {
     Router::new()
         .route("/health", get(|| async { "ok" }))
         .merge(auth::router())
-        .merge(
-            auth::protected_router(state)
-                .merge(crate::routes::legajo::router())
-                .merge(crate::routes::merito::router())
-                .merge(crate::routes::documento::router())
-                .merge(crate::routes::evaluacion::router())
-                .merge(crate::routes::comision::router())
-                .merge(crate::routes::validacion::router())
-                .merge(crate::routes::item::router())
-                .merge(crate::routes::criterio_calificacion::router())
-                .merge(crate::routes::resultado::router())
-                .merge(crate::routes::usuario::router())
-                .merge(crate::routes::convocatoria::router())
-                .merge(crate::routes::tabla::router())
-                .merge(crate::routes::actividad::router()),
-        )
+        .merge(auth::protected_router(state).merge(usuario::router()))
 }

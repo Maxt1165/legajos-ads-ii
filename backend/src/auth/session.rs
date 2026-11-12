@@ -13,7 +13,8 @@ use crate::{config::app_state::AppState, entities::sesion::UsuarioAutenticado, e
 
 pub const COOKIE_SESION: &str = "legajos_session";
 
-/// En la BD solo se guarda el hash del token; si se filtra la BD, los tokens no sirven.
+/// En la BD solo se guarda el hash del token (dentro de `detallesTecnicos`);
+/// si se filtra la BD, los tokens no sirven.
 pub fn hash_token(token: &str) -> String {
     hex::encode(Sha256::digest(token.as_bytes()))
 }
