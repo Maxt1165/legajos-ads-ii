@@ -18,9 +18,5 @@ pub fn router() -> Router<Arc<AppState>> {
 pub fn protected_router(state: Arc<AppState>) -> Router<Arc<AppState>> {
     Router::new()
         .route("/api/auth/me", get(me))
-        .merge(crate::routes::usuario::router())
-        .merge(crate::routes::convocatoria::router())
-        .merge(crate::routes::tabla::router())
-        .merge(crate::routes::actividad::router())
         .layer(axum::middleware::from_fn_with_state(state, verificar_sesion))
 }

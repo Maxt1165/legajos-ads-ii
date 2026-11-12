@@ -1,5 +1,15 @@
 -- CU05-CU09: Evaluación, puntajes, validaciones, observaciones e informes
 
+-- Comisión evaluadora (debe existir antes que Evaluacion).
+CREATE TABLE ComisionEvaluadora (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    convocatoria_id UUID NOT NULL REFERENCES Convocatoria(id) ON DELETE CASCADE,
+    departamento_id UUID NOT NULL REFERENCES DepartamentoAcademico(id) ON DELETE CASCADE,
+    estado VARCHAR(20) NOT NULL DEFAULT 'Activa' CHECK (estado IN ('Activa', 'Cerrada')),
+    creado_en TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE INDEX ix_comision_convocatoria ON ComisionEvaluadora (convocatoria_id);
+
 -- Evaluación de un legajo por una comisión.
 CREATE TABLE Evaluacion (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),

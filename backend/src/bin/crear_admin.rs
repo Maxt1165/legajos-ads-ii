@@ -5,6 +5,15 @@ use argon2::{
 use dotenvy::dotenv;
 use sqlx::{postgres::PgPoolOptions, PgPool};
 use std::env;
+use std::io::{self, Write};
+
+fn leer_linea(mensaje: &str) -> io::Result<String> {
+    print!("{}", mensaje);
+    io::stdout().flush()?;
+    let mut entrada = String::new();
+    io::stdin().read_line(&mut entrada)?;
+    Ok(entrada.trim().to_string())
+}
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -20,9 +29,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     sqlx::query("CREATE SCHEMA IF NOT EXISTS app").execute(&pool).await?;
 
     // Solicitar datos del administrador por consola
-    let nombre: String = rpassword::prompt_password("Nombre del administrador: ")?;
-    let correo: String = rpassword::prompt_password("Correo institucional (@unp.edu.pe): ")?;
-    let password: String = rpassword::prompt_password("Contraseña: ")?;
+    let nombre: String = leer_linea("Nombre del administrador: ")?;
+    let correo: String = leer_linea("Correo institucional (@unp.edu.pe): ")?;
+    let password: String = leer_linea("Contraseña: ")?;
 
     // Hashear contraseña con Argon2
     let salt = SaltString::generate(&mut OsRng);

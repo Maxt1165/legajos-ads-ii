@@ -1,13 +1,6 @@
 -- Comisión evaluadora y sus miembros
 
-CREATE TABLE ComisionEvaluadora (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    convocatoria_id UUID NOT NULL REFERENCES Convocatoria(id) ON DELETE CASCADE,
-    departamento_id UUID NOT NULL REFERENCES DepartamentoAcademico(id) ON DELETE CASCADE,
-    estado VARCHAR(20) NOT NULL DEFAULT 'Activa' CHECK (estado IN ('Activa', 'Cerrada')),
-    creado_en TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);
-CREATE INDEX ix_comision_convocatoria ON ComisionEvaluadora (convocatoria_id);
+-- ComisionEvaluadora se crea en la migración 5 (antes que Evaluacion).
 
 CREATE TABLE MiembroComision (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
