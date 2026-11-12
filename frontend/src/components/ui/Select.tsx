@@ -1,7 +1,7 @@
 import type { ComponentPropsWithRef } from 'react'
 import type { FieldProps } from './Field'
 import { Field } from './Field'
-import { controlProps } from './controlProps'
+import { controlProps } from './control'
 
 export function Select({
   label,

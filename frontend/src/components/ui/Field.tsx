@@ -1,9 +1,8 @@
 import type { ReactNode } from 'react'
 import { useId } from 'react'
-import type { ControlProps } from './controlProps'
+import type { ControlProps } from './control'
 
 export type FieldProps = { label: string; hint?: string; error?: string; required?: boolean }
-
 
 /** Etiqueta visible e IDs estables; ayuda y error asociados al control. */
 export function Field({
@@ -40,4 +39,3 @@ export function Field({
     </div>
   )
 }
-
