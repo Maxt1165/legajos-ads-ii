@@ -7,8 +7,8 @@ use crate::repositories::{sesion::SesionRepository, usuario::UsuarioRepository};
 
 /// Estado compartido por todos los handlers (se obtiene con `State<Arc<AppState>>`).
 ///
-/// FASE 1 (modelo de Lesly): solo usuario y sesión. Los demás repositorios
-/// vuelven cuando sus módulos se porten al modelo nuevo.
+/// Usuario y sesión conservan sus repositorios; la API del esquema app usa el pool
+/// para transacciones auditadas y llamadas a los procedimientos almacenados.
 pub struct AppState {
     pub pool: PgPool,
     pub usuario_repository: UsuarioRepository,

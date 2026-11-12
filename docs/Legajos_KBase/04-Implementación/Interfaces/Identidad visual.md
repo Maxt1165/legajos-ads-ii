@@ -160,3 +160,41 @@ Relacionados: [[04-Implementación/Interfaces/Identidad visual#Identidad visual]
 `components/layout/WorkspaceLayout` contiene navegación lateral, cabecera, foco de título y contenido. `App.tsx` compone sesión y aplicación; `app/WorkspaceApp` selecciona la pantalla, `workspaceActions` agrupa acciones y `useWorkspaceNavigation` gestiona navegación y foco. Las pantallas administrativas, de legajo y los resúmenes de evaluación están separados por tarea. `lib` reúne clases CSS, normalización de búsqueda, iniciales, fechas, números y suma de puntajes.
 
 El catálogo `ComponentCatalog.tsx` incluye los nuevos controles. Se mantienen los tokens y el diseño existente. Las menciones anteriores a perfiles demo y datos iniciales son históricas: ver [[04-Implementación/Limpieza del frontend]].
+
+## Integración activa — 12/11/2026
+
+La entrada de producción usa `app/ConnectedWorkspace` con sesión y administración
+obtenidas del servidor. Se reutilizan `WorkspaceLayout`, controles y tokens; no
+se añade una paleta ni un componente visual primitivo. `ConnectedUsers` separa
+consulta y carga de catálogos de `UserForm`, el formulario de alta/edición asíncrono.
+Los controles permanecen deshabilitados durante el guardado, los errores conservan
+el borrador y el éxito solo aparece tras una respuesta correcta. Los campos de
+contraseña tienen autocompletado `new-password`; el login acepta usuario o correo.
+
+La fase actual del backend solo habilita autenticación y gestión de cuentas. Las
+demás tareas muestran indisponibilidad explícita, sin indicadores derivados de
+colecciones vacías ni confirmaciones de escrituras locales. El inventario vigente
+y las limitaciones están en `frontend/src/api/README.md`. Esta nota sustituye las
+menciones históricas a integración pendiente de sesión y cuentas.
+
+### Usuarios en modal
+
+El alta y la edición de cuentas se presentan en un `dialog` modal nativo dentro de
+`ConnectedUsers`. Contiene el foco, devuelve el foco al botón de origen y permite
+Escape salvo durante el guardado. Su contenido se desplaza en pantallas pequeñas.
+El selector consume `GET /api/admin/docentes`; no existe una ruta de alta de docentes.
+
+### Integración ampliada de endpoints — 12/11/2026
+
+Se sustituyen los avisos de indisponibilidad por las pantallas de
+`features/connected`. Docentes y formularios de recursos usan modales nativos,
+controles existentes, estados de carga/error y confirmación antes de eliminar o
+cerrar una evaluación. `RemotePanel` comparte composición y formularios; no añade
+primitivos a `components/ui` ni modifica su API. Las listas usan bordes y tokens
+existentes, con detalles adaptables. `Catalog` presenta el árbol del servidor y
+`Evaluation` mantiene la calificación en procedimientos del backend.
+
+Esta ampliación sustituye las notas anteriores de «fase 1» y de inexistencia de
+alta de docentes. Los documentos admiten referencias a archivos existentes;
+subida binaria y descarga de PDF siguen pendientes en el backend. Inventario y
+límites actualizados en `frontend/src/api/README.md`.

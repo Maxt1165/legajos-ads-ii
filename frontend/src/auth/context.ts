@@ -5,6 +5,7 @@ export const SessionContext = createContext<{
   actor: Account
   role: Role
   signOut: () => Promise<void>
+  refresh: () => Promise<void>
 } | null>(null)
 
 export function useSession() {

@@ -37,3 +37,25 @@
     .file-preview { height: 320px; }
   }
 }
+
+/* Formularios conectados de cuentas: conservan los controles y tokens compartidos. */
+.user-form-fields { border: 0; padding: 0; margin: 0; min-width: 0; }
+.user-list-details { min-width: 0; overflow-wrap: anywhere; }
+
+.user-dialog {
+  width: min(42rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  margin: auto; padding: var(--space-5);
+  color: var(--color-text); background: var(--color-surface);
+  border: 1px solid var(--color-border); border-radius: var(--radius-lg, 16px);
+}
+.user-dialog::backdrop { background: rgb(32 51 66 / 40%); }
+
+/* Listados conectados: mismas superficies, bordes y espacios semánticos. */
+.remote-record { border-top: 1px solid var(--color-border); padding-block: var(--space-4); overflow-wrap: anywhere; }
+.remote-details { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.remote-details dt { color: var(--color-text-muted); font-size: .875rem; }
+.remote-details dd { margin: 0; overflow-wrap: anywhere; }
+.remote-details .remote-details { display: block; }
+.remote-details .remote-details > div { margin-block: var(--space-2); }

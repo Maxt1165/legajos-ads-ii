@@ -11,7 +11,8 @@ export const routes = [
   { id: 'documentos', path: '/legajos/documentos', title: 'Revisión documental', description: 'Revisa las evidencias y registra una decisión fundamentada.' },
   { id: 'calificacion', path: '/legajos/calificacion', title: 'Calificación', description: 'Valora los méritos, registra las pruebas y concluye la evaluación.' },
   { id: 'recomendaciones', path: '/legajos/recomendacion', title: 'Recomendación del comité', description: 'Registra una recomendación sustentada en los resultados.' },
-  { id: 'informes', path: '/informes', title: 'Informes de evaluación', description: 'Genera y descarga informes con los datos de la evaluación.' },
+  { id: 'informes', path: '/informes', title: 'Informes de evaluación', description: 'Consulta y publica los informes emitidos al concluir una evaluación.' },
+  { id: 'docentes', path: '/docentes', title: 'Docentes y organización', description: 'Registra docentes y administra la organización académica.' },
   { id: 'usuarios', path: '/usuarios', title: 'Usuarios y roles', description: 'Administra las cuentas, sus roles y su ámbito de trabajo.' },
   { id: 'tabla', path: '/tabla-calificaciones', title: 'Tabla de calificaciones', description: 'Consulta los criterios y prepara nuevas versiones de la tabla.' },
   { id: 'procesos', path: '/procesos', title: 'Convocatorias', description: 'Gestiona los períodos de presentación y evaluación.' },
@@ -28,4 +29,4 @@ export function readRoute(hash = window.location.hash) {
 export function href(id: RouteId, teacherId?: string) {
   return `#${routes.find(r => r.id === id)!.path}${teacherId ? `?docente=${encodeURIComponent(teacherId)}` : ''}`
 }
-export const menuFor = (role: Role): RouteId[] => role === 'Docente' ? ['inicio', 'registro', 'subsanacion', 'resultados'] : role === 'Administrador' ? ['inicio', 'usuarios', 'procesos', 'tabla', 'actividad'] : ['inicio', 'consulta', 'informes', 'actividad']
+export const menuFor = (role: Role): RouteId[] => role === 'Docente' ? ['inicio', 'registro', 'subsanacion', 'resultados'] : role === 'Administrador' ? ['inicio', 'usuarios', 'docentes', 'procesos', 'tabla', 'informes', 'actividad'] : ['inicio', 'consulta', 'documentos', 'calificacion', 'informes', 'actividad']
