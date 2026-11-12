@@ -55,7 +55,7 @@ pub async fn actualizar_merito(
         .actualizar(actor.usuario_id, id, &datos)
         .await
         .map_err(|e| match e {
-            sqlx::Error::RowNotFound => AppError::NoEncontrado("Mérit0 no encontrado.".into()),
+            sqlx::Error::RowNotFound => AppError::NoEncontrado("Mérito no encontrado.".into()),
             _ => AppError::Interno(e.to_string()),
         })?;
     Ok(Json(merito))
@@ -72,7 +72,7 @@ pub async fn eliminar_merito(
         .eliminar(actor.usuario_id, id)
         .await
         .map_err(|e| match e {
-            sqlx::Error::RowNotFound => AppError::NoEncontrado("Mérit0 no encontrado.".into()),
+            sqlx::Error::RowNotFound => AppError::NoEncontrado("Mérito no encontrado.".into()),
             _ => AppError::Interno(e.to_string()),
         })?;
     Ok(StatusCode::NO_CONTENT)

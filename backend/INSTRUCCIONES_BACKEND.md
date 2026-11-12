@@ -212,7 +212,7 @@ backend/
 ### Prerrequisitos
 - **Rust** (rustup ≥ 1.85)
 - **Visual Studio Build Tools** (carga "Desarrollo para el escritorio con C++")
-- **Docker Desktop**
+- **PostgreSQL local** (≥ 14). Docker Desktop es opcional (alternativa vía `docker-compose.yml`).
 
 ### Pasos
 
@@ -220,27 +220,33 @@ backend/
 # 1. Ir al directorio del backend
 cd "C:\Users\ACER\Desktop\Proyecto ADS\legajos-ads-ii\backend"
 
-# 2. Levantar PostgreSQL con Docker
-docker compose up -d
+# 2. Crear la base de datos (una sola vez)
+#    Opción A: en pgAdmin → clic derecho en Bases de datos → Crear → "legajos"
+#    Opción B: en psql/pgAdmin:  CREATE DATABASE legajos;
+#    (Alternativa con Docker: docker compose up -d)
 
 # 3. Configurar variables de entorno
 copy .env.example .env
-# Editar .env si es necesario (DATABASE_URL, FRONTEND_URL, PORT, COOKIE_SECURE)
+# Editar .env con las credenciales locales:
+#   DATABASE_URL=postgres://postgres:<tu_clave>@localhost:5432/legajos
+#   (además: FRONTEND_URL, PORT, COOKIE_SECURE)
 
 # 4. Verificar compilación
 cargo check
 
 # 5. Ejecutar el servidor
-cargo run
+cargo run --bin backend
 
 # 6. (En otra terminal) Crear el primer administrador
 cargo run --bin crear_admin
+#    Credenciales de demo acordadas: legajos@unp.edu.pe / Legajos2026!
 
 # 7. (Opcional) Cargar datos de demo
 # Ejecutar database/datos_demo.sql con psql o DBeaver contra la base "legajos"
 ```
 
-El servidor escucha en `http://localhost:3000`.
+El servidor escucha en `http://localhost:3000`. Al arrancar crea el esquema `app` y aplica
+las migraciones automáticamente (6 migraciones). Verificado en PostgreSQL local sin Docker.
 
 ---
 
@@ -264,7 +270,10 @@ Los documentos/evidencias se guardan como **data-URL base64** en la columna `con
 
 | Ítem | Estado | Observación |
 |------|--------|-------------|
-| `cargo check` | ⏳ Pendiente | Ejecutar para verificar compilación. Puede haber errores menores de tipos o imports. |
+| `cargo check` | ✅ Hecho | Pasa limpio (sin errores ni advertencias) tras corregir rutas duplicadas y `bind_count`. |
+| Servidor levantado | ✅ Hecho | `cargo run --bin backend` corre en `http://0.0.0.0:3000` con PostgreSQL local (sin Docker). |
+| Migraciones aplicadas | ✅ Hecho | 6 migraciones en el esquema `app`. Se movió `ComisionEvaluadora` a la migración 5 (FK de `Evaluacion`). |
+| Primer administrador | ✅ Hecho | `cargo run --bin crear_admin`: `legajos@unp.edu.pe` / `Legajos2026!`. |
 | Mapeo `snake_case` ↔ `camelCase` | ⏳ Pendiente | La API usa `snake_case`; el frontend usa `camelCase`. |
 | Almacenamiento de archivos | ⏳ Pendiente | Actualmente base64 en BD. Decidir S3/disco para producción. |
 | Puntajes con `rust_decimal` | ⏳ Pendiente | Actualmente `f64`. Reglamento exige sin redondeo. |
@@ -278,8 +287,9 @@ Los documentos/evidencias se guardan como **data-URL base64** en la columna `con
 
 ## 8. Próximo paso sugerido
 
-1. Ejecutar `cargo check` en el backend y corregir cualquier error de compilación.
-2. Levantar PostgreSQL con `docker compose up -d`.
-3. Ejecutar `cargo run --bin crear_admin` para crear el primer administrador.
-4. Ejecutar `cargo run` para iniciar el servidor.
-5. En el frontend, configurar `SessionGateway` en modo `server` y reemplazar gradualmente `localStorage` por llamadas reales a los endpoints del backend.
+1. ~~Ejecutar `cargo check`~~ ✅ Compilación verificada y limpia.
+2. ~~Levantar PostgreSQL con Docker~~ ✅ Se usa PostgreSQL local (base `legajos` creada por pgAdmin).
+3. ~~Ejecutar `cargo run --bin crear_admin`~~ ✅ Administrador creado con `Legajos2026!`.
+4. ~~Ejecutar `cargo run`~~ ✅ Servidor corriendo en `http://localhost:3000`.
+5. En el frontend, configurar `SessionGateway` en modo `server` y reemplazar gradualmente `localStorage` por llamadas reales a los endpoints del backend (tarea de Lesly).
+6. Definir con Lesly el reparto Rust/Procedimientos SQL (`sp_calcular_puntaje_rubro`, `sp_recalcular_total_evaluacion`, etc.) y la unificación de esquema con sus scripts (`public` vs `app`).

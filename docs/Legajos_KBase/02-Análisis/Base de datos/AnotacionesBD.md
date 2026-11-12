@@ -68,7 +68,7 @@ Respecto a los atributos denominados estados:
 * En Convocatoria: 0 abierta, 1 cerrada, 2 anulada
 * En Postulación: 0:Recibida, 1:Aceptada, 2: rechazada
 * En evaluacionLegajo: 0:pendiente, 1:emitida, 2:conReclamo 
-* En presentacionMerito: 0: aprobada, 1: observada, 2:rechazada 
+* En presentacionMerito: 0: aceptada, 1: observada, 2:rechazada 
 
 En Convocatoria:
 * BOOLEAN para tipoProceso: 0 Ratificacion,1: Promocion

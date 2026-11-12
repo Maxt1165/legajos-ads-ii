@@ -1,26 +1,59 @@
+use serde_json::json;
 use sqlx::PgPool;
-use uuid::Uuid;
 
 use crate::{
-    entities::{docente::Docente, rol::Rol, usuario::Usuario},
-    repositories::actividad,
+    entities::{docente::Docente, rol::Rol, sesion::UsuarioAutenticado, usuario::Usuario},
+    repositories::sesion::SesionRepository,
 };
 
 /// Datos ya validados de un usuario (los valida el handler).
 pub struct DatosUsuario {
-    pub nombre: String,
-    pub correo_institucional: String,
+    pub nombre_usuario: String,
+    pub rol: String,
+    pub es_administrador: bool,
     pub activo: bool,
-    pub docente_id: Option<Uuid>,
-    pub roles: Vec<String>,
+    pub docente_id: Option<i32>,
 }
 
+/// Identificadores: los scripts de Lesly crean los objetos sin comillas, así
+/// que PostgreSQL los pliega a minúsculas (app.usuario, app.nombreusuario…).
 const SELECT_USUARIO: &str = r#"
-    SELECT u.id, u.nombre, u.correo_institucional, u.activo, u.docente_id,
-           ARRAY(SELECT r.nombre::text FROM usuariorol ur
-                 JOIN rol r ON r.id = ur.rol_id
-                 WHERE ur.usuario_id = u.id ORDER BY r.nombre) AS roles
-    FROM usuario u"#;
+    SELECT u.id,
+           COALESCE(d.nombres || ' ' || d.apellidos, u.nombreusuario) AS nombre,
+           u.nombreusuario AS nombre_usuario,
+           d.correoinstitucional AS correo_institucional,
+           r.nombre AS rol,
+           u.esadministrador AS es_administrador,
+           u.activo,
+           u.iddocente AS docente_id
+    FROM usuario u
+    JOIN rol r ON r.id = u.idrol
+    LEFT JOIN docente d ON d.id = u.iddocente"#;
+
+const SELECT_ROL_ID: &str = "SELECT id FROM rol WHERE nombre = $1";
+
+/// Inserta la auditoría del modelo nuevo (app.Auditoria, ligada a sesión).
+/// Debe llamarse DENTRO de la misma transacción de la operación.
+async fn auditar(
+    tx: &mut sqlx::PgConnection,
+    actor: &UsuarioAutenticado,
+    accion: &str,
+    antes: Option<serde_json::Value>,
+    despues: serde_json::Value,
+) -> Result<(), sqlx::Error> {
+    sqlx::query(
+        r#"INSERT INTO auditoria (idusuario, idsesionusuario, accion, fechahora, antes, despues)
+           VALUES ($1, $2, $3, date_trunc('milliseconds', clock_timestamp()), $4, $5)"#,
+    )
+    .bind(actor.usuario_id)
+    .bind(actor.sesion_id)
+    .bind(accion)
+    .bind(antes)
+    .bind(despues)
+    .execute(tx)
+    .await?;
+    Ok(())
+}
 
 pub struct UsuarioRepository {
     pool: PgPool,
@@ -32,101 +65,120 @@ impl UsuarioRepository {
     }
 
     pub async fn listar(&self, q: Option<&str>, rol: Option<&str>) -> Result<Vec<Usuario>, sqlx::Error> {
-        let consulta = format!(
-            r#"{SELECT_USUARIO}
-               WHERE ($1::text IS NULL
-                      OR LOWER(u.nombre || ' ' || u.correo_institucional) LIKE '%' || LOWER($1) || '%')
-                 AND ($2::text IS NULL
-                      OR EXISTS (SELECT 1 FROM usuariorol ur JOIN rol r ON r.id = ur.rol_id
-                                 WHERE ur.usuario_id = u.id AND r.nombre = $2))
-               ORDER BY u.nombre"#
-        );
-        sqlx::query_as::<_, Usuario>(&consulta)
-            .bind(q)
-            .bind(rol)
-            .fetch_all(&self.pool)
-            .await
+        sqlx::query_as::<_, Usuario>(
+            &format!(
+                r#"{SELECT_USUARIO}
+                   WHERE ($1::text IS NULL OR LOWER(u.nombreusuario) LIKE '%' || LOWER($1) || '%'
+                          OR LOWER(COALESCE(d.nombres || ' ' || d.apellidos, '')) LIKE '%' || LOWER($1) || '%'
+                          OR LOWER(COALESCE(d.correoinstitucional, '')) LIKE '%' || LOWER($1) || '%')
+                     AND ($2::text IS NULL OR r.nombre = $2)
+                   ORDER BY nombre"#
+            )
+        )
+        .bind(q)
+        .bind(rol)
+        .fetch_all(&self.pool)
+        .await
     }
 
-    pub async fn obtener(&self, id: Uuid) -> Result<Usuario, sqlx::Error> {
-        let consulta = format!("{SELECT_USUARIO} WHERE u.id = $1");
-        sqlx::query_as::<_, Usuario>(&consulta)
+    pub async fn obtener(&self, id: i32) -> Result<Usuario, sqlx::Error> {
+        sqlx::query_as::<_, Usuario>(&format!("{SELECT_USUARIO} WHERE u.id = $1"))
             .bind(id)
             .fetch_one(&self.pool)
             .await
     }
 
     pub async fn listar_roles(&self) -> Result<Vec<Rol>, sqlx::Error> {
-        sqlx::query_as::<_, Rol>("SELECT id, nombre::text AS nombre FROM rol ORDER BY nombre")
+        sqlx::query_as::<_, Rol>("SELECT id, nombre FROM rol ORDER BY nombre")
             .fetch_all(&self.pool)
             .await
     }
 
     pub async fn listar_docentes(&self) -> Result<Vec<Docente>, sqlx::Error> {
         sqlx::query_as::<_, Docente>(
-            r#"SELECT d.id, d.nombres_apellidos, d.categoria, d.modalidad, d.regimen_dedicacion,
-                      d.fecha_nombramiento, da.nombre AS departamento
+            r#"SELECT d.id, d.nombres, d.apellidos, d.categoria::text AS categoria, d.dni,
+                      d.modalidad, d.regimen, d.fechanombramiento AS fecha_nombramiento,
+                      da.nombre AS departamento, d.correoinstitucional AS correo_institucional
                FROM docente d
-               JOIN departamentoacademico da ON da.id = d.departamento_id
-               ORDER BY d.nombres_apellidos"#,
+               JOIN departamentoacademico da ON da.id = d.iddepartamento
+               ORDER BY d.apellidos, d.nombres"#,
         )
         .fetch_all(&self.pool)
         .await
     }
 
-    /// CU12 — Registrar usuario (usuario + roles + auditoría en una sola transacción).
+    /// CU12 — Registrar usuario (usuario + auditoría en una sola transacción).
     pub async fn crear(
         &self,
-        actor_id: Uuid,
+        actor: &UsuarioAutenticado,
         datos: &DatosUsuario,
         password_hash: &str,
     ) -> Result<Usuario, sqlx::Error> {
         let mut tx = self.pool.begin().await?;
 
-        let id: Uuid = sqlx::query_scalar(
-            "INSERT INTO usuario (nombre, correo_institucional, password_hash, activo, docente_id)
-             VALUES ($1, $2, $3, $4, $5) RETURNING id",
+        let rol_id: i16 = sqlx::query_scalar(SELECT_ROL_ID)
+            .bind(&datos.rol)
+            .fetch_one(&mut *tx)
+            .await?;
+
+        let id: i32 = sqlx::query_scalar(
+            r#"INSERT INTO usuario (nombreusuario, contrasenahash, activo, iddocente, idrol, esadministrador)
+               VALUES ($1, $2, $3, $4, $5, $6) RETURNING id"#,
         )
-        .bind(&datos.nombre)
-        .bind(&datos.correo_institucional)
+        .bind(&datos.nombre_usuario)
         .bind(password_hash)
         .bind(datos.activo)
         .bind(datos.docente_id)
+        .bind(rol_id)
+        .bind(datos.es_administrador)
         .fetch_one(&mut *tx)
         .await?;
 
-        for rol in &datos.roles {
-            sqlx::query("INSERT INTO usuariorol (usuario_id, rol_id) SELECT $1, id FROM rol WHERE nombre = $2")
-                .bind(id)
-                .bind(rol)
-                .execute(&mut *tx)
-                .await?;
-        }
+        auditar(
+            &mut tx,
+            actor,
+            "CREAR_USUARIO",
+            None,
+            json!({ "id": id, "nombreUsuario": datos.nombre_usuario, "rol": datos.rol }),
+        )
+        .await?;
 
-        actividad::registrar(&mut tx, actor_id, "Registrar usuario", &datos.correo_institucional, Some(id)).await?;
         tx.commit().await?;
         self.obtener(id).await
     }
 
-    /// CU12 — Modificar usuario y roles. `nuevo_hash = Some(..)` restablece la contraseña.
+    /// CU12 — Modificar usuario. `nuevo_hash = Some(..)` restablece la contraseña.
     pub async fn actualizar(
         &self,
-        actor_id: Uuid,
-        id: Uuid,
+        actor: &UsuarioAutenticado,
+        id: i32,
         datos: &DatosUsuario,
         nuevo_hash: Option<&str>,
     ) -> Result<Usuario, sqlx::Error> {
         let mut tx = self.pool.begin().await?;
 
+        let rol_id: i16 = sqlx::query_scalar(SELECT_ROL_ID)
+            .bind(&datos.rol)
+            .fetch_one(&mut *tx)
+            .await?;
+
+        let antes: serde_json::Value =
+            sqlx::query_scalar("SELECT to_jsonb(u) FROM usuario u WHERE id = $1")
+                .bind(id)
+                .fetch_one(&mut *tx)
+                .await?;
+
         let filas = sqlx::query(
-            "UPDATE usuario SET nombre = $2, correo_institucional = $3, activo = $4, docente_id = $5
-             WHERE id = $1",
+            r#"UPDATE usuario
+               SET nombreusuario = $2, activo = $3, iddocente = $4, idrol = $5, esadministrador = $6
+               WHERE id = $1"#,
         )
         .bind(id)
-        .bind(&datos.nombre)
-        .bind(&datos.correo_institucional)
+        .bind(&datos.nombre_usuario)
         .bind(datos.activo)
         .bind(datos.docente_id)
+        .bind(rol_id)
+        .bind(datos.es_administrador)
         .execute(&mut *tx)
         .await?
         .rows_affected();
@@ -135,34 +187,26 @@ impl UsuarioRepository {
         }
 
         if let Some(hash) = nuevo_hash {
-            sqlx::query("UPDATE usuario SET password_hash = $2 WHERE id = $1")
+            sqlx::query("UPDATE usuario SET contrasenahash = $2 WHERE id = $1")
                 .bind(id)
                 .bind(hash)
                 .execute(&mut *tx)
                 .await?;
         }
 
-        sqlx::query("DELETE FROM usuariorol WHERE usuario_id = $1")
-            .bind(id)
-            .execute(&mut *tx)
-            .await?;
-        for rol in &datos.roles {
-            sqlx::query("INSERT INTO usuariorol (usuario_id, rol_id) SELECT $1, id FROM rol WHERE nombre = $2")
-                .bind(id)
-                .bind(rol)
-                .execute(&mut *tx)
-                .await?;
-        }
-
         // Si se desactiva la cuenta o se restablece la contraseña, se cierran sus sesiones.
         if !datos.activo || nuevo_hash.is_some() {
-            sqlx::query("UPDATE sesion SET fecha_cierre = NOW() WHERE usuario_id = $1 AND fecha_cierre IS NULL")
-                .bind(id)
-                .execute(&mut *tx)
-                .await?;
+            SesionRepository::cerrar_de_usuario(&mut tx, id).await?;
         }
 
-        actividad::registrar(&mut tx, actor_id, "Modificar usuario y roles", &datos.correo_institucional, Some(id)).await?;
+        let despues: serde_json::Value =
+            sqlx::query_scalar("SELECT to_jsonb(u) FROM usuario u WHERE id = $1")
+                .bind(id)
+                .fetch_one(&mut *tx)
+                .await?;
+
+        auditar(&mut tx, actor, "ACTUALIZAR_USUARIO", Some(antes), despues).await?;
+
         tx.commit().await?;
         self.obtener(id).await
     }

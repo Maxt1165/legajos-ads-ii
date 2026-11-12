@@ -6,14 +6,13 @@ use axum::{
     Extension, Json,
 };
 use serde::Deserialize;
-use uuid::Uuid;
 
 use crate::{
     auth::password::hashear,
     config::app_state::AppState,
     entities::{
         docente::Docente,
-        rol::{Rol, ADMINISTRADOR, DOCENTE, ROLES_VALIDOS},
+        rol::{Rol, ADMINISTRADOR, COMISION, DOCENTE, ROLES_VALIDOS},
         sesion::UsuarioAutenticado,
         usuario::Usuario,
     },
@@ -27,27 +26,38 @@ pub struct FiltroUsuarios {
     pub rol: Option<String>,
 }
 
-/// Cuerpo de POST /api/admin/usuarios y PUT /api/admin/usuarios/{id}
+/// Cuerpo de POST /api/admin/usuarios y PUT /api/admin/usuarios/{id}.
+///
+/// El modelo nuevo (app.Usuario) tiene UN solo rol por cuenta. Aceptamos
+/// `rol` y, por compatibilidad con el contrato anterior, `roles` (array);
+/// en ese caso se toma el primero válido con la prioridad de siempre:
+/// Administrador > Comisión de Evaluación > Docente.
 #[derive(Debug, Deserialize)]
 pub struct UsuarioEntrada {
-    pub nombre: String,
-    pub correo_institucional: String,
+    /// Antes se llamaba `correo_institucional`; el alias mantiene la
+    /// compatibilidad mientras el frontend migra al campo nuevo.
+    #[serde(alias = "correo_institucional")]
+    pub nombre_usuario: String,
     /// Obligatoria al crear; al modificar es opcional (si viene, restablece la contraseña).
     pub password: Option<String>,
-    pub roles: Vec<String>,
+    pub rol: Option<String>,
+    pub roles: Option<Vec<String>>,
     #[serde(default = "verdadero")]
     pub activo: bool,
-    pub docente_id: Option<Uuid>,
+    pub docente_id: Option<i32>,
 }
 
 fn verdadero() -> bool {
     true
 }
 
-pub fn correo_institucional_valido(correo: &str) -> bool {
-    match correo.strip_suffix("@unp.edu.pe") {
-        Some(local) => !local.is_empty() && !local.contains('@') && !local.contains(char::is_whitespace),
-        None => false,
+/// El nombreUsuario es la identidad de acceso: suele ser el correo
+/// institucional, pero se acepta cualquier identificador sin espacios.
+pub fn nombre_usuario_valido(valor: &str) -> bool {
+    match valor.strip_suffix("@unp.edu.pe") {
+        Some(correo) => !correo.is_empty() && !correo.contains('@') && !correo.contains(char::is_whitespace),
+        // Identificador sin correo: aceptado si no tiene espacios ni '@'.
+        None => !valor.is_empty() && !valor.contains('@') && !valor.contains(char::is_whitespace),
     }
 }
 
@@ -58,54 +68,60 @@ pub fn validar_password(password: &str) -> Result<(), AppError> {
     Ok(())
 }
 
+fn elegir_rol(entrada: &UsuarioEntrada) -> Result<String, AppError> {
+    if let Some(rol) = entrada.rol.as_deref().map(str::trim).filter(|r| !r.is_empty()) {
+        if !ROLES_VALIDOS.contains(&rol) {
+            return Err(AppError::Validacion(format!("Rol no válido: {rol}.")));
+        }
+        return Ok(rol.to_string());
+    }
+    let roles = entrada.roles.as_deref().unwrap_or(&[]);
+    // Prioridad del contrato: Administrador > Comisión > Docente.
+    for preferido in [ADMINISTRADOR, COMISION, DOCENTE] {
+        if roles.iter().any(|r| r == preferido) {
+            return Ok(preferido.to_string());
+        }
+    }
+    if let Some(invalido) = roles.iter().find(|r| !ROLES_VALIDOS.contains(&r.as_str())) {
+        return Err(AppError::Validacion(format!("Rol no válido: {invalido}.")));
+    }
+    Err(AppError::Validacion("Asigna al menos un rol.".into()))
+}
+
 /// Reglas de CU12 (las mismas que valida el frontend, ahora también en el servidor).
 pub fn validar_entrada(
     entrada: &UsuarioEntrada,
-    actor_id: Uuid,
-    objetivo_id: Option<Uuid>,
+    actor: &UsuarioAutenticado,
+    objetivo_id: Option<i32>,
 ) -> Result<DatosUsuario, AppError> {
-    let nombre = entrada.nombre.trim().to_string();
-    if nombre.is_empty() {
-        return Err(AppError::Validacion("Ingresa el nombre.".into()));
+    let nombre_usuario = entrada.nombre_usuario.trim().to_lowercase();
+    if !nombre_usuario_valido(&nombre_usuario) {
+        return Err(AppError::Validacion(
+            "Ingresa un usuario válido (por ejemplo, un correo @unp.edu.pe, sin espacios).".into(),
+        ));
     }
 
-    let correo = entrada.correo_institucional.trim().to_lowercase();
-    if !correo_institucional_valido(&correo) {
-        return Err(AppError::Validacion("Ingresa un correo institucional @unp.edu.pe.".into()));
-    }
+    let rol = elegir_rol(entrada)?;
+    let es_administrador = rol == ADMINISTRADOR;
 
-    let mut roles: Vec<String> = Vec::new();
-    for rol in &entrada.roles {
-        if !ROLES_VALIDOS.contains(&rol.as_str()) {
-            return Err(AppError::Validacion(format!("Rol no válido: {rol}.")));
-        }
-        if !roles.contains(rol) {
-            roles.push(rol.clone());
-        }
-    }
-    if roles.is_empty() {
-        return Err(AppError::Validacion("Asigna al menos un rol.".into()));
-    }
-
-    if roles.iter().any(|r| r == DOCENTE) && entrada.docente_id.is_none() {
+    if rol == DOCENTE && entrada.docente_id.is_none() {
         return Err(AppError::Validacion(
             "Vincula la cuenta a un docente para habilitar su portal personal.".into(),
         ));
     }
 
-    let es_admin = roles.iter().any(|r| r == ADMINISTRADOR);
-    if objetivo_id == Some(actor_id) && (!entrada.activo || !es_admin) {
+    if objetivo_id == Some(actor.usuario_id) && (!entrada.activo || !es_administrador) {
         return Err(AppError::Validacion(
-            "No puedes desactivar tu propia cuenta ni retirar tu rol administrador.".into(),
+            "No puedes desactivar tu propia cuenta ni quitarte tu rol de administrador.".into(),
         ));
     }
 
     Ok(DatosUsuario {
-        nombre,
-        correo_institucional: correo,
+        nombre_usuario,
+        rol,
+        es_administrador,
         activo: entrada.activo,
         docente_id: entrada.docente_id,
-        roles,
     })
 }
 
@@ -144,7 +160,7 @@ pub async fn crear_usuario(
     Json(entrada): Json<UsuarioEntrada>,
 ) -> Result<(StatusCode, Json<Usuario>), AppError> {
     actor.exigir_rol(ADMINISTRADOR)?;
-    let datos = validar_entrada(&entrada, actor.usuario_id, None)?;
+    let datos = validar_entrada(&entrada, &actor, None)?;
 
     let password = entrada
         .password
@@ -152,18 +168,18 @@ pub async fn crear_usuario(
     validar_password(&password)?;
     let hash = hashear(password).await?;
 
-    let usuario = state.usuario_repository.crear(actor.usuario_id, &datos, &hash).await?;
+    let usuario = state.usuario_repository.crear(&actor, &datos, &hash).await?;
     Ok((StatusCode::CREATED, Json(usuario)))
 }
 
 pub async fn actualizar_usuario(
     State(state): State<Arc<AppState>>,
     Extension(actor): Extension<UsuarioAutenticado>,
-    Path(id): Path<Uuid>,
+    Path(id): Path<i32>,
     Json(entrada): Json<UsuarioEntrada>,
 ) -> Result<Json<Usuario>, AppError> {
     actor.exigir_rol(ADMINISTRADOR)?;
-    let datos = validar_entrada(&entrada, actor.usuario_id, Some(id))?;
+    let datos = validar_entrada(&entrada, &actor, Some(id))?;
 
     let nuevo_hash = match entrada.password {
         Some(password) if !password.is_empty() => {
@@ -175,7 +191,7 @@ pub async fn actualizar_usuario(
 
     let usuario = state
         .usuario_repository
-        .actualizar(actor.usuario_id, id, &datos, nuevo_hash.as_deref())
+        .actualizar(&actor, id, &datos, nuevo_hash.as_deref())
         .await?;
     Ok(Json(usuario))
 }
@@ -184,44 +200,68 @@ pub async fn actualizar_usuario(
 mod tests {
     use super::*;
 
-    fn entrada(correo: &str, roles: &[&str], docente: Option<Uuid>) -> UsuarioEntrada {
+    fn entrada(nombre_usuario: &str, rol: Option<&str>, roles: &[&str], docente: Option<i32>) -> UsuarioEntrada {
         UsuarioEntrada {
-            nombre: "Ana Torres".into(),
-            correo_institucional: correo.into(),
+            nombre_usuario: nombre_usuario.into(),
             password: None,
-            roles: roles.iter().map(|r| r.to_string()).collect(),
+            rol: rol.map(|r| r.to_string()),
+            roles: Some(roles.iter().map(|r| r.to_string()).collect()),
             activo: true,
             docente_id: docente,
         }
     }
 
+    fn actor() -> UsuarioAutenticado {
+        UsuarioAutenticado {
+            usuario_id: 1,
+            sesion_id: 1,
+            nombre: "Admin".into(),
+            rol_activo: ADMINISTRADOR.into(),
+            es_administrador: true,
+            docente_id: None,
+        }
+    }
+
     #[test]
-    fn correo_debe_ser_institucional() {
-        assert!(correo_institucional_valido("atorres@unp.edu.pe"));
-        assert!(!correo_institucional_valido("atorres@gmail.com"));
-        assert!(!correo_institucional_valido("@unp.edu.pe"));
-        assert!(!correo_institucional_valido("a b@unp.edu.pe"));
+    fn usuario_debe_ser_institucional_si_es_correo() {
+        assert!(nombre_usuario_valido("atorres@unp.edu.pe"));
+        assert!(!nombre_usuario_valido("atorres@gmail.com"));
+        assert!(!nombre_usuario_valido("@unp.edu.pe"));
+        assert!(!nombre_usuario_valido("a b@unp.edu.pe"));
+        // Identificador sin correo también se acepta
+        assert!(nombre_usuario_valido("atorres"));
+        assert!(!nombre_usuario_valido(""));
     }
 
     #[test]
     fn rol_docente_exige_docente_vinculado() {
-        let actor = Uuid::new_v4();
-        assert!(validar_entrada(&entrada("a@unp.edu.pe", &["Docente"], None), actor, None).is_err());
-        assert!(validar_entrada(&entrada("a@unp.edu.pe", &["Docente"], Some(Uuid::new_v4())), actor, None).is_ok());
+        assert!(validar_entrada(&entrada("a@unp.edu.pe", Some(DOCENTE), &[], None), &actor(), None).is_err());
+        assert!(validar_entrada(&entrada("a@unp.edu.pe", Some(DOCENTE), &[], Some(3)), &actor(), None).is_ok());
+    }
+
+    #[test]
+    fn roles_array_compatibilidad_prioridad() {
+        // Con array, se toma el de mayor prioridad (Administrador) y no exige docente.
+        let e = entrada("a@unp.edu.pe", None, &["Docente", "Administrador"], None);
+        assert!(validar_entrada(&e, &actor(), None).is_ok());
+        assert_eq!(elegir_rol(&e).unwrap(), ADMINISTRADOR);
+        let e = entrada("a@unp.edu.pe", None, &["Docente", COMISION], None);
+        assert_eq!(elegir_rol(&e).unwrap(), COMISION);
     }
 
     #[test]
     fn exige_al_menos_un_rol_valido() {
-        let actor = Uuid::new_v4();
-        assert!(validar_entrada(&entrada("a@unp.edu.pe", &[], None), actor, None).is_err());
-        assert!(validar_entrada(&entrada("a@unp.edu.pe", &["Superusuario"], None), actor, None).is_err());
+        let e = entrada("a@unp.edu.pe", None, &[], None);
+        assert!(validar_entrada(&e, &actor(), None).is_err());
+        let e = entrada("a@unp.edu.pe", None, &["Superusuario"], None);
+        assert!(validar_entrada(&e, &actor(), None).is_err());
     }
 
     #[test]
     fn no_puede_quitarse_su_propio_rol_administrador() {
-        let yo = Uuid::new_v4();
-        let e = entrada("a@unp.edu.pe", &["Comisión de Evaluación"], None);
-        assert!(validar_entrada(&e, yo, Some(yo)).is_err());
-        assert!(validar_entrada(&e, yo, Some(Uuid::new_v4())).is_ok());
+        let yo = actor();
+        let e = entrada("a@unp.edu.pe", Some(COMISION), &[], None);
+        assert!(validar_entrada(&e, &yo, Some(yo.usuario_id)).is_err());
+        assert!(validar_entrada(&e, &yo, Some(99)).is_ok());
     }
 }

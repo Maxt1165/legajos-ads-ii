@@ -1,16 +1,4 @@
-pub mod actividad;
-pub mod comision;
-pub mod convocatoria;
-pub mod criterio_calificacion;
 pub mod docente;
-pub mod evaluacion;
-pub mod item;
-pub mod legajo;
-pub mod merito;
-pub mod documento;
-pub mod resultado;
 pub mod rol;
 pub mod sesion;
-pub mod tabla;
 pub mod usuario;
-pub mod validacion;

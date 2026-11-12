@@ -81,13 +81,6 @@ impl MeritoRepository {
     ) -> Result<RegistroMerito, sqlx::Error> {
         let mut tx = self.pool.begin().await?;
 
-        let mut sets = Vec::new();
-        let mut bind_count = 1;
-
-        if let Some(_rubro) = datos.rubro {
-            sets.push(format!("rubro = ${bind_count}"));
-            bind_count += 1;
-        }
         // ... (simplificado: se actualizan todos los campos enviados)
 
         let filas = sqlx::query(

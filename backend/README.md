@@ -13,8 +13,9 @@ error.rs       AppError: un solo tipo de error para toda la API
 migrations/    SQL numerado (nunca se edita una migración ya aplicada)
 ```
 
-> **Estado:** escrito sin poder compilarlo (mi entorno no tiene Rust ni PostgreSQL). Puede haber
-> errores de compilación menores. Ejecuta `cargo check`, y si aparece alguno, pásame el mensaje completo.
+> **Estado:** compilable y funcional. `cargo check` pasa limpio (sin errores ni advertencias).
+> Probado con PostgreSQL local (sin Docker): `cargo run --bin backend` aplica las migraciones y
+> escucha en `http://0.0.0.0:3000`. El primer administrador se creó con `cargo run --bin crear_admin`.
 
 ## Qué incluye (primera rebanada)
 
@@ -32,12 +33,14 @@ Cada operación que escribe registra la actividad **en la misma transacción**. 
 ## Cómo correrlo (Windows)
 
 1. Instalar **Rust** (`rustup`, versión ≥ 1.85) y las **Visual Studio Build Tools** (carga "Desarrollo para el escritorio con C++").
-2. Instalar **Docker Desktop** y, en esta carpeta: `docker compose up -d` (levanta PostgreSQL).
-3. `copy .env.example .env`
-4. `cargo run` — crea el esquema `app`, aplica las migraciones y escucha en `http://localhost:3000`.
-5. En otra terminal: `cargo run --bin crear_admin` (primer administrador).
+2. Tener **PostgreSQL local** (≥ 14). Crear la base de datos `legajos` (por pgAdmin o `CREATE DATABASE legajos;`). Alternativa con Docker: `docker compose up -d`.
+3. `copy .env.example .env` y ajustar `DATABASE_URL` con las credenciales locales (`postgres://postgres:<tu_clave>@localhost:5432/legajos`).
+4. `cargo run --bin backend` — crea el esquema `app`, aplica las migraciones y escucha en `http://localhost:3000`.
+5. En otra terminal: `cargo run --bin crear_admin` (primer administrador; usar p. ej. `legajos@unp.edu.pe` / `Legajos2026!`).
 6. *(Opcional, demo)* ejecutar `database/datos_demo.sql` con DBeaver/psql: docentes y la convocatoria 2026-II.
 7. `cargo test` — pruebas de validaciones (no necesitan base de datos).
+
+Nota: el servidor corre con `cargo run --bin backend` (o `cargo run`, que arranca el mismo binario por defecto).
 
 Probar sin frontend (PowerShell):
 ```powershell

@@ -5,7 +5,22 @@ use argon2::{
 use dotenvy::dotenv;
 use sqlx::{postgres::PgPoolOptions, PgPool};
 use std::env;
+use std::io::{self, Write};
 
+use backend::entities::rol::{ADMINISTRADOR, COMISION, DOCENTE};
+
+fn leer_linea(mensaje: &str) -> io::Result<String> {
+    print!("{}", mensaje);
+    io::stdout().flush()?;
+    let mut entrada = String::new();
+    io::stdin().read_line(&mut entrada)?;
+    Ok(entrada.trim().to_string())
+}
+
+/// Crea el administrador inicial sobre el modelo nuevo (app.Usuario).
+///
+/// Nota: los scripts de Lesly (00-05) NO siembran los roles; este binario los
+/// crea si faltan (pendiente confirmar con el equipo si se siembran en la BD).
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     dotenv().ok();
@@ -13,16 +28,35 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let database_url = env::var("DATABASE_URL").expect("DATABASE_URL no encontrada en .env");
     let pool: PgPool = PgPoolOptions::new()
         .max_connections(5)
+        .after_connect(|conn, _meta| {
+            Box::pin(async move {
+                sqlx::query("SET search_path TO app").execute(conn).await?;
+                Ok(())
+            })
+        })
         .connect(&database_url)
         .await?;
 
     // Crear el esquema si no existe
     sqlx::query("CREATE SCHEMA IF NOT EXISTS app").execute(&pool).await?;
 
+    // Sembrar los roles del sistema si no existen
+    for rol in [DOCENTE, COMISION, ADMINISTRADOR] {
+        sqlx::query("INSERT INTO rol (nombre, activo) VALUES ($1, TRUE) ON CONFLICT (nombre) DO NOTHING")
+            .bind(rol)
+            .execute(&pool)
+            .await?;
+    }
+
     // Solicitar datos del administrador por consola
-    let nombre: String = rpassword::prompt_password("Nombre del administrador: ")?;
-    let correo: String = rpassword::prompt_password("Correo institucional (@unp.edu.pe): ")?;
-    let password: String = rpassword::prompt_password("Contraseña: ")?;
+    let nombre_usuario: String = leer_linea("Usuario (correo institucional, p. ej. legajos@unp.edu.pe): ")?;
+    let password: String = leer_linea("Contraseña: ")?;
+
+    let nombre_usuario = nombre_usuario.to_lowercase();
+    if nombre_usuario.is_empty() || password.is_empty() {
+        eprintln!("❌ Usuario y contraseña no pueden quedar vacíos.");
+        std::process::exit(1);
+    }
 
     // Hashear contraseña con Argon2
     let salt = SaltString::generate(&mut OsRng);
@@ -32,42 +66,21 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .map_err(|e| e.to_string())?
         .to_string();
 
-    // Insertar rol Administrador si no existe
-    let rol_id: uuid::Uuid = sqlx::query_scalar(
-        "INSERT INTO app.rol (nombre)
-         VALUES ('Administrador')
-         ON CONFLICT (nombre) DO UPDATE SET nombre = EXCLUDED.nombre
-         RETURNING id",
+    // Insertar el usuario administrador (idDocente NULL, idRol = Administrador)
+    let usuario_id: i32 = sqlx::query_scalar(
+        r#"INSERT INTO usuario (nombreusuario, contrasenahash, activo, iddocente, idrol, esadministrador)
+           SELECT $1, $2, TRUE, NULL, id, TRUE FROM rol WHERE nombre = $3
+           RETURNING id"#,
     )
-    .fetch_one(&pool)
-    .await?;
-
-    // Insertar usuario
-    let usuario_id: uuid::Uuid = sqlx::query_scalar(
-        "INSERT INTO app.usuario (nombre, correo_institucional, password_hash, activo, docente_id)
-         VALUES ($1, $2, $3, TRUE, NULL)
-         RETURNING id",
-    )
-    .bind(&nombre)
-    .bind(&correo.to_lowercase())
+    .bind(&nombre_usuario)
     .bind(&password_hash)
+    .bind(ADMINISTRADOR)
     .fetch_one(&pool)
-    .await?;
-
-    // Asignar rol
-    sqlx::query(
-        "INSERT INTO app.usuariorol (usuario_id, rol_id)
-         VALUES ($1, $2)
-         ON CONFLICT DO NOTHING",
-    )
-    .bind(usuario_id)
-    .bind(rol_id)
-    .execute(&pool)
     .await?;
 
     println!("\n✅ Administrador creado correctamente:");
-    println!("   Nombre: {}", nombre);
-    println!("   Correo: {}", correo);
+    println!("   Usuario: {}", nombre_usuario);
+    println!("   Rol: {}", ADMINISTRADOR);
     println!("   ID: {}", usuario_id);
 
     Ok(())

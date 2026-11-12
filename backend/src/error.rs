@@ -24,21 +24,49 @@ impl From<sqlx::Error> for AppError {
             sqlx::Error::RowNotFound => {
                 AppError::NoEncontrado("No se encontró el registro solicitado.".into())
             }
-            sqlx::Error::Database(db) if db.is_unique_violation() => {
-                let mensaje = match db.constraint() {
-                    Some("uq_usuario_correo") => "El correo ya pertenece a otro usuario.",
-                    Some("uq_usuario_docente") => "Ese docente ya tiene una cuenta vinculada.",
-                    Some("uq_convocatoria_codigo") => "Ya existe esa convocatoria para la facultad.",
-                    _ => "Ya existe un registro con esos datos.",
-                };
-                AppError::Conflicto(mensaje.into())
-            }
-            sqlx::Error::Database(db) if db.is_foreign_key_violation() => {
-                AppError::Validacion("Una de las referencias indicadas no existe.".into())
+            sqlx::Error::Database(db) => {
+                // Los triggers de Lesly (scripts 03 y 05) usan SQLSTATE de
+                // PostgreSQL para señalizar permisos y reglas incumplidas.
+                match db.code().as_deref() {
+                    // 42501: violación de privilegio (exigir_sesion, exigir_comision…)
+                    Some("42501") => {
+                        AppError::Prohibido(mensaje_regla(db.message().to_string()))
+                    }
+                    // 23514: violación de CHECK o regla de implementación
+                    Some("23514") => {
+                        AppError::Validacion(mensaje_regla(db.message().to_string()))
+                    }
+                    // 42883 / 42P01: función o tabla inexistente (falta aplicar una migración)
+                    Some("42883") | Some("42P01") => {
+                        AppError::Interno(format!("Objeto de BD ausente: {}", db.message()))
+                    }
+                    _ => {
+                        if db.is_unique_violation() {
+                            let mensaje = match db.constraint() {
+                                Some("usuario_iddocente_idrol_key") => {
+                                    "Ese docente ya tiene una cuenta con ese rol.".into()
+                                }
+                                _ => "Ya existe un registro con esos datos.".into(),
+                            };
+                            AppError::Conflicto(mensaje)
+                        } else if db.is_foreign_key_violation() {
+                            AppError::Validacion("Una de las referencias indicadas no existe.".into())
+                        } else {
+                            AppError::Interno(error.to_string())
+                        }
+                    }
+                }
             }
             _ => AppError::Interno(error.to_string()),
         }
     }
+}
+
+/// Los mensajes de los triggers vienen en español y son claros para el equipo:
+/// se envían tal cual al cliente en lugar del detalle técnico completo.
+fn mensaje_regla(mensaje: String) -> String {
+    let primera_linea = mensaje.lines().next().unwrap_or("").to_string();
+    if primera_linea.is_empty() { mensaje } else { primera_linea }
 }
 
 impl IntoResponse for AppError {
