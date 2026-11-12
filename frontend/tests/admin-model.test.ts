@@ -58,7 +58,7 @@ test('la recuperación rechaza datos incompletos y estructuras anidadas dañadas
 })
 
 test('el informe transcribe máximos, cinco criterios departamentales e intervalos de encuesta', () => {
-  const text = readFileSync(new URL('../../docs/InformeADS_II_Entrega_02.typ', import.meta.url), 'utf8')
+  const text = readFileSync(new URL('../../docs/Entregables/InformeADS_II_Entrega_02.typ', import.meta.url), 'utf8')
   const maxima = [...text.matchAll(/\[\*\d+\. [^\n]+?\*\], \[(?:Máximo )?(\d+) puntos\]/g)].map(match => Number(match[1]))
   assert.deepEqual(maxima, rubric.map(r => r[1]))
   assert.match(text, /\[e\) Desempeño docente\], \[Máximo 1\.2 puntos\]/)
