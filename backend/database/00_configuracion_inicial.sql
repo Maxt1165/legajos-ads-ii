@@ -18,18 +18,18 @@
 
 -- 4. Solo si legajos NO existe, crearla dentro de psql:
 --    CREATE DATABASE legajos
---        WITH OWNER = unpex_usuario
+--        WITH OWNER = legajos_usuario
 --             ENCODING = 'UTF8'
 --             TEMPLATE = template0;
 --    El usuario postgres necesita privilegios para crear el usuario y la base. 
 
 -- 5. Dentro de psql, cambiar a legajos usando el propietario del proyecto:
---    \connect legajos unpex_usuario localhost 5432
+--    \connect legajos legajos_usuario localhost 5432
 --    SELECT current_database(), current_user;
 
 --    Debe mostrar legajos y legajos_usuario antes de crear el esquema y las tablas.
 --    Alternativa desde PowerShell, iniciando otra conexión:
---    psql -h localhost -p 5432 -U unpex_usuario -d legajos
+--    psql -h localhost -p 5432 -U legajos_usuario -d legajos
  
 -- INICIO DEL SQL EJECUTABLE COMO MIGRACIÓN TRANSACCIONAL.
 -- La creación de la base requiere el paso previo: el migrador debe conectarse
