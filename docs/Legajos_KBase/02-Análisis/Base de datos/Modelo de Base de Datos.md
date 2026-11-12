@@ -154,7 +154,12 @@ WHERE esAdministrador = TRUE AND activo = TRUE ;
 |     | correoInstitucional | VARCHAR      | 1        | 1      |         |       |
 |     | modalidad           | VARCHAR(80)  | 1        | 0      |         |       |
 |     | regimen             | VARCHAR(80)  | 0        | 0      |         |       |
-|     | fechaNombramiento   | DATE         | 1        | 0      |         |       |
+| NN  | fechaNombramiento   | DATE         | 0        | 0      |         |       |
+|     | fechaAuxiliar       | DATE         | 0        | 0      |         |       |
+|     | fechaAsociado       | DATE         | 0        | 0      |         |       |
+|     | fechaPrincipal      | DATE         | 0        | 0      |         |       |
+
+Las fechas de categoría registran el día en que el docente adquirió cada categoría. Son opcionales y no únicas.
 
 ### Legajo
 
@@ -202,6 +207,7 @@ WHERE esAdministrador = TRUE AND activo = TRUE ;
 | --- | ------------- | -------------- | -------- | ------ | ------- | ---------- |
 | PK  | id            | INT            | 1        | 1      |         |            |
 | FK  | idFacultad    | SMALLINT       | 1        | 0      |         |            |
+| FK  | idTablaCalificacion | SMALLINT | 1        | 0      |         |            |
 |     | tipoProceso   | BOOLEAN        | 1        | 0      |         |            |
 |     | numResolucion | VARCHAR        | 0        | 0      |         |            |
 |     | fechaApertura | TIMESTAMPTZ(0) | 1        | 0      |         |            |
@@ -279,6 +285,7 @@ WHERE esAdministrador = TRUE AND activo = TRUE ;
 | Relación mediante FK                                      | Cardinalidad | Condición                            |
 | --------------------------------------------------------- | ------------ | ------------------------------------ |
 | Facultad → Convocatoria.idFacultad                        | 1 : 0..N     | Facultad que convoca                 |
+| TablaCalificaciones → Convocatoria.idTablaCalificacion    | 1 : 0..N     | Cada convocatoria utiliza una tabla de calificaciones; una tabla puede aplicarse a ninguna o varias convocatorias |
 | Convocatoria → Postulacion.idConvocatoria                 | 1 : 0..N     | Postulaciones recibidas              |
 | Legajo → Postulacion.idLegajo                             | 1 : 0..N     | Legajo que se postula                |
 | Convocatoria → ComisionEvaluadora.idConvocatoria          | 1 : 0..N     | Comisión de la convocatoria          |
@@ -387,17 +394,18 @@ WHERE esAdministrador = TRUE AND activo = TRUE ;
 
 ### PresentacionMerito
 
-| *   | Atributo          | Tipo de Dato   | NOT NULL | UNIQUE | DEFAULT | CHECK      |
-| --- | ----------------- | -------------- | -------- | ------ | ------- | ---------- |
-| PK  | id                | INT            | 1        | 1      |         |            |
-| FK  | idPostulacion     | INT            | 1        | 0      |         |            |
-| FK  | idRegistroMerito  | INT            | 1        | 0      |         |            |
-| FK  | idVersionDoc      | INT            | 1        | 0      |         |            |
-| FK  | idSubRubro        | SMALLINT       | 0        | 0      |         |            |
-| FK  | idItem            | SMALLINT       | 0        | 0      |         |            |
-|     | cantidadDeclarada | SMALLINT       | 1        | 0      |         | >0         |
-|     | estado            | BOOLEAN        | 1        | 0      | 0       | IN (0,1,2) |
-|     | fechaPresentacion | TIMESTAMPTZ(0) | 1        | 0      |         |            |
+| *   | Atributo          | Tipo de Dato   | NOT NULL | UNIQUE | DEFAULT | CHECK            |
+| --- | ----------------- | -------------- | -------- | ------ | ------- | ---------------- |
+| PK  | id                | INT            | 1        | 1      |         |                  |
+| FK  | idPostulacion     | INT            | 1        | 0      |         |                  |
+| FK  | idRegistroMerito  | INT            | 1        | 0      |         |                  |
+| FK  | idVersionDoc      | INT            | 1        | 0      |         |                  |
+| FK  | idSubRubro        | SMALLINT       | 0        | 0      |         |                  |
+| FK  | idItem            | SMALLINT       | 0        | 0      |         |                  |
+|     | cantidadDeclarada | SMALLINT       | 1        | 0      |         | >0               |
+|     | estado            | CHAR(1)        | 1        | 0      | '0'     | IN ('0','1','2') |
+|     | fechaPresentacion | TIMESTAMPTZ(0) | 1        | 0      |         |                  |
+
 
 **Unique y Check compuestos**
 
