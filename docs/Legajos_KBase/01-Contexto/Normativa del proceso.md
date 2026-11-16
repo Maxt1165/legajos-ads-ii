@@ -1,10 +1,10 @@
-
+# Normativa del proceso
 
 Esta nota reúne la fuente, la lectura del procedimiento, los plazos, las reglas de negocio y las dudas que requieren validación. 
 
 ### Fuente consultada
 
-- Archivo: [[Reglamento.pdf]], conservado en la raíz de la bóveda.
+- Archivo: `docs/Reglamento.pdf`.
 - Título: Reglamento de Ratificación y Promoción Docente de la Universidad Nacional de Piura.
 - Extensión: 10 páginas, sin cifrado, con texto extraíble.
 - SHA-256: `f146dd3c25a9d00adf736c6a918c5abee71493483b8feaf9dd015e49dae2e524`.
@@ -15,17 +15,17 @@ Esta nota reúne la fuente, la lectura del procedimiento, los plazos, las reglas
 | Bloque                                | Páginas | Notas principales                                                                                                                                                  |
 | ------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Cap. I, arts. 1-8                     | 1-3     | [[01-Contexto/Normativa del proceso#Elegibilidad y modalidades del proceso]], [[02-Análisis/Procesos del negocio]]                                                 |
-| Cap. II, arts. 9-12                   | 3-4     | [[02-Análisis/Actores y responsabilidades]], [[01-Contexto/Normativa del proceso#Plazos y calendario]]                                                             |
-| Cap. III, art. 13                     | 4-5     | [[02-Análisis/Procesos del negocio]], [[02-Análisis/Documentos y evidencias]]                                                                                      |
-| Cap. IV, arts. 14-19                  | 5-6     | [[01-Contexto/Tabla_de_Calificaciones#Tabla de calificaciones]], [[01-Contexto/Normativa del proceso#Reglas de negocio]]                                           |
+| Cap. II, arts. 9-12                   | 3-4     | [[02-Análisis/Procesos del negocio]], [[01-Contexto/Normativa del proceso#Plazos y calendario]]                                                                    |
+| Cap. III, art. 13                     | 4-5     | [[02-Análisis/Procesos del negocio]]                                                                                                                               |
+| Cap. IV, arts. 14-19                  | 5-6     | [[01-Contexto/Tabla_de_Calificaciones]], [[01-Contexto/Normativa del proceso#Reglas de negocio]]                                                                   |
 | Cap. V-VI, arts. 20-22 y transitorias | 6-7     | [[01-Contexto/Normativa del proceso#Reglamento de ratificación y promoción docente]], [[01-Contexto/Normativa del proceso#Dudas e inconsistencias del reglamento]] |
-| Tabla y notas al pie                  | 8-10    | [[01-Contexto/Tabla_de_Calificaciones#Tabla de calificaciones]], [[02-Análisis/Documentos y evidencias]]                                                           |
+| Tabla y notas al pie                  | 8-10    | [[01-Contexto/Tabla_de_Calificaciones]]                                                                                                                            |
 
 ## Reglamento de ratificación y promoción docente
 
 El reglamento regula ratificación, promoción y separación de la docencia universitaria en la Universidad Nacional de Piura (UNP). Comprende docentes ordinarios, todas las facultades y departamentos académicos (art. 1, p. 1).
 
-La portada de [[Reglamento.pdf#page=1|Reglamento.pdf, p. 1]] declara:
+La portada de `docs/Reglamento.pdf` (p. 1) declara:
 
 | Resolución  | Fecha      | Alcance declarado                                        |
 | ----------- | ---------- | -------------------------------------------------------- |
@@ -68,7 +68,7 @@ El art. 21 describe efectos sobre normas anteriores; no demuestra ausencia de mo
  
 ## Elegibilidad y modalidades del proceso
 
-Fuente: [[Reglamento.pdf#page=1|arts. 1-8, pp. 1-3]], [[Reglamento.pdf#page=5|art. 16, p. 5]] y [[Reglamento.pdf#page=6|arts. 17-19, p. 6]].
+Fuente: `docs/Reglamento.pdf` (arts. 1–8, pp. 1–3; art. 16, p. 5; arts. 17–19, p. 6).
 
 ### Dos procedimientos relacionados
 
@@ -141,7 +141,7 @@ Fuente: art. 19.a-b. Para investigación se consideran:
   
 ## Plazos y calendario
 
-Fuente: [[Reglamento.pdf#page=3|art. 11, pp. 3-4]] y [[Reglamento.pdf#page=4|art. 13, pp. 4-5]].
+Fuente: `docs/Reglamento.pdf` (art. 11, pp. 3–4 y art. 13, pp. 4–5).
 
 | ID     | Actuación                                                          | Evento de referencia                                                | Plazo / unidad expresada                                 | Responsable                | Fuente |
 | ------ | ------------------------------------------------------------------ | ------------------------------------------------------------------- | -------------------------------------------------------- | -------------------------- | ------ |
@@ -179,7 +179,7 @@ flowchart LR
 
 ## Reglas de negocio
 
-Catálogo de reglas extraídas de [[Reglamento.pdf]]. Las implicaciones de software son propuestas: [[02-Análisis/Requisitos/Catálogo de requisitos#Requisitos derivados del reglamento]]. El detalle de puntuación se mantiene en [[01-Contexto/Tabla_de_Calificaciones#Tabla de calificaciones]].
+Catálogo de reglas extraídas de `docs/Reglamento.pdf`. Las implicaciones de software son propuestas: [[02-Análisis/Requisitos/Catálogo de requisitos#2. Requisitos derivados del reglamento (RDN-01–RDN-18)]]. El detalle de puntuación se mantiene en [[01-Contexto/Tabla_de_Calificaciones]].
 
 ### Ámbito y elegibilidad
 
@@ -246,7 +246,7 @@ El Consejo Universitario resuelve casos no previstos (transitoria primera, p. 7)
 
 ## Dudas e inconsistencias del reglamento
 
-Fuente: [[Reglamento.pdf]]. Este registro identifica vacíos del PDF y cuestiones para validación institucional. **No son reglas aprobadas ni errores corregidos por el equipo.** Los casos no previstos corresponden al Consejo Universitario (transitoria primera, p. 7).
+Fuente: `docs/Reglamento.pdf`. Este registro identifica vacíos del PDF y cuestiones para validación institucional. **No son reglas aprobadas ni errores corregidos por el equipo.** Los casos no previstos corresponden al Consejo Universitario (transitoria primera, p. 7).
 
 | ID | Duda y origen | Consecuencia para análisis / implementación |
 | --- | --- | --- |

@@ -1,53 +1,39 @@
 # Índice de diagramas UML
 
-Actualizado el **16/10/2026** contra `docs/Diagramas/`, `docs/assets/` y el `.typ`. Rutas desde la raíz del repositorio.
+Inventario de artefactos UML en `docs/Diagramas/` y catálogo de casos de uso del sistema.
 
-## Fuentes existentes
+## 1. Archivos editables (`docs/Diagramas/`)
 
-| Diagrama | Editable en docs/Diagramas/ | Estado |
+| Diagrama | Archivo en `docs/Diagramas/` | Alcance |
 | --- | --- | --- |
-| Dominio | DiagramaDominioDelProblema.drawio | Existe; SVG en el informe |
-| Objetos de negocio | DiagramaObjetosNegocio.drawio | Existe; tres SVG en el informe |
-| Casos de uso | DiagramaCasosUso.drawio | CU00–CU14; reexportar SVG |
-| Clases | DiagramaClases.drawio | Existe; SVG en el informe |
-| Actividades | DiagramaActividades.drawio | Existe; no se declara agregado al informe |
-| Colaboración | Diagramas_Colaboracion.drawio | 15 páginas CU00–CU14; revisión lógica documentada |
-| Secuencia | Diagramas_Secuencia.drawio | 18 páginas CU00–CU14, con variantes; sincronizadas |
+| Dominio del problema | `DiagramaDominioDelProblema.drawio` | Conceptos y relaciones del negocio |
+| Objetos de negocio | `DiagramaObjetosNegocio.drawio` | Instancias y flujo documental |
+| Casos de uso | `DiagramaCasosUso.drawio` | `CU00`–`CU14` para Docente, Comisión y Administrador |
+| Clases | `DiagramaClases.drawio` | Entidades alineadas con [[02-Análisis/Base de datos/Modelo de Base de Datos]] |
+| Actividades | `DiagramaActividades.drawio` | Flujo del proceso de ratificación y promoción |
+| Colaboración | `Diagramas_Colaboracion.drawio` | `CU00`–`CU14` con estereotipos Boundary / Control / Entity (Rational Rose) |
+| Secuencia | `Diagramas_Secuencia.drawio` | `CU00`–`CU14` sincronizados con colaboración |
 
-Se sustituyeron `Diagramas_Colaboracion_1-5_7.drawio`, `Diagramas_Secuencia_1-5_7.drawio` y `DiagramasColaboracionSecuencaiabyMaxAl.drawio` por los dos consolidados. Los 23 modelos originales se conservaron; se asignaron IDs únicos de página y se agregó CU00 primero. Las páginas C del mixto pasaron a colaboración y las S a secuencia.
+## 2. Catálogo de casos de uso (`CU00`–`CU14`)
 
-Orden CU00 a CU14; secuencia conserva dos páginas de CU01 y tres de CU07. Los editables consolidados incluyen CU11–CU14. Los SVG existentes en assets requieren reexportación manual para reflejar las correcciones actuales.
+| Código | Título | Actor principal | Requisitos relacionados |
+| --- | --- | --- | --- |
+| `CU00` | Iniciar sesión | Docente, Comisión, Administrador | `RNF08` |
+| `CU01` | Gestionar información del legajo | Docente | `RF01`–`RF04` |
+| `CU02` | Presentar legajo para evaluación | Docente | `RF02`, `RF03`, `RF06` |
+| `CU03` | Consultar estado y observaciones del legajo | Docente | `RF05`, `RF07` |
+| `CU04` | Subsanar observaciones documentales | Docente | `RF08` |
+| `CU05` | Consultar legajos docentes | Comisión de Evaluación | `RF09`, `RF18` |
+| `CU06` | Validar documentación del legajo | Comisión de Evaluación | `RF09`, `RF10` |
+| `CU07` | Calificar legajo docente | Comisión de Evaluación | `RF11`–`RF13` |
+| `CU08` | Registrar recomendaciones | Comisión de Evaluación | `RF14` |
+| `CU09` | Generar informe de evaluación | Comisión de Evaluación | `RF14` |
+| `CU10` | Consultar detalle de evaluación | Docente | `RF15` |
+| `CU11` | Consultar resultados de evaluación | Docente, Comisión, Administrador | `RF15` |
+| `CU12` | Administrar usuarios y roles | Administrador | `RF16` |
+| `CU13` | Configurar Tabla de Calificaciones | Administrador | `RF17` |
+| `CU14` | Administrar procesos de evaluación | Administrador | `RF18` |
 
-La documentación de participantes, actividades, decisiones y comprobación lógica está en [[03-Diseño UML/Diagramas de colaboración]]. Los cambios todavía pendientes en la interfaz se entregan en `docs/Ajustes_interfaz_pendientes.txt`.
+Referencias relacionadas: [[03-Diseño UML/Casos de uso/Casos de uso by MaxAl]] · [[02-Análisis/Requisitos/Catálogo de requisitos]].
 
-## Catálogo de títulos del informe y del diagrama general
-
-| Código | Título |
-| --- | --- |
-| CU00 | Iniciar sesión |
-| CU01 | Gestionar información del legajo |
-| CU02 | Presentar legajo para evaluación |
-| CU03 | Consultar estado y observaciones del legajo |
-| CU04 | Subsanar observaciones documentales |
-| CU05 | Consultar legajos docentes |
-| CU06 | Validar documentación del legajo |
-| CU07 | Calificar legajo docente |
-| CU08 | Registrar recomendaciones |
-| CU09 | Generar informe de evaluación |
-| CU10 | Consultar detalle de evaluación |
-| CU11 | Consultar resultados de evaluación |
-| CU12 | Administrar usuarios y roles |
-| CU13 | Configurar Tabla de Calificaciones |
-| CU14 | Administrar procesos de evaluación |
-
-CU00 se asocia con los tres roles. CU10 se asocia con Docente y representa el detalle de la propia evaluación. CU11 conserva la consulta de resultados; publicación es una capacidad distinta.
-
-## Notación y referencias
-
-En colaboración se exige iconografía clásica Boundary/Control/Entity según Rational Rose. La comprobación lógica del 16/10/2026 y la revisión visual de la usuaria se registran en la nota de colaboraciones. La comprobación XML, por sí sola, no certifica legibilidad.
-
-Los `.mmd` de `03-Diseño UML/Archivos/` y bloques Mermaid son antecedentes, no sustituyen editables ni exportaciones finales. Las notas CU06, CU08, CU09 y CU10 conservan sus enlaces históricos.
-
-- [[03-Diseño UML/Casos de uso/CU00 - Iniciar sesión]].
-- [[03-Diseño UML/Casos de uso/Casos de uso by MaxAl]].
-- [[05-Entregables/Sincronización del informe y CU00]].
+Responsable: MaxAl | Agente: Antigravity | Modelo: Gemini 4 Argon (Medium) | Fecha: 2026-11-16 15:18:00-05:00
