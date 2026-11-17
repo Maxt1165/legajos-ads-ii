@@ -73,10 +73,55 @@ async fn publicar(State(state):State<Arc<AppState>>,Extension(actor):Extension<U
  let after:Value=sqlx::query_scalar("UPDATE app.informeevaluacion t SET estadopublicacion=true,fechapublicacion=COALESCE(fechapublicacion,date_trunc('second',clock_timestamp())) WHERE id=$1 AND fechaemision IS NOT NULL AND contenido IS NOT NULL RETURNING to_jsonb(t)").bind(id).fetch_one(&mut *tx).await?;
  audit(&mut tx,&actor,"PUBLICAR_INFORME",before,after.clone()).await?;tx.commit().await?;Ok(Json(output(r,after)))
 }
-async fn actividad(State(state):State<Arc<AppState>>,Extension(actor):Extension<UsuarioAutenticado>)->Result<Json<Vec<Value>>,AppError>{
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct FiltrosActividad { q:Option<String>, id:Option<String>, usuario_id:Option<String>, usuario:Option<String>, operacion:Option<String>, desde:Option<String>, hasta:Option<String>, limit:Option<i64>, offset:Option<i64> }
+
+/// Valor de filtro para enlazar los parámetros en el mismo orden en que se compone el SQL.
+enum Filtro { Texto(String), Numero(i64), IdUsuario(i32), Fecha(NaiveDate) }
+
+/// Vista de Actividad: cada fila incluye usuario (cuenta y nombre), sesión y
+/// antes/después; de estos últimos se eliminan las claves de contraseña antes de
+/// serializar para no filtrar hashes. Filtros: q, id, usuario_id, usuario,
+/// operacion, desde/hasta, limit/offset.
+async fn actividad(State(state):State<Arc<AppState>>,Extension(actor):Extension<UsuarioAutenticado>,Query(f):Query<FiltrosActividad>)->Result<Json<Vec<Value>>,AppError>{
  if actor.rol_activo=="Docente"{return Err(forbidden());}
- // No exponer antes/después: auditorías de cuentas pueden contener hashes.
- let rows:Vec<Value>=sqlx::query_scalar("SELECT jsonb_build_object('id',a.id,'usuario_id',a.idusuario,'operacion',a.accion,'fecha_hora',a.fechahora,'version_documento_id',a.idversiondoc) FROM app.auditoria a WHERE $1 OR a.idusuario=$2 ORDER BY a.id DESC LIMIT 200").bind(actor.rol_activo=="Administrador").bind(actor.usuario_id).fetch_all(&state.pool).await?;Ok(Json(rows))
+ let limite=f.limit.unwrap_or(200).clamp(1,500);
+ let salto=f.offset.unwrap_or(0).max(0);
+ let patron=|v:&String|format!("%{}%",v.trim().replace('%',"\\%").replace('_',"\\_"));
+ let fecha=|v:&String,campo:&str|NaiveDate::parse_from_str(v.trim(),"%Y-%m-%d").map_err(|_|invalid(&format!("Fecha inválida en {campo} (usa aaaa-mm-dd).")));
+ let entero=|v:&String,campo:&str|v.trim().parse::<i64>().map_err(|_|invalid(&format!("{campo} debe ser un número entero.")));
+
+ let mut numero=0usize;
+ let mut filtros:Vec<(String,Filtro)>=Vec::new();
+ // Acceso: el Administrador ve toda la actividad; los demás roles, la propia.
+ if actor.rol_activo!="Administrador"{
+  numero+=1;filtros.push((format!("a.idusuario=${numero}"),Filtro::IdUsuario(actor.usuario_id)));
+ }
+ if let Some(v)=&f.id{entero(v,"id")?;numero+=1;filtros.push((format!("a.id::text ILIKE ${numero}"),Filtro::Texto(patron(v))));}
+ if let Some(v)=&f.usuario_id{let n=entero(v,"usuario_id")?;numero+=1;filtros.push((format!("a.idusuario=${numero}"),Filtro::Numero(n)));}
+ if let Some(v)=&f.usuario{numero+=1;filtros.push((format!("(u.nombreusuario ILIKE ${numero} OR COALESCE(d.nombres||' '||d.apellidos,'') ILIKE ${numero})"),Filtro::Texto(patron(v))));}
+ if let Some(v)=&f.operacion{numero+=1;filtros.push((format!("a.accion ILIKE ${numero}"),Filtro::Texto(patron(v))));}
+ if let Some(v)=&f.q{numero+=1;filtros.push((format!("(a.id::text ILIKE ${numero} OR a.accion ILIKE ${numero} OR u.nombreusuario ILIKE ${numero} OR COALESCE(d.nombres||' '||d.apellidos,'') ILIKE ${numero})"),Filtro::Texto(patron(v))));}
+ if let Some(v)=&f.desde{let d=fecha(v,"desde")?;numero+=1;filtros.push((format!("a.fechahora::date>=${numero}"),Filtro::Fecha(d)));}
+ if let Some(v)=&f.hasta{let d=fecha(v,"hasta")?;numero+=1;filtros.push((format!("a.fechahora::date<=${numero}"),Filtro::Fecha(d)));}
+
+ let sql=format!(
+  "SELECT jsonb_build_object('id',a.id,'usuario_id',a.idusuario,'nombre_usuario',u.nombreusuario,'usuario_nombre',COALESCE(d.nombres||' '||d.apellidos,u.nombreusuario),'sesion_id',a.idsesionusuario,'operacion',a.accion,'fecha_hora',a.fechahora,'version_documento_id',a.idversiondoc,'antes',CASE WHEN jsonb_typeof(a.antes)='object' THEN a.antes-'contrasenahash'-'contrasenaHash'-'password' ELSE a.antes END,'despues',CASE WHEN jsonb_typeof(a.despues)='object' THEN a.despues-'contrasenahash'-'contrasenaHash'-'password' ELSE a.despues END) \
+   FROM app.auditoria a JOIN app.usuario u ON u.id=a.idusuario LEFT JOIN app.docente d ON d.id=u.iddocente \
+   WHERE {} ORDER BY a.id DESC LIMIT ${} OFFSET ${}",
+  if filtros.is_empty(){"TRUE".to_string()}else{filtros.iter().map(|(c,_)|c.clone()).collect::<Vec<_>>().join(" AND ")},
+  numero+1,numero+2);
+ let mut consulta=sqlx::query_scalar::<_,Value>(&sql);
+ for (_,valor) in filtros.iter(){
+  consulta=match valor{
+   Filtro::Texto(v)=>consulta.bind(v.clone()),
+   Filtro::Numero(v)=>consulta.bind(*v),
+   Filtro::IdUsuario(v)=>consulta.bind(*v),
+   Filtro::Fecha(v)=>consulta.bind(*v),
+  };
+ }
+ let rows=consulta.bind(limite).bind(salto).fetch_all(&state.pool).await?;Ok(Json(rows))
 }
 pub fn router()->Router<Arc<AppState>>{
  Router::new()
@@ -89,3 +134,6 @@ pub fn router()->Router<Arc<AppState>>{
  .route("/api/informes/{id}/publicar",post(publicar))
  .route("/api/actividad",get(actividad))
 }
+
+// Responsable: Esteban | Agente: OpenCode | Modelo: GLM-5.3-Flash Free | Fecha: 2026-11-17 09:18:46-05:00
+
