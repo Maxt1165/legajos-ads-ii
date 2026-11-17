@@ -77,4 +77,13 @@
 	2. **Exponer detalles seguros para el botón «Ver detalles»:** incluir en el JSON de respuesta `sesion_id` (`a.idsesionusuario`), `antes` (`a.antes - 'contrasenahash' - 'contrasenaHash' - 'password'`) y `despues` (`a.despues - 'contrasenahash' - 'contrasenaHash' - 'password'`), eliminando cualquier hash de contraseña antes de serializar.
 	3. **Soportar filtros en `GET /api/actividad` (`Query`):** aceptar parámetros opcionales `q` (búsqueda general), `id` (id de operación), `usuario_id`, `usuario` (nombre o username con `ILIKE`), `operacion` (`accion ILIKE`), `desde` y `hasta` (rango sobre `a.fechahora`), además de `limit` y `offset`.
 
-Responsable: MaxAl | Agente: Antigravity | Modelo: Gemini 4 Argon (Medium) | Fecha: 2026-11-16 15:23:00-05:00
+### 4. Convocatorias — Mensajes legibles para restricciones CHECK
+- **Estado actual (`backend/src/error.rs`, líneas 35–38, y `backend/migrations/1_tablas.sql`, líneas 151–155):**
+	- Ante un código PostgreSQL `23514` (violación de `CHECK`), `AppError::from` reenvía `db.message()` sin traducir. Cuando ocurre en `app.Convocatoria`, el cliente recibe el mensaje técnico en inglés (por ejemplo, `new row for relation "convocatoria" violates check constraint "convocatoria_check2"`).
+- **Cambio requerido en Backend (`backend/src/error.rs`):**
+	- En la rama `Some("23514")`, evaluar `db.constraint()` antes de usar `mensaje_regla(db.message().to_string())` para devolver mensajes apropiados en español:
+		- `"convocatoria_check"`: `"La fecha de cierre debe ser posterior a la fecha de apertura."`
+		- `"convocatoria_check1"`: `"Una convocatoria cerrada requiere indicar la fecha de cierre."`
+		- `"convocatoria_check2"`: `"Una convocatoria abierta debe tener la fecha de cierre vacía."`
+
+Responsable: MaxAl | Agente: Antigravity | Modelo: Gemini 4 Hydrogen (Medium) | Fecha: 2026-11-17 14:26:40-05:00

@@ -73,7 +73,7 @@ export function UserForm({ api, user, actorId, roles, teachers, onSaved, onCance
       {teacher && <div className="ui-stack"><strong>{teacher.nombres} {teacher.apellidos}</strong>
         <p className="ui-muted">{teacher.correo_institucional} · {teacher.categoria} · {teacher.departamento}</p>
       </div>}
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid items-start gap-4 md:grid-cols-2">
         <Input label={user ? 'Nueva contraseña' : 'Contraseña inicial'} type="password" name="new-password" autoComplete="new-password"
           required={!user} minLength={8} value={draft.password} error={errors.password}
           hint={user ? 'Déjala vacía para conservar la contraseña actual.' : 'Al menos 8 caracteres.'}

@@ -4,7 +4,6 @@ import type { Usuario } from '../../api/contracts'
 import { useSession } from '../../auth/context'
 import { Badge, Button, EmptyState, FormFeedback, Input, Notice, Panel, Select } from '../../components/ui'
 import { useRemote } from '../../hooks/useRemote'
-import { ResourcePanel } from '../connected/RemotePanel'
 import { UserForm } from './UserForm'
 
 export function ConnectedUsers({ api }: { api: Api }) {
@@ -41,26 +40,35 @@ export function ConnectedUsers({ api }: { api: Api }) {
   function close() {
     setEditor(false)
     setMessage('')
-
   }
   return <div className="ui-stack">
     <Panel className="ui-stack" aria-labelledby="users-search-title">
-      <h2 id="users-search-title">Buscar usuarios y roles</h2>
-      <form className="ui-stack" onSubmit={event => { event.preventDefault(); setFilter({ query, role }) }}>
-        <div className="grid gap-4 md:grid-cols-2">
-          <Input label="Nombre, usuario o correo institucional" type="search" value={query} disabled={saving}
-            onChange={event => setQuery(event.target.value)} />
-          <Select label="Filtrar por rol" value={role} disabled={saving || !roles.data} onChange={event => setRole(event.target.value)}>
-            <option value="">Todos los roles</option>{roles.data?.map(value => <option key={value.id} value={value.nombre}>{value.nombre}</option>)}
-          </Select>
-        </div>
-        <div className="ui-inline">
-          <Button type="submit" disabled={saving}>Buscar</Button>
-          <Button variant="secondary" disabled={saving} onClick={() => {
+      <div className="panel-header-row">
+        <h2 id="users-search-title">Buscar usuarios y roles</h2>
+        <Button variant="ghost" className="icon-button" disabled={saving || users.loading}
+          aria-label="Actualizar listado" title="Actualizar listado" onClick={users.reload}>
+          <span aria-hidden="true">↻</span>
+        </Button>
+      </div>
+      <form className="users-search-row" onSubmit={event => { event.preventDefault(); setFilter({ query, role }) }}>
+        <Input label="Nombre, usuario o correo institucional" type="search" value={query} disabled={saving}
+          onChange={event => setQuery(event.target.value)} />
+        <Select label="Filtrar por rol" value={role} disabled={saving || !roles.data} onChange={event => setRole(event.target.value)}>
+          <option value="">Todos los roles</option>{roles.data?.map(value => <option key={value.id} value={value.nombre}>{value.nombre}</option>)}
+        </Select>
+        <div className="users-search-actions">
+          <Button type="submit" className="icon-button" disabled={saving} aria-label="Buscar" title="Buscar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </Button>
+          <Button variant="danger" className="icon-button" disabled={saving} aria-label="Limpiar filtros" title="Limpiar filtros" onClick={() => {
             setQuery(''); setRole(''); setFilter({ query: '', role: '' })
-          }}>Limpiar filtros</Button>
-          <Button variant="secondary" disabled={saving || users.loading} onClick={users.reload}>Actualizar listado</Button>
-          <Button ref={newButton} variant="secondary" disabled={saving} onClick={() => edit(null)}>Nuevo usuario</Button>
+          }}>
+            <span aria-hidden="true">✕</span>
+          </Button>
+          <Button ref={newButton} variant="secondary" disabled={saving} onClick={() => edit(null)}>+ Añadir</Button>
         </div>
       </form>
       <div className="ui-stack" aria-busy={users.loading}>
@@ -80,7 +88,6 @@ export function ConnectedUsers({ api }: { api: Api }) {
         </>}
       </div>
     </Panel>
-    <details><summary>Registrar o actualizar docentes para vincular cuentas</summary><ResourcePanel api={api} resource="docentes" writable onChanged={teachers.reload} /></details>
     <FormFeedback message={!editor ? message : undefined} />
     {(roles.error || teachers.error) && <Panel className="ui-stack">
       {roles.error && <><Notice tone="danger">No se pudieron cargar los roles: {roles.error}</Notice><Button variant="secondary" onClick={roles.reload}>Reintentar roles</Button></>}

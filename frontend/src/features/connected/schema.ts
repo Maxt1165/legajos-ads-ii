@@ -39,6 +39,18 @@ export const definitions: Record<Resource, Definition> = {
   informes: { title: 'Informes', singular: 'informe', fields: [rel('id_evaluacion_legajo','Evaluación','evaluaciones'),field('numero','Número','number'),field('version','Versión','number'),flag('estado_publicacion','Publicado'),stamp('fecha_emision','Emisión',true)] },
 }
 export function rowLabel(row: Row): string {
+  if ('codigo_facultad' in row || ('id_facultad' in row && 'nombre' in row)) {
+    return String(row.nombre || 'Registro')
+  }
+  if ('id_tabla_calificacion' in row && 'fecha_apertura' in row) {
+    return row.num_resolucion ? String(row.num_resolucion) : `Convocatoria · #${row.id}`
+  }
+  if ('id_convocatoria' in row && 'id_departamento' in row) {
+    return `Comisión · #${row.id}`
+  }
+  if ('id_comision' in row && 'id_usuario' in row) {
+    return row.cargo ? `Miembro · ${row.cargo}` : `Miembro · #${row.id}`
+  }
   const name = row.nombres ? `${row.nombres} ${row.apellidos}` : row.nombre ?? row.descripcion ?? row.denominacion ?? row.resolucion ?? row.num_resolucion ?? row.nombre_archivo ?? row.justificacion ?? row.descripcion_respuesta
   return `${name || 'Registro'} · #${row.id}`
 }
@@ -53,7 +65,7 @@ export function serialize(fields: Field[], draft: Record<string, string>, editin
       return [f.key, number]
     }
     if (f.type === 'boolean') return [f.key, value === 'true']
-    if (f.type === 'datetime-local') return [f.key, new Date(value).toISOString()]
+    if (f.type === 'datetime-local') return [f.key, new Date(`${value}-05:00`).toISOString()]
     return [f.key, value]
   }))
 }

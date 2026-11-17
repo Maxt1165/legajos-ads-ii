@@ -59,3 +59,22 @@
 .remote-details dd { margin: 0; overflow-wrap: anywhere; }
 .remote-details .remote-details { display: block; }
 .remote-details .remote-details > div { margin-block: var(--space-2); }
+
+/* Cabeceras con recarga, filtros en fila, tarjetas de docentes y tablas de gestión. */
+.panel-header-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+.users-search-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: var(--space-3); align-items: end; }
+.users-search-actions { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-2); flex-wrap: wrap; }
+.icon-button { min-width: 44px; padding-inline: var(--space-3); }
+.task-tabs button { padding: var(--space-3); min-height: 44px; color: var(--color-text-muted); background: transparent; border: 0; border-radius: var(--radius-sm); font-size: .875rem; cursor: pointer; }
+.task-tabs button:hover { background: var(--color-surface-muted); }
+.task-tabs button[aria-current="page"], .task-tabs button[aria-selected="true"] { background: var(--color-primary-soft); color: var(--color-primary); font-weight: 600; }
+.teacher-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: var(--space-4); }
+.teacher-short-card { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.teacher-short-card__actions { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-2); }
+.data-table--left th:nth-child(n + 2), .data-table--left td { text-align: left; white-space: normal; }
+.data-table--left th.table-col-actions, .data-table--left td.table-col-actions { text-align: right; white-space: nowrap; }
+.activity-filters-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--space-3); align-items: end; }
+@media (max-width: 900px) {
+  .users-search-row, .activity-filters-grid { grid-template-columns: 1fr; }
+  .users-search-actions { justify-content: flex-start; }
+}

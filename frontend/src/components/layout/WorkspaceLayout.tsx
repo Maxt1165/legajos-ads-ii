@@ -47,7 +47,10 @@ export function WorkspaceLayout({ actor, role, view, menuActive, active, mobileM
             onClick={() => setMobileMenu(!mobileMenu)}>{mobileMenu ? 'Cerrar menú' : 'Menú'}</Button>
           <p><a href={href('inicio')}>Legajos</a><span aria-hidden="true"> / </span>{active?.title ?? 'Página no encontrada'}</p>
         </div>
-
+        <div className="ui-inline">
+          <span className="ui-muted">{actor.name} · {role}</span>
+          <Button variant="secondary" onClick={() => { void signOut() }}>Cerrar sesión</Button>
+        </div>
       </header>
       <main id="main-content" className="workspace-content" tabIndex={-1}>
         <div className="page-heading">
