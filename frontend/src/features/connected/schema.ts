@@ -25,9 +25,9 @@ export const definitions: Record<Resource, Definition> = {
   'asignaciones-comision': { title: 'Asignaciones de expedientes', singular: 'asignación', create: true, fields: [rel('id_postulacion','Postulación','postulaciones'), rel('id_comision','Comisión','comisiones'), date('fecha','Fecha')] },
   legajos: { title: 'Legajos', singular: 'legajo', fields: [rel('id_docente','Docente','docentes'),date('fecha_apertura','Apertura')] },
   meritos: { title: 'Méritos', singular: 'mérito', create: true, edit: true, remove: true, fields: [rel('id_legajo','Legajo','legajos'), text('descripcion','Descripción'), date('fecha_merito','Fecha del mérito'), rel('tipo_documento','Tipo de documento','tipos-documento',true)] },
-  documentos: { title: 'Versiones de documentos', singular: 'versión de documento', create: true, remove: true, hint: 'Registra la referencia de un archivo ya almacenado. La subida de archivos aún no está disponible. Para corregir un documento, registra otra versión.', fields: [rel('id_registro_merito','Mérito','meritos'), { ...field('numero_version','Número de versión','number'), min: 1 }, text('nombre_archivo','Nombre del archivo'), text('ruta_archivo','Referencia del archivo')] },
+  documentos: { title: 'Versiones de documentos', singular: 'versión de documento', create: true, remove: true, fields: [rel('id_registro_merito','Mérito','meritos'), { ...field('numero_version','Número de versión','number'), min: 1 }, text('nombre_archivo','Nombre del archivo'), text('ruta_archivo','Referencia del archivo')] },
   postulaciones: { title: 'Postulaciones', singular: 'postulación', create: true, fields: [rel('id_convocatoria','Convocatoria','convocatorias'),rel('id_legajo','Legajo','legajos'),options('categoria_solicitada','Categoría solicitada',['ASOCIADO','PRINCIPAL'],true)] },
-  presentaciones: { title: 'Méritos presentados', singular: 'presentación de mérito', create: true, hint: 'Selecciona un ítem o un subrubro sin ítems de la tabla de tu convocatoria. La versión debe corresponder al mérito seleccionado.', fields: [rel('id_postulacion','Postulación','postulaciones'),rel('id_registro_merito','Mérito','meritos'),rel('id_version_doc','Versión del documento','documentos'), rel('id_sub_rubro','Subrubro (si no tiene ítems)','subrubros',true),rel('id_item','Ítem','items',true),amount('cantidad_declarada','Cantidad declarada')] },
+  presentaciones: { title: 'Méritos presentados', singular: 'presentación de mérito', create: true, fields: [rel('id_postulacion','Postulación','postulaciones'),rel('id_registro_merito','Mérito','meritos'),rel('id_version_doc','Versión del documento','documentos'), rel('id_sub_rubro','Subrubro (si no tiene ítems)','subrubros',true),rel('id_item','Ítem','items',true),{ ...field('cantidad_declarada','Cantidad declarada','number'), min: 1, step: '1' }] },
   evaluaciones: { title: 'Evaluaciones', singular: 'evaluación', create: true, fields: [rel('id_comision_asignada','Expediente asignado','asignaciones-comision')] },
   'evaluaciones-merito': { title: 'Puntajes de méritos', singular: 'puntaje', fields: [rel('id_evaluacion_legajo','Evaluación','evaluaciones'),rel('id_presentacion_m','Mérito presentado','presentaciones'),amount('cantidad_acreditada','Cantidad acreditada',true),amount('puntaje_calculado','Puntaje propuesto',true),amount('puntaje_asignado','Puntaje asignado',true)] },
   pruebas: { title: 'Pruebas de evaluación', singular: 'prueba', create: true, fields: [rel('id_evaluacion_legajo','Evaluación','evaluaciones'),options('denominacion','Prueba',['CLASE MAGISTRAL','ENTREVISTA PERSONAL'])] },
@@ -39,7 +39,7 @@ export const definitions: Record<Resource, Definition> = {
   informes: { title: 'Informes', singular: 'informe', fields: [rel('id_evaluacion_legajo','Evaluación','evaluaciones'),field('numero','Número','number'),field('version','Versión','number'),flag('estado_publicacion','Publicado'),stamp('fecha_emision','Emisión',true)] },
 }
 export function rowLabel(row: Row): string {
-  if ('codigo_facultad' in row || ('id_facultad' in row && 'nombre' in row)) {
+  if ('codigo_facultad' in row || ('id_facultad' in row && 'nombre' in row) || ('nombre' in row && Object.keys(row).length <= 3)) {
     return String(row.nombre || 'Registro')
   }
   if ('id_tabla_calificacion' in row && 'fecha_apertura' in row) {
@@ -51,8 +51,56 @@ export function rowLabel(row: Row): string {
   if ('id_comision' in row && 'id_usuario' in row) {
     return row.cargo ? `Miembro · ${row.cargo}` : `Miembro · #${row.id}`
   }
-  const name = row.nombres ? `${row.nombres} ${row.apellidos}` : row.nombre ?? row.descripcion ?? row.denominacion ?? row.resolucion ?? row.num_resolucion ?? row.nombre_archivo ?? row.justificacion ?? row.descripcion_respuesta
-  return `${name || 'Registro'} · #${row.id}`
+  if ('id_postulacion' in row && 'id_comision' in row) {
+    return `Expediente asignado · #${row.id}`
+  }
+  if ('id_docente' in row && 'fecha_apertura' in row) {
+    return `Legajo · #${row.id}`
+  }
+  if ('id_legajo' in row && 'fecha_merito' in row) {
+    return String(row.descripcion || `Mérito · #${row.id}`)
+  }
+  if ('nombre_archivo' in row && 'numero_version' in row) {
+    return `${String(row.nombre_archivo)} (v${String(row.numero_version)})`
+  }
+  if ('id_convocatoria' in row && 'id_legajo' in row) {
+    return row.categoria_solicitada ? `Postulación a ${String(row.categoria_solicitada)} · #${row.id}` : `Postulación de ratificación · #${row.id}`
+  }
+  if ('id_version_doc' in row && 'cantidad_declarada' in row) {
+    return `Mérito presentado · #${row.id}`
+  }
+  if ('id_comision_asignada' in row) {
+    return `Evaluación · #${row.id}`
+  }
+  if ('id_evaluacion_legajo' in row && 'id_presentacion_m' in row) {
+    return `Calificación de mérito · #${row.id}`
+  }
+  if ('id_evaluacion_legajo' in row && 'numero' in row && 'version' in row) {
+    return `Informe N.° ${String(row.numero)} (v${String(row.version)})`
+  }
+  if ('id_evaluacion_legajo' in row && 'denominacion' in row) {
+    return String(row.denominacion)
+  }
+  if ('id_prueba_evaluacion' in row && 'denominacion' in row) {
+    return String(row.denominacion)
+  }
+  if ('puntaje_anterior' in row && 'puntaje_nuevo' in row) {
+    return `Ajuste de puntaje · #${row.id}`
+  }
+  if ('id_presentacion_m' in row && 'decision' in row) {
+    return `Validación documental · #${row.id}`
+  }
+  if ('id_validacion' in row && 'justificacion' in row) {
+    return String(row.justificacion || `Observación · #${row.id}`)
+  }
+  if ('id_observacion_documental' in row && 'id_version_documento' in row) {
+    return `Subsanación · #${row.id}`
+  }
+  if (row.nombres) {
+    return `${String(row.nombres)} ${String(row.apellidos ?? '')}`.trim()
+  }
+  const name = row.nombre ?? row.descripcion ?? row.denominacion ?? row.resolucion ?? row.num_resolucion ?? row.nombre_archivo ?? row.justificacion ?? row.descripcion_respuesta
+  return name ? String(name) : `Registro · #${row.id}`
 }
 export function serialize(fields: Field[], draft: Record<string, string>, editing: boolean): Record<string, Json> {
   return Object.fromEntries(fields.filter(f => !(editing && f.relation)).map(f => {
@@ -71,14 +119,19 @@ export function serialize(fields: Field[], draft: Record<string, string>, editin
 }
 
 export function statusLabel(resource: Resource, row: Row): string | undefined {
+  if (resource === 'postulaciones') {
+    if (row.estado != null) return ['Recibida', 'Aceptada', 'Rechazada'][Number(row.estado)]
+    return row.categoria_solicitada ? `Promoción (${String(row.categoria_solicitada)})` : 'Ratificación'
+  }
   const states: Partial<Record<Resource, string[]>> = {
     convocatorias: ['Abierta', 'Cerrada', 'Anulada'],
-    postulaciones: ['Recibida', 'Aceptada', 'Rechazada'],
     presentaciones: ['Aceptada', 'Observada', 'Rechazada'],
     evaluaciones: ['Pendiente', 'Emitida', 'Con reclamo'],
   }
-  if (states[resource]) return row.estado == null ? 'Estado sin registrar' : states[resource]![Number(row.estado)]
+  if (states[resource]) return row.estado == null ? undefined : states[resource]![Number(row.estado)]
+  if (resource === 'validaciones') return row.decision === true ? 'Conforme' : row.decision === false ? 'No conforme' : 'Pendiente de revisión'
   if (resource === 'subsanaciones') return row.estado_revision ? 'Aprobada' : 'Pendiente de revisión'
   if (resource === 'observaciones') return row.estado ? 'Subsanada' : 'Pendiente de subsanar'
+  if (resource === 'informes') return row.estado_publicacion ? 'Publicado' : 'Pendiente de publicar'
   return undefined
 }

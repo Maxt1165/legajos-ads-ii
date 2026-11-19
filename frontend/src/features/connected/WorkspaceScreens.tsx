@@ -4,6 +4,7 @@ import type { Resource, Row } from '../../api/resources'
 import { useSession } from '../../auth/context'
 import { ActionLink, Badge, Button, EmptyState, FormFeedback, Input, Notice, Panel, TableContainer } from '../../components/ui'
 import { useApiRemote } from '../../hooks/useApiRemote'
+import { shortDate } from '../../lib/format'
 import { href } from '../../app/navigation'
 import type { RouteId } from '../../app/navigation'
 import { Action, DataDetails, Editor, Modal, RemoteStatus, ResourcePanel } from './RemotePanel'
@@ -15,25 +16,83 @@ const adminResources: Resource[] = ['docentes','facultades','departamentos','tip
 const ownerResources: Resource[] = ['meritos','documentos','postulaciones','presentaciones','subsanaciones']
 const reviewerResources: Resource[] = ['evaluaciones','pruebas','validaciones','observaciones']
 
+function ResourceTabs({ api, resources, label, admin, teacher, extraTab }: { api: Api; resources: Resource[]; label: string; admin: boolean; teacher: boolean; extraTab?: { id: string; label: string; content: React.ReactNode } }) {
+  const [active, setActive] = useState<string>(resources[0])
+  const currentResource = resources.find(r => r === active)
+  return <div className="ui-stack">
+    <nav className="task-tabs" aria-label={label}>
+      {resources.map(r => (
+        <button key={r} type="button" aria-current={active === r ? 'page' : undefined} onClick={() => setActive(r)}>
+          {definitions[r].title}
+        </button>
+      ))}
+      {extraTab && (
+        <button type="button" aria-current={active === extraTab.id ? 'page' : undefined} onClick={() => setActive(extraTab.id)}>
+          {extraTab.label}
+        </button>
+      )}
+    </nav>
+    {currentResource ? (
+      <ResourcePanel
+        key={currentResource}
+        api={api}
+        resource={currentResource}
+        writable={admin ? adminResources.includes(currentResource) : teacher ? ownerResources.includes(currentResource) : reviewerResources.includes(currentResource)}
+        review={!teacher}
+      />
+    ) : extraTab?.content}
+  </div>
+}
+
 export function ConnectedScreen({ api, route }: { api: Api; route: RouteId }) {
   const { role } = useSession()
   const admin = role === 'Administrador'
   const teacher = role === 'Docente'
-  const panels = (resources: Resource[]) => <div className="ui-stack">{resources.map(r => <ResourcePanel key={r} api={api} resource={r} writable={admin ? adminResources.includes(r) : teacher ? ownerResources.includes(r) : reviewerResources.includes(r)} review={!teacher} />)}</div>
   if (route === 'docentes') return <TeachersAndOrganization api={api} writable={admin} />
   if (route === 'tabla') return <Catalog api={api} admin={admin} />
   if (route === 'procesos') return <ProcessesTabs api={api} writable={admin} review={!teacher} />
-  if (route === 'registro') return <div className="ui-stack"><OpenRecord api={api} /><Panel className="ui-inline"><ActionLink href={href('presentacion')}>Presentar a convocatoria</ActionLink><ActionLink href={href('estado')}>Seguimiento</ActionLink></Panel>{panels(['meritos','documentos'])}</div>
-  if (route === 'presentacion') return <div className="ui-stack"><Notice>Primero registra una postulación; luego incorpora los méritos y la versión documental que se evaluará.</Notice>{panels(['postulaciones','presentaciones'])}<Catalog api={api} /></div>
-  if (route === 'estado') return panels(['postulaciones','presentaciones','validaciones','observaciones','subsanaciones'])
-  if (route === 'subsanacion') return panels(['observaciones','documentos','subsanaciones'])
+  if (route === 'registro') return <div className="ui-stack"><OpenRecord api={api} /><Panel className="ui-inline"><ActionLink href={href('presentacion')}>Presentar a convocatoria</ActionLink><ActionLink href={href('estado')}>Seguimiento</ActionLink></Panel><ResourceTabs key="registro" api={api} resources={['meritos','documentos']} label="Secciones de mi legajo" admin={admin} teacher={teacher} /></div>
+  if (route === 'presentacion') return <ResourceTabs key="presentacion" api={api} resources={['postulaciones','presentaciones']} label="Presentación a convocatoria" admin={admin} teacher={teacher} extraTab={{ id: 'catalogo', label: 'Catálogo de calificación', content: <Catalog api={api} /> }} />
+  if (route === 'estado') return <ResourceTabs key="estado" api={api} resources={['postulaciones','presentaciones','validaciones','observaciones','subsanaciones']} label="Seguimiento del legajo" admin={admin} teacher={teacher} />
+  if (route === 'subsanacion') return <ResourceTabs key="subsanacion" api={api} resources={['observaciones','documentos','subsanaciones']} label="Gestión de subsanaciones" admin={admin} teacher={teacher} />
   if (route === 'resultados') return <Results api={api} />
-  if (route === 'consulta') return <div className="ui-stack"><Panel className="ui-stack"><p>Consulta los expedientes asignados, inicia su evaluación y revisa las evidencias antes de calificar.</p><div className="ui-inline"><ActionLink href={href('documentos')}>Revisión documental</ActionLink><ActionLink href={href('calificacion')}>Calificar</ActionLink></div></Panel>{panels(['asignaciones-comision','postulaciones','legajos','docentes','evaluaciones'])}</div>
-  if (route === 'documentos') return panels(['presentaciones','meritos','documentos','validaciones','observaciones','subsanaciones'])
-  if (route === 'calificacion' || route === 'recomendaciones') return <div className="ui-stack">{panels(['pruebas'])}<Evaluation api={api} />{panels(['evaluaciones-merito','detalles-prueba','ajustes'])}</div>
-  if (route === 'informes') return panels(['informes'])
+  if (route === 'consulta') return <div className="ui-stack"><Panel className="ui-inline"><ActionLink href={href('documentos')}>Revisión documental</ActionLink><ActionLink href={href('calificacion')}>Calificar</ActionLink></Panel><ResourceTabs key="consulta" api={api} resources={['evaluaciones','asignaciones-comision','postulaciones','legajos','docentes']} label="Consulta de expedientes" admin={admin} teacher={teacher} /></div>
+  if (route === 'documentos') return <ResourceTabs key="documentos" api={api} resources={['validaciones','observaciones','subsanaciones','presentaciones','meritos','documentos']} label="Revisión documental" admin={admin} teacher={teacher} />
+  if (route === 'calificacion' || route === 'recomendaciones') return <GradingTabs api={api} admin={admin} teacher={teacher} />
+  if (route === 'informes') return <ResourcePanel api={api} resource="informes" writable={false} review={!teacher} />
   if (route === 'actividad') return <Activity api={api} />
   return <EmptyState title="Selecciona una tarea">Usa el menú para continuar.</EmptyState>
+}
+
+type GradingTab = 'calificar' | 'pruebas' | 'evaluaciones-merito' | 'detalles-prueba' | 'ajustes'
+const gradingTabs: readonly { id: GradingTab; label: string }[] = [
+  { id: 'calificar', label: 'Calificar expediente' },
+  { id: 'pruebas', label: 'Pruebas de evaluación' },
+  { id: 'evaluaciones-merito', label: 'Puntajes de méritos' },
+  { id: 'detalles-prueba', label: 'Detalle de pruebas' },
+  { id: 'ajustes', label: 'Historial de ajustes' },
+]
+
+function GradingTabs({ api, admin, teacher }: { api: Api; admin: boolean; teacher: boolean }) {
+  const [tab, setTab] = useState<GradingTab>('calificar')
+  return <div className="ui-stack">
+    <nav className="task-tabs" aria-label="Calificación y pruebas">
+      {gradingTabs.map(item => (
+        <button key={item.id} type="button" aria-current={tab === item.id ? 'page' : undefined} onClick={() => setTab(item.id)}>
+          {item.label}
+        </button>
+      ))}
+    </nav>
+    {tab === 'calificar' ? <Evaluation api={api} /> : (
+      <ResourcePanel
+        key={tab}
+        api={api}
+        resource={tab}
+        writable={admin ? adminResources.includes(tab) : teacher ? ownerResources.includes(tab) : reviewerResources.includes(tab)}
+        review={!teacher}
+      />
+    )}
+  </div>
 }
 
 function formatShortTeacherName(nombres: unknown, apellidos: unknown): string {
@@ -499,7 +558,15 @@ function OpenRecord({ api }: { api: Api }) {
   if (!actor.teacherId) return <Notice tone="warning">Tu cuenta no está vinculada a un docente. Solicita la vinculación al administrador para registrar el legajo.</Notice>
   return <Panel className="ui-stack"><h2>Mi legajo</h2><RemoteStatus {...remote} />
     {remote.data?.length === 0 && <><p>Abre tu legajo para registrar méritos y documentos.</p><Input label="Fecha de apertura" type="date" required value={date} onChange={e => setDate(e.target.value)} /><Action label="Abrir mi legajo" run={() => { if (!date) return Promise.reject(new Error('Indica la fecha de apertura.')); return api.abrirLegajo(Number(actor.teacherId), date) }} done={api.invalidate} /></>}
-    {remote.data?.map(l => <p key={l.id}>Legajo #{l.id} · Apertura: {String(l.fecha_apertura)}</p>)}
+    {remote.data?.map(l => (
+      <div key={l.id} className="dashboard-row">
+        <div>
+          <strong>Legajo docente</strong>
+          <p className="ui-muted">Apertura: {l.fecha_apertura ? shortDate(String(l.fecha_apertura)) : 'Sin fecha'}</p>
+        </div>
+        <Badge tone="success">Abierto</Badge>
+      </div>
+    ))}
   </Panel>
 }
 
@@ -508,7 +575,16 @@ function Results({ api }: { api: Api }) {
   const load = useCallback(() => actor.teacherId ? api.resultados(Number(actor.teacherId)) : Promise.resolve(null), [api, actor.teacherId])
   const remote = useApiRemote(api, load)
   if (!actor.teacherId) return <Notice>Tu cuenta requiere un vínculo docente para consultar resultados.</Notice>
-  return <Panel className="ui-stack"><h2>Resultados publicados</h2><RemoteStatus {...remote} />{remote.data !== undefined && <DataDetails value={remote.data} />}<Button variant="secondary" onClick={remote.reload} disabled={remote.loading}>Actualizar resultados</Button></Panel>
+  return <Panel className="ui-stack">
+    <div className="panel-header-row">
+      <h2>Resultados publicados</h2>
+      <Button variant="ghost" className="icon-button" onClick={remote.reload} disabled={remote.loading} aria-label="Actualizar resultados" title="Actualizar resultados">
+        <span aria-hidden="true">↻</span>
+      </Button>
+    </div>
+    <RemoteStatus {...remote} />
+    {remote.data !== undefined && <DataDetails value={remote.data} />}
+  </Panel>
 }
 
 function Activity({ api }: { api: Api }) {

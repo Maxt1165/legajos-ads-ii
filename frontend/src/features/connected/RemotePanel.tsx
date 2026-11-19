@@ -30,6 +30,11 @@ export function Action({ label, run, done, danger = false }: { label: string; ru
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
   const lock = useRef(false)
+  useEffect(() => {
+    if (!message) return
+    const timer = window.setTimeout(() => setMessage(''), 4000)
+    return () => window.clearTimeout(timer)
+  }, [message])
   return <div className="ui-stack"><Button disabled={busy} variant={danger ? 'danger' : 'secondary'} onClick={async () => {
     if (lock.current) return
     lock.current = true; setBusy(true); setError(''); setMessage('')
@@ -37,12 +42,59 @@ export function Action({ label, run, done, danger = false }: { label: string; ru
     finally { lock.current = false; setBusy(false) }
   }}>{busy ? 'Guardando…' : label}</Button><FormFeedback error={error} message={message} /></div>
 }
-const extraLabels: Record<string, string> = { puntaje_total: 'Puntaje total', cumple_minimo: 'Cumple el mínimo', fecha_inicio: 'Inicio', fecha_conclusion: 'Conclusión', recomendacion: 'Recomendación', estado_revision: 'Subsanación aprobada', fecha_hora: 'Fecha', operacion: 'Operación', usuario_id: 'Usuario', version_documento_id: 'Versión documental', puntajePorRubro: 'Puntajes por rubro', puntajeTotal: 'Puntaje total', cumpleMinimo: 'Cumple el mínimo', idInforme: 'Informe', idEvaluacion: 'Evaluación' }
+const extraLabels: Record<string, string> = {
+  puntaje_total: 'Puntaje total',
+  cumple_minimo: 'Cumple el mínimo',
+  fecha_inicio: 'Inicio',
+  fecha_conclusion: 'Conclusión',
+  recomendacion: 'Recomendación',
+  estado_revision: 'Subsanación aprobada',
+  fecha_hora: 'Fecha y hora',
+  operacion: 'Operación',
+  usuario_id: 'ID de usuario',
+  usuario: 'Usuario',
+  version_documento_id: 'Versión documental',
+  puntajePorRubro: 'Puntajes por rubro',
+  puntajeTotal: 'Puntaje total',
+  cumpleMinimo: 'Cumple el mínimo',
+  idInforme: 'Informe',
+  idEvaluacion: 'Evaluación',
+  fecha_emision: 'Fecha de emisión',
+  fecha_publicacion: 'Fecha de publicación',
+  estado_publicacion: 'Publicado',
+  fecha_presentacion: 'Fecha de presentación',
+  fecha_hora_presentacion: 'Fecha de presentación',
+  fecha_hora_registro: 'Fecha de registro',
+  fecha_evaluacion: 'Fecha de evaluación',
+  cantidad_declarada: 'Cantidad declarada',
+  cantidad_acreditada: 'Cantidad acreditada',
+  puntaje_calculado: 'Puntaje propuesto',
+  puntaje_asignado: 'Puntaje asignado',
+  aplica_bonificacion: 'Aplica bonificación',
+  observaciones: 'Observaciones',
+  pendientes: 'Pendientes',
+  desglose: 'Desglose',
+}
+function formatKeyLabel(key: string): string {
+  if (extraLabels[key]) return extraLabels[key]
+  const spaced = key.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').trim()
+  return spaced ? spaced.charAt(0).toUpperCase() + spaced.slice(1) : key
+}
+function formatScalarValue(value: Exclude<Json, Json[] | { [key: string]: Json }>): string {
+  if (typeof value === 'boolean') return value ? 'Sí' : 'No'
+  if (typeof value === 'string') {
+    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(value)) return formatDate(value)
+    if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return shortDate(value)
+  }
+  return String(value)
+}
 export function DataDetails({ value }: { value: Json }) {
   if (value === null) return <span className="ui-muted">Sin registrar</span>
-  if (typeof value !== 'object') return <span>{typeof value === 'boolean' ? value ? 'Sí' : 'No' : String(value)}</span>
+  if (typeof value !== 'object') return <span>{formatScalarValue(value)}</span>
   if (Array.isArray(value)) return value.length ? <ul className="ui-stack">{value.map((v, i) => <li key={i}><DataDetails value={v} /></li>)}</ul> : <span className="ui-muted">Sin registros</span>
-  return <dl className="remote-details">{Object.entries(value).map(([k, v]) => <div key={k}><dt>{extraLabels[k] ?? k.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2')}</dt><dd><DataDetails value={v} /></dd></div>)}</dl>
+  const entries = Object.entries(value).filter(([, v]) => v !== null && v !== undefined && !(typeof v === 'string' && v.trim() === ''))
+  if (!entries.length) return <span className="ui-muted">Sin datos adicionales</span>
+  return <dl className="remote-details">{entries.map(([k, v]) => <div key={k}><dt>{formatKeyLabel(k)}</dt><dd><DataDetails value={v} /></dd></div>)}</dl>
 }
 function initialValue(field: Field, row?: Row) {
   const value = row?.[field.key]
@@ -83,7 +135,46 @@ function formatComisionLabel(row: Row, choices: Choices): string {
   return dateText ? `${base} del ${dateText}` : base
 }
 function relationLabel(relation: Resource | 'usuarios', row: Row, choices: Choices): string {
-  return relation === 'comisiones' ? formatComisionLabel(row, choices) : rowLabel(row)
+  if (relation === 'comisiones') return formatComisionLabel(row, choices)
+  if (relation === 'legajos') {
+    const teacher = choices.docentes?.find(d => d.id === row.id_docente)
+    return teacher ? `Legajo de ${String(teacher.nombres)} ${String(teacher.apellidos)}` : `Legajo · ${formatShortNumericDate(row.fecha_apertura) || `#${row.id}`}`
+  }
+  if (relation === 'postulaciones') {
+    const conv = choices.convocatorias?.find(c => c.id === row.id_convocatoria)
+    const legajo = choices.legajos?.find(l => l.id === row.id_legajo)
+    const teacher = legajo ? choices.docentes?.find(d => d.id === legajo.id_docente) : undefined
+    const convText = conv?.num_resolucion ? String(conv.num_resolucion) : `Convocatoria #${row.id_convocatoria}`
+    const teacherText = teacher ? `${String(teacher.nombres)} ${String(teacher.apellidos)} · ` : ''
+    const typeText = row.categoria_solicitada ? `Promoción (${String(row.categoria_solicitada)})` : 'Ratificación'
+    return `${teacherText}${convText} · ${typeText}`
+  }
+  if (relation === 'presentaciones') {
+    const merit = choices.meritos?.find(m => m.id === row.id_registro_merito)
+    return merit ? `${String(merit.descripcion)} (Cant.: ${String(row.cantidad_declarada)})` : rowLabel(row)
+  }
+  if (relation === 'asignaciones-comision') {
+    const post = choices.postulaciones?.find(p => p.id === row.id_postulacion)
+    const com = choices.comisiones?.find(c => c.id === row.id_comision)
+    const postText = post ? relationLabel('postulaciones', post, choices) : `Postulación #${row.id_postulacion}`
+    const comText = com ? formatComisionLabel(com, choices) : `Comisión #${row.id_comision}`
+    return `${postText} — ${comText}`
+  }
+  if (relation === 'evaluaciones') {
+    const assign = choices['asignaciones-comision']?.find(a => a.id === row.id_comision_asignada)
+    return assign ? `Evaluación · ${relationLabel('asignaciones-comision', assign, choices)}` : `Evaluación · #${row.id}`
+  }
+  if (relation === 'validaciones') {
+    const pres = choices.presentaciones?.find(p => p.id === row.id_presentacion_m)
+    return pres ? `Validación · ${relationLabel('presentaciones', pres, choices)}` : rowLabel(row)
+  }
+  if (relation === 'observaciones') {
+    const val = choices.validaciones?.find(v => v.id === row.id_validacion)
+    const pres = val ? choices.presentaciones?.find(p => p.id === val.id_presentacion_m) : undefined
+    const merit = pres ? choices.meritos?.find(m => m.id === pres.id_registro_merito) : undefined
+    return merit ? `${String(merit.descripcion)}: ${String(row.justificacion)}` : String(row.justificacion || rowLabel(row))
+  }
+  return rowLabel(row)
 }
 export function Fields({ fields, draft, setDraft, choices, editing = false }: { fields: Field[]; draft: Record<string, string>; setDraft: (draft: Record<string, string>) => void; choices: Choices; editing?: boolean }) {
   return <div className="grid items-start gap-4 md:grid-cols-2">{fields.map(f => {
@@ -95,13 +186,33 @@ export function Fields({ fields, draft, setDraft, choices, editing = false }: { 
       onChange: (e: { target: { value: string } }) => {
         const next = { ...draft, [f.key]: e.target.value }
         if (f.key === 'id_convocatoria' && 'id_departamento' in draft) next.id_departamento = ''
+        if (f.key === 'id_postulacion') {
+          if ('id_comision' in draft) next.id_comision = ''
+          if ('id_registro_merito' in draft) next.id_registro_merito = ''
+          if ('id_version_doc' in draft) next.id_version_doc = ''
+          if ('id_sub_rubro' in draft) next.id_sub_rubro = ''
+          if ('id_item' in draft) next.id_item = ''
+        }
+        if (f.key === 'id_registro_merito' && 'id_version_doc' in draft) next.id_version_doc = ''
+        if (f.key === 'id_observacion_documental' && 'id_version_documento' in draft) next.id_version_documento = ''
         setDraft(next)
       },
     }
     let rows = f.relation ? choices[f.relation] ?? [] : []
+    if (!editing && f.key === 'id_convocatoria' && 'id_legajo' in draft) {
+      rows = rows.filter(r => String(r.estado) === '0')
+    }
     if (f.key === 'id_departamento' && choices.convocatorias) {
       const convocatoria = choices.convocatorias.find(r => r.id === Number(draft.id_convocatoria))
       rows = convocatoria ? rows.filter(r => r.id_facultad === convocatoria.id_facultad) : []
+    }
+    if (f.key === 'id_comision' && 'id_postulacion' in draft && choices.postulaciones) {
+      const post = choices.postulaciones.find(r => r.id === Number(draft.id_postulacion))
+      rows = post ? rows.filter(r => r.id_convocatoria === post.id_convocatoria) : []
+    }
+    if (f.key === 'id_registro_merito' && 'id_postulacion' in draft && choices.postulaciones) {
+      const post = choices.postulaciones.find(r => r.id === Number(draft.id_postulacion))
+      if (post) rows = rows.filter(r => r.id_legajo === post.id_legajo)
     }
     if (f.key === 'id_version_doc' && draft.id_registro_merito) rows = rows.filter(r => r.id_registro_merito === Number(draft.id_registro_merito))
     if (f.key === 'id_sub_rubro') rows = rows.filter(r => !(choices.items ?? []).some(i => i.id_sub_rubro === r.id))
@@ -111,6 +222,18 @@ export function Fields({ fields, draft, setDraft, choices, editing = false }: { 
       const rubros = choices.rubros?.filter(r => r.id_tabla_calificacion === convocatoria?.id_tabla_calificacion) ?? []
       const subs = choices.subrubros?.filter(r => rubros.some(rb => rb.id === r.id_rubro)) ?? []
       rows = rows.filter(r => f.key === 'id_sub_rubro' ? subs.some(s => s.id === r.id) : subs.some(s => s.id === r.id_sub_rubro))
+    }
+    if (!editing && f.key === 'id_validacion') {
+      rows = rows.filter(r => r.decision != null)
+    }
+    if (!editing && f.key === 'id_observacion_documental') {
+      rows = rows.filter(r => !r.estado)
+    }
+    if (f.key === 'id_version_documento' && draft.id_observacion_documental) {
+      const obs = choices.observaciones?.find(o => o.id === Number(draft.id_observacion_documental))
+      const val = obs ? choices.validaciones?.find(v => v.id === obs.id_validacion) : undefined
+      const pres = val ? choices.presentaciones?.find(p => p.id === val.id_presentacion_m) : undefined
+      if (pres) rows = rows.filter(r => r.id_registro_merito === pres.id_registro_merito)
     }
     if (f.options || f.relation || f.type === 'boolean') return <Select key={f.key} {...props}>
       <option value="">{f.optional ? 'Sin seleccionar' : 'Selecciona una opción'}</option>
@@ -143,6 +266,12 @@ export function Editor({ api, resource, row, choices, close, saved, allowDelete 
         if (resource === 'convocatorias') {
           if (body.estado === '0' && body.fecha_cierre) throw new Error('Una convocatoria abierta debe tener la fecha de cierre vacía.')
           if (body.estado === '1' && !body.fecha_cierre) throw new Error('Una convocatoria cerrada requiere indicar la fecha de cierre.')
+          if (body.fecha_cierre && body.fecha_apertura && String(body.fecha_cierre) <= String(body.fecha_apertura)) {
+            throw new Error('La fecha de cierre debe ser posterior a la fecha de apertura.')
+          }
+        }
+        if (resource === 'miembros-comision' && body.fecha_termino && body.fecha_incorporacion && String(body.fecha_termino) <= String(body.fecha_incorporacion)) {
+          throw new Error('La fecha de término debe ser posterior a la fecha de incorporación.')
         }
         if (resource === 'presentaciones' && (!!body.id_item === !!body.id_sub_rubro)) throw new Error('Selecciona un ítem o un subrubro, exclusivamente.')
         if (resource === 'meritos') body.datos_especificos = specificData(extra, row?.datos_especificos)
@@ -187,8 +316,14 @@ export function ResourcePanel({ api, resource, writable = false, review = false,
   const load = useCallback(async () => {
     const relations = new Set(definition.fields.flatMap(f => f.relation ? [f.relation] : []))
     if (resource === 'presentaciones') for (const r of ['convocatorias','rubros','subrubros','items'] as const) relations.add(r)
-    if (resource === 'miembros-comision' || resource === 'asignaciones-comision') relations.add('departamentos')
-    const [rows, choices] = await Promise.all([api.all(resource), Promise.all([...relations].map(async r => [r, r === 'usuarios' ? (await api.usuarios()).map(u => ({ ...u } as Row)) : await api.all(r)] as const))])
+    if (resource === 'miembros-comision') relations.add('departamentos')
+    if (resource === 'asignaciones-comision') for (const r of ['departamentos','convocatorias','legajos','docentes'] as const) relations.add(r)
+    if (resource === 'postulaciones') relations.add('docentes')
+    if (resource === 'evaluaciones') for (const r of ['postulaciones','convocatorias','legajos','docentes','comisiones','departamentos'] as const) relations.add(r)
+    if (resource === 'evaluaciones-merito' || resource === 'validaciones') relations.add('meritos')
+    if (resource === 'observaciones') for (const r of ['presentaciones','meritos'] as const) relations.add(r)
+    if (resource === 'subsanaciones') for (const r of ['validaciones','presentaciones','meritos'] as const) relations.add(r)
+    const [rows, choices] = await Promise.all([api.all(resource), Promise.all([...relations].map(async r => [r, r === 'usuarios' ? (await api.usuarios().catch(() => [])).map(u => ({ ...u } as Row)) : await api.all(r).catch(() => [])] as const))])
     return { rows, choices: Object.fromEntries(choices) as Choices }
   }, [api, resource, definition])
   const remote = useApiRemote(api, load)
@@ -212,22 +347,32 @@ export function ResourcePanel({ api, resource, writable = false, review = false,
       <Input label={`Buscar en ${definition.title.toLowerCase()}`} type="search" value={query} onChange={e => setQuery(e.target.value)} />
       {!remote.data.rows.length && <EmptyState title="No hay registros">Los registros aparecerán aquí cuando se guarden.</EmptyState>}
       {remote.data.rows.filter(r => JSON.stringify(r).toLocaleLowerCase().includes(query.toLocaleLowerCase())).map(row => {
-        const member = resource === 'miembros-comision' ? remote.data!.choices.usuarios?.find(u => u.id === row.id_usuario) : undefined
+        const choices = remote.data!.choices
+        const member = resource === 'miembros-comision' ? choices.usuarios?.find(u => u.id === row.id_usuario) : undefined
         const recordTitle = resource === 'convocatorias' && row.num_resolucion
           ? `Según ${String(row.num_resolucion)}`
           : resource === 'comisiones'
-            ? formatComisionLabel(row, remote.data!.choices)
+            ? formatComisionLabel(row, choices)
             : member
               ? String(member.nombre)
-              : rowLabel(row)
+              : (['legajos', 'postulaciones', 'presentaciones', 'asignaciones-comision', 'evaluaciones', 'validaciones', 'observaciones'] as Resource[]).includes(resource)
+                ? relationLabel(resource, row, choices)
+                : rowLabel(row)
+        const hasSpecificData = resource === 'meritos' && row.datos_especificos && typeof row.datos_especificos === 'object' && !Array.isArray(row.datos_especificos) && Object.keys(row.datos_especificos).length > 0
         return <article key={row.id} className="remote-record ui-stack">
-        <h3>{recordTitle}</h3>{statusLabel(resource, row) && <Badge>{statusLabel(resource, row)}</Badge>}
+        <div className="panel-header-row"><h3>{recordTitle}</h3>{statusLabel(resource, row) && <Badge tone={row.estado === '2' || row.decision === false ? 'danger' : row.estado === '0' || row.decision === true || row.estado_revision || row.estado_publicacion ? 'success' : 'info'}>{statusLabel(resource, row)}</Badge>}</div>
         <dl className="remote-details">{definition.fields
-          .filter(f => !(statusLabel(resource, row) && (f.key === 'estado' || (resource === 'subsanaciones' && f.key === 'estado_revision'))))
+          .filter(f => {
+            if (statusLabel(resource, row) && (f.key === 'estado' || f.key === 'decision' || f.key === 'estado_revision' || f.key === 'estado_publicacion')) return false
+            if (resource === 'convocatorias' && f.key === 'num_resolucion' && row.num_resolucion) return false
+            if (resource === 'meritos' && f.key === 'descripcion') return false
+            if (resource === 'miembros-comision' && f.key === 'id_usuario' && member) return false
+            return true
+          })
           .map(f => <div key={f.key}><dt>{f.label}</dt><dd>{
             f.relation
-              ? remote.data!.choices[f.relation]?.find(r => r.id === row[f.key])
-                ? relationLabel(f.relation, remote.data!.choices[f.relation]!.find(r => r.id === row[f.key])!, remote.data!.choices)
+              ? choices[f.relation]?.find(r => r.id === row[f.key])
+                ? relationLabel(f.relation, choices[f.relation]!.find(r => r.id === row[f.key])!, choices)
                 : row[f.key] == null ? 'Sin registrar' : `#${row[f.key]}`
               : f.options?.find(([v]) => v === String(row[f.key]))?.[1]
                 ?? (f.type === 'datetime-local' && row[f.key] != null
@@ -236,7 +381,7 @@ export function ResourcePanel({ api, resource, writable = false, review = false,
                     ? shortDate(String(row[f.key]))
                     : <DataDetails value={row[f.key] ?? null} />)
           }</dd></div>)}</dl>
-        {resource !== 'convocatorias' && resource !== 'comisiones' && resource !== 'miembros-comision' && <details><summary>Información completa</summary><DataDetails value={row} /></details>}
+        {hasSpecificData && <details><summary>Condiciones acreditadas</summary><DataDetails value={row.datos_especificos!} /></details>}
         <div className="ui-inline">
           {writable && definition.edit && <Button variant="secondary" onClick={() => setEditor(row)}>Editar {definition.singular}</Button>}
           {writable && definition.remove && <Button variant="danger" onClick={() => setDeleting(row)}>Eliminar {definition.singular}</Button>}

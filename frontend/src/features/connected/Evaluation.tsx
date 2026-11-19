@@ -1,19 +1,40 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Api } from '../../api/client'
 import type { DecisionMerito, DecisionPrueba, Json, Row, Rubro } from '../../api/resources'
-import { Button, Checkbox, FormFeedback, Input, Notice, Panel, Select, Textarea } from '../../components/ui'
+import { Badge, Button, Checkbox, FormFeedback, Input, Notice, Panel, Select, Textarea } from '../../components/ui'
 import { useApiRemote } from '../../hooks/useApiRemote'
 import { Action, DataDetails, Modal, RemoteStatus } from './RemotePanel'
 import { rowLabel } from './schema'
 import { belongsToRubro } from './evaluationModel'
 
 export function Evaluation({ api }: { api: Api }) {
-  const load = useCallback(() => api.all('evaluaciones'), [api])
+  const load = useCallback(async () => {
+    const [evaluaciones, asignaciones, postulaciones, convocatorias, legajos, docentes] = await Promise.all([
+      api.all('evaluaciones'),
+      api.all('asignaciones-comision').catch(() => []),
+      api.all('postulaciones').catch(() => []),
+      api.all('convocatorias').catch(() => []),
+      api.all('legajos').catch(() => []),
+      api.all('docentes').catch(() => []),
+    ])
+    return { evaluaciones, asignaciones, postulaciones, convocatorias, legajos, docentes }
+  }, [api])
   const remote = useApiRemote(api, load)
   const [selected, select] = useState('')
+  const labelFor = (e: Row) => {
+    const assign = remote.data?.asignaciones.find(a => a.id === e.id_comision_asignada)
+    const post = assign ? remote.data?.postulaciones.find(p => p.id === assign.id_postulacion) : undefined
+    const conv = post ? remote.data?.convocatorias.find(c => c.id === post.id_convocatoria) : undefined
+    const legajo = post ? remote.data?.legajos.find(l => l.id === post.id_legajo) : undefined
+    const teacher = legajo ? remote.data?.docentes.find(d => d.id === legajo.id_docente) : undefined
+    const teacherName = teacher ? `${String(teacher.nombres)} ${String(teacher.apellidos)}` : `Evaluación #${e.id}`
+    const convText = conv?.num_resolucion ? ` · ${String(conv.num_resolucion)}` : ''
+    const statusText = e.fecha_conclusion ? 'Concluida' : 'Pendiente'
+    return `${teacherName}${convText} · ${statusText}`
+  }
   return <div className="ui-stack"><Panel className="ui-stack"><h2>Calificar expediente</h2><RemoteStatus {...remote} />
-    {remote.data && <Select label="Evaluación" value={selected} onChange={e => select(e.target.value)}><option value="">Selecciona una evaluación</option>{remote.data.map(e => <option key={e.id} value={e.id}>Evaluación #{e.id} · Asignación #{String(e.id_comision_asignada)} · {e.fecha_conclusion ? 'Concluida' : 'Pendiente'}</option>)}</Select>}
-    {!remote.data?.length && !remote.loading && !remote.error && <Notice>Inicia una evaluación sobre un expediente asignado para poder calificarlo.</Notice>}
+    {remote.data && <Select label="Evaluación" value={selected} onChange={e => select(e.target.value)}><option value="">Selecciona una evaluación</option>{remote.data.evaluaciones.map(e => <option key={e.id} value={e.id}>{labelFor(e)}</option>)}</Select>}
+    {!remote.data?.evaluaciones.length && !remote.loading && !remote.error && <Notice>Inicia una evaluación sobre un expediente asignado para poder calificarlo.</Notice>}
   </Panel>{selected && <EvaluationDetail key={selected} api={api} id={Number(selected)} />}</div>
 }
 function EvaluationDetail({ api, id }: { api: Api; id: number }) {
@@ -29,16 +50,34 @@ function EvaluationDetail({ api, id }: { api: Api; id: number }) {
   const [result, setResult] = useState<Json | undefined>()
   const [closing, setClosing] = useState(false)
   const [rubroNumber, setRubroNumber] = useState('')
-  return <div className="ui-stack"><RemoteStatus {...remote} />{result !== undefined && <Panel className="ui-stack"><h2>Resultado del procedimiento</h2><DataDetails value={result} /></Panel>}
-    {remote.data && <><Panel><h2>Evaluación #{id}</h2><p>Tabla: {String(remote.data.catalog.tabla.resolucion)}</p><p>Puntaje total: {String(remote.data.evaluation.puntaje_total ?? 'Pendiente')}</p><p>{remote.data.evaluation.fecha_conclusion ? 'Evaluación concluida' : 'Evaluación abierta'}</p></Panel>
+  const [feedback, setFeedback] = useState('')
+  useEffect(() => {
+    if (!feedback) return
+    const timer = window.setTimeout(() => setFeedback(''), 4000)
+    return () => window.clearTimeout(timer)
+  }, [feedback])
+  return <div className="ui-stack"><RemoteStatus {...remote} />
+    <FormFeedback message={feedback} />
+    {result !== undefined && <Panel className="ui-stack"><h2>Resultado del cálculo</h2><DataDetails value={result} /></Panel>}
+    {remote.data && <><Panel className="ui-stack">
+      <div className="panel-header-row">
+        <div>
+          <h2>Tabla: {String(remote.data.catalog.tabla.resolucion)}</h2>
+          <p className="ui-muted">Puntaje mínimo requerido: {String(remote.data.catalog.tabla.puntaje_minimo ?? 55)} pts</p>
+        </div>
+        <div className="ui-inline">
+          <Badge tone="info">Puntaje total: {String(remote.data.evaluation.puntaje_total ?? 'Pendiente')}</Badge>
+          <Badge tone={remote.data.evaluation.fecha_conclusion ? 'success' : 'neutral'}>{remote.data.evaluation.fecha_conclusion ? 'Evaluación concluida' : 'Evaluación abierta'}</Badge>
+        </div>
+      </div>
+    </Panel>
       {!remote.data.evaluation.fecha_conclusion && <>
-        <Notice>Valida la documentación antes de aceptar un puntaje. Los totales, límites y propuestas se calculan en el servidor.</Notice>
         <Select label="Rubro a calificar" value={rubroNumber} onChange={e => setRubroNumber(e.target.value)}><option value="">Selecciona un rubro</option>{remote.data.catalog.rubros.map(r => <option key={r.id} value={r.numero}>{r.numero}. {r.denominacion}</option>)}</Select>
-        {remote.data.catalog.rubros.filter(r => String(r.numero) === rubroNumber).map(rubro => <RubricForm key={rubro.id} api={api} id={id} rubro={rubro} presentations={remote.data!.presentations.filter(p => belongsToRubro(p, rubro))} merits={remote.data!.merits} proofs={remote.data!.proofs} scores={remote.data!.scores} saved={value => { setResult(value); api.invalidate() }} />)}
-        <Action label="Recalcular total" run={async () => { setResult(await api.recalcular(id)); api.invalidate() }} />
+        {remote.data.catalog.rubros.filter(r => String(r.numero) === rubroNumber).map(rubro => <RubricForm key={rubro.id} api={api} id={id} rubro={rubro} presentations={remote.data!.presentations.filter(p => belongsToRubro(p, rubro))} merits={remote.data!.merits} proofs={remote.data!.proofs} scores={remote.data!.scores} saved={value => { setResult(value); setFeedback('Calificación del rubro actualizada.'); api.invalidate(); remote.reload() }} />)}
+        <Action label="Recalcular total" run={async () => { setResult(await api.recalcular(id)); setFeedback('Puntaje total recalculado.'); api.invalidate(); remote.reload() }} />
         <Button onClick={() => setClosing(true)}>Concluir evaluación y emitir informe</Button>
       </>}
-      {closing && <CloseForm api={api} id={id} close={() => setClosing(false)} saved={value => { setClosing(false); setResult(value); api.invalidate() }} />}
+      {closing && <CloseForm api={api} id={id} close={() => setClosing(false)} saved={value => { setClosing(false); setResult(value); setFeedback('Evaluación concluida e informe emitido.'); api.invalidate(); remote.reload() }} />}
     </>}
   </div>
 }
@@ -75,8 +114,8 @@ function RubricForm({ api, id, rubro, presentations, merits, proofs, scores, sav
         const previous = scores.find(s => s.id_presentacion_m === p.id)
         const d = decisions[p.id] ?? { quantity: String(previous?.cantidad_acreditada ?? p.cantidad_declarada), accept: false, score: '', reason: '' }
         const change = (patch: Partial<typeof d>) => setDecisions({ ...decisions, [p.id]: { ...d, ...patch } })
-        return <section key={p.id} className="remote-record ui-stack"><h3>{merits.find(m => m.id === p.id_registro_merito)?.descripcion as string ?? `Mérito #${p.id_registro_merito}`} · Presentación #{p.id}</h3>
-          <p>Propuesto: {String(previous?.puntaje_calculado ?? 'Pendiente')} · Asignado: {String(previous?.puntaje_asignado ?? 'Pendiente')}</p>
+        return <section key={p.id} className="remote-record ui-stack"><h3>{merits.find(m => m.id === p.id_registro_merito)?.descripcion as string ?? `Mérito #${p.id_registro_merito}`}</h3>
+          <p className="ui-muted">Propuesto: {String(previous?.puntaje_calculado ?? 'Pendiente')} pts · Asignado: {String(previous?.puntaje_asignado ?? 'Pendiente')} pts</p>
           <Input label="Cantidad acreditada" type="number" min="0" step="0.001" value={d.quantity} onChange={e => change({ quantity: e.target.value })} />
           <Checkbox label="Aceptar calificación de este mérito" checked={d.accept} onChange={e => change({ accept: e.target.checked })} />
           <Input label="Puntaje expreso (opcional)" type="number" min="0" step="0.001" value={d.score} onChange={e => change({ score: e.target.value })} />
