@@ -28,12 +28,16 @@ pub async fn audit(conn: &mut PgConnection, actor: &UsuarioAutenticado, action: 
  sqlx::query("CALL app.sp_auditar_operacion($1,$2,$3,$4,$5,NULL::jsonb)").bind(actor.usuario_id).bind(actor.sesion_id).bind(action).bind(before).bind(after).execute(conn).await?;
  Ok(())
 }
-fn input(r: &Resource, body: Value, update: bool) -> Result<Map<String,Value>,AppError> {
+fn input(r: &Resource, body: Value, update: bool, es_admin: bool) -> Result<Map<String,Value>,AppError> {
  let object=body.as_object().ok_or_else(||invalid("Se requiere un objeto JSON."))?;
  let mut mapped=Map::new();
  for (key,value) in object {
   let (_,column)=r.fields.iter().find(|(api,_)|*api==key).ok_or_else(||invalid(&format!("Campo desconocido: {key}")))?;
-  if key=="id" || r.server_fields.contains(&key.as_str()) || (update && key.starts_with("id_")) {
+  // El administrador puede reubicar una fila cambiando su clave foránea
+  // (docente a otro departamento, departamento a otra facultad, etc.), salvo en
+  // el catálogo de calificaciones, que solo se modifica versionando.
+  let ids_bloqueados=update && key.starts_with("id_") && (!es_admin || matches!(r.path,"tablas"|"rubros"|"subrubros"|"items"));
+  if key=="id" || r.server_fields.contains(&key.as_str()) || ids_bloqueados {
    // La revisión de subsanaciones pertenece exclusivamente a la comisión.
    if !(update && ((r.path=="subsanaciones" && key=="estado_revision") || (r.path=="observaciones" && key=="estado"))) { return Err(invalid(&format!("Campo no editable: {key}"))); }
   }
@@ -65,7 +69,7 @@ pub async fn mutate(conn: &mut PgConnection, r: &Resource, id: Option<i64>, body
  let policy=if id.is_some(){r.update}else{r.create};
  if policy==Policy::None { return Err(forbidden()); }
  if policy==Policy::Admin { actor.exigir_rol("Administrador")?; }
- let mapped=input(r,body,id.is_some())?;
+ let mapped=input(r,body,id.is_some(),policy==Policy::Admin)?;
  context(conn,actor).await?;
  let before=if let Some(id)=id {
   let sql=format!("SELECT to_jsonb(t) FROM app.{} t WHERE t.id=$1 FOR UPDATE",r.table);
@@ -142,3 +146,5 @@ pub fn router() -> Router<Arc<AppState>> {
  for name in ["facultades","departamentos","tablas","convocatorias"] {router=mount(router,&format!("/api/admin/{name}"),resource(name));}
  router.merge(procedures::router())
 }
+
+// Responsable: Esteban | Agente: OpenCode | Modelo: GLM-5.3-Flash Free | Fecha: 2026-11-17 09:47:35-05:00
