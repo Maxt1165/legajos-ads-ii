@@ -47,7 +47,7 @@ export function canAccess(view: string, role: Role, state?: Administration) {
     return !!definition && state.permissions.some(permission => permission.view === view && definition.permissionIds.includes(permission.id))
   }
   if (['inicio', 'componentes'].includes(view)) return true
-  if (role === 'Administrador') return ['usuarios', 'tabla', 'procesos', 'actividad'].includes(view)
+  if (role === 'Administrador') return ['usuarios', 'docentes', 'tabla', 'procesos', 'informes', 'actividad'].includes(view)
   if (role === 'Docente') return ['registro', 'presentacion', 'estado', 'subsanacion', 'resultados', 'consulta-resultados'].includes(view)
   return ['consulta', 'documentos', 'calificacion', 'recomendaciones', 'informes', 'actividad'].includes(view)
 }

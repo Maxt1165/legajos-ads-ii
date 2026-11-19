@@ -138,7 +138,7 @@
 
 ## EXPLICACION DE DECISIONES PARA SCRIPT 5
 
-Fuente: [[Reglamento.pdf#page=8|tabla, pp. 8-10]] y arts. 14 y 18. Máximo **100**, mínimo **55 sin redondeo**. Superar el umbral no acredita por sí solo todos los requisitos de promoción.
+Fuente: `docs/Reglamento.pdf` (tabla, pp. 8–10) y arts. 14 y 18. Máximo **100**, mínimo **55 sin redondeo**. Superar el umbral no acredita por sí solo todos los requisitos de promoción.
 
 ### Distribución verificada
 

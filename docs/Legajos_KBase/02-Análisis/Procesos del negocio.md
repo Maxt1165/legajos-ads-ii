@@ -1,85 +1,54 @@
 ---
 tipo: proceso
-tags: [proceso, ratificacion, promocion]
+tags: [proceso, ratificacion, promocion, actores, estados]
 ---
-# Procesos del negocio
+# Procesos del negocio, actores y estados
 
-Fuente: [[Reglamento.pdf#page=1|arts. 2-13, pp. 1-5]], [[Reglamento.pdf#page=6|arts. 17-20, p. 6]]. Los nombres de fases son una organización de análisis; los arts. 13.a-g son las etapas normativas consecutivas y preclusivas.
+Síntesis operativa basada en `docs/Reglamento.pdf` (arts. 2–20) y en [[01-Contexto/Normativa del proceso]].
 
-## 1. Preparación e inicio
+## 1. Participantes y composición de la comisión
 
-1. Identificar docentes ordinarios próximos al vencimiento de periodo: auxiliar 3 años, asociado 5, principal 7 (arts. 3 y 16). El orden de procesos comienza con auxiliares, luego asociados y principales; estos últimos solo se ratifican (art. 7). El artículo declara obligatoriedad bajo responsabilidad y remite el incumplimiento a sanciones de la Ley 27444, cuyo contenido no se desarrolla en este PDF.
-2. El docente revisa, ordena y actualiza su legajo, incluso al solicitar ratificación/promoción y antes del inicio de evaluación (arts. 13.b y 15).
-3. Para ratificación, el Consejo de Facultad puede iniciar el proceso (art. 8).
-4. Para promoción, el interesado presenta solicitud al Decano (art. 17). Debe existir plaza vacante; el Decano solicita al Rector resolución autorizando concurso interno (art. 8). Se comprueban además las condiciones de arts. 5-6 y 19.
-5. Consejo de Facultad designa comisión por Departamento Académico, con reemplazos e incompatibilidades aplicables (arts. 9-10).
-
-La ratificación puede dar lugar a propuesta de promoción a solicitud del interesado (art. 13), pero deben mantenerse requisitos, ratificación previa, plaza y autorización. Detalle: [[01-Contexto/Normativa del proceso#Elegibilidad y modalidades del proceso]].
-
-## 2. Etapas del artículo 13
-
-| Etapa | Actuación y responsable | Entrada / salida | Plazo |
-| --- | --- | --- | --- |
-| a | Comisión se instala tras citación del presidente | Citación → instalación | Hasta 5 días hábiles desde citación |
-| b | Presidente solicita legajo a RR. HH.; docente mantiene su actualización | Solicitud → legajo recibido | Sin plazo expreso para entrega |
-| c | Comisión realiza sesión de evaluación | Recepción → sesión | Entre quinto y décimo día hábil desde recepción |
-| d | Comisión identifica omisiones y otorga subsanación al docente | Omisiones → documentación de subsanación | 3 días hábiles |
-| e | Comisión da a conocer documentos de oficio; evalúa documentos según tabla, clase magistral y entrevista; deja acta suscrita | Evidencias → detalle de puntajes, acta y resultados | Clase diferible hasta 1 día hábil por acuerdo |
-| e | Comisión publica puntajes en vitrinas de la respectiva Facultad | Resultados → publicación | Día siguiente de concluir evaluación |
-| f | Comisión eleva actuados e informe final al Consejo de Facultad | Acta/resultados → informe y recomendación | 3 días hábiles; contrastar con art. 11.b |
-| g | Decano remite expediente de aprobación y propuesta al Consejo Universitario | Expediente → trámite de resolución | Sin plazo expreso en este inciso |
-
-Los documentos de oficio sirven para corroborar, complementar o desvirtuar la información del legajo; su comunicación al evaluado antecede a la evaluación documental (13.e). El PDF no obliga a sustituir los documentos aportados por el docente.
-
-El informe recomienda ratificar/no ratificar y, cuando procede, promover. La comisión **recomienda**; la decisión institucional sigue el art. 12.
-
-## 3. Reclamaciones, aprobación e impugnaciones
-
-1. Comisión elabora, publica y alcanza informe final al Consejo de Facultad dentro de los 8 días del art. 11.b.
-2. Atiende reclamaciones en los términos de 24 horas desde publicación del art. 11.c; al terminar la etapa eleva al Decano las evaluaciones para ratificación en Consejo de Facultad.
-3. Consejo de Facultad decide por mayoría simple de sus integrantes la aprobación de dictámenes y los eleva al Consejo Universitario (art. 12).
-4. Decano remite expediente con propuesta de ratificación, no ratificación o promoción (13.g). Consejo Universitario ratifica y emite resolución de ratificación/promoción según art. 12.
-5. El docente puede impugnar lo resuelto por comisiones ante Consejo de Facultad como segunda instancia; Consejo Universitario actúa como única y última instancia en su intervención, agotando vía administrativa (art. 20).
-
-> [!warning] Coordinación por validar
-> El PDF no resuelve completamente el orden entre publicación del puntaje, publicación del informe, reclamaciones y elevación, ni la relación entre los 3 días hábiles y los 8 días. La lista anterior recoge obligaciones; no fija un calendario definitivo. Véase [[01-Contexto/Normativa del proceso#Plazos y calendario]].
-
-## 4. Resultado y ejecución
-
-| Resultado | Qué expresa | Qué no se debe inferir |
+| Actor / órgano | Responsabilidad en el proceso | Sustento |
 | --- | --- | --- |
-| Ratificación | Reafirmación en misma categoría/modalidad | Que exista ascenso automático |
-| No ratificación | Resultado contemplado por art. 13 | Baja informática o separación automática con este PDF como único fundamento |
-| Promoción | Acceso a categoría inmediata superior con requisitos | Que 55 puntos garanticen vacante |
-| No promoción | No se obtiene ascenso en ese procedimiento | Que se haya rechazado necesariamente la ratificación |
+| Docente ordinario | Actualizar legajo, postular, subsanar observaciones (3 días hábiles), rendir clase/entrevista, consultar resultados e impugnar | Arts. 13.b–d, 15, 17, 20 |
+| Comisión de Evaluación | Instalar sesión, solicitar legajo a RR. HH., validar documentos, comunicar documentos de oficio, calificar, suscribir acta, publicar resultados, atender reclamaciones y elevar informe con recomendación | Arts. 9–11, 13 |
+| Consejo de Facultad | Designar comisión por departamento, iniciar ratificación, aprobar dictámenes por mayoría simple y resolver apelaciones en segunda instancia | Arts. 8–9, 12, 20 |
+| Consejo Universitario | Emitir resolución final de ratificación/promoción, resolver en última instancia y decidir casos no previstos | Arts. 12, 20, Transitoria 1.ª |
 
-La promoción se ejecuta en ejercicio presupuestal siguiente y exige plaza vacante financiada y registrada en aplicativo de RR. HH. del MEF (art. 6). La autorización, la recomendación y la ejecución deben distinguirse.
+**Integración de la comisión por Departamento Académico (art. 9):** Decano (presidente), Director del Departamento, Profesor especialista del departamento (titular/suplente), Decano representante del Consejo Universitario (con voz y voto) y representante del tercio estudiantil (observador). Prohibido parentesco hasta 4.º grado de consanguinidad y 2.º de afinidad (art. 10).
 
-## Vista general
+## 2. Etapas normativas (art. 13)
+
+| Inciso | Actuación | Plazo normativo |
+| --- | --- | --- |
+| `13.a` | Instalación de la comisión tras citación del presidente | Hasta 5 días hábiles desde citación |
+| `13.b` | Solicitud de legajo a RR. HH. y actualización previa por el docente | Sin plazo expreso de entrega |
+| `13.c` | Sesión de evaluación tras recepción del legajo | Entre el 5.º y 10.º día hábil desde recepción |
+| `13.d` | Observación de omisiones documentales y subsanación por el docente | 3 días hábiles |
+| `13.e` | Comunicación de documentos de oficio, calificación por tabla, clase magistral y entrevista, acta suscrita y publicación en vitrina | Clase diferible 1 día hábil; publicación al día siguiente |
+| `13.f` | Elevación de actuados e informe final con recomendación al Consejo de Facultad | 3 días hábiles (contrastar con 8 días del art. 11.b: `DN-01`) |
+| `13.g` | Remisión del expediente aprobado al Consejo Universitario para resolución | Sin plazo expreso |
 
 ```mermaid
 flowchart TD
-    A[Actualizar legajo e iniciar procedimiento] --> B[Designar e instalar comisión]
-    B --> C[Solicitar y recibir legajo de RR. HH.]
-    C --> D[Verificar integridad]
-    D --> E{Existen omisiones}
-    E -->|Sí| F[Otorgar 3 días hábiles para subsanar]
-    E -->|No| G[Comunicar documentos de oficio]
-    F --> G
-    G --> H[Evaluar documentos, clase y entrevista]
-    H --> I[Registrar puntajes y acta suscrita]
-    I --> J[Publicar y atender reclamaciones]
-    J --> K[Elevar informe con recomendación]
-    K --> L[Consejo de Facultad: aprobación]
-    L --> M[Consejo Universitario: resolución]
-    M --> N[Registrar resultado y ejecución si procede]
+    A["Actualizar legajo y postular a convocatoria"] --> B["Instalar comisión y asignar postulación"]
+    B --> C["Validar documentos presentados"]
+    C --> D{"¿Existen observaciones?"}
+    D -->|Sí| E["Subsanar dentro del plazo (3 días hábiles)"]
+    D -->|No| F["Calificar rubros 1-11, clase magistral y entrevista"]
+    E --> F
+    F --> G["Cerrar evaluación con acta e informe"]
+    G --> H["Publicar informe y consultar resultados"]
 ```
 
-Abstracción para lectura del proceso: no prescribe consecuencias de no subsanar ni resuelve el orden temporal pendiente. Las impugnaciones del art. 20 se registran como trámite relacionado con la decisión recurrida; no se presupone aquí un plazo ni un efecto suspensivo.
+## 3. Estados en el modelo de datos (`app`)
 
-## Información enlazada
+El esquema PostgreSQL (`backend/migrations/1_tablas.sql`) separa el estado de cada entidad:
 
-- [[02-Análisis/Documentos y evidencias]].
-- [[02-Análisis/Estados del expediente]].
-- [[02-Análisis/Actores y responsabilidades]].
-- [[02-Análisis/Requisitos/Trazabilidad y validación#Matriz de trazabilidad]].
+- **Convocatoria (`app.Convocatoria.estado`):** `'0'` abierta (sin fecha de cierre), `'1'` cerrada (`fechaCierre` registrada), `'2'` cancelada/archivada.
+- **Presentación de mérito (`app.PresentacionMerito.estado`):** `'0'` aprobada/vigente, `'1'` observada, `'2'` rechazada.
+- **Validación y observación (`app.ValidacionDocumento`, `app.ObservacionDocumental`, `app.Subsanacion`):** decisión booleana (`TRUE` válido / `FALSE` observado o rechazado), observación con `fechaLimite` y `estado` de resolución, y subsanación con `estadoRevision`.
+- **Evaluación (`app.EvaluacionLegajo.estado`):** `'0'` en curso, `'1'` concluida con acta (`fechaConclusion`, `puntajeTotal`, `cumpleMinimo`, `recomendacion`), `'2'` anulada.
+- **Informe (`app.InformeEvaluacion`):** emitido al cerrar la evaluación y publicado mediante `estadoPublicacion = TRUE` (`fechaPublicacion`).
+
+Responsable: MaxAl | Agente: Antigravity | Modelo: Gemini 4 Argon (Medium) | Fecha: 2026-11-16 15:17:00-05:00

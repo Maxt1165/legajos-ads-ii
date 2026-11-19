@@ -33,9 +33,10 @@ impl From<sqlx::Error> for AppError {
                         AppError::Prohibido(mensaje_regla(db.message().to_string()))
                     }
                     // 23514: violación de CHECK o regla de implementación
-                    Some("23514") => {
+                    Some("23514") | Some("P0001") => {
                         AppError::Validacion(mensaje_regla(db.message().to_string()))
                     }
+                    Some("23502") | Some("22P02") | Some("22003") | Some("22007") | Some("22008") | Some("22001") => AppError::Validacion("Faltan campos obligatorios o un valor no tiene el formato o rango esperado.".into()),
                     // 42883 / 42P01: función o tabla inexistente (falta aplicar una migración)
                     Some("42883") | Some("42P01") => {
                         AppError::Interno(format!("Objeto de BD ausente: {}", db.message()))

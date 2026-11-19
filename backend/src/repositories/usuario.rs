@@ -98,7 +98,8 @@ impl UsuarioRepository {
         sqlx::query_as::<_, Docente>(
             r#"SELECT d.id, d.nombres, d.apellidos, d.categoria::text AS categoria, d.dni,
                       d.modalidad, d.regimen, d.fechanombramiento AS fecha_nombramiento,
-                      da.nombre AS departamento, d.correoinstitucional AS correo_institucional
+                      da.nombre AS departamento, da.abreviatura AS abreviatura_departamento,
+                      d.correoinstitucional AS correo_institucional
                FROM docente d
                JOIN departamentoacademico da ON da.id = d.iddepartamento
                ORDER BY d.apellidos, d.nombres"#,
@@ -211,3 +212,5 @@ impl UsuarioRepository {
         self.obtener(id).await
     }
 }
+
+// Responsable: Esteban | Agente: OpenCode | Modelo: GLM-5.3-Flash Free | Fecha: 2026-11-17 09:47:35-05:00

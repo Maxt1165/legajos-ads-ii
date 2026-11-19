@@ -37,6 +37,28 @@ test('componentes y pantallas conservan semántica accesible y soportan datos va
       assert.match(html, /<button[^>]*disabled=""[^>]*>Ingresar/)
       assert.doesNotMatch(html, /Perfil de trabajo|Ana Torres|Legajos2026/)
     })
+    const { UserForm } = await vite.ssrLoadModule('/src/features/admin/UserForm.tsx')
+    await t.test('crear cuenta exige contraseña y selecciona un solo rol', () => {
+      const html = renderToStaticMarkup(createElement(UserForm, {
+        api: {}, user: null, actorId: '7', roles: [{ id: 1, nombre: 'Administrador' }], teachers: [],
+        onSaved: async () => {}, onCancel() {}, onBusyChange() {}, onDirty() {},
+      }))
+      assert.match(html, /Contraseña inicial/)
+      assert.match(html.match(/<input[^>]*name="new-password"[^>]*>/)?.[0] ?? '', /required=""/)
+      assert.match(html.match(/<input[^>]*name="confirm-password"[^>]*>/)?.[0] ?? '', /required=""/)
+      assert.doesNotMatch(html, /type="checkbox"|Departamento asignado/)
+      assert.match(html, /Registrar usuario/)
+    })
+    await t.test('edición propia conserva contraseña y bloquea desactivación o cambio de rol', () => {
+      const html = renderToStaticMarkup(createElement(UserForm, {
+        api: {}, user: { id: 7, nombre_usuario: 'admin', rol: 'Administrador', activo: true, docente_id: null },
+        actorId: '7', roles: [{ id: 1, nombre: 'Administrador' }], teachers: [],
+        onSaved: async () => {}, onCancel() {}, onBusyChange() {}, onDirty() {},
+      }))
+      assert.equal((html.match(/<select[^>]*disabled=""/g) ?? []).length, 2)
+      assert.match(html, /Déjala vacía para conservar/)
+      assert.doesNotMatch(html.match(/<input[^>]*name="new-password"[^>]*>/)?.[0] ?? '', /required=""/)
+    })
     const { AdminScreens } = await vite.ssrLoadModule('/src/features/admin/AdminScreens.tsx')
     const { createEmptyState } = await vite.ssrLoadModule('/src/app/state.ts')
     await t.test('administración vacía se renderiza sin asumir tablas o docentes precargados', () => {

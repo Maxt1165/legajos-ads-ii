@@ -1,5 +1,7 @@
 # Backend — Sistema de Legajos (UNP)
 
+> Inventario actualizado: [API.md](API.md). Ya están montadas las rutas del esquema app: docentes, catálogo, expedientes y evaluación mediante procedimientos. Los apartados históricos siguientes describen la primera versión. Para iniciar: `cargo run --bin backend`.
+
 Rust + Axum + SQLx + PostgreSQL. Misma estructura por capas que el backend de ejemplo:
 
 ```

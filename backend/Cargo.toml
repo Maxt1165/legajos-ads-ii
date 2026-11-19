@@ -5,7 +5,7 @@ edition = "2024"
 
 [dependencies]
 # Base de datos
-sqlx = { version = "0.8", features = ["runtime-tokio", "tls-rustls", "postgres", "uuid", "chrono", "json"] }
+sqlx = { version = "0.8", features = ["runtime-tokio", "tls-rustls", "postgres", "uuid", "chrono", "json", "rust_decimal"] }
 tokio = { version = "1", features = ["full"] }
 
 # Servidor web
@@ -29,3 +29,8 @@ hex = "0.4"
 chrono = { version = "0.4", features = ["serde"] }
 uuid = { version = "1", features = ["v4", "serde"] }
 time = "0.3"
+
+rust_decimal = { version = "1", features = ["serde"] }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }

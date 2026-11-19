@@ -1,0 +1,115 @@
+import { useCallback, useRef, useState } from 'react'
+import type { Api } from '../../api/client'
+import type { DecisionMerito, DecisionPrueba, Json, Row, Rubro } from '../../api/resources'
+import { Button, Checkbox, FormFeedback, Input, Notice, Panel, Select, Textarea } from '../../components/ui'
+import { useApiRemote } from '../../hooks/useApiRemote'
+import { Action, DataDetails, Modal, RemoteStatus } from './RemotePanel'
+import { rowLabel } from './schema'
+import { belongsToRubro } from './evaluationModel'
+
+export function Evaluation({ api }: { api: Api }) {
+  const load = useCallback(() => api.all('evaluaciones'), [api])
+  const remote = useApiRemote(api, load)
+  const [selected, select] = useState('')
+  return <div className="ui-stack"><Panel className="ui-stack"><h2>Calificar expediente</h2><RemoteStatus {...remote} />
+    {remote.data && <Select label="Evaluación" value={selected} onChange={e => select(e.target.value)}><option value="">Selecciona una evaluación</option>{remote.data.map(e => <option key={e.id} value={e.id}>Evaluación #{e.id} · Asignación #{String(e.id_comision_asignada)} · {e.fecha_conclusion ? 'Concluida' : 'Pendiente'}</option>)}</Select>}
+    {!remote.data?.length && !remote.loading && !remote.error && <Notice>Inicia una evaluación sobre un expediente asignado para poder calificarlo.</Notice>}
+  </Panel>{selected && <EvaluationDetail key={selected} api={api} id={Number(selected)} />}</div>
+}
+function EvaluationDetail({ api, id }: { api: Api; id: number }) {
+  const load = useCallback(async () => {
+    const evaluation = await api.get('evaluaciones', id)
+    const assignment = await api.get('asignaciones-comision', Number(evaluation.id_comision_asignada))
+    const postulation = await api.get('postulaciones', Number(assignment.id_postulacion))
+    const convocatoria = await api.get('convocatorias', Number(postulation.id_convocatoria))
+    const [catalog, presentations, merits, proofs, scores] = await Promise.all([api.catalogo(Number(convocatoria.id_tabla_calificacion)), api.all('presentaciones', { id_postulacion: postulation.id }), api.all('meritos', { id_legajo: Number(postulation.id_legajo) }), api.all('pruebas', { id_evaluacion_legajo: id }), api.all('evaluaciones-merito', { id_evaluacion_legajo: id })])
+    return { evaluation, catalog, presentations, merits, proofs, scores }
+  }, [api, id])
+  const remote = useApiRemote(api, load)
+  const [result, setResult] = useState<Json | undefined>()
+  const [closing, setClosing] = useState(false)
+  const [rubroNumber, setRubroNumber] = useState('')
+  return <div className="ui-stack"><RemoteStatus {...remote} />{result !== undefined && <Panel className="ui-stack"><h2>Resultado del procedimiento</h2><DataDetails value={result} /></Panel>}
+    {remote.data && <><Panel><h2>Evaluación #{id}</h2><p>Tabla: {String(remote.data.catalog.tabla.resolucion)}</p><p>Puntaje total: {String(remote.data.evaluation.puntaje_total ?? 'Pendiente')}</p><p>{remote.data.evaluation.fecha_conclusion ? 'Evaluación concluida' : 'Evaluación abierta'}</p></Panel>
+      {!remote.data.evaluation.fecha_conclusion && <>
+        <Notice>Valida la documentación antes de aceptar un puntaje. Los totales, límites y propuestas se calculan en el servidor.</Notice>
+        <Select label="Rubro a calificar" value={rubroNumber} onChange={e => setRubroNumber(e.target.value)}><option value="">Selecciona un rubro</option>{remote.data.catalog.rubros.map(r => <option key={r.id} value={r.numero}>{r.numero}. {r.denominacion}</option>)}</Select>
+        {remote.data.catalog.rubros.filter(r => String(r.numero) === rubroNumber).map(rubro => <RubricForm key={rubro.id} api={api} id={id} rubro={rubro} presentations={remote.data!.presentations.filter(p => belongsToRubro(p, rubro))} merits={remote.data!.merits} proofs={remote.data!.proofs} scores={remote.data!.scores} saved={value => { setResult(value); api.invalidate() }} />)}
+        <Action label="Recalcular total" run={async () => { setResult(await api.recalcular(id)); api.invalidate() }} />
+        <Button onClick={() => setClosing(true)}>Concluir evaluación y emitir informe</Button>
+      </>}
+      {closing && <CloseForm api={api} id={id} close={() => setClosing(false)} saved={value => { setClosing(false); setResult(value); api.invalidate() }} />}
+    </>}
+  </div>
+}
+function RubricForm({ api, id, rubro, presentations, merits, proofs, scores, saved }: { api: Api; id: number; rubro: Rubro; presentations: Row[]; merits: Row[]; proofs: Row[]; scores: Row[]; saved: (v: Json) => void }) {
+  const [decisions, setDecisions] = useState<Record<number, { quantity: string; accept: boolean; score: string; reason: string }>>({})
+  const [testDecisions, setTestDecisions] = useState<Record<string, { proof: string; score: string; reason: string }>>({})
+  const [busy, setBusy] = useState(false)
+  const lock = useRef(false)
+  const [error, setError] = useState('')
+  const concepts = rubro.subrubros.flatMap<{ key: string; idItem?: number; idSubRubro?: number; label: string }>(s => s.items.length ? s.items.map(i => ({ key: `i${i.id}`, idItem: i.id, idSubRubro: undefined, label: i.descripcion })) : [{ key: `s${s.id}`, idItem: undefined, idSubRubro: s.id, label: s.descripcion }])
+  async function submit(proposal: boolean) {
+    if (lock.current) return
+    lock.current = true; setBusy(true); setError('')
+    try {
+      if (proposal) { saved(await api.calificar(id, rubro.numero)); return }
+      const meritos: DecisionMerito[] = presentations.filter(p => !!decisions[p.id]).map(p => {
+        const d = decisions[p.id]
+        if (d.quantity === '' || !Number.isFinite(Number(d.quantity)) || Number(d.quantity) < 0) throw new Error('Indica una cantidad acreditada válida.')
+        if (d.score !== '' && (!Number.isFinite(Number(d.score)) || Number(d.score) < 0 || !d.reason.trim())) throw new Error('El puntaje expreso requiere un valor válido y una justificación.')
+        return { idPresentacion: p.id, cantidadAcreditada: Number(d.quantity), aceptar: d.accept, ...(d.score !== '' ? { puntajeAsignado: Number(d.score), justificacion: d.reason.trim() } : {}) }
+      })
+      const pruebas: DecisionPrueba[] = concepts.filter(c => testDecisions[c.key]?.score !== '').filter(c => testDecisions[c.key]?.score != null).map(c => {
+        const d = testDecisions[c.key]
+        if (!d.proof || !Number.isFinite(Number(d.score)) || Number(d.score) < 0) throw new Error('Selecciona la prueba y un puntaje válido.')
+        return { idPrueba: Number(d.proof), ...(c.idItem ? { idItem: c.idItem } : { idSubRubro: c.idSubRubro }), puntaje: Number(d.score), justificacion: d.reason.trim() }
+      })
+      saved(await api.calificar(id, rubro.numero, proposal ? undefined : { meritos, pruebas }))
+    } catch (e) { setError(e instanceof Error ? e.message : 'No se pudo calificar.') }
+    finally { lock.current = false; setBusy(false) }
+  }
+  return <Panel className="ui-stack"><h2>{rubro.numero}. {rubro.denominacion}</h2><p>Máximo: {String(rubro.puntaje_maximo)}</p>
+    <form className="ui-stack" onSubmit={e => { e.preventDefault(); void submit(false) }}><fieldset disabled={busy} className="user-form-fields ui-stack">
+      {presentations.map(p => {
+        const previous = scores.find(s => s.id_presentacion_m === p.id)
+        const d = decisions[p.id] ?? { quantity: String(previous?.cantidad_acreditada ?? p.cantidad_declarada), accept: false, score: '', reason: '' }
+        const change = (patch: Partial<typeof d>) => setDecisions({ ...decisions, [p.id]: { ...d, ...patch } })
+        return <section key={p.id} className="remote-record ui-stack"><h3>{merits.find(m => m.id === p.id_registro_merito)?.descripcion as string ?? `Mérito #${p.id_registro_merito}`} · Presentación #{p.id}</h3>
+          <p>Propuesto: {String(previous?.puntaje_calculado ?? 'Pendiente')} · Asignado: {String(previous?.puntaje_asignado ?? 'Pendiente')}</p>
+          <Input label="Cantidad acreditada" type="number" min="0" step="0.001" value={d.quantity} onChange={e => change({ quantity: e.target.value })} />
+          <Checkbox label="Aceptar calificación de este mérito" checked={d.accept} onChange={e => change({ accept: e.target.checked })} />
+          <Input label="Puntaje expreso (opcional)" type="number" min="0" step="0.001" value={d.score} onChange={e => change({ score: e.target.value })} />
+          <Textarea label="Justificación del puntaje expreso" required={d.score !== ''} value={d.reason} onChange={e => change({ reason: e.target.value })} />
+        </section>
+      })}
+      {rubro.numero === 5 && concepts.map(c => {
+        const d = testDecisions[c.key] ?? { proof: '', score: '', reason: '' }
+        const change = (patch: Partial<typeof d>) => setTestDecisions({ ...testDecisions, [c.key]: { ...d, ...patch } })
+        return <section className="remote-record ui-stack" key={c.key}><h3>{c.label}</h3><Select label="Prueba registrada" value={d.proof} required={d.score !== ''} onChange={e => change({ proof: e.target.value })}><option value="">Selecciona una prueba</option>{proofs.filter(p => p.denominacion === (c.idItem ? 'CLASE MAGISTRAL' : 'ENTREVISTA PERSONAL')).map(p => <option key={p.id} value={p.id}>{rowLabel(p)}</option>)}</Select>
+          <Input label="Puntaje" type="number" min="0" step="0.001" value={d.score} onChange={e => change({ score: e.target.value })} /><Textarea label="Justificación" value={d.reason} onChange={e => change({ reason: e.target.value })} />
+        </section>
+      })}
+      <FormFeedback error={error} /><div className="ui-inline"><Button type="submit">Guardar decisiones</Button><Button variant="secondary" onClick={() => void submit(true)}>Calcular propuestas</Button></div>
+    </fieldset></form>
+  </Panel>
+}
+function CloseForm({ api, id, close, saved }: { api: Api; id: number; close: () => void; saved: (v: Json) => void }) {
+  const [numero, setNumero] = useState('')
+  const [recommendation, setRecommendation] = useState('')
+  const [content, setContent] = useState('')
+  const [publish, setPublish] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const lock = useRef(false)
+  const [error, setError] = useState('')
+  return <Modal title="Concluir evaluación" busy={busy} close={close}><Notice>El cierre emite un informe y bloquea la calificación posterior. Revisa los puntajes y los pendientes antes de confirmar.</Notice>
+    <form className="ui-stack" onSubmit={async e => {
+      e.preventDefault(); if (lock.current) return
+      lock.current = true; setBusy(true); setError('')
+      try { saved(await api.cerrar(id, { numero: Number(numero), recomendacion: recommendation.trim(), contenido: { observaciones: content.trim() }, publicar: publish })) }
+      catch (e) { setError(e instanceof Error ? e.message : 'No se pudo concluir.') }
+      finally { lock.current = false; setBusy(false) }
+    }}><fieldset className="user-form-fields ui-stack" disabled={busy}>
+      <Input label="Número de informe" required type="number" min="1" value={numero} onChange={e => setNumero(e.target.value)} /><Textarea label="Recomendación sustentada" required value={recommendation} onChange={e => setRecommendation(e.target.value)} /><Textarea label="Observaciones del informe" value={content} onChange={e => setContent(e.target.value)} /><Checkbox label="Publicar el informe al concluir" checked={publish} onChange={e => setPublish(e.target.checked)} /><FormFeedback error={error} /><Button type="submit">Confirmar cierre y emitir informe</Button>
+    </fieldset></form></Modal>
+}

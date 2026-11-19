@@ -1,30 +1,19 @@
 # Decisiones técnicas
 
-> [!note] Arquitectura prevista en el informe
-> `docs/InformeADS_II_Entrega_02.typ` propone tres capas (RNF20). La propuesta no acredita que el servidor, la base de datos o el despliegue institucional ya estén operativos.
+Arquitectura implementada en tres capas conforme a [[02-Análisis/Requisitos/Catálogo de requisitos#Requisitos no funcionales]] (`RNF20`).
 
-| Aspecto | Alternativa considerada | Decisión | Justificación |
-| --- | --- | --- | --- |
-| Aplicación | Web | Frontend React + TypeScript + Tailwind + CSS implementado; aplicación web completa prevista | Interfaz existente y «Presentación del Proyecto» del informe |
-| Lógica de negocio | Rust, Axum y SQLx | Propuesta del informe; backend pendiente | RNF20, validación documental y cálculo de puntajes |
-| Base de datos | PostgreSQL | Propuesta del informe; persistencia de servidor pendiente | Datos de docentes, legajos, evaluaciones, puntajes e historial |
-| Almacenamiento documental | Por definir | Pendiente | |
-| Autenticación | Adaptador de sesión | CU00 simulado implementado; servidor pendiente | Alcance de interfaz confirmado por el usuario |
-| Despliegue | Entorno web institucional | Objetivo del informe; pendiente | Evaluar seguridad, disponibilidad y concurrencia antes de desplegar |
+| Capa | Tecnología | Referencias en el repositorio |
+| --- | --- | --- |
+| Presentación | React 19 + TypeScript + Vite + CSS semántico | `frontend/`, `frontend/AGENTS.md`, [[04-Implementación/Interfaces/Identidad visual]] |
+| Lógica de negocio y API | Rust + Axum + SQLx + Argon2 | `backend/`, `backend/INSTRUCCIONES_BACKEND.md`, `backend/API.md` |
+| Persistencia | PostgreSQL (esquema `app`, triggers y procedimientos) | `backend/migrations/1_tablas.sql` a `5_procedimientos_almacenados.sql`, [[02-Análisis/Base de datos/Modelo de Base de Datos]] |
 
-## Capas propuestas y estado
+## Estado de implementación
 
-1. **Presentación:** React, con vistas para docente, comisión y administrador; el frontend de demostración usa TypeScript, Tailwind y datos locales.
-2. **Servicios:** Rust con Axum para solicitudes, reglas de negocio, validación documental y cálculo; SQLx para acceso a datos. Esta capa figura en el informe como desarrollo previsto.
-3. **Persistencia:** PostgreSQL para docentes, legajos, evaluaciones, puntajes e historial. El prototipo actual conserva datos en el navegador; no equivale a la persistencia institucional prevista.
+1. **Autenticación y sesiones (`CU00`):** implementada mediante cookies HTTP-only (`POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`) y registro de sesiones en `app.SesionUsuario`.
+2. **Administración (`CU12`–`CU14`):** gestión de usuarios y roles (`/api/admin/usuarios`), catálogos organizacionales (`docentes`, `facultades`, `departamentos`, `tipos-documento`), tablas de calificación (`/api/tablas/{id}/catalogo`) y procesos (`convocatorias`, `comisiones`, `miembros-comision`, `asignaciones-comision`).
+3. **Legajos y evaluación (`CU01`–`CU11`):** registro de legajo completo (`sp_registrar_legajo_completo`), validación documental, calificación por rubro (`sp_calcular_puntaje_rubro`), recálculo (`sp_recalcular_total_evaluacion`), cierre con acta (`sp_cerrar_evaluacion_con_acta`) y consulta de resultados (`sp_obtener_resultados_docente`).
+4. **Auditoría (`RF19`):** trazabilidad transaccional en `app.Auditoria` mediante `sp_auditar_operacion` y consulta en `GET /api/actividad`.
+5. **Limitación actual de archivos:** `app.VersionDocumento` registra metadatos y rutas (`nombreArchivo`, `rutaArchivo`); no se almacena contenido binario ni base64 en PostgreSQL.
 
-La validación automática contra bases internas o estatales aparece como ampliación posible. Requiere estudiar acceso, acuerdos y viabilidad; la verificación manual sigue en el alcance inicial del informe.
-
-## Frontend de demostración — 15/10/2026
-
-Se implementó React/TypeScript con navegación por tareas y un único conjunto de datos simulados persistido por navegador. La sesión usa un adaptador intercambiable; el login de servidor sigue pendiente. El cálculo consume la versión de tabla vinculada a la convocatoria y las decisiones documentales conservan versión e historial.
-
-- [[04-Implementación/Frontend funcional con datos simulados|Arquitectura, cobertura funcional, escenarios y pruebas]].
-- [[04-Implementación/Preparación de autenticación|Contrato de sesión e integración futura del login]].
-
-El backend aún es un marcador. No se implementan proveedor de identidad, transporte ni despliegue institucional. Los requisitos de calidad vigentes RNF01–RNF21 están en [[02-Análisis/Requisitos/Catálogo de requisitos#Requisitos no funcionales]].
+Responsable: MaxAl | Agente: Antigravity | Modelo: Gemini 4 Argon (Medium) | Fecha: 2026-11-16 15:15:30-05:00

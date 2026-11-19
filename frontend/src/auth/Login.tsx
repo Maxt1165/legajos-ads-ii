@@ -2,7 +2,7 @@ import type { FormEvent } from 'react'
 import { useState } from 'react'
 import { Button, Checkbox, Input, Notice, Panel } from '../components/ui'
 
-export function Login({ signIn }: { signIn?: (email: string, password: string, remember: boolean) => Promise<void> }) {
+export function Login({ signIn, notice }: { signIn?: (identity: string, password: string, remember: boolean) => Promise<void>; notice?: string }) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
@@ -16,8 +16,8 @@ export function Login({ signIn }: { signIn?: (email: string, password: string, r
     if (busy || !signIn) return
     setSubmitted(true)
     setError('')
-    if (!email.trim() || !password || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      event.currentTarget.querySelector<HTMLInputElement>(!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ? '[name="email"]' : '[name="password"]')?.focus()
+    if (!email.trim() || !password) {
+      event.currentTarget.querySelector<HTMLInputElement>(!email.trim() ? '[name="email"]' : '[name="password"]')?.focus()
       return
     }
     setBusy(true)
@@ -32,12 +32,13 @@ export function Login({ signIn }: { signIn?: (email: string, password: string, r
         <div><strong>Legajos</strong><p className="ui-muted">Universidad Nacional de Piura</p></div>
       </div>
       <div><h1 id="login-title">Iniciar sesión</h1><p className="ui-muted">Accede a tu espacio de trabajo.</p></div>
+      {notice && <Notice tone="warning">{notice}</Notice>}
       {!signIn && <Notice>El acceso no está disponible por el momento.</Notice>}
       <form onSubmit={submit} noValidate className="ui-stack" aria-busy={busy}>
-        <Input label="Correo electrónico" name="email" type="email" autoComplete="username" required
+        <Input label="Usuario o correo institucional" name="email" type="text" disabled={busy} autoComplete="username" required
           value={email} onChange={event => { setEmail(event.target.value); setError('') }}
-          error={submitted ? !email.trim() ? 'Ingresa tu correo electrónico.' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ? 'Ingresa un correo válido.' : undefined : undefined} />
-        <Input label="Contraseña" name="password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" required
+          error={submitted ? !email.trim() ? 'Ingresa tu usuario o correo institucional.' : undefined : undefined} />
+        <Input label="Contraseña" name="password" disabled={busy} type={showPassword ? 'text' : 'password'} autoComplete="current-password" required
           value={password} onChange={event => { setPassword(event.target.value); setError('') }}
           error={submitted && !password ? 'Ingresa tu contraseña.' : undefined} />
         <div className="login-options">

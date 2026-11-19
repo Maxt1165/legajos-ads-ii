@@ -1,0 +1,75 @@
+use backend::entities::persistencia::*;
+/// Comprobación de lectura contra una BD migrada, sin escribir datos.
+#[tokio::test]
+#[ignore = "requiere DATABASE_URL y migraciones aplicadas"]
+async fn entidades_leen_el_esquema_actual() -> Result<(), Box<dyn std::error::Error>> {
+    dotenvy::dotenv().ok();
+    let pool = sqlx::PgPool::connect(&std::env::var("DATABASE_URL")?).await?;
+    sqlx::query_as::<_, rol::Rol>("SELECT * FROM app.rol LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, permiso::Permiso>("SELECT * FROM app.permiso LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, rol_permiso::RolPermiso>("SELECT * FROM app.rolpermiso LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, facultad::Facultad>("SELECT * FROM app.facultad LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, departamento_academico::DepartamentoAcademico>("SELECT * FROM app.departamentoacademico LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, docente::Docente>("SELECT * FROM app.docente LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, usuario::Usuario>("SELECT * FROM app.usuario LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, sesion_usuario::SesionUsuario>("SELECT * FROM app.sesionusuario LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, legajo::Legajo>("SELECT * FROM app.legajo LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, tipo_documento::TipoDocumento>("SELECT * FROM app.tipodocumento LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, registro_merito::RegistroMerito>("SELECT * FROM app.registromerito LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, version_documento::VersionDocumento>("SELECT * FROM app.versiondocumento LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, auditoria::Auditoria>("SELECT * FROM app.auditoria LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, tabla_calificaciones::TablaCalificaciones>("SELECT * FROM app.tablacalificaciones LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, convocatoria::Convocatoria>("SELECT * FROM app.convocatoria LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, postulacion::Postulacion>("SELECT * FROM app.postulacion LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, comision_evaluadora::ComisionEvaluadora>("SELECT * FROM app.comisionevaluadora LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, asignacion_comision::AsignacionComision>("SELECT * FROM app.asignacioncomision LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, miembro_comision::MiembroComision>("SELECT * FROM app.miembrocomision LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, rubro::Rubro>("SELECT * FROM app.rubro LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, sub_rubro::SubRubro>("SELECT * FROM app.subrubro LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, item::Item>("SELECT * FROM app.item LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, evaluacion_legajo::EvaluacionLegajo>("SELECT * FROM app.evaluacionlegajo LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, presentacion_merito::PresentacionMerito>("SELECT * FROM app.presentacionmerito LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, evaluacion_merito::EvaluacionMerito>("SELECT * FROM app.evaluacionmerito LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, informe_evaluacion::InformeEvaluacion>("SELECT * FROM app.informeevaluacion LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, evaluacion_prueba::EvaluacionPrueba>("SELECT * FROM app.evaluacionprueba LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, prueba_evaluacion_detalle::PruebaEvaluacionDetalle>("SELECT * FROM app.pruebaevaluaciondetalle LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, ajuste_puntaje::AjustePuntaje>("SELECT * FROM app.ajustepuntaje LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, validacion_documento::ValidacionDocumento>("SELECT * FROM app.validaciondocumento LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, observacion_documental::ObservacionDocumental>("SELECT * FROM app.observaciondocumental LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, subsanacion::Subsanacion>("SELECT * FROM app.subsanacion LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, control_reglas_implementacion::ControlReglasImplementacion>("SELECT * FROM app.controlreglasimplementacion LIMIT 1").fetch_optional(&pool).await?;
+    sqlx::query_as::<_, ajuste_puntaje::AjustePuntaje>("SELECT 1::integer AS id, 1::integer AS idepruebadetalle, 1::integer AS idevalmerito, 1.125::numeric AS puntajeanterior, 1.125::numeric AS puntajenuevo, 'prueba'::text AS justificacion, CURRENT_TIMESTAMP AS fechahora").fetch_one(&pool).await?;
+    sqlx::query_as::<_, asignacion_comision::AsignacionComision>("SELECT 1::integer AS id, 1::integer AS idpostulacion, 1::integer AS idcomision, DATE '2020-01-01' AS fecha").fetch_one(&pool).await?;
+    sqlx::query_as::<_, auditoria::Auditoria>("SELECT 1::bigint AS id, 1::integer AS idusuario, 1::bigint AS idsesionusuario, 1::smallint AS idversiondoc, 'prueba'::text AS accion, CURRENT_TIMESTAMP AS fechahora, '{}'::jsonb AS antes, '{}'::jsonb AS despues").fetch_one(&pool).await?;
+    sqlx::query_as::<_, comision_evaluadora::ComisionEvaluadora>("SELECT 1::integer AS id, 1::integer AS idconvocatoria, 1::smallint AS iddepartamento, DATE '2020-01-01' AS fechainstalacion").fetch_one(&pool).await?;
+    sqlx::query_as::<_, control_reglas_implementacion::ControlReglasImplementacion>("SELECT true AS id, true AS marca").fetch_one(&pool).await?;
+    sqlx::query_as::<_, convocatoria::Convocatoria>("SELECT 1::integer AS id, 1::smallint AS idfacultad, 1::smallint AS idtablacalificacion, true AS tipoproceso, 'prueba'::text AS numresolucion, CURRENT_TIMESTAMP AS fechaapertura, CURRENT_TIMESTAMP AS fechacierre, 'prueba'::text AS estado").fetch_one(&pool).await?;
+    sqlx::query_as::<_, departamento_academico::DepartamentoAcademico>("SELECT 1::smallint AS id, 1::smallint AS idfacultad, 'prueba'::text AS nombre").fetch_one(&pool).await?;
+    sqlx::query_as::<_, docente::Docente>("SELECT 1::integer AS id, 1::smallint AS iddepartamento, 'AUXILIAR'::app.categoria AS categoria, 'prueba'::text AS dni, 'prueba'::text AS nombres, 'prueba'::text AS apellidos, 'prueba'::text AS correoinstitucional, 'prueba'::text AS modalidad, 'prueba'::text AS regimen, DATE '2020-01-01' AS fechanombramiento, DATE '2020-01-01' AS fechaauxiliar, DATE '2020-01-01' AS fechaasociado, DATE '2020-01-01' AS fechaprincipal").fetch_one(&pool).await?;
+    sqlx::query_as::<_, evaluacion_legajo::EvaluacionLegajo>("SELECT 1::integer AS id, 1::integer AS idcomisionasignada, CURRENT_TIMESTAMP AS fechainicio, CURRENT_TIMESTAMP AS fechaconclusion, 'prueba'::text AS estado, 1.125::numeric AS puntajetotal, true AS cumpleminimo, '{}'::jsonb AS puntajeporrubro, 'prueba'::text AS recomendacion").fetch_one(&pool).await?;
+    sqlx::query_as::<_, evaluacion_merito::EvaluacionMerito>("SELECT 1::integer AS id, 1::integer AS idevaluacionlegajo, 1::integer AS idpresentacionm, 1::smallint AS cantidadacreditada, true AS aplicabonificacion, 1.125::numeric AS puntajecalculado, 1.125::numeric AS puntajeasignado, CURRENT_TIMESTAMP AS fechaevaluacion").fetch_one(&pool).await?;
+    sqlx::query_as::<_, evaluacion_prueba::EvaluacionPrueba>("SELECT 1::integer AS id, 1::integer AS idevaluacionlegajo, 'prueba'::text AS denominacion, 1.125::numeric AS puntajetotal, CURRENT_TIMESTAMP AS fechaevaluacion").fetch_one(&pool).await?;
+    sqlx::query_as::<_, facultad::Facultad>("SELECT 1::smallint AS id, 'prueba'::text AS codigofacultad, 'prueba'::text AS nombre").fetch_one(&pool).await?;
+    sqlx::query_as::<_, informe_evaluacion::InformeEvaluacion>("SELECT 1::integer AS id, 1::integer AS idevaluacionlegajo, 1::smallint AS numero, 1::smallint AS version, CURRENT_TIMESTAMP AS fechaemision, '{}'::jsonb AS contenido, true AS estadopublicacion, CURRENT_TIMESTAMP AS fechapublicacion").fetch_one(&pool).await?;
+    sqlx::query_as::<_, item::Item>("SELECT 1::smallint AS id, 1::smallint AS idsubrubro, 'prueba'::text AS unidad, 'prueba'::text AS descripcion, 1.125::numeric AS puntajeporunidad, 1.125::numeric AS limiteaplicable, 1.125::numeric AS bonificacionporunidad").fetch_one(&pool).await?;
+    sqlx::query_as::<_, legajo::Legajo>("SELECT 1::integer AS id, 1::integer AS iddocente, DATE '2020-01-01' AS fechaapertura").fetch_one(&pool).await?;
+    sqlx::query_as::<_, miembro_comision::MiembroComision>("SELECT 1::integer AS id, 1::integer AS idcomision, 1::integer AS idusuario, 'prueba'::text AS cargo, DATE '2020-01-01' AS fechaincorporacion, DATE '2020-01-01' AS fechatermino").fetch_one(&pool).await?;
+    sqlx::query_as::<_, observacion_documental::ObservacionDocumental>("SELECT 1::integer AS id, 1::integer AS idvalidacion, 'prueba'::text AS justificacion, CURRENT_TIMESTAMP AS fechalimite, true AS estado").fetch_one(&pool).await?;
+    sqlx::query_as::<_, permiso::Permiso>("SELECT 1::smallint AS id, 'prueba'::text AS nombre, 'prueba'::text AS descripcion, true AS activo").fetch_one(&pool).await?;
+    sqlx::query_as::<_, postulacion::Postulacion>("SELECT 1::integer AS id, 1::integer AS idconvocatoria, 1::integer AS idlegajo, CURRENT_TIMESTAMP AS fechahora, 'prueba'::text AS estado, 'AUXILIAR'::app.categoria AS categoriasolicitada").fetch_one(&pool).await?;
+    sqlx::query_as::<_, presentacion_merito::PresentacionMerito>("SELECT 1::integer AS id, 1::integer AS idpostulacion, 1::integer AS idregistromerito, 1::smallint AS idversiondoc, 1::smallint AS idsubrubro, 1::smallint AS iditem, 1::smallint AS cantidaddeclarada, 'prueba'::text AS estado, CURRENT_TIMESTAMP AS fechapresentacion").fetch_one(&pool).await?;
+    sqlx::query_as::<_, prueba_evaluacion_detalle::PruebaEvaluacionDetalle>("SELECT 1::integer AS id, 1::smallint AS idsubrubro, 1::smallint AS iditem, 1::integer AS idpruebaevaluacion, 'prueba'::text AS denominacion, 1.125::numeric AS puntaje, CURRENT_TIMESTAMP AS fecharegistro").fetch_one(&pool).await?;
+    sqlx::query_as::<_, registro_merito::RegistroMerito>("SELECT 1::integer AS id, 1::integer AS idlegajo, 'prueba'::text AS descripcion, DATE '2020-01-01' AS fechamerito, 1::smallint AS tipodocumento, '{}'::jsonb AS datosespecíficos").fetch_one(&pool).await?;
+    sqlx::query_as::<_, rol::Rol>("SELECT 1::smallint AS id, 'prueba'::text AS nombre, 'prueba'::text AS descripcion, true AS activo").fetch_one(&pool).await?;
+    sqlx::query_as::<_, rol_permiso::RolPermiso>("SELECT 1::smallint AS id, 1::smallint AS idrol, 1::smallint AS idpermiso, true AS activo").fetch_one(&pool).await?;
+    sqlx::query_as::<_, rubro::Rubro>("SELECT 1::smallint AS id, 1::smallint AS idtablacalificacion, 1::integer AS numero, 'prueba'::text AS denominacion, 1.125::numeric AS puntajemaximo, true AS modoacumulacion, '{}'::jsonb AS instrucciones").fetch_one(&pool).await?;
+    sqlx::query_as::<_, sesion_usuario::SesionUsuario>("SELECT 1::bigint AS id, 1::integer AS idusuario, CURRENT_TIMESTAMP AS iniciadaen, CURRENT_TIMESTAMP AS cerradaen, '{}'::jsonb AS detallestecnicos").fetch_one(&pool).await?;
+    sqlx::query_as::<_, sub_rubro::SubRubro>("SELECT 1::smallint AS id, 1::smallint AS idrubro, 'prueba'::text AS descripcion, 1::smallint AS orden, 1.125::numeric AS puntajemaximo, true AS modoacumulacion, '{}'::jsonb AS instrucciones").fetch_one(&pool).await?;
+    sqlx::query_as::<_, subsanacion::Subsanacion>("SELECT 1::integer AS id, 1::smallint AS idversiondocumento, 1::integer AS idobservaciondocumental, 'prueba'::text AS descripcionrespuesta, CURRENT_TIMESTAMP AS fechahorapresentacion, true AS estadorevision").fetch_one(&pool).await?;
+    sqlx::query_as::<_, tabla_calificaciones::TablaCalificaciones>("SELECT 1::smallint AS id, 'prueba'::text AS resolucion, DATE '2020-01-01' AS fechaenvigencia, DATE '2020-01-01' AS fechacese, true AS activa, 1.125::numeric AS puntajeminimo").fetch_one(&pool).await?;
+    sqlx::query_as::<_, tipo_documento::TipoDocumento>("SELECT 1::smallint AS id, 'prueba'::text AS nombre").fetch_one(&pool).await?;
+    sqlx::query_as::<_, usuario::Usuario>("SELECT 1::integer AS id, 1::smallint AS idrol, 1::integer AS iddocente, 'prueba'::text AS nombreusuario, 'prueba'::text AS contrasenahash, true AS activo, true AS esadministrador").fetch_one(&pool).await?;
+    sqlx::query_as::<_, validacion_documento::ValidacionDocumento>("SELECT 1::integer AS id, 1::integer AS idpresentacionm, true AS decision, CURRENT_TIMESTAMP AS fechahora").fetch_one(&pool).await?;
+    sqlx::query_as::<_, version_documento::VersionDocumento>("SELECT 1::smallint AS id, 1::integer AS idregistromerito, 1::smallint AS numeroversion, 'prueba'::text AS nombrearchivo, CURRENT_TIMESTAMP AS fechahoraregistro, 'prueba'::text AS rutaarchivo").fetch_one(&pool).await?;
+    Ok(())
+}
