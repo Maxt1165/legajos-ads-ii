@@ -583,7 +583,9 @@ function Results({ api }: { api: Api }) {
       </Button>
     </div>
     <RemoteStatus {...remote} />
-    {remote.data !== undefined && <DataDetails value={remote.data} />}
+    {Array.isArray(remote.data) && remote.data.length === 0 ? (
+      <Notice>Aún no hay informes publicados para tu legajo.</Notice>
+    ) : remote.data !== undefined && <DataDetails value={remote.data} />}
   </Panel>
 }
 

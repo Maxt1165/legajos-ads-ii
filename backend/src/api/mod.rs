@@ -77,7 +77,13 @@ pub async fn mutate(conn: &mut PgConnection, r: &Resource, id: Option<i64>, body
  }else{Value::Null};
  let candidate=if id.is_some(){before.clone()}else{Value::Object(mapped.clone())};
  let allowed:bool=sqlx::query_scalar(&format!("SELECT {} FROM jsonb_populate_record(NULL::app.{},$1) t",access::write(r,actor,policy),r.table)).bind(candidate).fetch_one(&mut *conn).await?;
- if !allowed {return Err(forbidden());}
+ if !allowed {
+  return Err(if policy==Policy::Commission {
+   AppError::Prohibido("Solo un miembro vigente de la comisión evaluadora asignada (con evaluación abierta) puede realizar esta operación.".into())
+  } else {
+   forbidden()
+  });
+ }
  access::catalog_unlocked(conn,r,&before,&mapped).await?;
  let generated=defaults(r,&mapped);
  let columns:Vec<&str>=mapped.keys().map(String::as_str).chain(generated.iter().map(|(k,_)|*k)).collect();
