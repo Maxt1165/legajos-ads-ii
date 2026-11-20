@@ -1,5 +1,6 @@
 use super::*;
 use chrono::NaiveDate;
+use rust_decimal::Decimal;
 use serde::Deserialize;
 use axum::routing::post;
 
@@ -16,6 +17,18 @@ pub struct LegajoCompleto { pub docente_id: i32, pub fecha_apertura: NaiveDate, 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Vista { vista: Option<String> }
+
+/// Cuerpo de POST /api/tablas/{id}/versionar. Campos opcionales: si se omiten,
+/// se copian de la versión vigente.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct VersionarTabla {
+    pub resolucion: Option<String>,
+    pub fecha_en_vigencia: Option<String>,
+    pub fecha_cese: Option<String>,
+    pub activa: Option<bool>,
+    pub puntaje_minimo: Option<String>,
+}
 
 /// El procedimiento valida comisión, rubro, decisiones y conserva auditoría en la transacción.
 pub async fn calificar(conn:&mut PgConnection, actor:&UsuarioAutenticado, id:i32, rubro:i32, body:Calificar)->Result<Value,AppError>{
@@ -123,6 +136,144 @@ async fn actividad(State(state):State<Arc<AppState>>,Extension(actor):Extension<
  }
  let rows=consulta.bind(limite).bind(salto).fetch_all(&state.pool).await?;Ok(Json(rows))
 }
+// POST /api/tablas/{id}/versionar — clona la tabla con su árbol rubros/subrubros/items,
+// desactiva la versión anterior si la nueva pasa a ser vigente, y audita la operación.
+async fn versionar(
+    State(state): State<Arc<AppState>>,
+    Extension(actor): Extension<UsuarioAutenticado>,
+    Path(id): Path<i16>,
+    Json(body): Json<VersionarTabla>,
+) -> Result<Json<Value>, AppError> {
+    actor.exigir_rol("Administrador")?;
+    let mut tx = state.pool.begin().await?;
+    context(&mut tx, &actor).await?;
+
+    // JSON original (antes de los cambios) para la auditoría y como fuente de valores por defecto
+    let original_json: Value = sqlx::query_scalar("SELECT to_jsonb(t) FROM app.TablaCalificaciones t WHERE id = $1")
+        .bind(id)
+        .fetch_one(&mut *tx)
+        .await?;
+    let orig = original_json.as_object().ok_or_else(|| invalid("La tabla no existe o no se pudo leer."))?;
+
+    let nueva_version: i64 = orig.get("version").and_then(|v| v.as_i64()).unwrap_or(1) + 1;
+
+    // Campos: usar body o copiar del original
+    let resolucion = body.resolucion.clone().unwrap_or_else(|| orig.get("resolucion").and_then(|v| v.as_str()).unwrap_or("").to_string());
+    let fecha_envigencia: chrono::NaiveDate = body.fecha_en_vigencia
+        .as_deref()
+        .and_then(|s| chrono::NaiveDate::parse_from_str(s, "%Y-%m-%d").ok())
+        .or_else(|| orig.get("fechaenvigencia").and_then(|v| v.as_str()).and_then(|s| chrono::NaiveDate::parse_from_str(s, "%Y-%m-%d").ok()))
+        .unwrap_or_default();
+    let fecha_cese: Option<chrono::NaiveDate> = body.fecha_cese
+        .as_deref()
+        .and_then(|s| chrono::NaiveDate::parse_from_str(s, "%Y-%m-%d").ok());
+    let activa: bool = body.activa.unwrap_or_else(|| orig.get("activa").and_then(|v| v.as_bool()).unwrap_or(false));
+    let puntaje_minimo: Decimal = body.puntaje_minimo
+        .as_deref()
+        .and_then(|s| s.parse::<Decimal>().ok())
+        .or_else(|| orig.get("puntajeminimo").and_then(|v| v.as_str()).and_then(|s| s.parse::<Decimal>().ok()))
+        .unwrap_or_default();
+
+    // Si la nueva es vigente, desactivar la anterior
+    if activa {
+        sqlx::query("UPDATE app.TablaCalificaciones SET activa = FALSE, fechaCese = CURRENT_DATE, fechaActualizacion = CURRENT_TIMESTAMP WHERE id = $1 AND activa = TRUE")
+            .bind(id)
+            .execute(&mut *tx)
+            .await?;
+    }
+
+    // Insertar nueva versión
+    let nueva_id: i16 = sqlx::query_scalar(
+        "INSERT INTO app.TablaCalificaciones (resolucion, fechaEnVigencia, fechaCese, activa, puntajeMinimo, version, idTablaOrigen, fechaCreacion, fechaActualizacion)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+         RETURNING id"
+    )
+    .bind(&resolucion)
+    .bind(fecha_envigencia)
+    .bind(fecha_cese)
+    .bind(activa)
+    .bind(&puntaje_minimo)
+    .bind(nueva_version)
+    .bind(id)
+    .fetch_one(&mut *tx)
+    .await?;
+
+    // Clonar Rubros -> SubRubros -> Items
+    let rubros: Vec<(i16, i32, String, Decimal, bool, Option<Value>)> =
+        sqlx::query_as("SELECT id, numero, denominacion, puntajemaximo, modoacumulacion, instrucciones FROM app.Rubro WHERE idtablacalificacion = $1 ORDER BY numero")
+            .bind(id)
+            .fetch_all(&mut *tx)
+            .await?;
+
+    for (rubro_id, numero, denominacion, puntaje_maximo, modo_acumulacion, instrucciones) in rubros {
+        let nuevo_rubro_id: i16 = sqlx::query_scalar(
+            "INSERT INTO app.Rubro (idtablacalificacion, numero, denominacion, puntajemaximo, modoacumulacion, instrucciones)
+             VALUES ($1, $2, $3, $4, $5, $6) RETURNING id"
+        )
+        .bind(nueva_id)
+        .bind(numero)
+        .bind(&denominacion)
+        .bind(&puntaje_maximo)
+        .bind(modo_acumulacion)
+        .bind(instrucciones)
+        .fetch_one(&mut *tx)
+        .await?;
+
+        let subrubros: Vec<(i16, String, i16, Decimal, bool, Option<Value>)> =
+            sqlx::query_as("SELECT id, descripcion, orden, puntajemaximo, modoacumulacion, instrucciones FROM app.SubRubro WHERE idrubro = $1 ORDER BY orden")
+                .bind(rubro_id)
+                .fetch_all(&mut *tx)
+                .await?;
+
+        for (sub_id, descripcion, orden, puntaje_maximo_s, modo_acumulacion_s, instrucciones_s) in subrubros {
+            let nuevo_sub_id: i16 = sqlx::query_scalar(
+                "INSERT INTO app.SubRubro (idrubro, descripcion, orden, puntajemaximo, modoacumulacion, instrucciones)
+                 VALUES ($1, $2, $3, $4, $5, $6) RETURNING id"
+            )
+            .bind(nuevo_rubro_id)
+            .bind(&descripcion)
+            .bind(orden)
+            .bind(&puntaje_maximo_s)
+            .bind(modo_acumulacion_s)
+            .bind(instrucciones_s)
+            .fetch_one(&mut *tx)
+            .await?;
+
+            let items: Vec<(String, String, Decimal, Option<Decimal>, Option<Decimal>)> =
+                sqlx::query_as("SELECT unidad, descripcion, puntajeporunidad, limiteaplicable, bonificacionporunidad FROM app.Item WHERE idsubrubro = $1")
+                    .bind(sub_id)
+                    .fetch_all(&mut *tx)
+                    .await?;
+
+            for (unidad, descripcion_it, puntaje_por_unidad, limite_aplicable, bonificacion_por_unidad) in items {
+                sqlx::query(
+                    "INSERT INTO app.Item (idsubrubro, unidad, descripcion, puntajeporunidad, limiteaplicable, bonificacionporunidad)
+                     VALUES ($1, $2, $3, $4, $5, $6)"
+                )
+                .bind(nuevo_sub_id)
+                .bind(&unidad)
+                .bind(&descripcion_it)
+                .bind(&puntaje_por_unidad)
+                .bind(limite_aplicable.as_ref())
+                .bind(bonificacion_por_unidad.as_ref())
+                .execute(&mut *tx)
+                .await?;
+            }
+        }
+    }
+
+    // Auditar
+    let despues: Value = sqlx::query_scalar("SELECT to_jsonb(t) FROM app.TablaCalificaciones t WHERE id = $1")
+        .bind(nueva_id)
+        .fetch_one(&mut *tx)
+        .await?;
+
+    audit(&mut tx, &actor, "VERSIONAR_TABLA", original_json, despues.clone()).await?;
+
+    tx.commit().await?;
+    Ok(Json(despues))
+}
+
 pub fn router()->Router<Arc<AppState>>{
  Router::new()
  .route("/api/evaluaciones/{id}/rubros/{rubro}/calificar",post(calcular))
@@ -131,6 +282,7 @@ pub fn router()->Router<Arc<AppState>>{
  .route("/api/legajos/completo",post(registrar))
  .route("/api/docentes/{id}/resultados",get(resultados))
  .route("/api/tablas/{id}/catalogo",get(catalogo))
+ .route("/api/tablas/{id}/versionar",post(versionar))
  .route("/api/informes/{id}/publicar",post(publicar))
  .route("/api/actividad",get(actividad))
 }

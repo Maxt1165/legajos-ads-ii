@@ -3,18 +3,12 @@
 -- Los códigos de los departamentos del catálogo UNP van en mayúsculas, tres
 -- caracteres, al estilo de app.facultad.codigofacultad; se propone aquí y el
 -- equipo puede corregirlos vía PATCH /api/departamentos.
--- Los triggers de control de reglas (trg_bloquear_reglas, ct_validar_reglas)
--- impiden ALTER TABLE sobre esta tabla si hay eventos pendientes en la misma
--- transacción; como la migración solo rellena datos técnicos, se ejecutan en
--- modo réplica (sin triggers) dentro de la transacción de sqlx.
-SET LOCAL session_replication_role = replica;
-
 ALTER TABLE app.departamentoacademico ADD COLUMN abreviatura VARCHAR(15);
 
 -- Códigos para el catálogo cargado por database/09_catalogo_unp.sql.
 UPDATE app.departamentoacademico d SET abreviatura = datos.codigo
 FROM (VALUES
- ('Departamento Académico de Agronomía y Fitotécnia', 'AGF'),
+ ('Departamento Académico de Agronomía y Fitotécnica', 'AGF'),
  ('Departamento Académico de Ingeniería Agrícola', 'IAG'),
  ('Departamento Académico de Sanidad Vegetal', 'SAV'),
  ('Departamento Académico de Suelos', 'SUE'),
