@@ -86,4 +86,11 @@
 		- `"convocatoria_check1"`: `"Una convocatoria cerrada requiere indicar la fecha de cierre."`
 		- `"convocatoria_check2"`: `"Una convocatoria abierta debe tener la fecha de cierre vacía."`
 
-Responsable: MaxAl | Agente: Antigravity | Modelo: Gemini 4 Hydrogen (Medium) | Fecha: 2026-11-17 14:26:40-05:00
+### 5. Flujo de legajos, postulaciones y evaluación — Manejo de duplicados, comisiones y mensajes de error
+- **Registro de legajo completo (`POST /api/legajos/completo` y `app.sp_registrar_legajo_completo`):**
+	- Actualmente el procedimiento ejecuta `INSERT INTO app.Legajo(idDocente, fechaApertura)` sin verificar si el docente ya posee un legajo abierto (`UNIQUE (idDocente)`), devolviendo `409 Conflict` genérico cuando ya existe.
+	- **Cambio requerido:** comprobar si ya existe un `app.Legajo` para `p_docente` (para reutilizarlo al añadir `p_meritos` o devolver un error de dominio explícito en español) y traducir en `backend/src/error.rs` (código `23505`) las restricciones frecuentes del flujo (`legajo_iddocente_key`, `postulacion_idconvocatoria_idlegajo_key`, `informeevaluacion_numero_key`).
+- **Validación de pruebas y comisiones en flujo de evaluación (`backend/src/error.rs` y `backend/src/api/access.rs`):**
+	- Asegurar mensajes claros en español cuando un usuario `Administrador` (que no figura en `app.miembrocomision`) intenta crear evaluaciones (`POST /api/evaluaciones`), validar, calificar o cerrar un acta (`403`), así como validar que una convocatoria abierta cuente con al menos una comisión evaluadora antes de habilitar asignaciones o advertirlo en la respuesta.
+
+Responsable: MaxAl | Agente: Antigravity | Modelo: Gemini 4 Hydrogen (Medium) | Fecha: 2026-11-20 11:36:30-05:00

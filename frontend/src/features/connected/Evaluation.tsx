@@ -75,6 +75,9 @@ function EvaluationDetail({ api, id }: { api: Api; id: number }) {
         <Select label="Rubro a calificar" value={rubroNumber} onChange={e => setRubroNumber(e.target.value)}><option value="">Selecciona un rubro</option>{remote.data.catalog.rubros.map(r => <option key={r.id} value={r.numero}>{r.numero}. {r.denominacion}</option>)}</Select>
         {remote.data.catalog.rubros.filter(r => String(r.numero) === rubroNumber).map(rubro => <RubricForm key={rubro.id} api={api} id={id} rubro={rubro} presentations={remote.data!.presentations.filter(p => belongsToRubro(p, rubro))} merits={remote.data!.merits} proofs={remote.data!.proofs} scores={remote.data!.scores} saved={value => { setResult(value); setFeedback('Calificación del rubro actualizada.'); api.invalidate(); remote.reload() }} />)}
         <Action label="Recalcular total" run={async () => { setResult(await api.recalcular(id)); setFeedback('Puntaje total recalculado.'); api.invalidate(); remote.reload() }} />
+        {typeof result === 'object' && result !== null && !Array.isArray(result) && Number(result.pendientes ?? 0) > 0 && (
+          <Notice tone="warning">Quedan {String(result.pendientes)} elemento(s) pendiente(s) por validar o calificar (incluidos todos los ítems de pruebas registradas) antes de poder concluir.</Notice>
+        )}
         <Button onClick={() => setClosing(true)}>Concluir evaluación y emitir informe</Button>
       </>}
       {closing && <CloseForm api={api} id={id} close={() => setClosing(false)} saved={value => { setClosing(false); setResult(value); setFeedback('Evaluación concluida e informe emitido.'); api.invalidate(); remote.reload() }} />}
@@ -87,7 +90,12 @@ function RubricForm({ api, id, rubro, presentations, merits, proofs, scores, sav
   const [busy, setBusy] = useState(false)
   const lock = useRef(false)
   const [error, setError] = useState('')
-  const concepts = rubro.subrubros.flatMap<{ key: string; idItem?: number; idSubRubro?: number; label: string }>(s => s.items.length ? s.items.map(i => ({ key: `i${i.id}`, idItem: i.id, idSubRubro: undefined, label: i.descripcion })) : [{ key: `s${s.id}`, idItem: undefined, idSubRubro: s.id, label: s.descripcion }])
+  const concepts = rubro.subrubros.flatMap<{ key: string; idItem?: number; idSubRubro?: number; label: string; maxScore?: unknown }>(s => s.items.length ? s.items.map(i => ({ key: `i${i.id}`, idItem: i.id, idSubRubro: undefined, label: i.descripcion, maxScore: i.puntaje_por_unidad })) : [{ key: `s${s.id}`, idItem: undefined, idSubRubro: s.id, label: s.descripcion, maxScore: s.puntaje_maximo }])
+  const defaultProofFor = (c: { idItem?: number }) => {
+    const target = c.idItem ? 'CLASE MAGISTRAL' : 'ENTREVISTA PERSONAL'
+    const match = proofs.find(p => p.denominacion === target)
+    return match ? String(match.id) : ''
+  }
   async function submit(proposal: boolean) {
     if (lock.current) return
     lock.current = true; setBusy(true); setError('')
@@ -101,8 +109,9 @@ function RubricForm({ api, id, rubro, presentations, merits, proofs, scores, sav
       })
       const pruebas: DecisionPrueba[] = concepts.filter(c => testDecisions[c.key]?.score !== '').filter(c => testDecisions[c.key]?.score != null).map(c => {
         const d = testDecisions[c.key]
-        if (!d.proof || !Number.isFinite(Number(d.score)) || Number(d.score) < 0) throw new Error('Selecciona la prueba y un puntaje válido.')
-        return { idPrueba: Number(d.proof), ...(c.idItem ? { idItem: c.idItem } : { idSubRubro: c.idSubRubro }), puntaje: Number(d.score), justificacion: d.reason.trim() }
+        const proofId = d.proof || defaultProofFor(c)
+        if (!proofId || !Number.isFinite(Number(d.score)) || Number(d.score) < 0) throw new Error('Selecciona la prueba y un puntaje válido.')
+        return { idPrueba: Number(proofId), ...(c.idItem ? { idItem: c.idItem } : { idSubRubro: c.idSubRubro }), puntaje: Number(d.score), justificacion: d.reason.trim() }
       })
       saved(await api.calificar(id, rubro.numero, proposal ? undefined : { meritos, pruebas }))
     } catch (e) { setError(e instanceof Error ? e.message : 'No se pudo calificar.') }
@@ -123,10 +132,13 @@ function RubricForm({ api, id, rubro, presentations, merits, proofs, scores, sav
         </section>
       })}
       {rubro.numero === 5 && concepts.map(c => {
-        const d = testDecisions[c.key] ?? { proof: '', score: '', reason: '' }
+        const d = testDecisions[c.key] ?? { proof: defaultProofFor(c), score: '', reason: '' }
+        const effectiveProof = d.proof || defaultProofFor(c)
         const change = (patch: Partial<typeof d>) => setTestDecisions({ ...testDecisions, [c.key]: { ...d, ...patch } })
-        return <section className="remote-record ui-stack" key={c.key}><h3>{c.label}</h3><Select label="Prueba registrada" value={d.proof} required={d.score !== ''} onChange={e => change({ proof: e.target.value })}><option value="">Selecciona una prueba</option>{proofs.filter(p => p.denominacion === (c.idItem ? 'CLASE MAGISTRAL' : 'ENTREVISTA PERSONAL')).map(p => <option key={p.id} value={p.id}>{rowLabel(p)}</option>)}</Select>
-          <Input label="Puntaje" type="number" min="0" step="0.001" value={d.score} onChange={e => change({ score: e.target.value })} /><Textarea label="Justificación" value={d.reason} onChange={e => change({ reason: e.target.value })} />
+        return <section className="remote-record ui-stack" key={c.key}><h3>{c.label}</h3>
+          {c.maxScore != null && <p className="ui-muted">Puntaje máximo: {String(c.maxScore)} pts</p>}
+          <Select label="Prueba registrada" value={effectiveProof} required={d.score !== ''} onChange={e => change({ proof: e.target.value })}><option value="">Selecciona una prueba</option>{proofs.filter(p => p.denominacion === (c.idItem ? 'CLASE MAGISTRAL' : 'ENTREVISTA PERSONAL')).map(p => <option key={p.id} value={p.id}>{rowLabel(p)}</option>)}</Select>
+          <Input label="Puntaje" type="number" min="0" max={c.maxScore != null ? String(c.maxScore) : undefined} step="0.001" value={d.score} onChange={e => change({ score: e.target.value })} /><Textarea label="Justificación" value={d.reason} onChange={e => change({ reason: e.target.value })} />
         </section>
       })}
       <FormFeedback error={error} /><div className="ui-inline"><Button type="submit">Guardar decisiones</Button><Button variant="secondary" onClick={() => void submit(true)}>Calcular propuestas</Button></div>
@@ -149,6 +161,6 @@ function CloseForm({ api, id, close, saved }: { api: Api; id: number; close: () 
       catch (e) { setError(e instanceof Error ? e.message : 'No se pudo concluir.') }
       finally { lock.current = false; setBusy(false) }
     }}><fieldset className="user-form-fields ui-stack" disabled={busy}>
-      <Input label="Número de informe" required type="number" min="1" value={numero} onChange={e => setNumero(e.target.value)} /><Textarea label="Recomendación sustentada" required value={recommendation} onChange={e => setRecommendation(e.target.value)} /><Textarea label="Observaciones del informe" value={content} onChange={e => setContent(e.target.value)} /><Checkbox label="Publicar el informe al concluir" checked={publish} onChange={e => setPublish(e.target.checked)} /><FormFeedback error={error} /><Button type="submit">Confirmar cierre y emitir informe</Button>
+      <Input label="Número de informe" required type="number" min="1" max="32767" value={numero} onChange={e => setNumero(e.target.value)} /><Textarea label="Recomendación sustentada" required value={recommendation} onChange={e => setRecommendation(e.target.value)} /><Textarea label="Observaciones del informe" value={content} onChange={e => setContent(e.target.value)} /><Checkbox label="Publicar el informe al concluir" checked={publish} onChange={e => setPublish(e.target.checked)} />{!publish && <p className="ui-muted">Si no se publica al concluir, el docente no verá el resultado hasta publicarlo desde Informes.</p>}<FormFeedback error={error} /><Button type="submit">Confirmar cierre y emitir informe</Button>
     </fieldset></form></Modal>
 }

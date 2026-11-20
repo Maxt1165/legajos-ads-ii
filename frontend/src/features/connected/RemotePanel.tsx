@@ -194,13 +194,15 @@ export function Fields({ fields, draft, setDraft, choices, editing = false }: { 
           if ('id_item' in draft) next.id_item = ''
         }
         if (f.key === 'id_registro_merito' && 'id_version_doc' in draft) next.id_version_doc = ''
+        if (f.key === 'id_sub_rubro' && e.target.value && 'id_item' in draft) next.id_item = ''
+        if (f.key === 'id_item' && e.target.value && 'id_sub_rubro' in draft) next.id_sub_rubro = ''
         if (f.key === 'id_observacion_documental' && 'id_version_documento' in draft) next.id_version_documento = ''
         setDraft(next)
       },
     }
     let rows = f.relation ? choices[f.relation] ?? [] : []
     if (!editing && f.key === 'id_convocatoria' && 'id_legajo' in draft) {
-      rows = rows.filter(r => String(r.estado) === '0')
+      rows = rows.filter(r => String(r.estado) === '0' && (!r.fecha_cierre || new Date(String(r.fecha_cierre)).getTime() >= Date.now()))
     }
     if (f.key === 'id_departamento' && choices.convocatorias) {
       const convocatoria = choices.convocatorias.find(r => r.id === Number(draft.id_convocatoria))
@@ -240,7 +242,10 @@ export function Fields({ fields, draft, setDraft, choices, editing = false }: { 
       {(f.relation ? rows.map(r => [String(r.id), relationLabel(f.relation!, r, choices)]) : f.options ?? [['true','Sí'],['false','No']]).map(([v, label]) => <option key={v} value={v}>{label}</option>)}
     </Select>
     if (f.type === 'textarea') return <Textarea key={f.key} {...props} />
-    return <Input key={f.key} {...props} type={f.type ?? 'text'} pattern={f.pattern} min={f.min} max={f.max} step={f.step ?? (f.type === 'number' ? '1' : undefined)} />
+    const minStamp = !editing && f.key === 'fecha_limite'
+      ? new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16)
+      : undefined
+    return <Input key={f.key} {...props} type={f.type ?? 'text'} pattern={f.pattern} min={f.min ?? minStamp} max={f.max} step={f.step ?? (f.type === 'number' ? '1' : undefined)} hint={f.hint} />
   })}</div>
 }
 export function Editor({ api, resource, row, choices, close, saved, allowDelete = false }: { api: Api; resource: Resource; row?: Row; choices: Choices; close: () => void; saved: () => void; allowDelete?: boolean }) {
