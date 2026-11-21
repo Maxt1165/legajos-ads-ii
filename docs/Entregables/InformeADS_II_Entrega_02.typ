@@ -354,7 +354,7 @@ Este procedimiento involucra la participación de distintas autoridades y depend
 #align(center)[#text()[== Diagramas de Actividades]]  
 
 #figure(
-  image("./assets/DiagramaActividades.svg", width: 100%),
+  image("./assets/Entregable1/DiagramaActividades.svg", width: 100%),
   caption: [Diagrama de actividades del proceso de postulación para ratificación o promoción docente en la UNP],
 ) <fig-actividades>
 
@@ -591,7 +591,7 @@ Los requisitos no funcionales establecen las condiciones técnicas y los atribut
 #linebreak()
 
 #figure(
-  image("./assets/DiagramaDominioDelProblema.svg",width:80%),
+  image("./assets/Entregable1/DiagramaDominioDelProblema.svg",width:80%),
   caption: [Diagrama del Dominio del Problema del Sistema de Legajos],
 ) <fig-dominio>
 
@@ -605,18 +605,18 @@ Los requisitos no funcionales establecen las condiciones técnicas y los atribut
 #linebreak()
 
 #figure(
-  image("./assets/DiagramaObjetosNegocio1.svg",width:70%),
+  image("./assets/Entregable1/DiagramaObjetosNegocio1.svg",width:70%),
   caption: [Diagrama de Objetos del Negocio del Sistema de Legajos],
 ) <fig-dominio>
 
 #figure(
-  image("./assets/DiagramaObjetosNegocio2.svg",width:75%),
+  image("./assets/Entregable1/DiagramaObjetosNegocio2.svg",width:75%),
   caption: [Diagrama de Objetos del Negocio del Sistema de Legajos],
 ) <fig-dominio>
 
 
 #figure(
-  image("./assets/DiagramaObjetosNegocio3.svg",width:75%),
+  image("./assets/Entregable1/DiagramaObjetosNegocio3.svg",width:75%),
   caption: [Diagrama de Objetos del Negocio del Sistema de Legajos],
 ) <fig-dominio>
 
@@ -625,7 +625,7 @@ Los requisitos no funcionales establecen las condiciones técnicas y los atribut
 #linebreak()
 
 #figure(
-  image("./assets/DiagramaCasosUso.svg",width:80%),
+  image("./assets/Entregable1/DiagramaCasosUso.svg",width:80%),
   caption: [Diagrama general de casos de uso del Sistema de Legajos],
 ) <fig-casosUso>
 
@@ -640,7 +640,7 @@ Los requisitos no funcionales establecen las condiciones técnicas y los atribut
 #linebreak()
 
 #figure(
-  image("./assets/DiagramaClases.svg",width:90%),
+  image("./assets/Entregable1/DiagramaClases.svg",width:90%),
   caption: [Diagrama de clases del Sistema de Legajos en la fase de elaboración],
 ) <fig-casosUso>
 
@@ -660,7 +660,7 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
 #linebreak()
  
 #figure(
-  image("./assets/CU00_colaboracion.svg", width: 95%),
+  image("./assets/Entregable1/CU00_colaboracion.svg", width: 95%),
   caption: [Diagrama de colaboración del caso de uso: Iniciar sesión],
 ) <fig-cu00-colab>
 
@@ -670,12 +670,12 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   margin: 2.5cm,
 )
 #figure(
-  image("./assets/CU00_secuencia.svg", width: 95%),
+  image("./assets/Entregable1/CU00_secuencia.svg", width: 95%),
   caption: [Diagrama de secuencia del caso de uso: Iniciar sesión],
 ) <fig-cu00-seq>
 
 // Interfaces del CU_00, después de todos sus diagramas.
-#captura-interfaz("./assets/interfaces/CU00-iniciar-sesion.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU00-iniciar-sesion.jpg",
   [Interfaz de inicio de sesión (CU00).], ancho-px: 653, alto-px: 635, tramos: ((0, 635),))
 
 
@@ -691,18 +691,18 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   #linebreak()
 
   #figure(
-    image("./assets/CU01_a_colaboracion.svg",width:90%),
+    image("./assets/Entregable1/CU01_a_colaboracion.svg",width:90%),
     caption: [Diagrama de colaboraciones del CU_01 correspondiente a registro inicial],
   ) <fig-cu01-colab-a>
 
 
   #figure(
-    image("./assets/CU01_a_secuencia.svg",width:80%),
+    image("./assets/Entregable1/CU01_a_secuencia.svg",width:80%),
     caption: [Diagrama de secuencia del CU_01 correspondiente a registro inicial],
   ) <fig-cu01-seq-a>
 
   #figure(
-    image("./assets/CU01_b_colaboracion.svg",width:80%),
+    image("./assets/Entregable1/CU01_b_colaboracion.svg",width:80%),
     caption: [Diagrama de colaboraciones del CU_01 correspondiente a actualizacion],
   ) <fig-cu01-colab-b>
 
@@ -713,14 +713,14 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   )
 
   #figure(
-    image("./assets/CU01_b_secuencia.svg",width:100%),
+    image("./assets/Entregable1/CU01_b_secuencia.svg",width:100%),
     caption: [Diagrama de secuencia del del CU_01 correspondiente a actualizacion],
   ) <fig-cu01-seq-b>
 
 // Interfaces del CU_01, después de todos sus diagramas.
-#captura-interfaz("./assets/interfaces/CU01-registrar-meritos-y-documentos.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU01-registrar-meritos-y-documentos.jpg",
   [Interfaz de registro inicial de méritos y documentos (CU01).], ancho-px: 653, alto-px: 2477, tramos: ((0, 1238),(1238, 1239),))
-#captura-interfaz("./assets/interfaces/CU01-registrar-editar-meritos-y-documentos.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU01-registrar-editar-meritos-y-documentos.jpg",
   [Interfaz de actualización de un mérito y su evidencia (CU01).], ancho-px: 653, alto-px: 2749, tramos: ((0, 1378),(1378, 1371),))
 
 
@@ -735,17 +735,17 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   #linebreak()
 
   #figure(
-    image("./assets/CU02_colaboracion.svg",width:95%),
+    image("./assets/Entregable1/CU02_colaboracion.svg",width:95%),
     caption: [Diagrama de colaboraciones del CU_02],
   ) <fig-cu02-colab>
 
   #figure(
-    image("./assets/CU02_secuencia.svg",width:85%),
+    image("./assets/Entregable1/CU02_secuencia.svg",width:85%),
     caption: [Diagrama de secuencia del CU_02],
   ) <fig-cu02-seq>
 
 // Interfaces del CU_02, después de todos sus diagramas.
-#captura-interfaz("./assets/interfaces/CU02-presentar-legajo.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU02-presentar-legajo.jpg",
   [Interfaz de comprobación y confirmación de la presentación del legajo (CU02).], ancho-px: 653, alto-px: 1838, tramos: ((0, 916),(916, 922),))
 
 
@@ -755,19 +755,19 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   #linebreak()
 
   #figure(
-    image("./assets/CU03_colaboracion.svg",width:95%),
+    image("./assets/Entregable1/CU03_colaboracion.svg",width:95%),
     caption: [Diagrama de colaboraciones del caso de uso: Consultar estado y observaciones del legajo],
   ) <fig-cu03-colab>
 
   #linebreak()
 
   #figure(
-    image("./assets/CU03_secuencia.svg",width:85%),
+    image("./assets/Entregable1/CU03_secuencia.svg",width:85%),
     caption: [Diagrama de secuencia del caso de uso: Consultar estado y observaciones del legajo],
   ) <fig-cu03-seq>
 
 // Interfaces del CU_03, después de todos sus diagramas.
-#captura-interfaz("./assets/interfaces/CU03-seguimiento-estado-y-observaciones.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU03-seguimiento-estado-y-observaciones.jpg",
   [Interfaz de consulta del estado y las observaciones del legajo (CU03).], ancho-px: 653, alto-px: 1563, tramos: ((0, 1563),))
 
 
@@ -777,19 +777,19 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   #linebreak()
 
   #figure(
-    image("./assets/CU04_colaboracion.svg",width:95%),
+    image("./assets/Entregable1/CU04_colaboracion.svg",width:95%),
     caption: [Diagrama de colaboraciones del caso de uso: Subsanar observaciones documentales],
   ) <fig-cu04-colab>
 
   #linebreak()
 
   #figure(
-    image("./assets/CU04_secuencia.svg",width:75%),
+    image("./assets/Entregable1/CU04_secuencia.svg",width:75%),
     caption: [Diagrama de secuencia del caso de uso: Subsanar observaciones documentales],
   ) <fig-cu04-seq>
 
 // Interfaces del CU_04, después de todos sus diagramas.
-#captura-interfaz("./assets/interfaces/CU04-subsanar-observaciones.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU04-subsanar-observaciones.jpg",
   [Interfaz de respuesta a una observación documental (CU04).], ancho-px: 653, alto-px: 1817, tramos: ((0, 891),(891, 926),))
 
 
@@ -799,21 +799,21 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   #linebreak()
 
   #figure(
-    image("./assets/CU05_colaboracion.svg",width:95%),
+    image("./assets/Entregable1/CU05_colaboracion.svg",width:95%),
     caption: [Diagrama de colaboraciones del caso de uso: Consultar legajos docentes],
   ) <fig-cu05-colab>
 
   #linebreak()
 
   #figure(
-    image("./assets/CU05_secuencia.svg",width:95%),
+    image("./assets/Entregable1/CU05_secuencia.svg",width:95%),
     caption: [Diagrama de secuencia del caso de uso: Consultar legajos docentes],
   ) <fig-cu05-seq>
 
 // Interfaces del CU_05, después de todos sus diagramas.
-#captura-interfaz("./assets/interfaces/CU05-consultar-legajos-docentes.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU05-consultar-legajos-docentes.jpg",
   [Interfaz de búsqueda de legajos docentes asignados (CU05).], ancho-px: 653, alto-px: 867, tramos: ((0, 867),))
-#captura-interfaz("./assets/interfaces/CU05-detalle-documentos-y-observaciones.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU05-detalle-documentos-y-observaciones.jpg",
   [Interfaz de consulta de documentos y observaciones por rubro (CU05).], ancho-px: 653, alto-px: 1567, tramos: ((0, 1567),))
 
 
@@ -823,21 +823,21 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   #linebreak()
 
   #figure(
-    image("./assets/CU06_colaboracion.svg",width:80%),
+    image("./assets/Entregable1/CU06_colaboracion.svg",width:80%),
     caption: [Diagrama de colaboraciones del caso de uso: Validar documentación del legajo],
   ) <fig-cu06-colab>
 
   #linebreak()
 
   #figure(
-    image("./assets/CU06_secuencia.svg",width:80%),
+    image("./assets/Entregable1/CU06_secuencia.svg",width:80%),
     caption: [Diagrama de secuencia del caso de uso: Validar documentación del legajo],
   ) <fig-cu06-seq>
 
 // Interfaces del CU_06, después de todos sus diagramas.
-#captura-interfaz("./assets/interfaces/CU06-validar-documentacion-del-legajo.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU06-validar-documentacion-del-legajo.jpg",
   [Interfaz de revisión de documentos y registro del veredicto (CU06).], ancho-px: 653, alto-px: 4592, tramos: ((0, 1510),(1510, 1551),(3061, 1531),))
-#captura-interfaz("./assets/interfaces/CU06-formulario-veredicto.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU06-formulario-veredicto.jpg",
   [Formulario de validación documental: veredicto, justificación y vencimiento comunicado (CU06).], ancho-px: 621, alto-px: 718, tramos: ((0, 718),))
 
 
@@ -847,35 +847,35 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   #linebreak()
 
   #figure(
-    image("./assets/CU07_a_colaboracion.svg",width:80%),
+    image("./assets/Entregable1/CU07_a_colaboracion.svg",width:80%),
     caption: [Diagrama de colaboraciones del CU_07 correspondiente a ajustar puntaje],
   ) <fig-cu07-colab-a>
 
   #linebreak()
 
   #figure(
-    image("./assets/CU07_a_secuencia.svg",width:80%),
+    image("./assets/Entregable1/CU07_a_secuencia.svg",width:80%),
     caption: [Diagrama de secuencia del CU_07 correspondiente a ajustar puntaje],
   ) <fig-cu07-seq-a>
 
   #linebreak()
 
   #figure(
-    image("./assets/CU07_b_colaboracion.svg",width:95%),
+    image("./assets/Entregable1/CU07_b_colaboracion.svg",width:95%),
     caption: [Diagrama de colaboraciones del CU_07 correspondiente a la entrevista],
   ) <fig-cu07-colab-b>
 
   #linebreak()
 
   #figure(
-    image("./assets/CU07_b_secuencia.svg",width:85%),
+    image("./assets/Entregable1/CU07_b_secuencia.svg",width:85%),
     caption: [Diagrama de secuencia del del CU_07 correspondiente a la entrevista],
   ) <fig-cu07-seq-b>
 
   #linebreak()
 
   #figure(
-    image("./assets/CU07_c_colaboracion.svg",width:95%),
+    image("./assets/Entregable1/CU07_c_colaboracion.svg",width:95%),
     caption: [Diagrama de colaboraciones del CU_07 correspondiente a la clase magistral],
   ) <fig-cu07-colab-c>
 
@@ -883,22 +883,22 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
 
 
   #figure(
-    image("./assets/CU07_c_secuencia.svg",width:80%),
+    image("./assets/Entregable1/CU07_c_secuencia.svg",width:80%),
     caption: [Diagrama de secuencia del CU_07 correspondiente a la clase magistral],
   ) <fig-cu07-seq-c>
 
 // Interfaces del CU_07, después de todos sus diagramas.
-#captura-interfaz("./assets/interfaces/CU07-a-calcular-y-ajustar-puntajes.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU07-a-calcular-y-ajustar-puntajes.jpg",
   [Interfaz de valoración de méritos, puntajes y ajuste de la evaluación (CU07).], ancho-px: 653, alto-px: 4179, tramos: ((0, 1393),(1393, 1393),(2786, 1393),))
-#captura-interfaz("./assets/interfaces/CU07-a-formulario-ajuste-de-puntaje.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU07-a-formulario-ajuste-de-puntaje.jpg",
   [Interfaz de cálculo y ajuste de puntaje por rubro (CU07).], ancho-px: 621, alto-px: 564, tramos: ((0, 564),))
-#captura-interfaz("./assets/interfaces/CU07-b-registrar-entrevista-personal.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU07-b-registrar-entrevista-personal.jpg",
   [Vista completa de calificación con el registro de la entrevista personal (CU07).], ancho-px: 653, alto-px: 4183, tramos: ((0, 1394),(1394, 1395),(2789, 1394),))
-#captura-interfaz("./assets/interfaces/CU07-b-formulario-entrevista.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU07-b-formulario-entrevista.jpg",
   [Interfaz de registro de la entrevista personal (CU07).], ancho-px: 621, alto-px: 567, tramos: ((0, 567),))
-#captura-interfaz("./assets/interfaces/CU07-c-registrar-clase-magistral.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU07-c-registrar-clase-magistral.jpg",
   [Vista completa de calificación con el registro de la clase magistral (CU07).], ancho-px: 653, alto-px: 4465, tramos: ((0, 1488),(1488, 1487),(2975, 1490),))
-#captura-interfaz("./assets/interfaces/CU07-c-formulario-clase-magistral.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU07-c-formulario-clase-magistral.jpg",
   [Interfaz de registro de la clase magistral (CU07).], ancho-px: 621, alto-px: 849, tramos: ((0, 849),))
 
 
@@ -908,23 +908,23 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   #linebreak()
 
   #figure(
-    image("./assets/CU08_colaboracion.svg",width:95%),
+    image("./assets/Entregable1/CU08_colaboracion.svg",width:95%),
     caption: [Diagrama de colaboraciones del caso de uso: Registrar recomendaciones],
   ) <fig-cu08-colab>
 
   #linebreak()
 
   #figure(
-    image("./assets/CU08_secuencia.svg",width:85%),
+    image("./assets/Entregable1/CU08_secuencia.svg",width:85%),
     caption: [Diagrama de secuencia del caso de uso: Registrar recomendaciones],
   ) <fig-cu08-seq>
 
 // Interfaces del CU_08, después de todos sus diagramas.
-#captura-interfaz("./assets/interfaces/CU08-consultar-recomendacion-registrada.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU08-consultar-recomendacion-registrada.jpg",
   [Interfaz de consulta de la recomendación registrada (CU08).], ancho-px: 653, alto-px: 2182, tramos: ((0, 1091),(1091, 1091),))
-#captura-interfaz("./assets/interfaces/CU08-registrar-recomendaciones.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU08-registrar-recomendaciones.jpg",
   [Interfaz de evaluación concluida y registro de una recomendación (CU08).], ancho-px: 653, alto-px: 2461, tramos: ((0, 1230),(1230, 1231),))
-#captura-interfaz("./assets/interfaces/CU08-formulario-recomendacion.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU08-formulario-recomendacion.jpg",
   [Formulario de registro de una recomendación fundamentada (CU08).], ancho-px: 621, alto-px: 613, tramos: ((0, 613),))
 
 
@@ -934,23 +934,23 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   #linebreak()
 
   #figure(
-    image("./assets/CU09_colaboracion.svg",width:95%),
+    image("./assets/Entregable1/CU09_colaboracion.svg",width:95%),
     caption: [Diagrama de colaboraciones del caso de uso: Generar informe de evaluación],
   ) <fig-cu09-colab>
 
   #linebreak()
 
   #figure(
-    image("./assets/CU09_secuencia.svg",width:95%),
+    image("./assets/Entregable1/CU09_secuencia.svg",width:95%),
     caption: [Diagrama de secuencia del caso de uso: Generar informe de evaluación],
   ) <fig-cu09-seq>
 
 // Interfaces del CU_09, después de todos sus diagramas.
-#captura-interfaz("./assets/interfaces/CU09-generar-informe-de-evaluacion.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU09-generar-informe-de-evaluacion.jpg",
   [Vista completa de configuración, consulta y publicación del informe de evaluación (CU09).], ancho-px: 653, alto-px: 4106, tramos: ((0, 1369),(1369, 1367),(2736, 1370),))
-#captura-interfaz("./assets/interfaces/CU09-formulario-parametros-del-informe.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU09-formulario-parametros-del-informe.jpg",
   [Interfaz de configuración de parámetros del informe de evaluación (CU09).], ancho-px: 621, alto-px: 616, tramos: ((0, 616),))
-#captura-interfaz("./assets/interfaces/CU09-consultar-informe-generado.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU09-consultar-informe-generado.jpg",
   [Interfaz de consulta y descarga del informe de evaluación generado (CU09).], ancho-px: 653, alto-px: 3605, tramos: ((0, 1213),(1213, 1191),(2404, 1201),))
 
 
@@ -961,19 +961,19 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   #linebreak()
 
   #figure(
-    image("./assets/CU10_colaboracion.svg",width:95%),
+    image("./assets/Entregable1/CU10_colaboracion.svg",width:95%),
     caption: [Diagrama de colaboraciones del caso de uso: Consultar detalle de evaluación],
   ) <fig-cu10-colab>
 
   #linebreak()
 
   #figure(
-    image("./assets/CU10_secuencia.svg",width:95%),
+    image("./assets/Entregable1/CU10_secuencia.svg",width:95%),
     caption: [Diagrama de secuencia del caso de uso: Consultar detalle de evaluación],
   ) <fig-cu10-seq>
 
 // Interfaces del CU_10, después de todos sus diagramas.
-#captura-interfaz("./assets/interfaces/CU10-consultar-detalle-de-evaluacion.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU10-consultar-detalle-de-evaluacion.jpg",
   [Interfaz de consulta del detalle de la evaluación por rubro (CU10).], ancho-px: 653, alto-px: 2496, tramos: ((0, 1247),(1247, 1249),))
 
 
@@ -988,19 +988,19 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   #linebreak()
 
   #figure(
-    image("./assets/CU11_colaboracion.svg",width:75%),
+    image("./assets/Entregable1/CU11_colaboracion.svg",width:75%),
     caption: [Diagrama de colaboraciones del caso de uso: Consultar resultados de evaluación],
   ) <fig-cu11-colab>
 
  
 
   #figure(
-    image("./assets/CU11_secuencia.svg",width:80%),
+    image("./assets/Entregable1/CU11_secuencia.svg",width:80%),
     caption: [Diagrama de secuencia del caso de uso: Consultar resultados de evaluación],
   ) <fig-cu11-seq>
 
 // Interfaces del CU_11, después de todos sus diagramas.
-#captura-interfaz("./assets/interfaces/CU11-consultar-resultados-de-evaluacion.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU11-consultar-resultados-de-evaluacion.jpg",
   [Interfaz de consulta de los resultados publicados de la evaluación (CU11).], ancho-px: 653, alto-px: 1787, tramos: ((0, 894),(894, 893),))
 
 
@@ -1010,7 +1010,7 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   #linebreak()
 
   #figure(
-    image("./assets/CU12_colaboracion.svg",width:95%),
+    image("./assets/Entregable1/CU12_colaboracion.svg",width:95%),
     caption: [Diagrama de colaboraciones del caso de uso: Administrar usuarios y roles],
   ) <fig-cu12-colab>
 
@@ -1023,14 +1023,14 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   )
 
   #figure(
-    image("./assets/CU12_secuencia.svg",width:100%),
+    image("./assets/Entregable1/CU12_secuencia.svg",width:100%),
     caption: [Diagrama de secuencia del caso de uso: Administrar usuarios y roles],
   ) <fig-cu12-seq>
 
 // Interfaces del CU_12, después de todos sus diagramas.
-#captura-interfaz("./assets/interfaces/CU12-administrar-usuarios-y-roles.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU12-administrar-usuarios-y-roles.jpg",
   [Interfaz de búsqueda y registro de usuarios y roles (CU12).], ancho-px: 653, alto-px: 2028, tramos: ((0, 1014),(1014, 1014),))
-#captura-interfaz("./assets/interfaces/CU12-editar-usuario-y-roles.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU12-editar-usuario-y-roles.jpg",
   [Interfaz de modificación de una cuenta y sus roles (CU12).], ancho-px: 653, alto-px: 2028, tramos: ((0, 1014),(1014, 1014),))
 
 
@@ -1046,7 +1046,7 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   #linebreak()
 
   #figure(
-    image("./assets/CU13_colaboracion.svg",width:95%),
+    image("./assets/Entregable1/CU13_colaboracion.svg",width:95%),
     caption: [Diagrama de colaboraciones del caso de uso: Configurar Tabla de Calificaciones],
   ) <fig-cu13-colab>
 
@@ -1059,16 +1059,16 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   )
 
   #figure(
-    image("./assets/CU13_secuencia.svg",width:100%),
+    image("./assets/Entregable1/CU13_secuencia.svg",width:100%),
     caption: [Diagrama de secuencia del caso de uso: Configurar Tabla de Calificaciones],
   ) <fig-cu13-seq>
 
 // Interfaces del CU_13, después de todos sus diagramas.
-#captura-interfaz("./assets/interfaces/CU13-configurar-tabla-de-calificaciones.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU13-configurar-tabla-de-calificaciones.jpg",
   [Interfaz de consulta de la Tabla de Calificaciones vigente (CU13).], ancho-px: 653, alto-px: 2238, tramos: ((0, 1119),(1119, 1119),))
-#captura-interfaz("./assets/interfaces/CU13-crear-version-de-tabla.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU13-crear-version-de-tabla.jpg",
   [Interfaz de creación de una versión de la Tabla de Calificaciones (CU13).], ancho-px: 653, alto-px: 2655, tramos: ((0, 1331),(1331, 1324),))
-#captura-interfaz("./assets/interfaces/CU13-editar-criterio-de-calificacion.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU13-editar-criterio-de-calificacion.jpg",
   [Interfaz de edición de un criterio de calificación en una versión en borrador (CU13).], ancho-px: 653, alto-px: 2591, tramos: ((0, 1293),(1293, 1298),))
 
 
@@ -1084,7 +1084,7 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   #linebreak()
 
   #figure(
-    image("./assets/CU14_colaboracion.svg",width:95%),
+    image("./assets/Entregable1/CU14_colaboracion.svg",width:95%),
     caption: [Diagrama de colaboraciones del caso de uso: Administrar procesos de evaluación],
   ) <fig-cu14-colab>
 
@@ -1097,14 +1097,14 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   )
 
   #figure(
-    image("./assets/CU14_secuencia.svg",width:100%),
+    image("./assets/Entregable1/CU14_secuencia.svg",width:100%),
     caption: [Diagrama de secuencia del caso de uso: Administrar procesos de evaluación],
   ) <fig-cu14-seq>
 
 // Interfaces del CU_14, después de todos sus diagramas.
-#captura-interfaz("./assets/interfaces/CU14-administrar-procesos-de-evaluacion.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU14-administrar-procesos-de-evaluacion.jpg",
   [Interfaz de búsqueda y registro de convocatorias de evaluación (CU14).], ancho-px: 653, alto-px: 1990, tramos: ((0, 996),(996, 994),))
-#captura-interfaz("./assets/interfaces/CU14-consultar-y-cambiar-estado-de-convocatoria.jpg",
+#captura-interfaz("./assets/Entregable1/interfaces/CU14-consultar-y-cambiar-estado-de-convocatoria.jpg",
   [Interfaz de consulta y actualización del estado de una convocatoria (CU14).], ancho-px: 653, alto-px: 1990, tramos: ((0, 996),(996, 994),))
 
 

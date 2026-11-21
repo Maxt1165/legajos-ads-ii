@@ -297,6 +297,15 @@ CREATE TABLE app.InformeEvaluacion (
     CHECK (estadoPublicacion = (fechaPublicacion IS NOT NULL))
 );
 
+
+CREATE TABLE app.ReclamoEvaluacion (
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    idInformeEvaluacion INT NOT NULL REFERENCES app.InformeEvaluacion (id),
+    evidencias JSONB,
+    fechaReclamo TIMESTAMPTZ(0),
+);
+
+
 CREATE TABLE app.EvaluacionPrueba (
     id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idEvaluacionLegajo INT NOT NULL REFERENCES app.EvaluacionLegajo (id),
