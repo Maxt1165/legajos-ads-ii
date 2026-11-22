@@ -20,9 +20,7 @@ impl SesionRepository {
         Self { pool }
     }
 
-    /// Identidad de acceso = nombreUsuario o el correo institucional del docente
-    /// vinculado (los scripts de Lesly guardan el correo en app.Docente).
-    /// Devuelve una sola fila: prioriza la coincidencia por nombreUsuario.
+    /// Identidad de acceso = nombreUsuario de la cuenta (sin correo).
     pub async fn credenciales_por_identidad(
         &self,
         identidad: &str,
@@ -32,9 +30,7 @@ impl SesionRepository {
                       u.activo, r.nombre AS rol, u.esadministrador AS es_administrador
                FROM usuario u
                JOIN rol r ON r.id = u.idrol
-               LEFT JOIN docente d ON d.id = u.iddocente
-               WHERE LOWER(u.nombreusuario) = $1 OR LOWER(COALESCE(d.correoinstitucional, '')) = $1
-               ORDER BY (CASE WHEN LOWER(u.nombreusuario) = $1 THEN 0 ELSE 1 END)
+               WHERE LOWER(u.nombreusuario) = $1
                LIMIT 1"#,
         )
         .bind(identidad)

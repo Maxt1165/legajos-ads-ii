@@ -252,6 +252,11 @@ export function Editor({ api, resource, row, choices, close, saved, allowDelete 
   const definition = definitions[resource]
   const fields = definition.fields.filter(f => !(resource === 'observaciones' && !row && f.key === 'estado'))
   const [draft, setDraft] = useState(() => Object.fromEntries(fields.map(f => [f.key, initialValue(f, row)])))
+  const [facultyId, setFacultyId] = useState(() => {
+    if (resource !== 'comisiones' || !row) return ''
+    const conv = choices.convocatorias?.find(c => c.id === row.id_convocatoria)
+    return conv?.id_facultad != null ? String(conv.id_facultad) : ''
+  })
   const [extra, setExtra] = useState<Record<string, string>>(() => Object.fromEntries(meritDetails.map(f => {
     const [group, name] = f.key.split('.')
     const data = row?.datos_especificos
@@ -285,7 +290,41 @@ export function Editor({ api, resource, row, choices, close, saved, allowDelete 
       } catch (e) { setError(e instanceof Error ? e.message : 'No se pudo guardar.') }
       finally { lock.current = false; setBusy(false) }
     }}>
-      <fieldset disabled={busy} className="user-form-fields ui-stack"><Fields fields={fields} draft={draft} setDraft={setDraft} choices={choices} editing={!!row} />
+      <fieldset disabled={busy} className="user-form-fields ui-stack">
+        {resource === 'comisiones' && (
+          <div className="grid items-start gap-4 md:grid-cols-2">
+            <Select
+              label="Facultad"
+              required={!row}
+              disabled={!!row}
+              value={facultyId}
+              onChange={e => {
+                setFacultyId(e.target.value)
+                setDraft({ ...draft, id_convocatoria: '', id_departamento: '' })
+              }}
+            >
+              <option value="">Selecciona una facultad</option>
+              {(choices.facultades ?? []).map(f => (
+                <option key={f.id} value={String(f.id)}>{relationLabel('facultades', f, choices)}</option>
+              ))}
+            </Select>
+            <Select
+              label="Convocatoria"
+              required
+              disabled={!!row || !facultyId}
+              value={draft.id_convocatoria ?? ''}
+              onChange={e => setDraft({ ...draft, id_convocatoria: e.target.value, id_departamento: '' })}
+            >
+              <option value="">{facultyId ? 'Selecciona una convocatoria activa' : 'Elige primero una facultad'}</option>
+              {(choices.convocatorias ?? [])
+                .filter(c => row ? c.id === row.id_convocatoria : (String(c.estado) === '0' && Number(c.id_facultad) === Number(facultyId)))
+                .map(c => (
+                  <option key={c.id} value={String(c.id)}>{relationLabel('convocatorias', c, choices)}</option>
+                ))}
+            </Select>
+          </div>
+        )}
+        <Fields fields={resource === 'comisiones' ? fields.filter(f => f.key !== 'id_convocatoria') : fields} draft={draft} setDraft={setDraft} choices={choices} editing={!!row} />
         {resource === 'meritos' && <details><summary>Datos para la calificación</summary><p>Completa solo las condiciones que acredita este mérito.</p><Fields fields={meritDetails} draft={extra} setDraft={setExtra} choices={{}} /></details>}
         <FormFeedback error={error} />
         <div className="panel-header-row">
@@ -321,6 +360,7 @@ export function ResourcePanel({ api, resource, writable = false, review = false,
   const load = useCallback(async () => {
     const relations = new Set(definition.fields.flatMap(f => f.relation ? [f.relation] : []))
     if (resource === 'presentaciones') for (const r of ['convocatorias','rubros','subrubros','items'] as const) relations.add(r)
+    if (resource === 'comisiones') relations.add('facultades')
     if (resource === 'miembros-comision') relations.add('departamentos')
     if (resource === 'asignaciones-comision') for (const r of ['departamentos','convocatorias','legajos','docentes'] as const) relations.add(r)
     if (resource === 'postulaciones') relations.add('docentes')
@@ -344,11 +384,17 @@ export function ResourcePanel({ api, resource, writable = false, review = false,
     return () => window.clearTimeout(timer)
   }, [message])
   function changed() { setEditor(null); setDeleting(null); setMessage('Cambios guardados.'); api.invalidate(); onChanged?.() }
-  return <Panel className="ui-stack"><h2 ref={heading} tabIndex={-1}>{definition.title}</h2>{definition.hint && <Notice>{definition.hint}</Notice>}
+  return <Panel className="ui-stack">
+    <div className="panel-header-row">
+      <h2 ref={heading} tabIndex={-1}>{definition.title}</h2>
+      <Button variant="ghost" className="icon-button" disabled={remote.loading} aria-label={`Recargar ${definition.title.toLowerCase()}`} title={`Recargar ${definition.title.toLowerCase()}`} onClick={remote.reload}>
+        <span aria-hidden="true">↻</span>
+      </Button>
+    </div>
+    {definition.hint && <Notice>{definition.hint}</Notice>}
     <RemoteStatus {...remote} /><FormFeedback message={message} />
     {remote.data && <>
-      <div className="ui-inline"><Button variant="secondary" onClick={remote.reload}>Actualizar {definition.title.toLowerCase()}</Button>
-        {writable && definition.create && <Button onClick={() => { setMessage(''); setEditor('new') }}>+ Añadir {definition.singular}</Button>}</div>
+      {writable && definition.create && <div className="ui-inline"><Button onClick={() => { setMessage(''); setEditor('new') }}>+ Añadir {definition.singular}</Button></div>}
       <Input label={`Buscar en ${definition.title.toLowerCase()}`} type="search" value={query} onChange={e => setQuery(e.target.value)} />
       {!remote.data.rows.length && <EmptyState title="No hay registros">Los registros aparecerán aquí cuando se guarden.</EmptyState>}
       {remote.data.rows.filter(r => JSON.stringify(r).toLocaleLowerCase().includes(query.toLocaleLowerCase())).map(row => {

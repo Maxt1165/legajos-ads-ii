@@ -58,6 +58,7 @@ fn defaults(r: &Resource, body: &Map<String,Value>) -> Vec<(&'static str,&'stati
  "presentaciones"=>vec![("fechapresentacion","date_trunc('second',clock_timestamp())")],
  "validaciones" if body.get("decision").is_some_and(|v|!v.is_null())=>vec![("fechahora","date_trunc('second',clock_timestamp())")],
  "validaciones"=>vec![("fechahora","NULL")],
+ "reclamos"=>vec![("fechareclamo","date_trunc('second',clock_timestamp())")],
  _=>vec![] }
 }
 pub async fn read_one(conn: &mut PgConnection, r: &Resource, id: i64, actor: &UsuarioAutenticado) -> Result<Value,AppError> {

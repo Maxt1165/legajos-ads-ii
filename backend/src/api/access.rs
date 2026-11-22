@@ -12,6 +12,7 @@ fn legajo(r: &Resource) -> Option<String> {
  "validaciones"=>"(SELECT p.idlegajo FROM app.presentacionmerito pm JOIN app.postulacion p ON p.id=pm.idpostulacion WHERE pm.id=t.idpresentacionm)".into(),
  "observaciones"=>"(SELECT p.idlegajo FROM app.validaciondocumento v JOIN app.presentacionmerito pm ON pm.id=v.idpresentacionm JOIN app.postulacion p ON p.id=pm.idpostulacion WHERE v.id=t.idvalidacion)".into(),
  "subsanaciones"=>"(SELECT p.idlegajo FROM app.observaciondocumental o JOIN app.validaciondocumento v ON v.id=o.idvalidacion JOIN app.presentacionmerito pm ON pm.id=v.idpresentacionm JOIN app.postulacion p ON p.id=pm.idpostulacion WHERE o.id=t.idobservaciondocumental)".into(),
+ "reclamos"=>"(SELECT p.idlegajo FROM app.informeevaluacion ie JOIN app.evaluacionlegajo el ON el.id=ie.idevaluacionlegajo JOIN app.asignacioncomision ac ON ac.id=el.idcomisionasignada JOIN app.postulacion p ON p.id=ac.idpostulacion WHERE ie.id=t.idinformeevaluacion)".into(),
  _=>return None })
 }
 fn evaluation_match(r: &Resource) -> String {
@@ -56,6 +57,7 @@ pub fn write(r: &Resource, actor: &UsuarioAutenticado, policy: Policy) -> String
    "documentos"=>"AND NOT EXISTS(SELECT 1 FROM app.presentacionmerito pm WHERE pm.idversiondoc=t.id) AND NOT EXISTS(SELECT 1 FROM app.subsanacion s WHERE s.idversiondocumento=t.id)",
    "presentaciones"=>"AND NOT EXISTS(SELECT 1 FROM app.asignacioncomision ac JOIN app.evaluacionlegajo e ON e.idcomisionasignada=ac.id WHERE ac.idpostulacion=t.idpostulacion)",
    "subsanaciones"=>"AND EXISTS(SELECT 1 FROM app.observaciondocumental o JOIN app.validaciondocumento v ON v.id=o.idvalidacion JOIN app.presentacionmerito pm ON pm.id=v.idpresentacionm JOIN app.versiondocumento vd ON vd.id=t.idversiondocumento WHERE o.id=t.idobservaciondocumental AND NOT o.estado AND (o.fechalimite IS NULL OR o.fechalimite>=CURRENT_TIMESTAMP) AND vd.idregistromerito=pm.idregistromerito)",
+   "reclamos"=>"AND EXISTS(SELECT 1 FROM app.informeevaluacion ie WHERE ie.id=t.idinformeevaluacion AND ie.estadopublicacion)",
    _=>""};
   format!("EXISTS(SELECT 1 FROM app.legajo l WHERE l.id={l} AND ({owner})) {history}")
  }

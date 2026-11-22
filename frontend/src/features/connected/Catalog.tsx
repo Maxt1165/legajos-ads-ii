@@ -209,12 +209,15 @@ function CatalogTree({ api, id }: { api: Api; id: number }) {
                         <tr key={`${s.id}-${item.id}`}>
                           <th scope="row">
                             {idx === 0 ? (
-                              <>
+                              <div className="ui-stack">
                                 <strong>{s.descripcion}</strong>
-                                <p className="ui-muted">
-                                  Máx. subrubro: {String(s.puntaje_maximo)} pts · {s.modo_acumulacion ? 'Acumulativo' : 'Excluyente'}
-                                </p>
-                              </>
+                                <p className="ui-muted">{s.modo_acumulacion ? 'Acumulativo' : 'Excluyente'}</p>
+                                {extractInstructions(s.instrucciones).map(([label, text]) => (
+                                  <p key={label} className="ui-muted">
+                                    <strong>{label}:</strong> {text}
+                                  </p>
+                                ))}
+                              </div>
                             ) : (
                               <span className="ui-muted">↳ {s.descripcion}</span>
                             )}
@@ -229,7 +232,15 @@ function CatalogTree({ api, id }: { api: Api; id: number }) {
                     : [
                         <tr key={`sub-${s.id}`}>
                           <th scope="row">
-                            <strong>{s.descripcion}</strong>
+                            <div className="ui-stack">
+                              <strong>{s.descripcion}</strong>
+                              <p className="ui-muted">{s.modo_acumulacion ? 'Acumulativo' : 'Excluyente'}</p>
+                              {extractInstructions(s.instrucciones).map(([label, text]) => (
+                                <p key={label} className="ui-muted">
+                                  <strong>{label}:</strong> {text}
+                                </p>
+                              ))}
+                            </div>
                           </th>
                           <td className="ui-muted">Presentación directa en el subrubro</td>
                           <td>Directo</td>

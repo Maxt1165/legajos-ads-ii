@@ -1,6 +1,6 @@
 use std::sync::Arc;
 
-use axum::{extract::State, http::HeaderMap, Json};
+use axum::{extract::State, Json};
 use axum_extra::extract::cookie::{Cookie, CookieJar, SameSite};
 use chrono::{Duration, Utc};
 use rand::{rngs::OsRng, RngCore};
@@ -28,36 +28,14 @@ pub struct LoginDatos {
     pub rol: Option<String>,
 }
 
-fn ip_cliente(headers: &HeaderMap) -> String {
-    // Solo confiable si el servidor está detrás de un proxy propio que fija estas cabeceras.
-    headers
-        .get("x-forwarded-for")
-        .and_then(|v| v.to_str().ok())
-        .and_then(|v| v.split(',').next())
-        .map(|v| v.trim().to_string())
-        .or_else(|| {
-            headers
-                .get("x-real-ip")
-                .and_then(|v| v.to_str().ok())
-                .map(|v| v.trim().to_string())
-        })
-        .unwrap_or_else(|| "desconocida".to_string())
-}
-
 /// POST /api/auth/login  (CU00 - Iniciar sesión)
 ///
-/// La identidad puede ser el nombreUsuario de la cuenta o el correo
-/// institucional del docente vinculado (el correo vive en app.Docente).
+/// La identidad es el nombreUsuario de la cuenta.
 pub async fn login(
     State(state): State<Arc<AppState>>,
     jar: CookieJar,
-    headers: HeaderMap,
     Json(datos): Json<LoginDatos>,
 ) -> Result<(CookieJar, Json<Value>), AppError> {
-    if !state.login_rate_limiter.permitido(&ip_cliente(&headers)).await {
-        return Err(AppError::DemasiadosIntentos);
-    }
-
     let identidad = datos.correo.trim().to_lowercase();
     if identidad.is_empty() || datos.password.is_empty() {
         return Err(AppError::Validacion("Ingresa tu usuario y tu contraseña.".into()));

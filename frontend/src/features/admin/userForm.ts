@@ -13,7 +13,7 @@ export type UserErrors = Partial<Record<keyof UserDraft, string>>
 export function validateUser(draft: UserDraft, user: Usuario | null, actorId: string, roles: Rol[], teachers: Docente[]): UserErrors {
   const errors: UserErrors = {}
   const username = draft.username.trim().toLowerCase()
-  if (!/^(?:[^\s@]+|[^\s@]+@unp\.edu\.pe)$/.test(username)) errors.username = 'Ingresa un usuario sin espacios o un correo @unp.edu.pe.'
+  if (!/^[^\s@]+$/.test(username)) errors.username = "Ingresa un nombre de usuario sin espacios ni '@'."
   if (!roles.some(role => role.nombre === draft.role)) errors.role = 'Selecciona un rol disponible.'
   if ((!user || draft.password) && [...draft.password].length < 8) errors.password = 'La contraseña debe tener al menos 8 caracteres.'
   if (draft.password !== draft.confirmation) errors.confirmation = 'Las contraseñas no coinciden.'

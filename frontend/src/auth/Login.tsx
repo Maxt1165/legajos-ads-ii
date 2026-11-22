@@ -35,9 +35,9 @@ export function Login({ signIn, notice }: { signIn?: (identity: string, password
       {notice && <Notice tone="warning">{notice}</Notice>}
       {!signIn && <Notice>El acceso no está disponible por el momento.</Notice>}
       <form onSubmit={submit} noValidate className="ui-stack" aria-busy={busy}>
-        <Input label="Usuario o correo institucional" name="email" type="text" disabled={busy} autoComplete="username" required
+        <Input label="Nombre de usuario" name="email" type="text" disabled={busy} autoComplete="username" required
           value={email} onChange={event => { setEmail(event.target.value); setError('') }}
-          error={submitted ? !email.trim() ? 'Ingresa tu usuario o correo institucional.' : undefined : undefined} />
+          error={submitted ? !email.trim() ? 'Ingresa tu nombre de usuario.' : undefined : undefined} />
         <Input label="Contraseña" name="password" disabled={busy} type={showPassword ? 'text' : 'password'} autoComplete="current-password" required
           value={password} onChange={event => { setPassword(event.target.value); setError('') }}
           error={submitted && !password ? 'Ingresa tu contraseña.' : undefined} />

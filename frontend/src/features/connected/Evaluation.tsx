@@ -3,7 +3,8 @@ import type { Api } from '../../api/client'
 import type { DecisionMerito, DecisionPrueba, Json, Row, Rubro } from '../../api/resources'
 import { Badge, Button, Checkbox, FormFeedback, Input, Notice, Panel, Select, Textarea } from '../../components/ui'
 import { useApiRemote } from '../../hooks/useApiRemote'
-import { Action, DataDetails, Modal, RemoteStatus } from './RemotePanel'
+import { Action, Modal, RemoteStatus } from './RemotePanel'
+import { CalculationResultView } from './ResultReportView'
 import { rowLabel } from './schema'
 import { belongsToRubro } from './evaluationModel'
 
@@ -58,7 +59,7 @@ function EvaluationDetail({ api, id }: { api: Api; id: number }) {
   }, [feedback])
   return <div className="ui-stack"><RemoteStatus {...remote} />
     <FormFeedback message={feedback} />
-    {result !== undefined && <Panel className="ui-stack"><h2>Resultado del cálculo</h2><DataDetails value={result} /></Panel>}
+    {result !== undefined && <Panel className="ui-stack"><h2>Resultado del cálculo</h2><CalculationResultView value={result} /></Panel>}
     {remote.data && <><Panel className="ui-stack">
       <div className="panel-header-row">
         <div>
@@ -160,7 +161,20 @@ function CloseForm({ api, id, close, saved }: { api: Api; id: number; close: () 
       try { saved(await api.cerrar(id, { numero: Number(numero), recomendacion: recommendation.trim(), contenido: { observaciones: content.trim() }, publicar: publish })) }
       catch (e) { setError(e instanceof Error ? e.message : 'No se pudo concluir.') }
       finally { lock.current = false; setBusy(false) }
-    }}><fieldset className="user-form-fields ui-stack" disabled={busy}>
-      <Input label="Número de informe" required type="number" min="1" max="32767" value={numero} onChange={e => setNumero(e.target.value)} /><Textarea label="Recomendación sustentada" required value={recommendation} onChange={e => setRecommendation(e.target.value)} /><Textarea label="Observaciones del informe" value={content} onChange={e => setContent(e.target.value)} /><Checkbox label="Publicar el informe al concluir" checked={publish} onChange={e => setPublish(e.target.checked)} />{!publish && <p className="ui-muted">Si no se publica al concluir, el docente no verá el resultado hasta publicarlo desde Informes.</p>}<FormFeedback error={error} /><Button type="submit">Confirmar cierre y emitir informe</Button>
+    }}><fieldset className="ui-stack" disabled={busy}>
+      <div className="grid items-start gap-4 md:grid-cols-2">
+        <Input label="Número de informe" required type="number" min="1" max="32767" value={numero} onChange={e => setNumero(e.target.value)} />
+        <div className="ui-stack">
+          <Checkbox label="Publicar el informe al concluir" checked={publish} onChange={e => setPublish(e.target.checked)} />
+          {!publish && <p className="ui-muted">Si no se publica al concluir, el docente no verá el resultado hasta publicarlo desde Informes.</p>}
+        </div>
+      </div>
+      <Textarea label="Recomendación sustentada" required value={recommendation} onChange={e => setRecommendation(e.target.value)} />
+      <Textarea label="Observaciones del informe" value={content} onChange={e => setContent(e.target.value)} />
+      <FormFeedback error={error} />
+      <div className="ui-inline">
+        <Button type="submit">Confirmar cierre y emitir informe</Button>
+        <Button variant="secondary" onClick={close}>Cancelar</Button>
+      </div>
     </fieldset></form></Modal>
 }

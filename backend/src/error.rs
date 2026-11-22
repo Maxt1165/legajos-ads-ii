@@ -101,6 +101,9 @@ impl From<sqlx::Error> for AppError {
                                 Some("informeevaluacion_idevaluacionlegajo_version_key") => {
                                     "Ya existe esa versión de informe para esta evaluación.".into()
                                 }
+                                Some("reclamoevaluacion_idinformeevaluacion_key") => {
+                                    "Este informe de evaluación ya tiene un reclamo registrado.".into()
+                                }
                                 _ => "Ya existe un registro con esos datos.".into(),
                             };
                             AppError::Conflicto(mensaje)

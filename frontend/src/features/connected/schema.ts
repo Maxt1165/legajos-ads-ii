@@ -37,6 +37,7 @@ export const definitions: Record<Resource, Definition> = {
   observaciones: { title: 'Observaciones', singular: 'observación', create: true, edit: true, fields: [rel('id_validacion','Validación','validaciones'),field('justificacion','Justificación','textarea'),stamp('fecha_limite','Fecha límite',true),flag('estado','Resuelta')] },
   subsanaciones: { title: 'Subsanaciones', singular: 'subsanación', create: true, fields: [rel('id_observacion_documental','Observación','observaciones'),rel('id_version_documento','Nueva versión','documentos'),field('descripcion_respuesta','Respuesta','textarea')] },
   informes: { title: 'Informes', singular: 'informe', fields: [rel('id_evaluacion_legajo','Evaluación','evaluaciones'),field('numero','Número','number'),field('version','Versión','number'),flag('estado_publicacion','Publicado'),stamp('fecha_emision','Emisión',true)] },
+  reclamos: { title: 'Reclamos', singular: 'reclamo', create: true, fields: [rel('id_informe_evaluacion','Informe','informes'),field('argumento','Observaciones','textarea'),text('evidencias','Pruebas adjuntas',true),stamp('fecha_reclamo','Fecha de reclamo',true)] },
 }
 export function rowLabel(row: Row): string {
   if ('codigo_facultad' in row || ('id_facultad' in row && 'nombre' in row) || ('nombre' in row && Object.keys(row).length <= 3)) {

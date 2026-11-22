@@ -1,8 +1,8 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import type { Api } from '../../api/client'
 import type { Resource, Row } from '../../api/resources'
 import { useSession } from '../../auth/context'
-import { ActionLink, Badge, Button, EmptyState, FormFeedback, Input, Notice, Panel, TableContainer } from '../../components/ui'
+import { ActionLink, Badge, Button, EmptyState, FormFeedback, Input, Notice, Panel, TableContainer, Textarea } from '../../components/ui'
 import { useApiRemote } from '../../hooks/useApiRemote'
 import { shortDate } from '../../lib/format'
 import { href } from '../../app/navigation'
@@ -10,6 +10,7 @@ import type { RouteId } from '../../app/navigation'
 import { Action, DataDetails, Editor, Modal, RemoteStatus, ResourcePanel } from './RemotePanel'
 import { Catalog } from './Catalog'
 import { Evaluation } from './Evaluation'
+import { PublishedReportsView, type JsonObject } from './ResultReportView'
 import { definitions } from './schema'
 
 const adminResources: Resource[] = ['docentes','facultades','departamentos','tipos-documento','tablas','rubros','subrubros','items','convocatorias','comisiones','miembros-comision','asignaciones-comision']
@@ -546,8 +547,189 @@ function ProcessesTabs({ api, writable, review }: { api: Api; writable: boolean;
         </button>
       ))}
     </nav>
-    <ResourcePanel key={tab} api={api} resource={tab} writable={writable} review={review} />
+    {tab === 'miembros-comision' ? (
+      <CommissionMembersPanel api={api} writable={writable} />
+    ) : (
+      <ResourcePanel key={tab} api={api} resource={tab} writable={writable} review={review} />
+    )}
   </div>
+}
+
+function CommissionMembersPanel({ api, writable }: { api: Api; writable: boolean }) {
+  const load = useCallback(async () => {
+    const [comisiones, miembros, departamentos, convocatorias, usuarios] = await Promise.all([
+      api.all('comisiones'),
+      api.all('miembros-comision'),
+      api.all('departamentos').catch(() => []),
+      api.all('convocatorias').catch(() => []),
+      api.usuarios().catch(() => []),
+    ])
+    return {
+      comisiones,
+      miembros,
+      choices: {
+        comisiones,
+        departamentos,
+        convocatorias,
+        usuarios: usuarios.map(u => ({ ...u } as Row)),
+      },
+    }
+  }, [api])
+  const remote = useApiRemote(api, load)
+  const [query, setQuery] = useState('')
+  const [collapsed, setCollapsed] = useState<Record<string, boolean>>({})
+  const [editor, setEditor] = useState<Row | 'new' | null>(null)
+  const [message, setMessage] = useState('')
+
+  const userById = useMemo(
+    () => new Map((remote.data?.choices.usuarios ?? []).map(u => [Number(u.id), u])),
+    [remote.data?.choices.usuarios],
+  )
+  const deptById = useMemo(
+    () => new Map((remote.data?.choices.departamentos ?? []).map(d => [Number(d.id), d])),
+    [remote.data?.choices.departamentos],
+  )
+  const convById = useMemo(
+    () => new Map((remote.data?.choices.convocatorias ?? []).map(c => [Number(c.id), c])),
+    [remote.data?.choices.convocatorias],
+  )
+
+  const commissionLabel = (c: Row) => {
+    const dept = deptById.get(Number(c.id_departamento))
+    const deptName = dept ? String(dept.abreviatura || dept.nombre || '') : ''
+    const conv = convById.get(Number(c.id_convocatoria))
+    const base = deptName ? `Comisión de ${deptName}` : `Comisión #${c.id}`
+    const dateText = c.fecha_instalacion ? shortDate(String(c.fecha_instalacion)) : ''
+    const convText = conv?.num_resolucion ? ` · ${String(conv.num_resolucion)}` : ''
+    return `${base}${dateText ? ` (${dateText})` : ''}${convText}`
+  }
+
+  const q = query.trim().toLocaleLowerCase()
+  const groups = useMemo(() => {
+    if (!remote.data) return []
+    return remote.data.comisiones
+      .map(comision => {
+        const label = commissionLabel(comision)
+        const members = remote.data!.miembros.filter(m => Number(m.id_comision) === Number(comision.id))
+        const filteredMembers = !q || label.toLocaleLowerCase().includes(q)
+          ? members
+          : members.filter(m => {
+              const u = userById.get(Number(m.id_usuario))
+              const userText = `${String(u?.nombre ?? '')} ${String(u?.nombre_usuario ?? '')} ${String(m.cargo ?? '')}`.toLocaleLowerCase()
+              return userText.includes(q)
+            })
+        return { comision, label, members: filteredMembers, matchesTitle: label.toLocaleLowerCase().includes(q) }
+      })
+      .filter(g => !q || g.matchesTitle || g.members.length > 0)
+  }, [remote.data, q, deptById, convById, userById])
+
+  return (
+    <Panel className="ui-stack">
+      <div className="panel-header-row">
+        <h2>Miembros de comisión</h2>
+        <Button variant="ghost" className="icon-button" disabled={remote.loading} aria-label="Recargar miembros de comisión" title="Recargar miembros de comisión" onClick={remote.reload}>
+          <span aria-hidden="true">↻</span>
+        </Button>
+      </div>
+      <RemoteStatus {...remote} />
+      <FormFeedback message={message} />
+      {remote.data && (
+        <>
+          {writable && (
+            <div className="ui-inline">
+              <Button onClick={() => { setMessage(''); setEditor('new') }}>+ Añadir miembro</Button>
+            </div>
+          )}
+          <Input label="Buscar por comisión, usuario o cargo" type="search" value={query} onChange={e => setQuery(e.target.value)} />
+          {!groups.length && <EmptyState title="No hay comisiones para mostrar">Registra una comisión o ajusta la búsqueda.</EmptyState>}
+          {groups.map(({ comision, label, members }) => {
+            const key = String(comision.id)
+            const isOpen = !collapsed[key]
+            return (
+            <details
+              key={comision.id}
+              open={isOpen}
+              onToggle={e => {
+                const nextOpen = (e.currentTarget as HTMLDetailsElement).open
+                setCollapsed(prev => ({ ...prev, [key]: !nextOpen }))
+              }}
+              className="remote-record ui-stack"
+            >
+              <summary className="panel-header-row">
+                <span className="ui-inline">
+                  <span aria-hidden="true">{isOpen ? '▾' : '▸'}</span>
+                  <strong>{label}</strong>
+                </span>
+                <Badge tone={members.length ? 'info' : 'neutral'}>
+                  {members.length} {members.length === 1 ? 'miembro' : 'miembros'}
+                </Badge>
+              </summary>
+              {members.length ? (
+                <TableContainer label={`Miembros de ${label}`}>
+                  <table className="data-table data-table--left">
+                    <thead>
+                      <tr>
+                        <th scope="col">Usuario</th>
+                        <th scope="col">Cargo</th>
+                        <th scope="col">Incorporación</th>
+                        <th scope="col">Término</th>
+                        {writable && <th scope="col" className="table-col-actions">Acciones</th>}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {members.map(m => {
+                        const user = userById.get(Number(m.id_usuario))
+                        const userName = user ? String(user.nombre || user.nombre_usuario) : `Usuario #${m.id_usuario}`
+                        return (
+                          <tr key={m.id}>
+                            <td>{userName}</td>
+                            <td>{String(m.cargo ?? '—')}</td>
+                            <td>{m.fecha_incorporacion ? shortDate(String(m.fecha_incorporacion)) : '—'}</td>
+                            <td>{m.fecha_termino ? shortDate(String(m.fecha_termino)) : <Badge tone="success">Vigente</Badge>}</td>
+                            {writable && (
+                              <td className="table-col-actions">
+                                <Button
+                                  variant="ghost"
+                                  className="icon-button"
+                                  aria-label={`Editar a ${userName}`}
+                                  title="Editar miembro"
+                                  onClick={() => { setMessage(''); setEditor(m) }}
+                                >
+                                  <span aria-hidden="true">✎</span>
+                                </Button>
+                              </td>
+                            )}
+                          </tr>
+                        )
+                      })}
+                    </tbody>
+                  </table>
+                </TableContainer>
+              ) : (
+                <p className="ui-muted">Sin miembros asignados en esta comisión.</p>
+              )}
+            </details>
+            )
+          })}
+        </>
+      )}
+      {editor && remote.data && (
+        <Editor
+          api={api}
+          resource="miembros-comision"
+          row={editor === 'new' ? undefined : editor}
+          choices={remote.data.choices}
+          close={() => setEditor(null)}
+          saved={() => {
+            setEditor(null)
+            setMessage('Cambios guardados.')
+            api.invalidate()
+            remote.reload()
+          }}
+        />
+      )}
+    </Panel>
+  )
 }
 
 function OpenRecord({ api }: { api: Api }) {
@@ -570,9 +752,89 @@ function OpenRecord({ api }: { api: Api }) {
   </Panel>
 }
 
+function ReportModal({ api, report, close, saved }: { api: Api; report: JsonObject; close: () => void; saved: () => void }) {
+  const [argumento, setArgumento] = useState('')
+  const [evidencias, setEvidencias] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const fileRef = useRef<HTMLInputElement>(null)
+  const numero = report.numero ?? report.id ?? ''
+  const version = report.version ?? 1
+  const informeLabel = `Informe N° ${String(numero)} · Versión ${String(version)}`
+
+  async function submit(event: React.FormEvent) {
+    event.preventDefault()
+    if (!argumento.trim()) {
+      setError('Ingresa las observaciones del reclamo.')
+      return
+    }
+    setBusy(true)
+    setError(null)
+    try {
+      await api.create('reclamos', {
+        id_informe_evaluacion: Number(report.id),
+        argumento: argumento.trim(),
+        evidencias: evidencias.trim() ? { referencia: evidencias.trim() } : null,
+      })
+      saved()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'No se pudo registrar el reclamo.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <Modal title="Reportar informe" busy={busy} close={close}>
+      <form className="ui-stack" onSubmit={submit}>
+        <Input label="Informe al que aplica" value={informeLabel} readOnly disabled />
+        <Textarea
+          label="Observaciones"
+          required
+          placeholder="Describe los motivos u observaciones del reclamo sobre el informe..."
+          value={argumento}
+          onChange={e => setArgumento(e.target.value)}
+        />
+        <div className="ui-field">
+          <span className="ui-field__label">Adjuntar pruebas</span>
+          <div className="ui-inline">
+            <input
+              ref={fileRef}
+              type="file"
+              className="sr-only"
+              aria-label="Adjuntar pruebas"
+              onChange={e => setEvidencias(e.target.files?.[0]?.name ?? '')}
+            />
+            <Button variant="secondary" onClick={() => fileRef.current?.click()}>
+              + Adjuntar Prueba
+            </Button>
+            {evidencias && <span className="ui-muted">{evidencias}</span>}
+          </div>
+        </div>
+        <FormFeedback error={error} />
+        <div className="ui-inline ui-inline--end">
+          <Button variant="secondary" onClick={close} disabled={busy}>Cancelar</Button>
+          <Button type="submit" variant="danger" disabled={busy}>
+            {busy ? 'Enviando...' : 'Enviar reclamo'}
+          </Button>
+        </div>
+      </form>
+    </Modal>
+  )
+}
+
 function Results({ api }: { api: Api }) {
   const { actor } = useSession()
-  const load = useCallback(() => actor.teacherId ? api.resultados(Number(actor.teacherId)) : Promise.resolve(null), [api, actor.teacherId])
+  const [reporting, setReporting] = useState<JsonObject | null>(null)
+  const [feedback, setFeedback] = useState<string | null>(null)
+  const load = useCallback(async () => {
+    if (!actor.teacherId) return null
+    const [informes, reclamos] = await Promise.all([
+      api.resultados(Number(actor.teacherId)),
+      api.list('reclamos').catch(() => [] as Row[]),
+    ])
+    return { informes, reclamos }
+  }, [api, actor.teacherId])
   const remote = useApiRemote(api, load)
   if (!actor.teacherId) return <Notice>Tu cuenta requiere un vínculo docente para consultar resultados.</Notice>
   return <Panel className="ui-stack">
@@ -582,10 +844,28 @@ function Results({ api }: { api: Api }) {
         <span aria-hidden="true">↻</span>
       </Button>
     </div>
+    {feedback && <Notice tone="success">{feedback}</Notice>}
     <RemoteStatus {...remote} />
-    {Array.isArray(remote.data) && remote.data.length === 0 ? (
-      <Notice>Aún no hay informes publicados para tu legajo.</Notice>
-    ) : remote.data !== undefined && <DataDetails value={remote.data} />}
+    {remote.data && (
+      <PublishedReportsView
+        data={remote.data.informes}
+        reclamos={remote.data.reclamos}
+        onReport={report => { setFeedback(null); setReporting(report) }}
+      />
+    )}
+    {reporting && (
+      <ReportModal
+        api={api}
+        report={reporting}
+        close={() => setReporting(null)}
+        saved={() => {
+          setReporting(null)
+          setFeedback('Reclamo enviado correctamente.')
+          api.invalidate()
+          remote.reload()
+        }}
+      />
+    )}
   </Panel>
 }
 

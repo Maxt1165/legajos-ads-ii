@@ -51,14 +51,9 @@ fn verdadero() -> bool {
     true
 }
 
-/// El nombreUsuario es la identidad de acceso: suele ser el correo
-/// institucional, pero se acepta cualquier identificador sin espacios.
+/// El nombreUsuario es la identidad de acceso: identificador sin espacios ni '@'.
 pub fn nombre_usuario_valido(valor: &str) -> bool {
-    match valor.strip_suffix("@unp.edu.pe") {
-        Some(correo) => !correo.is_empty() && !correo.contains('@') && !correo.contains(char::is_whitespace),
-        // Identificador sin correo: aceptado si no tiene espacios ni '@'.
-        None => !valor.is_empty() && !valor.contains('@') && !valor.contains(char::is_whitespace),
-    }
+    !valor.is_empty() && !valor.contains('@') && !valor.contains(char::is_whitespace)
 }
 
 pub fn validar_password(password: &str) -> Result<(), AppError> {
@@ -97,7 +92,7 @@ pub fn validar_entrada(
     let nombre_usuario = entrada.nombre_usuario.trim().to_lowercase();
     if !nombre_usuario_valido(&nombre_usuario) {
         return Err(AppError::Validacion(
-            "Ingresa un usuario válido (por ejemplo, un correo @unp.edu.pe, sin espacios).".into(),
+            "Ingresa un nombre de usuario válido (sin espacios ni '@').".into(),
         ));
     }
 
@@ -223,44 +218,43 @@ mod tests {
     }
 
     #[test]
-    fn usuario_debe_ser_institucional_si_es_correo() {
-        assert!(nombre_usuario_valido("atorres@unp.edu.pe"));
+    fn usuario_sin_correo_ni_espacios() {
+        assert!(!nombre_usuario_valido("atorres@unp.edu.pe"));
         assert!(!nombre_usuario_valido("atorres@gmail.com"));
-        assert!(!nombre_usuario_valido("@unp.edu.pe"));
-        assert!(!nombre_usuario_valido("a b@unp.edu.pe"));
-        // Identificador sin correo también se acepta
+        assert!(!nombre_usuario_valido("a b"));
         assert!(nombre_usuario_valido("atorres"));
+        assert!(nombre_usuario_valido("lucia.salazar"));
         assert!(!nombre_usuario_valido(""));
     }
 
     #[test]
     fn rol_docente_exige_docente_vinculado() {
-        assert!(validar_entrada(&entrada("a@unp.edu.pe", Some(DOCENTE), &[], None), &actor(), None).is_err());
-        assert!(validar_entrada(&entrada("a@unp.edu.pe", Some(DOCENTE), &[], Some(3)), &actor(), None).is_ok());
+        assert!(validar_entrada(&entrada("atorres", Some(DOCENTE), &[], None), &actor(), None).is_err());
+        assert!(validar_entrada(&entrada("atorres", Some(DOCENTE), &[], Some(3)), &actor(), None).is_ok());
     }
 
     #[test]
     fn roles_array_compatibilidad_prioridad() {
         // Con array, se toma el de mayor prioridad (Administrador) y no exige docente.
-        let e = entrada("a@unp.edu.pe", None, &["Docente", "Administrador"], None);
+        let e = entrada("atorres", None, &["Docente", "Administrador"], None);
         assert!(validar_entrada(&e, &actor(), None).is_ok());
         assert_eq!(elegir_rol(&e).unwrap(), ADMINISTRADOR);
-        let e = entrada("a@unp.edu.pe", None, &["Docente", COMISION], None);
+        let e = entrada("atorres", None, &["Docente", COMISION], None);
         assert_eq!(elegir_rol(&e).unwrap(), COMISION);
     }
 
     #[test]
     fn exige_al_menos_un_rol_valido() {
-        let e = entrada("a@unp.edu.pe", None, &[], None);
+        let e = entrada("atorres", None, &[], None);
         assert!(validar_entrada(&e, &actor(), None).is_err());
-        let e = entrada("a@unp.edu.pe", None, &["Superusuario"], None);
+        let e = entrada("atorres", None, &["Superusuario"], None);
         assert!(validar_entrada(&e, &actor(), None).is_err());
     }
 
     #[test]
     fn no_puede_quitarse_su_propio_rol_administrador() {
         let yo = actor();
-        let e = entrada("a@unp.edu.pe", Some(COMISION), &[], None);
+        let e = entrada("atorres", Some(COMISION), &[], None);
         assert!(validar_entrada(&e, &yo, Some(yo.usuario_id)).is_err());
         assert!(validar_entrada(&e, &yo, Some(99)).is_ok());
     }

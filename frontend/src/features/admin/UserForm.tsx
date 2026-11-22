@@ -51,7 +51,7 @@ export function UserForm({ api, user, actorId, roles, teachers, onSaved, onCance
     <fieldset disabled={busy} className="user-form-fields ui-stack">
       <legend className="sr-only">Datos de la cuenta</legend>
       <Input label="Nombre de usuario" name="username" autoComplete="off" required value={draft.username}
-        hint="Un identificador sin espacios o un correo @unp.edu.pe. El nombre mostrado se obtiene del docente vinculado."
+        hint="Un identificador sin espacios ni '@'. El nombre mostrado se obtiene del docente vinculado."
         error={errors.username} onChange={event => field('username', event.target.value)} />
       <Select label="Rol de la cuenta" required value={draft.role} disabled={self} error={errors.role}
         onChange={event => field('role', event.target.value)}>

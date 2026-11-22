@@ -1,7 +1,7 @@
 /** Contratos del esquema app; los identificadores son numéricos. */
 export type Json = string | number | boolean | null | Json[] | { [key: string]: Json }
 export type Row = { id: number; [key: string]: Json }
-export const resources = ['docentes', 'facultades', 'departamentos', 'tipos-documento', 'tablas', 'rubros', 'subrubros', 'items', 'convocatorias', 'comisiones', 'miembros-comision', 'asignaciones-comision', 'legajos', 'meritos', 'documentos', 'postulaciones', 'presentaciones', 'evaluaciones', 'evaluaciones-merito', 'pruebas', 'detalles-prueba', 'ajustes', 'validaciones', 'observaciones', 'subsanaciones', 'informes'] as const
+export const resources = ['docentes', 'facultades', 'departamentos', 'tipos-documento', 'tablas', 'rubros', 'subrubros', 'items', 'convocatorias', 'comisiones', 'miembros-comision', 'asignaciones-comision', 'legajos', 'meritos', 'documentos', 'postulaciones', 'presentaciones', 'evaluaciones', 'evaluaciones-merito', 'pruebas', 'detalles-prueba', 'ajustes', 'validaciones', 'observaciones', 'subsanaciones', 'informes', 'reclamos'] as const
 export type Resource = typeof resources[number]
 export type Filters = Record<string, string | number | undefined>
 export interface Item extends Row { id_sub_rubro: number; descripcion: string; puntaje_por_unidad: number }
