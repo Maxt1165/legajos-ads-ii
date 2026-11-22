@@ -102,12 +102,12 @@ CREATE TABLE app.RegistroMerito (
 
 -- GRUPO: DOCUMENTACION
 CREATE TABLE app.VersionDocumento (
-    id SMALLINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idRegistroMerito INT NOT NULL REFERENCES app.RegistroMerito (id),
     numeroVersion SMALLINT NOT NULL CHECK (numeroVersion > 0),
     nombreArchivo VARCHAR NOT NULL,
     fechaHoraRegistro TIMESTAMPTZ(0) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    rutaArchivo VARCHAR NOT NULL,
+    rutaDocumento VARCHAR NOT NULL,
     CONSTRAINT uq_versiondocumento_id_merito UNIQUE (id, idRegistroMerito),
     UNIQUE (idRegistroMerito, numeroVersion)
 );
@@ -117,7 +117,7 @@ CREATE TABLE app.Auditoria (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idUsuario INT NOT NULL,
     idSesionUsuario BIGINT NOT NULL,
-    idVersionDoc SMALLINT REFERENCES app.VersionDocumento (id),
+    idVersionDoc INT REFERENCES app.VersionDocumento (id),
     accion VARCHAR NOT NULL,
     fechaHora TIMESTAMPTZ(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     antes JSONB,
@@ -203,7 +203,7 @@ CREATE TABLE app.Rubro (
     denominacion VARCHAR(100) NOT NULL,
     puntajeMaximo DECIMAL(5,3) NOT NULL CHECK (puntajeMaximo >= 0),
     modoAcumulacion BOOLEAN NOT NULL,
-    instrucciones JSON,
+    instrucciones JSONB,
     UNIQUE (idTablaCalificacion, numero)
 );
 
@@ -214,7 +214,7 @@ CREATE TABLE app.SubRubro (
     orden SMALLINT NOT NULL CHECK (orden > 0),
     puntajeMaximo DECIMAL(5,3) NOT NULL CHECK (puntajeMaximo >= 0),
     modoAcumulacion BOOLEAN NOT NULL,
-    instrucciones JSON,
+    instrucciones JSONB,
     UNIQUE (idRubro, orden)
 );
 
@@ -237,7 +237,7 @@ CREATE TABLE app.EvaluacionLegajo (
     estado CHAR(1) NOT NULL CHECK (estado IN ('0', '1', '2')),
     puntajeTotal DECIMAL(6,3) CHECK (puntajeTotal >= 0),
     cumpleMinimo BOOLEAN,
-    puntajePorRubro JSON,
+    puntajePorRubro JSONB,
     recomendacion VARCHAR(3000),
     CHECK (fechaConclusion IS NULL OR fechaConclusion >= fechaInicio),
     CHECK (fechaConclusion IS NULL OR (
@@ -250,7 +250,7 @@ CREATE TABLE app.PresentacionMerito (
     id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idPostulacion INT NOT NULL REFERENCES app.Postulacion (id),
     idRegistroMerito INT NOT NULL REFERENCES app.RegistroMerito (id),
-    idVersionDoc SMALLINT NOT NULL REFERENCES app.VersionDocumento (id),
+    idVersionDoc INT NOT NULL REFERENCES app.VersionDocumento (id),
     idSubRubro SMALLINT REFERENCES app.SubRubro (id),
     idItem SMALLINT REFERENCES app.Item (id),
     cantidadDeclarada SMALLINT NOT NULL CHECK (cantidadDeclarada > 0),
@@ -300,9 +300,10 @@ CREATE TABLE app.InformeEvaluacion (
 
 CREATE TABLE app.ReclamoEvaluacion (
     id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    idInformeEvaluacion INT NOT NULL REFERENCES app.InformeEvaluacion (id),
+    idInformeEvaluacion INT NOT NULL UNIQUE REFERENCES app.InformeEvaluacion (id),
+    argumento VARCHAR NOT NULL,
     evidencias JSONB,
-    fechaReclamo TIMESTAMPTZ(0),
+    fechaReclamo TIMESTAMPTZ(0)
 );
 
 
@@ -361,7 +362,7 @@ CREATE TABLE app.ObservacionDocumental (
 
 CREATE TABLE app.Subsanacion (
     id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    idVersionDocumento SMALLINT NOT NULL UNIQUE REFERENCES app.VersionDocumento (id),
+    idVersionDocumento INT NOT NULL UNIQUE REFERENCES app.VersionDocumento (id),
     idObservacionDocumental INT NOT NULL UNIQUE REFERENCES app.ObservacionDocumental (id),
     descripcionRespuesta VARCHAR NOT NULL,
     fechaHoraPresentacion TIMESTAMPTZ(0) NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -376,3 +377,5 @@ CREATE TABLE app.ControlReglasImplementacion (
     marca BOOLEAN NOT NULL DEFAULT FALSE
 );
 REVOKE ALL ON app.ControlReglasImplementacion FROM PUBLIC;
+
+-- Responsable: LeslyMuñoz | Agente: Antigravity | Modelo: Gemini 4 Argon (Medium) | Fecha: 2026-11-21 21:19:02-05:00

@@ -1003,3 +1003,8 @@ Los apuntes no muestran restricciones `UNIQUE` adicionales, reglas de eliminaci�
 - [Railway](https://railway.com/), servicio considerado en el diagrama de despliegue.
 
 > **Criterio editorial:** los conceptos y las razones de las decisiones se integraron en el cuerpo principal; los comandos, fragmentos de código y la versión inicial del esquema quedaron como ejemplos de consulta. Los detalles incompletos, exploratorios o contradictorios de los apuntes se identificaron como tales, sin atribuirles una implementación que las fuentes no acreditan.
+
+## Notas relacionadas
+
+- [[02-Análisis/Modelo de Base de Datos]]
+- [[04-Implementación/Decisiones técnicas]]

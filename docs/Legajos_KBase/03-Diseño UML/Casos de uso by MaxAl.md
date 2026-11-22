@@ -14,7 +14,7 @@ CU10 queda definido como «Consultar detalle de evaluación». El informe actual
 
 ## Especificaciones e interfaces
 
-- [[02-Análisis/Requisitos/Catálogo de requisitos]].
+- [[02-Análisis/Catálogo de requisitos]].
 - [[03-Diseño UML/Índice de diagramas]].
 
 ## CU07 conservado de la nota de trabajo

@@ -1,12 +1,12 @@
 # Decisiones técnicas
 
-Arquitectura implementada en tres capas conforme a [[02-Análisis/Requisitos/Catálogo de requisitos#Requisitos no funcionales]] (`RNF20`).
+Arquitectura implementada en tres capas conforme a [[02-Análisis/Catálogo de requisitos#Requisitos no funcionales]] (`RNF20`).
 
 | Capa | Tecnología | Referencias en el repositorio |
 | --- | --- | --- |
 | Presentación | React 19 + TypeScript + Vite + CSS semántico | `frontend/`, `frontend/AGENTS.md`, [[04-Implementación/Interfaces/Identidad visual]] |
 | Lógica de negocio y API | Rust + Axum + SQLx + Argon2 | `backend/`, `backend/INSTRUCCIONES_BACKEND.md`, `backend/API.md` |
-| Persistencia | PostgreSQL (esquema `app`, triggers y procedimientos) | `backend/migrations/1_tablas.sql` a `5_procedimientos_almacenados.sql`, [[02-Análisis/Base de datos/Modelo de Base de Datos]] |
+| Persistencia | PostgreSQL (esquema `app`, triggers y procedimientos) | `backend/migrations/1_tablas.sql` a `5_procedimientos_almacenados.sql`, [[02-Análisis/Modelo de Base de Datos]] |
 
 ## Estado de implementación
 

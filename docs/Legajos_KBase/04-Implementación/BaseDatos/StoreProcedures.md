@@ -362,3 +362,8 @@ CALL app.sp_obtener_resultados_docente(1, 'INFORMES_PUBLICADOS', 1, 1, NULL);
 
 ---
 Responsable: Lesly Muñoz | Agente: Antigravity | Modelo: Gemini 4 Hydrogen (Medium) | Fecha: 2026-11-20 23:58:00-05:00
+
+## Notas relacionadas
+
+- [[02-Análisis/Modelo de Base de Datos]]
+- [[04-Implementación/Decisiones técnicas]]

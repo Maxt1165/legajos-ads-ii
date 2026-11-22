@@ -127,7 +127,7 @@ BEGIN
         'usuario', 'sesionusuario', 'auditoria', 'convocatoria', 'postulacion',
         'departamentoacademico', 'comisionevaluadora', 'asignacioncomision',
         'registromerito', 'versiondocumento', 'presentacionmerito',
-        'evaluacionlegajo', 'evaluacionmerito', 'evaluacionprueba',
+        'evaluacionlegajo', 'evaluacionmerito', 'reclamoevaluacion', 'evaluacionprueba',
         'pruebaevaluaciondetalle', 'ajustepuntaje', 'validaciondocumento',
         'observaciondocumental', 'subsanacion'
     ] LOOP
@@ -214,3 +214,5 @@ SELECT app.comprobar_reglas_implementacion();
 -- Referencias de implementación:
 -- https://www.postgresql.org/docs/18/sql-createtrigger.html
 -- https://www.postgresql.org/docs/18/applevel-consistency.html
+
+-- Responsable: LeslyMuñoz | Agente: Antigravity | Modelo: Gemini 4 Argon (Medium) | Fecha: 2026-11-21 21:19:02-05:00

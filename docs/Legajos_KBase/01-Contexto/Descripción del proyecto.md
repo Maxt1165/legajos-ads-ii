@@ -13,7 +13,7 @@ Perfiles de aplicación: **Docente**, **Comisión de Evaluación** y **Administr
 - [[01-Contexto/Normativa del proceso]]
 - [[01-Contexto/Tabla_de_Calificaciones]]
 - [[02-Análisis/Procesos del negocio]]
-- [[02-Análisis/Requisitos/Catálogo de requisitos]]
+- [[02-Análisis/Catálogo de requisitos]]
 
 ## Objetivos del sistema
 

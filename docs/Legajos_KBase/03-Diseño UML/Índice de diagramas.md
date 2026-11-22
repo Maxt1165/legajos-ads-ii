@@ -4,15 +4,15 @@ Inventario de artefactos UML en `docs/Diagramas/` y catálogo de casos de uso de
 
 ## 1. Archivos editables (`docs/Diagramas/`)
 
-| Diagrama | Archivo en `docs/Diagramas/` | Alcance |
-| --- | --- | --- |
-| Dominio del problema | `DiagramaDominioDelProblema.drawio` | Conceptos y relaciones del negocio |
-| Objetos de negocio | `DiagramaObjetosNegocio.drawio` | Instancias y flujo documental |
-| Casos de uso | `DiagramaCasosUso.drawio` | `CU00`–`CU14` para Docente, Comisión y Administrador |
-| Clases | `DiagramaClases.drawio` | Entidades alineadas con [[02-Análisis/Base de datos/Modelo de Base de Datos]] |
-| Actividades | `DiagramaActividades.drawio` | Flujo del proceso de ratificación y promoción |
-| Colaboración | `Diagramas_Colaboracion.drawio` | `CU00`–`CU14` con estereotipos Boundary / Control / Entity (Rational Rose) |
-| Secuencia | `Diagramas_Secuencia.drawio` | `CU00`–`CU14` sincronizados con colaboración |
+| Diagrama             | Archivo en `docs/Diagramas/`        | Alcance                                                                       |
+| -------------------- | ----------------------------------- | ----------------------------------------------------------------------------- |
+| Dominio del problema | `DiagramaDominioDelProblema.drawio` | Conceptos y relaciones del negocio                                            |
+| Objetos de negocio   | `DiagramaObjetosNegocio.drawio`     | Instancias y flujo documental                                                 |
+| Casos de uso         | `DiagramaCasosUso.drawio`           | `CU00`–`CU14` para Docente, Comisión y Administrador                          |
+| Clases               | `DiagramaClases.drawio`             | Entidades alineadas con [[02-Análisis/Modelo de Base de Datos]] |
+| Actividades          | `DiagramaActividades.drawio`        | Flujo del proceso de ratificación y promoción                                 |
+| Colaboración         | `Diagramas_Colaboracion.drawio`     | `CU00`–`CU14` con estereotipos Boundary / Control / Entity (Rational Rose)    |
+| Secuencia            | `Diagramas_Secuencia.drawio`        | `CU00`–`CU14` sincronizados con colaboración                                  |
 
 ## 2. Catálogo de casos de uso (`CU00`–`CU14`)
 
@@ -34,6 +34,6 @@ Inventario de artefactos UML en `docs/Diagramas/` y catálogo de casos de uso de
 | `CU13` | Configurar Tabla de Calificaciones | Administrador | `RF17` |
 | `CU14` | Administrar procesos de evaluación | Administrador | `RF18` |
 
-Referencias relacionadas: [[03-Diseño UML/Casos de uso/Casos de uso by MaxAl]] · [[02-Análisis/Requisitos/Catálogo de requisitos]].
+Referencias relacionadas: [[03-Diseño UML/Casos de uso by MaxAl]] · [[02-Análisis/Catálogo de requisitos]].
 
 Responsable: MaxAl | Agente: Antigravity | Modelo: Gemini 4 Argon (Medium) | Fecha: 2026-11-16 15:18:00-05:00

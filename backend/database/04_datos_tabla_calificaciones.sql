@@ -40,7 +40,7 @@ BEGIN
     LOOP
       INSERT INTO app.Rubro(idTablaCalificacion,numero,denominacion,puntajeMaximo,modoAcumulacion,instrucciones)
       VALUES(tabla_id,r.numero,r.nombre,r.maximo,r.acum,
-        json_build_object('instrucciones',json_build_object('generales',r.generales,
+        jsonb_build_object('instrucciones',jsonb_build_object('generales',r.generales,
         'documentacion',r.documentacion,'regla_exclusion',r.exclusion,'regla_bonificacion',r.bonificacion)))
       RETURNING id INTO rubro_id;
 
@@ -78,7 +78,7 @@ BEGIN
       WHERE v.rubro=r.numero LOOP
         INSERT INTO app.SubRubro(idRubro,descripcion,orden,puntajeMaximo,modoAcumulacion,instrucciones)
         VALUES(rubro_id,s.nombre,s.orden,s.maximo,s.acum,
-          json_build_object('instrucciones',json_build_object('generales',s.generales,
+          jsonb_build_object('instrucciones',jsonb_build_object('generales',s.generales,
           'documentacion',s.documentacion,'regla_exclusion',s.exclusion,'regla_bonificacion',s.bonificacion)))
         RETURNING id INTO sub_id;
 
@@ -139,3 +139,5 @@ BEGIN
     END IF;
     RAISE NOTICE 'Tabla registrada con id %',tabla_id;
 END $$;
+
+-- Responsable: LeslyMuñoz | Agente: Antigravity | Modelo: Gemini 4 Argon (Medium) | Fecha: 2026-11-21 21:19:02-05:00

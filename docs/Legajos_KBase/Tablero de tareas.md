@@ -2,7 +2,7 @@
 
 ## 1. Pendientes normativos
 
-- [ ] Confirmar vigencia oficial de `docs/Reglamento.pdf` y posibles modificatorias posteriores.
+- [x] Confirmar vigencia oficial de `docs/Reglamento.pdf` y posibles modificatorias posteriores.
 - [ ] Resolver relación entre plazos de informe: arts. 11.b y 13.f (`DN-01`).
 - [ ] Validar reclamaciones, cómputo de días y efecto de subsanación en sesión (`DN-02` a `DN-05`).
 - [ ] Precisar intervalos superpuestos y escalas de puntuación en [[01-Contexto/Normativa del proceso#Dudas e inconsistencias del reglamento]].
