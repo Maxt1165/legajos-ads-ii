@@ -389,10 +389,10 @@ Diseñar y desarrollar un sistema web de gestión de legajos docentes para la Un
 
 - Modelar la base de datos del sistema en PostgreSQL, definiendo correctamente las entidades, atributos, relaciones, restricciones e integridad de los datos según los rubros de la Tabla de Calificaciones y el flujo del proceso.
 
-- Diseñar una arquitectura modular para la plataforma, diferenciando los módulos de carga de legajo, validación documental y asignación de puntaje, así como los componentes del frontend adaptados a los roles de docente, Comisión de evaluación y administrador.
+- Diseñar una arquitectura modular para la plataforma, diferenciando los módulos de carga de legajo, validación documental y asignación de puntaje, así como los componentes del frontend adaptados a los roles de docente, miembro de Comisión de evaluación y administrador.
 - Implementar las funcionalidades de carga guiada de documentos por etapas, previsualización, edición antes del envío, validación manual, y cálculo automático de puntajes aplicando las reglas y restricciones del reglamento.
 - Validar el funcionamiento del sistema mediante pruebas de usabilidad con docentes y miembros de la comisión, verificación de la consistencia de datos, correcta aplicación de los criterios de puntaje y corrección de errores detectados.
-- Desplegar la plataforma en un entorno web institucional, evaluando su disponibilidad, seguridad, capacidad de atención concurrente durante los periodos de convocatoria y viabilidad de integración con bases de datos internas y estatales para validación automatizada de documentos.
+//- Desplegar la plataforma en un entorno web institucional, evaluando su disponibilidad, seguridad, capacidad de atención concurrente durante los periodos de convocatoria y viabilidad de integración con bases de datos internas y estatales para validación automatizada de documentos.
 
 #pagebreak()
 
@@ -591,32 +591,28 @@ Los requisitos no funcionales establecen las condiciones técnicas y los atribut
 #linebreak()
 
 #figure(
-  image("./assets/Entregable2/DiagramaDominioDelProblema.svg",width:80%),
+  image("./assets/Entregable2/DiagramaDominioDelProblema.svg",width:75%),
   caption: [Diagrama del Dominio del Problema del Sistema de Legajos],
 ) <fig-dominio>
 
-#set page(
-  paper: "a4",
-  flipped: true,
-  margin: 2.5cm,
-)
+ 
 == Diagrama de Objeto de Negocio
 
 #linebreak()
 
 #figure(
-  image("./assets/Entregable2/DiagramaObjetosNegocio1.svg",width:70%),
+  image("./assets/Entregable2/DiagramaObjetosNegocio1.svg",width:80%),
   caption: [Diagrama de Objetos del Negocio del Sistema de Legajos],
 ) <fig-dominio>
 
 #figure(
-  image("./assets/Entregable2/DiagramaObjetosNegocio2.svg",width:75%),
+  image("./assets/Entregable2/DiagramaObjetosNegocio2.svg",width:80%),
   caption: [Diagrama de Objetos del Negocio del Sistema de Legajos],
 ) <fig-dominio>
 
 
 #figure(
-  image("./assets/Entregable2/DiagramaObjetosNegocio3.svg",width:75%),
+  image("./assets/Entregable2/DiagramaObjetosNegocio3.svg",width:80%),
   caption: [Diagrama de Objetos del Negocio del Sistema de Legajos],
 ) <fig-dominio>
 
@@ -625,7 +621,7 @@ Los requisitos no funcionales establecen las condiciones técnicas y los atribut
 #linebreak()
 
 #figure(
-  image("./assets/Entregable2/DiagramaCasosUso.svg",width:80%),
+  image("./assets/Entregable2/DiagramaCasosUso.svg",width:70%),
   caption: [Diagrama general de casos de uso del Sistema de Legajos],
 ) <fig-casosUso>
 
@@ -638,11 +634,6 @@ Los requisitos no funcionales establecen las condiciones técnicas y los atribut
 
 == Diagrama de Clases
 #linebreak()
-
-#figure(
-  image("./assets/Entregable2/DiagramaClases.svg",width:90%),
-  caption: [Diagrama de clases del Sistema de Legajos en la fase de elaboración],
-) <fig-casosUso>
 
 
 #figure(
