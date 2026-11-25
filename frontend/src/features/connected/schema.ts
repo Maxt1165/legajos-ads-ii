@@ -1,4 +1,5 @@
 import type { Json, Resource, Row } from '../../api/resources.ts'
+export type Choices = Partial<Record<Resource | 'usuarios', Row[]>>
 export type Field = { key: string; label: string; type?: 'text' | 'number' | 'date' | 'datetime-local' | 'email' | 'textarea' | 'boolean'; optional?: boolean; relation?: Resource | 'usuarios'; options?: [string, string][]; pattern?: string; min?: number; max?: number; step?: string; hint?: string }
 export type Definition = { title: string; singular: string; fields: Field[]; create?: boolean; edit?: boolean; remove?: boolean; hint?: string }
 const field = (key: string, label: string, type: Field['type'] = 'text', optional = false): Field => ({ key, label, type, optional })
@@ -21,7 +22,26 @@ export const definitions: Record<Resource, Definition> = {
   items: { ...catalog, title: 'Ítems', singular: 'ítem', fields: [rel('id_sub_rubro', 'Subrubro', 'subrubros'), { key: 'unidad', label: 'Unidad', options: [['0','Unidad'],['1','Años'],['2','Idioma']] }, text('descripcion', 'Descripción'), amount('puntaje_por_unidad', 'Puntaje por unidad'), amount('limite_aplicable', 'Límite aplicable', true), amount('bonificacion_por_unidad', 'Bonificación por unidad', true)] },
   convocatorias: { title: 'Convocatorias', singular: 'convocatoria', create: true, edit: true, fields: [rel('id_facultad', 'Facultad', 'facultades'), rel('id_tabla_calificacion', 'Tabla de calificación', 'tablas'), { key: 'tipo_proceso', label: 'Tipo de proceso', type: 'boolean', options: [['false','Ratificación'],['true','Promoción']] }, text('num_resolucion', 'Resolución', true), stamp('fecha_apertura', 'Apertura'), stamp('fecha_cierre', 'Cierre', true), { key: 'estado', label: 'Estado', options: [['0','Abierta'],['1','Cerrada'],['2','Anulada']] }] },
   comisiones: { title: 'Comisiones', singular: 'comisión', create: true, edit: true, fields: [rel('id_convocatoria', 'Convocatoria', 'convocatorias'), rel('id_departamento', 'Departamento', 'departamentos'), date('fecha_instalacion', 'Instalación', true)] },
-  'miembros-comision': { title: 'Miembros de comisión', singular: 'miembro', create: true, edit: true, fields: [rel('id_comision','Comisión','comisiones'), rel('id_usuario','Usuario','usuarios'), text('cargo','Cargo'), date('fecha_incorporacion','Incorporación'), date('fecha_termino','Término',true)] },
+  'miembros-comision': {
+    title: 'Miembros de comisión',
+    singular: 'miembro',
+    create: true,
+    edit: true,
+    fields: [
+      rel('id_comision', 'Comisión', 'comisiones'),
+      rel('id_usuario', 'Usuario', 'usuarios'),
+      options('cargo', 'Cargo', [
+        'Presidente - Decano',
+        'Presidente - Docente ordinario',
+        'Director de DA',
+        'Director de DA - Docente ordinario',
+        'Profesor de la especialidad',
+        'Decano designado',
+      ]),
+      date('fecha_incorporacion', 'Incorporación'),
+      date('fecha_termino', 'Término', true),
+    ],
+  },
   'asignaciones-comision': { title: 'Asignaciones de expedientes', singular: 'asignación', create: true, fields: [rel('id_postulacion','Postulación','postulaciones'), rel('id_comision','Comisión','comisiones'), date('fecha','Fecha')] },
   legajos: { title: 'Legajos', singular: 'legajo', fields: [rel('id_docente','Docente','docentes'),date('fecha_apertura','Apertura')] },
   meritos: { title: 'Méritos', singular: 'mérito', create: true, edit: true, remove: true, fields: [rel('id_legajo','Legajo','legajos'), text('descripcion','Descripción'), date('fecha_merito','Fecha del mérito'), rel('tipo_documento','Tipo de documento','tipos-documento',true)] },
@@ -135,4 +155,74 @@ export function statusLabel(resource: Resource, row: Row): string | undefined {
   if (resource === 'observaciones') return row.estado ? 'Subsanada' : 'Pendiente de subsanar'
   if (resource === 'informes') return row.estado_publicacion ? 'Publicado' : 'Pendiente de publicar'
   return undefined
+}
+
+/** Evita incorporar o asignar un evaluador a una comisión donde él mismo postula. */
+export function commissionConflictError(
+  resource: Resource,
+  draft: Record<string, string>,
+  choices: Choices,
+  editing = false,
+  todayIso = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Lima' }),
+): string | null {
+  if (resource === 'miembros-comision') {
+    const endDate = draft.fecha_termino?.trim() ?? ''
+    if (editing && endDate && endDate <= todayIso) return null
+    const comision = choices.comisiones?.find(c => Number(c.id) === Number(draft.id_comision))
+    const usuario = choices.usuarios?.find(u => Number(u.id) === Number(draft.id_usuario))
+    const docenteId = usuario?.docente_id != null ? Number(usuario.docente_id) : null
+    if (!comision || docenteId == null) return null
+    const conflicts = (choices.postulaciones ?? []).some(p => {
+      if (Number(p.id_convocatoria) !== Number(comision.id_convocatoria)) return false
+      const legajo = choices.legajos?.find(l => Number(l.id) === Number(p.id_legajo))
+      return legajo != null && Number(legajo.id_docente) === docenteId
+    })
+    return conflicts
+      ? 'Conflicto de interés: el usuario seleccionado corresponde a un docente que postula en esta convocatoria y no puede integrar su comisión evaluadora.'
+      : null
+  }
+  if (resource === 'asignaciones-comision') {
+    const postulacion = choices.postulaciones?.find(p => Number(p.id) === Number(draft.id_postulacion))
+    const legajo = postulacion ? choices.legajos?.find(l => Number(l.id) === Number(postulacion.id_legajo)) : undefined
+    const docenteId = legajo?.id_docente != null ? Number(legajo.id_docente) : null
+    const comisionId = Number(draft.id_comision)
+    if (docenteId == null || !comisionId) return null
+    const conflicts = (choices['miembros-comision'] ?? []).some(m => {
+      if (Number(m.id_comision) !== comisionId) return false
+      if (m.fecha_termino && String(m.fecha_termino) <= todayIso) return false
+      const usuario = choices.usuarios?.find(u => Number(u.id) === Number(m.id_usuario))
+      return usuario?.docente_id != null && Number(usuario.docente_id) === docenteId
+    })
+    return conflicts
+      ? 'Conflicto de interés: el docente postulante integra esta comisión evaluadora y no puede ser asignado a ella.'
+      : null
+  }
+  return null
+}
+
+/** Ordena convocatorias de la más reciente a la más antigua por fecha_apertura (desempate por id). */
+export function sortConvocatoriasDesc(rows: Row[]): Row[] {
+  return [...rows].sort((a, b) => {
+    const timeA = a.fecha_apertura ? new Date(String(a.fecha_apertura)).getTime() : 0
+    const timeB = b.fecha_apertura ? new Date(String(b.fecha_apertura)).getTime() : 0
+    const safeA = Number.isNaN(timeA) ? 0 : timeA
+    const safeB = Number.isNaN(timeB) ? 0 : timeB
+    if (safeB !== safeA) return safeB - safeA
+    return Number(b.id) - Number(a.id)
+  })
+}
+
+/** Ordena comisiones de la más reciente a la más antigua por fecha_instalacion (respaldo: fecha_apertura) e id. */
+export function sortComisionesDesc(rows: Row[], convocatorias?: Row[]): Row[] {
+  const convById = new Map((convocatorias ?? []).map(c => [Number(c.id), c]))
+  return [...rows].sort((a, b) => {
+    const rawA = a.fecha_instalacion ?? convById.get(Number(a.id_convocatoria))?.fecha_apertura
+    const rawB = b.fecha_instalacion ?? convById.get(Number(b.id_convocatoria))?.fecha_apertura
+    const timeA = rawA ? new Date(String(rawA)).getTime() : 0
+    const timeB = rawB ? new Date(String(rawB)).getTime() : 0
+    const safeA = Number.isNaN(timeA) ? 0 : timeA
+    const safeB = Number.isNaN(timeB) ? 0 : timeB
+    if (safeB !== safeA) return safeB - safeA
+    return Number(b.id) - Number(a.id)
+  })
 }

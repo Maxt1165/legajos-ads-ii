@@ -127,7 +127,7 @@ BEGIN
         'usuario', 'sesionusuario', 'auditoria', 'convocatoria', 'postulacion',
         'departamentoacademico', 'comisionevaluadora', 'asignacioncomision',
         'registromerito', 'versiondocumento', 'presentacionmerito',
-        'evaluacionlegajo', 'evaluacionmerito', 'evaluacionprueba',
+        'evaluacionlegajo', 'evaluacionmerito', 'reclamoevaluacion', 'evaluacionprueba',
         'pruebaevaluaciondetalle', 'ajustepuntaje', 'validaciondocumento',
         'observaciondocumental', 'subsanacion'
     ] LOOP

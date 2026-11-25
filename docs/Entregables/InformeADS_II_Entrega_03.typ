@@ -232,7 +232,7 @@ De esta manera, el sistema busca reducir las dificultades administrativas identi
 = Investigación y análisis del dominio
 #linebreak()
 
-Según el “Reglamento de ratificación y promoción docente de la Universidad Nacional de Piura” (UNP), la ratificación es el proceso académico-administrativo mediante el cual se reafirma el nombramiento del docente ordinario en su misma categoría y modalidad, por el mismo periodo por el cual fue nombrado, previa evaluación de sus méritos; además de que para ser promovido, necesita ser previamente ratificado. Para el cual, los docentes deben ser evaluados bajo la siguiente tabla de calificaciones:
+Según el “Reglamento de ratificación y promoción docente de la Universidad Nacional de Piura” (UNP), la ratificación es el proceso académico-administrativo mediante el cual se reafirma el nombramiento del docente ordinario en su misma categoría y modalidad, por el mismo periodo por el cual fue nombrado, previa evaluación de sus méritos; además para ser promovido, debe ser previamente ratificado. En ese sentido, los docentes deben ser evaluados bajo la siguiente tabla de calificaciones:
 
 #tabla-cap(1, [Tabla de calificaciones para la ratificación y promoción docente de la UNP])
 
@@ -310,7 +310,7 @@ Según el “Reglamento de ratificación y promoción docente de la Universidad 
   table.cell(colspan: 2)[#text(size: 9pt, style: "italic")[Certificado por el Instituto de Idiomas de la UNP o Institutos Acreditados. Un máximo de 3 (tres) puntos por idioma.]],
 
   [*9. ASESORÍA A ALUMNOS*], [09 puntos],
-  [9.1. Labor de Consejería al 100 % \*\*], [04 puntos],
+  [9.1. Labor de Consejería al 100 % \*\*], [04 puntos],  
   [9.2. Asesoría de tesis], [05 puntos],
   [Patrocinador o Co-patrocinador de Tesis sustentadas], [01 puntos c/u],
   [Jurado de Tesis], [0.2 puntos c/u],
@@ -326,7 +326,7 @@ Según el “Reglamento de ratificación y promoción docente de la Universidad 
   [Por cada actividad de Responsabilidad Social Universitaria], [01 punto],
 )
 
-#text(size: 9pt)[_Nota._ Transcripción de la Tabla de Calificaciones del Reglamento de ratificación y promoción docente de la Universidad Nacional de Piura (2016), pp. 8–10. Máximo total: 100 puntos; mínimo: 55 puntos sin redondeo (art. 18). Se conservan los criterios de la fuente sin agregar puntaje por experiencia, tiempo de servicios o carga lectiva (art. 14).]
+#text(size: 9pt)[_Nota._ Transcripción de la Tabla de Calificaciones del Reglamento de ratificación y promoción docente de la Universidad Nacional de Piura (2016), pp. 8–10. ]
 
 Notas aclaratorias de la tabla:
 
@@ -334,15 +334,11 @@ Notas aclaratorias de la tabla:
 
 \*\*\*Módulos: Entiéndase por módulos, un documento didáctico que está disponible en la Biblioteca Central y Biblioteca Especializada de la Facultad, el mismo que debe ser evaluado por el Departamento Académico al que pertenece el docente (por pares académicos) y luego ratificado por el Consejo de Facultad y derivado al Instituto de Investigación de la UNP, para su revisión y emisión de la constancia respectiva.
 
-Precisiones de lectura de la fuente: los intervalos de capacitación dejan sin resolver el tratamiento exacto de tres meses y de un año académico; el reglamento tampoco fija una fórmula para cumplimientos inferiores al 100% en los informes departamentales ni puntajes para encuestas fuera de los intervalos publicados. Estos casos requieren definición institucional y no se completan con reglas supuestas. El art. 14.k utiliza “proyección social”, mientras que la tabla denomina al rubro 11 “responsabilidad social universitaria”; se conserva la denominación de la tabla sin crear un rubro adicional.
-
-#linebreak()
-
 En el contexto de la ratificación y promoción docente, el “legajo personal” constituye el conjunto de documentos que acreditan la trayectoria académica, profesional y administrativa del docente, los cuales sirven como sustento para su evaluación conforme a los criterios y puntajes establecidos en la tabla de calificación reglamentaria. Según el reglamento de ratificación y promoción docente de la Universidad Nacional de Piura, la actualización del legajo es responsabilidad exclusiva del docente.
 
 Durante el procedimiento, la Comisión de Evaluación solicita el legajo personal a la Oficina de Recursos Humanos y, una vez recibido, lo evalúa dentro del periodo comprendido entre el quinto y décimo día hábil. Para ello, verifica la documentación presentada y aplica los criterios de calificación correspondientes, considerando también las demás actividades evaluativas previstas en el reglamento.
 
-Este procedimiento involucra la participación de distintas autoridades y dependencias universitarias, así como una secuencia de actividades, decisiones y plazos administrativos que deben cumplirse para determinar la ratificación o posible promoción del docente. Con el propósito de comprender su desarrollo e identificar las etapas susceptibles de optimización, se presenta a continuación el diagrama de actividades del proceso de ratificación y promoción docente.
+Este procedimiento involucra la participación de distintas autoridades, así como una secuencia de actividades, decisiones y plazos administrativos que deben cumplirse para determinar la ratificación o posible promoción del docente. Esto se ilustra en el Diagrama de actividades a continuación.
 
 
 #set page(
@@ -365,15 +361,60 @@ Este procedimiento involucra la participación de distintas autoridades y depend
   flipped: false,
   margin: 2.5cm,
 )
+#linebreak()
 
+A partir del diagrama de actividades, se identifica un posible cuello de botella en la recepción, verificación y evaluación del legajo personal. La revisión manual de la integridad y validez documental incrementa la carga operativa de la Comisión de Evaluación y puede extender los tiempos de resolución, especialmente cuando se presentan expedientes incompletos que exigen gestionar observaciones y subsanaciones dentro del plazo reglamentario de tres días hábiles. A ello se suma la aplicación de los criterios de calificación, el cálculo de puntajes, la publicación de resultados, la atención de reclamaciones y el cumplimiento de los plazos establecidos, tareas que —al ejecutarse de forma predominantemente manual— propician demoras, duplicidad de esfuerzos y errores de registro o cómputo.
 
-Con base al diagrama, se puede identificar un posible cuello de botella en la recepción, verificación y evaluación de los documentos que conforman el legajo personal. Estas actividades requieren que la Comisión de Evaluación compruebe la integridad y validez de la documentación presentada, lo que puede incrementar la carga administrativa y prolongar el tiempo necesario para emitir los resultados.
+En consecuencia, el problema central radica en la necesidad de fortalecer la eficiencia, trazabilidad y confiabilidad de todo el ciclo de gestión de legajos y evaluación docente, abarcando desde la actualización y validación documental hasta el cálculo de puntajes y la difusión de resultados.
 
-Esta situación se vuelve especialmente relevante cuando se reciben legajos incompletos, dado que el reglamento contempla un plazo de tres días hábiles para subsanar las omisiones detectadas. Asimismo, la evaluación requiere aplicar los criterios establecidos en la tabla reglamentaria, calcular los puntajes correspondientes, publicar los resultados y atender las reclamaciones dentro de los plazos previstos. La ejecución de estas actividades mediante procedimientos predominantemente manuales puede generar demoras, duplicidad de tareas y errores en el registro o cálculo de la información.
-
-En consecuencia, la problemática identificada se centra en la necesidad de mejorar la eficiencia, trazabilidad y confiabilidad de la gestión de legajos y del proceso de evaluación docente. Esto comprende desde la actualización y verificación de la documentación hasta el cálculo de puntajes, la publicación de resultados y el seguimiento de las decisiones administrativas, respetando los procedimientos y plazos establecidos en el reglamento.
+Para delimitar con claridad este problema antes de definir los objetivos y el alcance del sistema, es necesario estructurar los conceptos, entidades y relaciones del entorno académico y administrativo con independencia de la tecnología a emplear en la implementación. A continuación se presenta el Diagrama del Dominio del Problema, que establece dicha base conceptual, seguido del Diagrama de Objetos del Negocio (dividido en tres vistas complementarias debido a la extensión del proceso), el cual precisa las entidades de información, los roles internos y las interacciones que sostienen el flujo institucional.
 
 #pagebreak()
+
+#set page(
+  paper: "a4",
+  flipped: true,
+  margin: 2.5cm,
+)
+
+== Diagrama de Dominio del Problema
+#linebreak()
+
+#figure(
+  image("./assets/Entregable2/DiagramaDominioDelProblema.svg",width:70%),
+  caption: [Diagrama del Dominio del Problema del Sistema de Legajos],
+) <fig-dominio>
+
+ 
+== Diagrama de Objeto de Negocio
+
+#linebreak()
+
+#figure(
+  image("./assets/Entregable2/DiagramaObjetosNegocio1.svg",width:80%),
+  caption: [Diagrama de Objetos del Negocio del Sistema de Legajos (parte 1)],
+) <fig-dominio>
+
+#figure(
+  image("./assets/Entregable2/DiagramaObjetosNegocio2.svg",width:80%),
+  caption: [Diagrama de Objetos del Negocio del Sistema de Legajos (parte 2)],
+) <fig-dominio>
+
+
+#figure(
+  image("./assets/Entregable2/DiagramaObjetosNegocio3.svg",width:80%),
+  caption: [Diagrama de Objetos del Negocio del Sistema de Legajos (parte 3)],
+) <fig-dominio>
+
+
+ 
+#pagebreak()
+
+#set page(
+  paper: "a4",
+  flipped: false,
+  margin: 2.5cm,
+)
 
 = Objetivos
 
@@ -580,48 +621,17 @@ Los requisitos no funcionales establecen las condiciones técnicas y los atribut
 
 #pagebreak()
 
-#set page(
-  paper: "a3",
-  flipped: true,
-  margin: 2.5cm,
-)
-= Diagramas
-
-== Diagrama de Dominio del Problema
-#linebreak()
-
-#figure(
-  image("./assets/Entregable2/DiagramaDominioDelProblema.svg",width:75%),
-  caption: [Diagrama del Dominio del Problema del Sistema de Legajos],
-) <fig-dominio>
-
- 
-== Diagrama de Objeto de Negocio
+= Diseño y Elaboración del Sistema
 
 #linebreak()
 
-#figure(
-  image("./assets/Entregable2/DiagramaObjetosNegocio1.svg",width:80%),
-  caption: [Diagrama de Objetos del Negocio del Sistema de Legajos],
-) <fig-dominio>
-
-#figure(
-  image("./assets/Entregable2/DiagramaObjetosNegocio2.svg",width:80%),
-  caption: [Diagrama de Objetos del Negocio del Sistema de Legajos],
-) <fig-dominio>
-
-
-#figure(
-  image("./assets/Entregable2/DiagramaObjetosNegocio3.svg",width:80%),
-  caption: [Diagrama de Objetos del Negocio del Sistema de Legajos],
-) <fig-dominio>
-
+En esta sección se presenta el modelado técnico del Sistema de Legajos para la Ratificación y Promoción Docente de la UNP. Para ello, se incluyen el Diagrama general de casos de uso, que delimita las interacciones entre los actores y las funcionalidades del sistema; el diagrama de clases, que define la estructura de datos; los diagramas de colaboración y de secuencia, que detallan la dinámica interna de cada caso de uso. 
 
 == Diagrama de Casos de Uso
 #linebreak()
 
 #figure(
-  image("./assets/Entregable2/DiagramaCasosUso.svg",width:70%),
+  image("./assets/Entregable2/DiagramaCasosUso.svg",width:100%),
   caption: [Diagrama general de casos de uso del Sistema de Legajos],
 ) <fig-casosUso>
 
@@ -660,17 +670,12 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   caption: [Diagrama de colaboración del caso de uso: Iniciar sesión],
 ) <fig-cu00-colab>
 
-/*
-#set page(
-  paper: "a3",
-  flipped: false,
-  margin: 2.5cm,
-)
 #figure(
   image("./assets/Entregable2/CU00_secuencia.svg", width: 95%),
   caption: [Diagrama de secuencia del caso de uso: Iniciar sesión],
 ) <fig-cu00-seq>
 
+/*
 // Interfaces del CU_00, después de todos sus diagramas.
 #captura-interfaz("./assets/Entregable2/interfaces/CU00-iniciar-sesion.jpg",
   [Interfaz de inicio de sesión (CU00).], ancho-px: 653, alto-px: 635, tramos: ((0, 635),))
@@ -694,30 +699,22 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   ) <fig-cu01-colab-a>
 
 
-/*
   #figure(
     image("./assets/Entregable2/CU01_a_secuencia.svg",width:80%),
     caption: [Diagrama de secuencia del CU_01 correspondiente a registro inicial],
   ) <fig-cu01-seq-a>
-*/
 
   #figure(
     image("./assets/Entregable2/CU01_b_colaboracion.svg",width:80%),
     caption: [Diagrama de colaboraciones del CU_01 correspondiente a actualizacion],
   ) <fig-cu01-colab-b>
 
-/*
- #set page(
-  paper: "a3",
-  flipped: false,
-  margin: 2.5cm,
-  )
-
   #figure(
     image("./assets/Entregable2/CU01_b_secuencia.svg",width:100%),
     caption: [Diagrama de secuencia del del CU_01 correspondiente a actualizacion],
   ) <fig-cu01-seq-b>
 
+/*
 // Interfaces del CU_01, después de todos sus diagramas.
 #captura-interfaz("./assets/Entregable2/interfaces/CU01-registrar-meritos-y-documentos.jpg",
   [Interfaz de registro inicial de méritos y documentos (CU01).], ancho-px: 653, alto-px: 2477, tramos: ((0, 1238),(1238, 1239),))
@@ -743,12 +740,12 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
     caption: [Diagrama de colaboraciones del CU_02],
   ) <fig-cu02-colab>
 
-/*
   #figure(
     image("./assets/Entregable2/CU02_secuencia.svg",width:85%),
     caption: [Diagrama de secuencia del CU_02],
   ) <fig-cu02-seq>
 
+/*
 // Interfaces del CU_02, después de todos sus diagramas.
 #captura-interfaz("./assets/Entregable2/interfaces/CU02-presentar-legajo.jpg",
   [Interfaz de comprobación y confirmación de la presentación del legajo (CU02).], ancho-px: 653, alto-px: 1838, tramos: ((0, 916),(916, 922),))
@@ -767,12 +764,12 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
 
   #linebreak()
 
-/*
   #figure(
     image("./assets/Entregable2/CU03_secuencia.svg",width:85%),
     caption: [Diagrama de secuencia del caso de uso: Consultar estado y observaciones del legajo],
   ) <fig-cu03-seq>
 
+/*
 // Interfaces del CU_03, después de todos sus diagramas.
 #captura-interfaz("./assets/Entregable2/interfaces/CU03-seguimiento-estado-y-observaciones.jpg",
   [Interfaz de consulta del estado y las observaciones del legajo (CU03).], ancho-px: 653, alto-px: 1563, tramos: ((0, 1563),))
@@ -791,12 +788,12 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
 
   #linebreak()
 
-/*
   #figure(
     image("./assets/Entregable2/CU04_secuencia.svg",width:75%),
     caption: [Diagrama de secuencia del caso de uso: Subsanar observaciones documentales],
   ) <fig-cu04-seq>
 
+/*
 // Interfaces del CU_04, después de todos sus diagramas.
 #captura-interfaz("./assets/Entregable2/interfaces/CU04-subsanar-observaciones.jpg",
   [Interfaz de respuesta a una observación documental (CU04).], ancho-px: 653, alto-px: 1817, tramos: ((0, 891),(891, 926),))
@@ -815,12 +812,12 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
 
   #linebreak()
 
-/*
   #figure(
     image("./assets/Entregable2/CU05_secuencia.svg",width:95%),
     caption: [Diagrama de secuencia del caso de uso: Consultar legajos docentes],
   ) <fig-cu05-seq>
 
+/*
 // Interfaces del CU_05, después de todos sus diagramas.
 #captura-interfaz("./assets/Entregable2/interfaces/CU05-consultar-legajos-docentes.jpg",
   [Interfaz de búsqueda de legajos docentes asignados (CU05).], ancho-px: 653, alto-px: 867, tramos: ((0, 867),))
@@ -841,12 +838,12 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
 
   #linebreak()
 
-/*
   #figure(
     image("./assets/Entregable2/CU06_secuencia.svg",width:80%),
     caption: [Diagrama de secuencia del caso de uso: Validar documentación del legajo],
   ) <fig-cu06-seq>
 
+/*
 // Interfaces del CU_06, después de todos sus diagramas.
 #captura-interfaz("./assets/Entregable2/interfaces/CU06-validar-documentacion-del-legajo.jpg",
   [Interfaz de revisión de documentos y registro del veredicto (CU06).], ancho-px: 653, alto-px: 4592, tramos: ((0, 1510),(1510, 1551),(3061, 1531),))
@@ -867,12 +864,10 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
 
   #linebreak()
 
-/*
   #figure(
     image("./assets/Entregable2/CU07_a_secuencia.svg",width:80%),
     caption: [Diagrama de secuencia del CU_07 correspondiente a ajustar puntaje],
   ) <fig-cu07-seq-a>
-*/
 
   #linebreak()
 
@@ -883,12 +878,10 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
 
   #linebreak()
 
-/*
   #figure(
     image("./assets/Entregable2/CU07_b_secuencia.svg",width:85%),
     caption: [Diagrama de secuencia del del CU_07 correspondiente a la entrevista],
   ) <fig-cu07-seq-b>
-*/
 
   #linebreak()
 
@@ -900,12 +893,12 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   #linebreak()
 
 
-/*
   #figure(
     image("./assets/Entregable2/CU07_c_secuencia.svg",width:80%),
     caption: [Diagrama de secuencia del CU_07 correspondiente a la clase magistral],
   ) <fig-cu07-seq-c>
 
+/*
 // Interfaces del CU_07, después de todos sus diagramas.
 #captura-interfaz("./assets/Entregable2/interfaces/CU07-a-calcular-y-ajustar-puntajes.jpg",
   [Interfaz de valoración de méritos, puntajes y ajuste de la evaluación (CU07).], ancho-px: 653, alto-px: 4179, tramos: ((0, 1393),(1393, 1393),(2786, 1393),))
@@ -934,12 +927,12 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
 
   #linebreak()
 
-/*
   #figure(
     image("./assets/Entregable2/CU08_secuencia.svg",width:85%),
     caption: [Diagrama de secuencia del caso de uso: Registrar recomendaciones],
   ) <fig-cu08-seq>
 
+/*
 // Interfaces del CU_08, después de todos sus diagramas.
 #captura-interfaz("./assets/Entregable2/interfaces/CU08-consultar-recomendacion-registrada.jpg",
   [Interfaz de consulta de la recomendación registrada (CU08).], ancho-px: 653, alto-px: 2182, tramos: ((0, 1091),(1091, 1091),))
@@ -962,12 +955,12 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
 
   #linebreak()
 
-/*
   #figure(
     image("./assets/Entregable2/CU09_secuencia.svg",width:95%),
     caption: [Diagrama de secuencia del caso de uso: Generar informe de evaluación],
   ) <fig-cu09-seq>
 
+/*
 // Interfaces del CU_09, después de todos sus diagramas.
 #captura-interfaz("./assets/Entregable2/interfaces/CU09-generar-informe-de-evaluacion.jpg",
   [Vista completa de configuración, consulta y publicación del informe de evaluación (CU09).], ancho-px: 653, alto-px: 4106, tramos: ((0, 1369),(1369, 1367),(2736, 1370),))
@@ -991,25 +984,19 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
 
   #linebreak()
 
-/*
   #figure(
     image("./assets/Entregable2/CU10_secuencia.svg",width:95%),
     caption: [Diagrama de secuencia del caso de uso: Consultar detalle de evaluación],
   ) <fig-cu10-seq>
 
+/*
 // Interfaces del CU_10, después de todos sus diagramas.
 #captura-interfaz("./assets/Entregable2/interfaces/CU10-consultar-detalle-de-evaluacion.jpg",
   [Interfaz de consulta del detalle de la evaluación por rubro (CU10).], ancho-px: 653, alto-px: 2496, tramos: ((0, 1247),(1247, 1249),))
 */
 
 
-  #pagebreak()
 
-  #set page(
-  paper: "a3",
-  flipped: true,
-  margin: 2.5cm,
-  )
 === CU_11: Consultar resultados de evaluación
   #linebreak()
 
@@ -1020,12 +1007,12 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
 
  
 
-/*
   #figure(
     image("./assets/Entregable2/CU11_secuencia.svg",width:80%),
     caption: [Diagrama de secuencia del caso de uso: Consultar resultados de evaluación],
   ) <fig-cu11-seq>
 
+/*
 // Interfaces del CU_11, después de todos sus diagramas.
 #captura-interfaz("./assets/Entregable2/interfaces/CU11-consultar-resultados-de-evaluacion.jpg",
   [Interfaz de consulta de los resultados publicados de la evaluación (CU11).], ancho-px: 653, alto-px: 1787, tramos: ((0, 894),(894, 893),))
@@ -1044,18 +1031,12 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
 
   #linebreak()
 
-/*
- #set page(
-  paper: "a3",
-  flipped: false,
-  margin: 2.5cm,
-  )
-
   #figure(
-    image("./assets/Entregable2/CU12_secuencia.svg",width:100%),
+    image("./assets/Entregable2/CU12_secuencia.svg",width:80%),
     caption: [Diagrama de secuencia del caso de uso: Administrar usuarios y roles],
   ) <fig-cu12-seq>
 
+/*
 // Interfaces del CU_12, después de todos sus diagramas.
 #captura-interfaz("./assets/Entregable2/interfaces/CU12-administrar-usuarios-y-roles.jpg",
   [Interfaz de búsqueda y registro de usuarios y roles (CU12).], ancho-px: 653, alto-px: 2028, tramos: ((0, 1014),(1014, 1014),))
@@ -1072,28 +1053,24 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   #pagebreak()
 
 
+ 
 === CU_13: Configurar Tabla de Calificaciones
   #linebreak()
 
   #figure(
-    image("./assets/Entregable2/CU13_colaboracion.svg",width:95%),
+    image("./assets/Entregable2/CU13_colaboracion.svg",width:70%),
     caption: [Diagrama de colaboraciones del caso de uso: Configurar Tabla de Calificaciones],
   ) <fig-cu13-colab>
 
   #linebreak()
 
-/*
-  #set page(
-  paper: "a3",
-  flipped: false,
-  margin: 2.5cm,
-  )
 
   #figure(
-    image("./assets/Entregable2/CU13_secuencia.svg",width:100%),
+    image("./assets/Entregable2/CU13_secuencia.svg",width:80%),
     caption: [Diagrama de secuencia del caso de uso: Configurar Tabla de Calificaciones],
   ) <fig-cu13-seq>
 
+/*
 // Interfaces del CU_13, después de todos sus diagramas.
 #captura-interfaz("./assets/Entregable2/interfaces/CU13-configurar-tabla-de-calificaciones.jpg",
   [Interfaz de consulta de la Tabla de Calificaciones vigente (CU13).], ancho-px: 653, alto-px: 2238, tramos: ((0, 1119),(1119, 1119),))
@@ -1108,7 +1085,7 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
 
 #set page(
   paper: "a3",
-  flipped: true,
+  flipped: false,
   margin: 2.5cm,
   )
 
@@ -1121,18 +1098,12 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   ) <fig-cu14-colab>
 
 
-/*
-  #set page(
-  paper: "a3",
-  flipped: false,
-  margin: 2.5cm,
-  )
-
   #figure(
-    image("./assets/Entregable2/CU14_secuencia.svg",width:100%),
+    image("./assets/Entregable2/CU14_secuencia.svg",width:90%),
     caption: [Diagrama de secuencia del caso de uso: Administrar procesos de evaluación],
   ) <fig-cu14-seq>
 
+/*
 // Interfaces del CU_14, después de todos sus diagramas.
 #captura-interfaz("./assets/Entregable2/interfaces/CU14-administrar-procesos-de-evaluacion.jpg",
   [Interfaz de búsqueda y registro de convocatorias de evaluación (CU14).], ancho-px: 653, alto-px: 1990, tramos: ((0, 996),(996, 994),))
@@ -1144,10 +1115,71 @@ En esta sección se presentan los diagramas de colaboración y de secuencia corr
   #pagebreak()
 
 #set page(
+  paper: "a3",
+  flipped: false,
+  margin: 2.5cm,
+)
+ 
+
+= Implementación del Sistema
+#linebreak()
+
+
+En esta sección se presenta la arquitectura del Sistema de Legajos para la Ratificación y Promoción Docente de la UNP a través de los  diagramas de componentes y de despliegue, que describen la organización modular del software y su distribución en la infraestructura de ejecución.
+
+== Diagrama de componentes
+#linebreak()
+
+#figure(
+  image("./assets/Entregable2/DiagramaComponentes.svg", width: 100%),
+  caption: [Diagrama de actividades del proceso de postulación para ratificación o promoción docente en la UNP],
+) <fig-actividades>
+
+
+== Diagrama de Despliegue
+#linebreak()
+
+
+#figure(
+  image("./assets/Entregable2/DiagramaDespliegue.svg", width: 100%),
+  caption: [Diagrama de actividades del proceso de postulación para ratificación o promoción docente en la UNP],
+) <fig-actividades>
+
+#pagebreak()
+
+#set page(
   paper: "a4",
   flipped: false,
   margin: 2.5cm,
 )
+El diagrama de despliegue se divide en tres bloques de izquierda a derecha:
+
++ *Acceso Externo (Cliente)*
+
+  - *Navegador Web:* cliente desde el cual se accede al sistema a través de internet.
+
+  - *DNS Institucional (`unp.edu.pe` — `legajos.unp.edu.pe`):* servicio de nombres de la UNP. En el paso 1 (DNS / UDP-TCP :53), el navegador consulta qué dirección IP corresponde a `legajos.unp.edu.pe` y el DNS le devuelve la IP pública del servidor en AWS (el DNS no envía tráfico al servidor).
+
++ *Servidor de Aplicación (EC2 / Linux dentro de Infraestructura AWS)*
+
+  - *Proxy Inverso y TLS (Nginx / Caddy :443):* único punto de entrada expuesto a internet (puerto 443 con HTTPS y redirección desde 80). Recibe la conexión del navegador en el paso 2 y enruta internamente según la URL:
+    - *Aplicación Web (React + Vite):* responde a las rutas de interfaz (`/`) entregando la aplicación de `https://legajos.unp.edu.pe`.
+
+    - *API Backend (Rust + Axum :3000):* recibe las peticiones `/api/*` reenviadas por el proxy en red interna, gestionando sesiones con cookie `HttpOnly` y `Secure`, permisos, lógica de evaluación y auditoría. El puerto 3000 permanece cerrado al exterior.
+
++ *Datos y Almacenamiento en la Nube (Persistencia)*
+  - *PostgreSQL (:5432 — Esquema `app`):* base de datos relacional donde se persisten los registros del sistema (docentes, legajos, méritos, postulaciones, evaluaciones, informes, reclamos y auditoría). Solo recibe conexiones internas del backend vía SQLx (paso 4), sin exposición pública.
+
+  - *Volumen EBS (`pgdata`):* disco persistente vinculado a PostgreSQL para conservar la información ante reinicios o despliegues.
+
+  - *Amazon S3 (Nube — Documentos de Legajo y Evidencias):* almacenamiento privado en la nube para los archivos PDF de méritos, subsanaciones y pruebas de reclamos (en PostgreSQL solo se almacena la ruta o clave del archivo).
+
+    - *Paso 5:* el backend interactúa con S3 mediante el SDK y credenciales IAM para gestionar archivos o emitir permisos temporales.
+
+    - *Paso 6 (opcional, multiplicidad `0..*` — `0..1` sobre `<<HTTPS>>`):* transferencia directa entre el navegador y S3 usando URLs prefirmadas temporales, lo que evita que los archivos pesados pasen por el servidor EC2 sin hacer público el bucket.
+
+
+#pagebreak()
 
 = Referencias Bibliográficas
 

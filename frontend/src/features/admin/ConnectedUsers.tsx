@@ -4,7 +4,7 @@ import type { Usuario } from '../../api/contracts'
 import { useSession } from '../../auth/context'
 import { Badge, Button, EmptyState, FormFeedback, Input, Notice, Panel, Select } from '../../components/ui'
 import { useRemote } from '../../hooks/useRemote'
-import { UserForm } from './UserForm'
+import { UserForm } from './UserForm.tsx'
 
 export function ConnectedUsers({ api }: { api: Api }) {
   const { actor, refresh } = useSession()

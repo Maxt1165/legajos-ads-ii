@@ -277,7 +277,7 @@ END $$;
 -- 5. sp_auditar_operacion: una operación se revierte junto con su auditoría.
 CREATE PROCEDURE app.sp_auditar_operacion(
     p_usuario INT,p_sesion BIGINT,p_accion TEXT,p_antes JSONB,p_despues JSONB,
-    INOUT p_resultado JSONB DEFAULT NULL,p_version SMALLINT DEFAULT NULL
+    INOUT p_resultado JSONB DEFAULT NULL,p_version INT DEFAULT NULL
 ) LANGUAGE plpgsql SET search_path = pg_catalog, app, pg_temp AS $$
 DECLARE nuevo BIGINT;
 BEGIN
@@ -587,7 +587,7 @@ BEGIN
         rubros:=rubros||jsonb_build_array(parte);
     END LOOP;
     IF minimo IS NULL THEN RAISE EXCEPTION 'La tabla de la convocatoria no tiene rubros.'; END IF;
-    UPDATE app.EvaluacionLegajo SET puntajeTotal=trunc(total,3),puntajePorRubro=rubros::JSON,
+    UPDATE app.EvaluacionLegajo SET puntajeTotal=trunc(total,3),puntajePorRubro=rubros,
         cumpleMinimo=CASE WHEN pendientes=0 THEN total>=minimo END WHERE id=p_evaluacion;
     SELECT to_jsonb(e) INTO despues FROM app.EvaluacionLegajo e WHERE id=p_evaluacion;
     IF antes IS DISTINCT FROM despues THEN
@@ -601,12 +601,12 @@ END $$;
 -- -> versiones. No registra postulación ni crea cuentas/docentes implícitamente.
 -- p_meritos: [{"descripcion":"...","fechaMerito":"2020-01-01",
 -- "tipoDocumento":null,"datosEspecificos":{},"versiones":[
--- {"nombreArchivo":"a.pdf","rutaArchivo":"ruta/a.pdf","numeroVersion":1}]}]
+-- {"nombreArchivo":"a.pdf","rutaDocumento":"ruta/a.pdf","numeroVersion":1}]}]
 CREATE PROCEDURE app.sp_registrar_legajo_completo(
     p_docente INT,p_fecha DATE,p_meritos JSONB,p_usuario INT,p_sesion BIGINT,
     INOUT p_resultado JSONB DEFAULT NULL
 ) LANGUAGE plpgsql SET search_path = pg_catalog, app, pg_temp AS $$
-DECLARE m JSONB; v RECORD; legajo_id INT; merito_id INT; version_id SMALLINT;
+DECLARE m JSONB; v RECORD; legajo_id INT; merito_id INT; version_id INT;
     resultado_meritos JSONB:='[]'; versiones JSONB; auditado JSONB;
 BEGIN
     UPDATE app.ControlReglasImplementacion SET marca=NOT marca WHERE id;
@@ -633,12 +633,13 @@ BEGIN
             (m->>'tipoDocumento')::SMALLINT,(m->'datosEspecificos')::JSON) RETURNING id INTO merito_id;
         versiones:='[]';
         FOR v IN SELECT value,ordinality FROM jsonb_array_elements(m->'versiones') WITH ORDINALITY LOOP
-            IF NULLIF(btrim(v.value->>'nombreArchivo'),'') IS NULL OR NULLIF(btrim(v.value->>'rutaArchivo'),'') IS NULL THEN
-                RAISE EXCEPTION 'Cada versión requiere nombreArchivo y rutaArchivo.';
+            IF NULLIF(btrim(v.value->>'nombreArchivo'),'') IS NULL
+              OR NULLIF(btrim(COALESCE(v.value->>'rutaDocumento', v.value->>'rutaArchivo')),'') IS NULL THEN
+                RAISE EXCEPTION 'Cada versión requiere nombreArchivo y rutaDocumento.';
             END IF;
-            INSERT INTO app.VersionDocumento(idRegistroMerito,numeroVersion,nombreArchivo,rutaArchivo)
+            INSERT INTO app.VersionDocumento(idRegistroMerito,numeroVersion,nombreArchivo,rutaDocumento)
             VALUES(merito_id,COALESCE((v.value->>'numeroVersion')::SMALLINT,v.ordinality::SMALLINT),
-                v.value->>'nombreArchivo',v.value->>'rutaArchivo') RETURNING id INTO version_id;
+                v.value->>'nombreArchivo',COALESCE(v.value->>'rutaDocumento', v.value->>'rutaArchivo')) RETURNING id INTO version_id;
             versiones:=versiones||jsonb_build_array(version_id);
         END LOOP;
         resultado_meritos:=resultado_meritos||jsonb_build_array(jsonb_build_object('idRegistroMerito',merito_id,'versiones',versiones));

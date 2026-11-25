@@ -11,7 +11,7 @@ type Props = {
   titleRef: Ref<HTMLHeadingElement>; notice: string; pendingObservations: number;
   signOut: () => Promise<void>; children: ReactNode;
 }
-export function WorkspaceLayout({ actor, role, view, menuActive, active, mobileMenu, setMobileMenu, titleRef, notice, pendingObservations, signOut, children }: Props) {
+export function WorkspaceLayout({ actor, role, view: _view, menuActive, active, mobileMenu, setMobileMenu, titleRef, notice, pendingObservations, signOut, children }: Props) {
   return <div className="workspace-shell">
     <a className="skip-link" href="#main-content" onClick={event => {
       event.preventDefault(); document.getElementById('main-content')?.focus()
@@ -32,8 +32,6 @@ export function WorkspaceLayout({ actor, role, view, menuActive, active, mobileM
       </nav>
       <div className="sidebar-bottom">
         <Button variant="ghost" onClick={() => { void signOut() }}>Cerrar sesión</Button>
-        <a href={href('componentes')} className={`nav-link ${view === 'componentes' ? 'is-active' : ''}`}
-          aria-current={view === 'componentes' ? 'page' : undefined}><span aria-hidden="true">◈</span>Identidad visual</a>
         <div className="sidebar-person">
           <span className="avatar" aria-hidden="true">{initials(actor.name)}</span>
           <div><strong>{actor.name}</strong><span>{role}</span></div>

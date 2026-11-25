@@ -5,7 +5,8 @@ import type { Json, Resource, Row } from '../../api/resources'
 import { Badge, Button, EmptyState, FormFeedback, Input, Notice, Panel, Select, Textarea } from '../../components/ui'
 import { useApiRemote } from '../../hooks/useApiRemote'
 import { date as formatDate, shortDate } from '../../lib/format'
-import { definitions, rowLabel, serialize, statusLabel } from './schema'
+import { commissionConflictError, definitions, rowLabel, serialize, sortComisionesDesc, sortConvocatoriasDesc, statusLabel, type Choices } from './schema'
+export type { Choices }
 import { meritDetails, specificData } from './meritDetails'
 import type { Field } from './schema'
 
@@ -114,7 +115,6 @@ function initialValue(field: Field, row?: Row) {
   }
   return String(value)
 }
-export type Choices = Partial<Record<Resource | 'usuarios', Row[]>>
 function formatShortNumericDate(value: Json | undefined): string {
   if (!value) return ''
   const raw = String(value)
@@ -132,22 +132,22 @@ function formatComisionLabel(row: Row, choices: Choices): string {
   const deptName = dept ? String(dept.abreviatura || dept.nombre || '') : ''
   const base = deptName ? `Comisión de ${deptName}` : `Comisión · #${row.id}`
   const dateText = formatShortNumericDate(row.fecha_instalacion)
-  return dateText ? `${base} del ${dateText}` : base
+  const conv = choices.convocatorias?.find(c => c.id === row.id_convocatoria)
+  const convText = conv?.num_resolucion ? ` · ${String(conv.num_resolucion)}` : ''
+  return `${base}${dateText ? ` del ${dateText}` : ''}${convText}`
 }
-function relationLabel(relation: Resource | 'usuarios', row: Row, choices: Choices): string {
+export function relationLabel(relation: Resource | 'usuarios', row: Row, choices: Choices): string {
   if (relation === 'comisiones') return formatComisionLabel(row, choices)
   if (relation === 'legajos') {
     const teacher = choices.docentes?.find(d => d.id === row.id_docente)
     return teacher ? `Legajo de ${String(teacher.nombres)} ${String(teacher.apellidos)}` : `Legajo · ${formatShortNumericDate(row.fecha_apertura) || `#${row.id}`}`
   }
   if (relation === 'postulaciones') {
-    const conv = choices.convocatorias?.find(c => c.id === row.id_convocatoria)
     const legajo = choices.legajos?.find(l => l.id === row.id_legajo)
     const teacher = legajo ? choices.docentes?.find(d => d.id === legajo.id_docente) : undefined
-    const convText = conv?.num_resolucion ? String(conv.num_resolucion) : `Convocatoria #${row.id_convocatoria}`
     const teacherText = teacher ? `${String(teacher.nombres)} ${String(teacher.apellidos)} · ` : ''
     const typeText = row.categoria_solicitada ? `Promoción (${String(row.categoria_solicitada)})` : 'Ratificación'
-    return `${teacherText}${convText} · ${typeText}`
+    return `${teacherText}${typeText}`
   }
   if (relation === 'presentaciones') {
     const merit = choices.meritos?.find(m => m.id === row.id_registro_merito)
@@ -155,10 +155,7 @@ function relationLabel(relation: Resource | 'usuarios', row: Row, choices: Choic
   }
   if (relation === 'asignaciones-comision') {
     const post = choices.postulaciones?.find(p => p.id === row.id_postulacion)
-    const com = choices.comisiones?.find(c => c.id === row.id_comision)
-    const postText = post ? relationLabel('postulaciones', post, choices) : `Postulación #${row.id_postulacion}`
-    const comText = com ? formatComisionLabel(com, choices) : `Comisión #${row.id_comision}`
-    return `${postText} — ${comText}`
+    return post ? relationLabel('postulaciones', post, choices) : `Postulación #${row.id_postulacion}`
   }
   if (relation === 'evaluaciones') {
     const assign = choices['asignaciones-comision']?.find(a => a.id === row.id_comision_asignada)
@@ -201,12 +198,24 @@ export function Fields({ fields, draft, setDraft, choices, editing = false }: { 
       },
     }
     let rows = f.relation ? choices[f.relation] ?? [] : []
+    if (!editing && f.relation === 'usuarios') {
+      rows = rows.filter(r => !r.es_administrador && r.rol !== 'Administrador')
+    }
+    if (f.relation === 'convocatorias') rows = sortConvocatoriasDesc(rows)
+    if (f.relation === 'comisiones') rows = sortComisionesDesc(rows, choices.convocatorias)
     if (!editing && f.key === 'id_convocatoria' && 'id_legajo' in draft) {
       rows = rows.filter(r => String(r.estado) === '0' && (!r.fecha_cierre || new Date(String(r.fecha_cierre)).getTime() >= Date.now()))
     }
     if (f.key === 'id_departamento' && choices.convocatorias) {
       const convocatoria = choices.convocatorias.find(r => r.id === Number(draft.id_convocatoria))
       rows = convocatoria ? rows.filter(r => r.id_facultad === convocatoria.id_facultad) : []
+    }
+    if (!editing && f.key === 'id_postulacion' && 'id_comision' in draft) {
+      rows = rows.filter(r => {
+        const conv = choices.convocatorias?.find(c => Number(c.id) === Number(r.id_convocatoria))
+        const alreadyAssigned = (choices['asignaciones-comision'] ?? []).some(a => Number(a.id_postulacion) === Number(r.id))
+        return (!conv || String(conv.estado) === '0') && !alreadyAssigned
+      })
     }
     if (f.key === 'id_comision' && 'id_postulacion' in draft && choices.postulaciones) {
       const post = choices.postulaciones.find(r => r.id === Number(draft.id_postulacion))
@@ -237,10 +246,19 @@ export function Fields({ fields, draft, setDraft, choices, editing = false }: { 
       const pres = val ? choices.presentaciones?.find(p => p.id === val.id_presentacion_m) : undefined
       if (pres) rows = rows.filter(r => r.id_registro_merito === pres.id_registro_merito)
     }
-    if (f.options || f.relation || f.type === 'boolean') return <Select key={f.key} {...props}>
-      <option value="">{f.optional ? 'Sin seleccionar' : 'Selecciona una opción'}</option>
-      {(f.relation ? rows.map(r => [String(r.id), relationLabel(f.relation!, r, choices)]) : f.options ?? [['true','Sí'],['false','No']]).map(([v, label]) => <option key={v} value={v}>{label}</option>)}
-    </Select>
+    if (f.options || f.relation || f.type === 'boolean') {
+      const selectOptions = f.relation
+        ? rows.map(r => [String(r.id), relationLabel(f.relation!, r, choices)])
+        : f.options
+          ? (editing && draft[f.key] && !f.options.some(([v]) => v === draft[f.key])
+              ? [[draft[f.key], draft[f.key]], ...f.options]
+              : f.options)
+          : [['true', 'Sí'], ['false', 'No']]
+      return <Select key={f.key} {...props}>
+        <option value="">{f.optional ? 'Sin seleccionar' : 'Selecciona una opción'}</option>
+        {selectOptions.map(([v, label]) => <option key={v} value={v}>{label}</option>)}
+      </Select>
+    }
     if (f.type === 'textarea') return <Textarea key={f.key} {...props} />
     const minStamp = !editing && f.key === 'fecha_limite'
       ? new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16)
@@ -267,11 +285,13 @@ export function Editor({ api, resource, row, choices, close, saved, allowDelete 
   const [confirmDelete, setConfirmDelete] = useState(false)
   const lock = useRef(false)
   const [error, setError] = useState('')
+  const conflictError = commissionConflictError(resource, draft, choices, !!row)
   return <Modal title={`${row ? 'Editar' : 'Registrar'} ${definition.singular}`} busy={busy} close={close}>
     <form className="ui-stack" onSubmit={async e => {
       e.preventDefault(); if (lock.current) return
       lock.current = true; setBusy(true); setError('')
       try {
+        if (conflictError) throw new Error(conflictError)
         const body = serialize(fields, draft, !!row)
         if (resource === 'convocatorias') {
           if (body.estado === '0' && body.fecha_cierre) throw new Error('Una convocatoria abierta debe tener la fecha de cierre vacía.')
@@ -316,8 +336,8 @@ export function Editor({ api, resource, row, choices, close, saved, allowDelete 
               onChange={e => setDraft({ ...draft, id_convocatoria: e.target.value, id_departamento: '' })}
             >
               <option value="">{facultyId ? 'Selecciona una convocatoria activa' : 'Elige primero una facultad'}</option>
-              {(choices.convocatorias ?? [])
-                .filter(c => row ? c.id === row.id_convocatoria : (String(c.estado) === '0' && Number(c.id_facultad) === Number(facultyId)))
+              {sortConvocatoriasDesc((choices.convocatorias ?? [])
+                .filter(c => row ? c.id === row.id_convocatoria : (String(c.estado) === '0' && Number(c.id_facultad) === Number(facultyId))))
                 .map(c => (
                   <option key={c.id} value={String(c.id)}>{relationLabel('convocatorias', c, choices)}</option>
                 ))}
@@ -326,10 +346,11 @@ export function Editor({ api, resource, row, choices, close, saved, allowDelete 
         )}
         <Fields fields={resource === 'comisiones' ? fields.filter(f => f.key !== 'id_convocatoria') : fields} draft={draft} setDraft={setDraft} choices={choices} editing={!!row} />
         {resource === 'meritos' && <details><summary>Datos para la calificación</summary><p>Completa solo las condiciones que acredita este mérito.</p><Fields fields={meritDetails} draft={extra} setDraft={setExtra} choices={{}} /></details>}
+        {conflictError && <Notice tone="danger">{conflictError}</Notice>}
         <FormFeedback error={error} />
         <div className="panel-header-row">
           <div className="ui-inline">
-            <Button type="submit">{busy ? 'Guardando…' : 'Guardar'}</Button>
+            <Button type="submit" disabled={!!conflictError}>{busy ? 'Guardando…' : 'Guardar'}</Button>
             <Button variant="secondary" onClick={close}>Cancelar</Button>
           </div>
           {row && (allowDelete || definition.remove) && !confirmDelete && (
@@ -361,8 +382,8 @@ export function ResourcePanel({ api, resource, writable = false, review = false,
     const relations = new Set(definition.fields.flatMap(f => f.relation ? [f.relation] : []))
     if (resource === 'presentaciones') for (const r of ['convocatorias','rubros','subrubros','items'] as const) relations.add(r)
     if (resource === 'comisiones') relations.add('facultades')
-    if (resource === 'miembros-comision') relations.add('departamentos')
-    if (resource === 'asignaciones-comision') for (const r of ['departamentos','convocatorias','legajos','docentes'] as const) relations.add(r)
+    if (resource === 'miembros-comision') for (const r of ['departamentos','convocatorias','postulaciones','legajos'] as const) relations.add(r)
+    if (resource === 'asignaciones-comision') for (const r of ['departamentos','convocatorias','legajos','docentes','miembros-comision','usuarios','asignaciones-comision'] as const) relations.add(r)
     if (resource === 'postulaciones') relations.add('docentes')
     if (resource === 'evaluaciones') for (const r of ['postulaciones','convocatorias','legajos','docentes','comisiones','departamentos'] as const) relations.add(r)
     if (resource === 'evaluaciones-merito' || resource === 'validaciones') relations.add('meritos')
@@ -397,7 +418,8 @@ export function ResourcePanel({ api, resource, writable = false, review = false,
       {writable && definition.create && <div className="ui-inline"><Button onClick={() => { setMessage(''); setEditor('new') }}>+ Añadir {definition.singular}</Button></div>}
       <Input label={`Buscar en ${definition.title.toLowerCase()}`} type="search" value={query} onChange={e => setQuery(e.target.value)} />
       {!remote.data.rows.length && <EmptyState title="No hay registros">Los registros aparecerán aquí cuando se guarden.</EmptyState>}
-      {remote.data.rows.filter(r => JSON.stringify(r).toLocaleLowerCase().includes(query.toLocaleLowerCase())).map(row => {
+      {(resource === 'convocatorias' ? sortConvocatoriasDesc(remote.data.rows) : remote.data.rows)
+        .filter(r => JSON.stringify(r).toLocaleLowerCase().includes(query.toLocaleLowerCase())).map(row => {
         const choices = remote.data!.choices
         const member = resource === 'miembros-comision' ? choices.usuarios?.find(u => u.id === row.id_usuario) : undefined
         const recordTitle = resource === 'convocatorias' && row.num_resolucion

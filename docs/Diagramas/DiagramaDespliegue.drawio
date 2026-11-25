@@ -1,0 +1,229 @@
+<mxfile host="Electron" compressed="false">
+  <diagram name="Diagrama de Despliegue (UML 1.x - Rational Rose)" id="EUkF7wLpJZFQaXkGsfvg">
+    <mxGraphModel dx="1303" dy="882" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2160" pageHeight="1080" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="pkg-externo" parent="1" style="shape=folder;fontStyle=0;spacingTop=8;tabWidth=220;tabHeight=42;tabPosition=left;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;fontFamily=Arial;fontSize=14;fillColor=#D5E8D4;strokeColor=#9673a6;strokeWidth=1.2;dashed=1;dashPattern=6 4;shadow=0;html=1;convertToSvg=1;svgWhiteSpace=wrap;fillStyle=solid;" value="1. Acceso Externo (Cliente)" vertex="1">
+          <mxGeometry height="842" width="410" x="40" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="node-dns" parent="1" style="shape=cube;size=18;flipH=1;whiteSpace=wrap;fillColor=#FFFFCC;strokeColor=#000000;strokeWidth=1.3;darkOpacity=0.05;darkOpacity2=0.09;shadow=0;gradientColor=none;fontSize=14;html=1;convertToSvg=1;svgWhiteSpace=wrap;fillStyle=solid;" value="" vertex="1">
+          <mxGeometry height="235" width="340" x="70" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="node-dns-hdr" parent="1" style="text;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;fillColor=none;strokeColor=none;html=1;convertToSvg=1;" value="&amp;lt;&amp;lt;Processor&amp;gt;&amp;gt;&lt;br&gt;DNS Institucional (unp.edu.pe)" vertex="1">
+          <mxGeometry height="44" width="318" x="72" y="157" as="geometry" />
+        </mxCell>
+        <mxCell id="node-dns-div" edge="1" parent="1" style="endArrow=none;strokeColor=#000000;strokeWidth=1.1;rounded=0;fontSize=14;html=1;convertToSvg=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="70" y="207" as="sourcePoint" />
+            <mxPoint x="392" y="207" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="comp-dns" parent="1" style="shape=module;align=center;verticalAlign=middle;spacingLeft=16;whiteSpace=wrap;jettyWidth=16;jettyHeight=8;fillColor=#FFFFE6;strokeColor=#000000;strokeWidth=1.1;fontFamily=Arial;fontSize=14;fontColor=#000000;shadow=0;gradientColor=none;html=1;convertToSvg=1;svgWhiteSpace=wrap;" value="&amp;lt;&amp;lt;executable&amp;gt;&amp;gt;&lt;br&gt;Servicio DNS&lt;br&gt;(legajos.unp.edu.pe)" vertex="1">
+          <mxGeometry height="96" width="260" x="100" y="234" as="geometry" />
+        </mxCell>
+        <mxCell id="node-cliente" parent="1" style="shape=cube;size=18;flipH=1;whiteSpace=wrap;fillColor=#FFFFCC;strokeColor=#000000;strokeWidth=1.3;darkOpacity=0.05;darkOpacity2=0.09;shadow=0;gradientColor=none;fontSize=14;html=1;convertToSvg=1;svgWhiteSpace=wrap;fillStyle=solid;align=center;verticalAlign=middle;fontFamily=Helvetica;fontColor=default;" value="" vertex="1">
+          <mxGeometry height="240" width="340" x="70" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="node-cliente-hdr" parent="1" style="text;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;fillColor=none;strokeColor=none;html=1;convertToSvg=1;" value="&amp;lt;&amp;lt;Processor&amp;gt;&amp;gt;&lt;br&gt;Estación Cliente (PC / Móvil)" vertex="1">
+          <mxGeometry height="44" width="318" x="72" y="557" as="geometry" />
+        </mxCell>
+        <mxCell id="node-cliente-div" edge="1" parent="1" style="endArrow=none;strokeColor=#000000;strokeWidth=1.1;rounded=0;fontSize=14;html=1;convertToSvg=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="70" y="607" as="sourcePoint" />
+            <mxPoint x="392" y="607" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="comp-browser" parent="1" style="shape=module;align=center;verticalAlign=middle;spacingLeft=16;whiteSpace=wrap;jettyWidth=16;jettyHeight=8;fillColor=#FFFFE6;strokeColor=#000000;strokeWidth=1.1;fontFamily=Arial;fontSize=14;fontColor=#000000;shadow=0;gradientColor=none;html=1;convertToSvg=1;svgWhiteSpace=wrap;" value="&amp;lt;&amp;lt;executable&amp;gt;&amp;gt;&lt;br&gt;Navegador Web&lt;br&gt;(Cliente HTTPS)" vertex="1">
+          <mxGeometry height="96" width="260" x="100" y="636" as="geometry" />
+        </mxCell>
+        <mxCell id="pkg-aws" parent="1" style="shape=folder;fontStyle=0;spacingTop=8;tabWidth=230;tabHeight=42;tabPosition=left;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;fontFamily=Arial;fontSize=14;fontColor=#000000;fillColor=#F0FDFA;strokeColor=#2DD4BF;strokeWidth=1.2;dashed=1;dashPattern=6 4;shadow=0;gradientColor=none;html=1;convertToSvg=1;svgWhiteSpace=wrap;" value="Infraestructura AWS (UNP)" vertex="1">
+          <mxGeometry height="842" width="1420" x="690" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="node-ec2" parent="1" style="shape=cube;size=20;flipH=1;whiteSpace=wrap;fillColor=#FFFFCC;strokeColor=#000000;strokeWidth=1.3;darkOpacity=0.05;darkOpacity2=0.09;shadow=0;gradientColor=none;fontSize=14;html=1;convertToSvg=1;svgWhiteSpace=wrap;fillStyle=solid;align=center;verticalAlign=middle;fontFamily=Helvetica;fontColor=default;" value="" vertex="1">
+          <mxGeometry height="630" width="610" x="725" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="node-ec2-hdr" parent="1" style="text;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;fillColor=none;strokeColor=none;html=1;convertToSvg=1;" value="&amp;lt;&amp;lt;Processor&amp;gt;&amp;gt;&lt;br&gt;2. Servidor de Aplicación (EC2 / Linux)" vertex="1">
+          <mxGeometry height="44" width="586" x="727" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="node-ec2-div" edge="1" parent="1" style="endArrow=none;strokeColor=#000000;strokeWidth=1.1;rounded=0;fontSize=14;html=1;convertToSvg=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="725" y="236" as="sourcePoint" />
+            <mxPoint x="1315" y="236" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="comp-proxy" parent="1" style="shape=module;align=center;verticalAlign=middle;spacingLeft=16;whiteSpace=wrap;jettyWidth=16;jettyHeight=8;fillColor=#FFFFE6;strokeColor=#000000;strokeWidth=1.1;fontFamily=Arial;fontSize=14;fontColor=#000000;shadow=0;gradientColor=none;html=1;convertToSvg=1;svgWhiteSpace=wrap;" value="&amp;lt;&amp;lt;executable&amp;gt;&amp;gt;&lt;br&gt;Proxy Inverso y TLS&lt;br&gt;(Nginx / Caddy :443)" vertex="1">
+          <mxGeometry height="105" width="225" x="748" y="435" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-frontend" parent="1" style="shape=module;align=center;verticalAlign=middle;spacingLeft=16;whiteSpace=wrap;jettyWidth=16;jettyHeight=8;fillColor=#FFFFE6;strokeColor=#000000;strokeWidth=1.1;fontFamily=Arial;fontSize=14;fontColor=#000000;shadow=0;gradientColor=none;html=1;convertToSvg=1;svgWhiteSpace=wrap;" value="&amp;lt;&amp;lt;file&amp;gt;&amp;gt;&lt;br&gt;Aplicación Web (React + Vite)&lt;br&gt;https://legajos.unp.edu.pe" vertex="1">
+          <mxGeometry height="105" width="242" x="1050" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-backend" parent="1" style="shape=module;align=center;verticalAlign=middle;spacingLeft=16;whiteSpace=wrap;jettyWidth=16;jettyHeight=8;fillColor=#FFFFE6;strokeColor=#000000;strokeWidth=1.1;fontFamily=Arial;fontSize=14;fontColor=#000000;shadow=0;gradientColor=none;html=1;convertToSvg=1;svgWhiteSpace=wrap;" value="&amp;lt;&amp;lt;executable&amp;gt;&amp;gt;&lt;br&gt;API Backend&lt;br&gt;(Rust + Axum :3000)" vertex="1">
+          <mxGeometry height="105" width="242" x="1050" y="575" as="geometry" />
+        </mxCell>
+        <mxCell id="dep-3a" edge="1" parent="1" source="comp-proxy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=5 4;startArrow=none;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.1;fontFamily=Arial;fontSize=14;fontColor=#000000;labelBackgroundColor=#FFFFCC;html=1;convertToSvg=1;" target="comp-frontend" value="&amp;lt;&amp;lt;HTTP&amp;gt;&amp;gt;&lt;br&gt;3a. Interfaz Web (/)">
+          <mxGeometry relative="1" x="0.28" y="22" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="860" y="342" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dep-3b" edge="1" parent="1" source="comp-proxy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=5 4;startArrow=none;endArrow=open;endFill=0;strokeColor=#000000;strokeWidth=1.1;fontFamily=Arial;fontSize=14;fontColor=#000000;labelBackgroundColor=#FFFFCC;html=1;convertToSvg=1;" target="comp-backend" value="&amp;lt;&amp;lt;HTTP :3000&amp;gt;&amp;gt;&lt;br&gt;3b. API REST (/api/*)&lt;br&gt;Cookie HttpOnly Secure">
+          <mxGeometry relative="1" x="0.28" y="-28" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="860" y="628" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="pkg-datos" parent="1" style="shape=folder;fontStyle=0;spacingTop=8;tabWidth=285;tabHeight=38;tabPosition=left;whiteSpace=wrap;align=left;verticalAlign=top;spacingLeft=12;fontFamily=Arial;fontSize=14;fillColor=#D5E8D4;strokeColor=#9673a6;strokeWidth=1.1;dashed=1;dashPattern=6 4;shadow=0;html=1;convertToSvg=1;svgWhiteSpace=wrap;fillStyle=solid;" value="3. Datos y Almacenamiento en la Nube" vertex="1">
+          <mxGeometry height="782" width="485" x="1595" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="node-db" parent="1" style="shape=cube;size=18;flipH=1;whiteSpace=wrap;fillColor=#FFFFCC;strokeColor=#000000;strokeWidth=1.3;darkOpacity=0.05;darkOpacity2=0.09;shadow=0;gradientColor=none;fontSize=14;html=1;convertToSvg=1;svgWhiteSpace=wrap;fillStyle=solid;align=center;verticalAlign=middle;fontFamily=Helvetica;fontColor=default;" value="" vertex="1">
+          <mxGeometry height="205" width="415" x="1630" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="node-db-hdr" parent="1" style="text;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;fillColor=none;strokeColor=none;html=1;convertToSvg=1;" value="&amp;lt;&amp;lt;Processor&amp;gt;&amp;gt;&lt;br&gt;Servidor de Base de Datos (AWS)" vertex="1">
+          <mxGeometry height="42" width="393" x="1632" y="191" as="geometry" />
+        </mxCell>
+        <mxCell id="node-db-div" edge="1" parent="1" style="endArrow=none;strokeColor=#000000;strokeWidth=1.1;rounded=0;fontSize=14;html=1;convertToSvg=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1630" y="239" as="sourcePoint" />
+            <mxPoint x="2027" y="239" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="comp-pg" parent="1" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=12;align=center;verticalAlign=middle;whiteSpace=wrap;fillColor=#FFFFE6;strokeColor=#000000;strokeWidth=1.1;fontFamily=Arial;fontSize=14;fontColor=#000000;shadow=0;gradientColor=none;html=1;convertToSvg=1;svgWhiteSpace=wrap;" value="&amp;lt;&amp;lt;database&amp;gt;&amp;gt;&lt;br&gt;PostgreSQL :5432&lt;br&gt;(Esquema app)" vertex="1">
+          <mxGeometry height="112" width="256" x="1700" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="node-ebs" parent="1" style="shape=cube;size=18;flipH=1;whiteSpace=wrap;fillColor=#FFFFCC;strokeColor=#000000;strokeWidth=1.3;darkOpacity=0.05;darkOpacity2=0.09;shadow=0;gradientColor=none;fontSize=14;html=1;convertToSvg=1;svgWhiteSpace=wrap;fillStyle=solid;align=center;verticalAlign=middle;fontFamily=Helvetica;fontColor=default;" value="" vertex="1">
+          <mxGeometry height="110" width="325" x="1675" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="node-ebs-lbl" parent="1" style="text;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=14;fontColor=default;fillColor=none;strokeColor=none;html=1;convertToSvg=1;" value="&amp;lt;&amp;lt;Device&amp;gt;&amp;gt;&lt;br&gt;Volumen EBS - pgdata&lt;br&gt;(Disco persistente de bloques)" vertex="1">
+          <mxGeometry height="72" width="303" x="1677" y="492" as="geometry" />
+        </mxCell>
+        <mxCell id="node-s3" parent="1" style="shape=cube;size=18;flipH=1;whiteSpace=wrap;fillColor=#FFFFCC;strokeColor=#000000;strokeWidth=1.3;darkOpacity=0.05;darkOpacity2=0.09;shadow=0;gradientColor=none;fontSize=14;html=1;convertToSvg=1;svgWhiteSpace=wrap;fillStyle=solid;align=center;verticalAlign=middle;fontFamily=Helvetica;fontColor=default;" value="" vertex="1">
+          <mxGeometry height="240" width="415" x="1630" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="node-s3-hdr" parent="1" style="text;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#000000;fillColor=none;strokeColor=none;html=1;convertToSvg=1;" value="&amp;lt;&amp;lt;Processor&amp;gt;&amp;gt;&lt;br&gt;Amazon S3 (Nube)" vertex="1">
+          <mxGeometry height="42" width="393" x="1632" y="656" as="geometry" />
+        </mxCell>
+        <mxCell id="node-s3-div" edge="1" parent="1" style="endArrow=none;strokeColor=#000000;strokeWidth=1.1;rounded=0;fontSize=14;html=1;convertToSvg=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1630" y="704" as="sourcePoint" />
+            <mxPoint x="2027" y="704" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="comp-s3-srv" parent="1" style="shape=module;align=center;verticalAlign=middle;spacingLeft=16;whiteSpace=wrap;jettyWidth=16;jettyHeight=8;fillColor=#FFFFE6;strokeColor=#000000;strokeWidth=1.1;fontFamily=Arial;fontSize=14;fontColor=#000000;shadow=0;gradientColor=none;html=1;convertToSvg=1;svgWhiteSpace=wrap;" value="&amp;lt;&amp;lt;executable&amp;gt;&amp;gt;&lt;br&gt;Servicio S3 (API HTTPS / IAM)" vertex="1">
+          <mxGeometry height="60" width="315" x="1672" y="718" as="geometry" />
+        </mxCell>
+        <mxCell id="comp-s3-files" parent="1" style="shape=module;align=center;verticalAlign=middle;spacingLeft=16;whiteSpace=wrap;jettyWidth=16;jettyHeight=8;fillColor=#FFFFE6;strokeColor=#000000;strokeWidth=1.1;fontFamily=Arial;fontSize=14;fontColor=#000000;shadow=0;gradientColor=none;html=1;convertToSvg=1;svgWhiteSpace=wrap;" value="&amp;lt;&amp;lt;file&amp;gt;&amp;gt;&lt;br&gt;Documentos de Legajo y Evidencias&lt;br&gt;(Bucket privado PDF / PNG)" vertex="1">
+          <mxGeometry height="66" width="315" x="1672" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="assoc-1" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;startArrow=none;endArrow=none;dashed=0;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=14;fontColor=#000000;labelBackgroundColor=#FAFAFA;html=1;convertToSvg=1;" value="&amp;lt;&amp;lt;DNS / UDP-TCP :53&amp;gt;&amp;gt;&lt;br&gt;1. Resolución DNS">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="235" y="535" as="sourcePoint" />
+            <mxPoint x="235" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc-1-m1" connectable="0" parent="assoc-1" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;fontFamily=Arial;fontSize=14;fontColor=#000000;labelBackgroundColor=none;html=1;convertToSvg=1;" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="-0.82" as="geometry">
+            <mxPoint x="-20" y="-2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc-1-m2" connectable="0" parent="assoc-1" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;fontFamily=Arial;fontSize=14;fontColor=#000000;labelBackgroundColor=none;html=1;convertToSvg=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.82" as="geometry">
+            <mxPoint x="-16" y="2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc-2" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;startArrow=none;endArrow=none;dashed=0;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=14;fontColor=#000000;labelBackgroundColor=#FFFFFF;html=1;convertToSvg=1;" value="&amp;lt;&amp;lt;HTTPS :443&amp;gt;&amp;gt;&lt;br&gt;2. Conexión web&lt;br&gt;(legajos.unp.edu.pe)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-28" as="offset" />
+            <mxPoint x="410" y="645" as="sourcePoint" />
+            <mxPoint x="725" y="645" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc-2-m1" connectable="0" parent="assoc-2" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;fontFamily=Arial;fontSize=14;fontColor=#000000;labelBackgroundColor=#FAFAFA;html=1;convertToSvg=1;" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="-0.88" as="geometry">
+            <mxPoint y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc-2-m2" connectable="0" parent="assoc-2" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;fontFamily=Arial;fontSize=14;fontColor=#000000;labelBackgroundColor=#FAFAFA;html=1;convertToSvg=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.88" as="geometry">
+            <mxPoint y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc-4" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;startArrow=none;endArrow=none;dashed=0;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=14;fontColor=#000000;labelBackgroundColor=#FAFAFA;html=1;convertToSvg=1;" value="&amp;lt;&amp;lt;TCP/IP :5432&amp;gt;&amp;gt;&lt;br&gt;4. Consultas y transacciones (SQLx)">
+          <mxGeometry relative="1" x="-0.12" y="-22" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1335" y="280" as="sourcePoint" />
+            <mxPoint x="1630" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc-4-m1" connectable="0" parent="assoc-4" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;fontFamily=Arial;fontSize=14;fontColor=#000000;labelBackgroundColor=none;html=1;convertToSvg=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.88" as="geometry">
+            <mxPoint y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc-4-m2" connectable="0" parent="assoc-4" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;fontFamily=Arial;fontSize=14;fontColor=#000000;labelBackgroundColor=none;html=1;convertToSvg=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.88" as="geometry">
+            <mxPoint y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc-ebs" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;startArrow=none;endArrow=none;dashed=0;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=14;fontColor=#000000;labelBackgroundColor=#FFFFFF;html=1;convertToSvg=1;" value="&amp;lt;&amp;lt;Block I/O (EBS)&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1830" y="375" as="sourcePoint" />
+            <mxPoint x="1830" y="465" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc-ebs-m1" connectable="0" parent="assoc-ebs" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;fontFamily=Arial;fontSize=14;fontColor=#000000;labelBackgroundColor=none;html=1;convertToSvg=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.74" as="geometry">
+            <mxPoint x="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc-ebs-m2" connectable="0" parent="assoc-ebs" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;fontFamily=Arial;fontSize=14;fontColor=#000000;labelBackgroundColor=none;html=1;convertToSvg=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.74" as="geometry">
+            <mxPoint x="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc-5" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;startArrow=none;endArrow=none;dashed=0;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=14;fontColor=#000000;labelBackgroundColor=#FAFAFA;html=1;convertToSvg=1;" value="&amp;lt;&amp;lt;HTTPS&amp;gt;&amp;gt;&lt;br&gt;5. Carga / descarga de PDFs&lt;br&gt;y evidencias (SDK S3)">
+          <mxGeometry relative="1" x="-0.12" y="-28" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="1335" y="730" as="sourcePoint" />
+            <mxPoint x="1630" y="730" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc-5-m1" connectable="0" parent="assoc-5" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;fontFamily=Arial;fontSize=14;fontColor=#000000;labelBackgroundColor=none;html=1;convertToSvg=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.88" as="geometry">
+            <mxPoint y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc-5-m2" connectable="0" parent="assoc-5" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;fontFamily=Arial;fontSize=14;fontColor=#000000;labelBackgroundColor=none;html=1;convertToSvg=1;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.88" as="geometry">
+            <mxPoint y="14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc-6" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;startArrow=none;endArrow=none;dashed=0;strokeColor=#000000;strokeWidth=1.4;fontFamily=Arial;fontSize=14;fontColor=#000000;labelBackgroundColor=#FFFFFF;html=1;convertToSvg=1;" value="&amp;lt;&amp;lt;HTTPS&amp;gt;&amp;gt;&lt;br&gt;6. Descarga / subida directa (URL prefirmada opcional)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+            <Array as="points">
+              <mxPoint x="235" y="985" />
+              <mxPoint x="1830" y="985" />
+            </Array>
+            <mxPoint x="235" y="775" as="sourcePoint" />
+            <mxPoint x="1830" y="875" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc-6-m1" connectable="0" parent="assoc-6" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;fontFamily=Arial;fontSize=14;fontColor=#000000;labelBackgroundColor=#FAFAFA;html=1;convertToSvg=1;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="-0.95" as="geometry">
+            <mxPoint x="-22" y="2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="assoc-6-m2" connectable="0" parent="assoc-6" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;fontFamily=Arial;fontSize=14;fontColor=#000000;labelBackgroundColor=#FFFFFF;html=1;convertToSvg=1;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="0.96" as="geometry">
+            <mxPoint x="-24" y="2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

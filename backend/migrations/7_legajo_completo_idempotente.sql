@@ -4,7 +4,7 @@ CREATE OR REPLACE PROCEDURE app.sp_registrar_legajo_completo(
     p_docente INT, p_fecha DATE, p_meritos JSONB, p_usuario INT, p_sesion BIGINT,
     INOUT p_resultado JSONB DEFAULT NULL
 ) LANGUAGE plpgsql SET search_path = pg_catalog, app, pg_temp AS $$
-DECLARE m JSONB; v RECORD; legajo_id INT; merito_id INT; version_id SMALLINT;
+DECLARE m JSONB; v RECORD; legajo_id INT; merito_id INT; version_id INT;
     resultado_meritos JSONB := '[]'; versiones JSONB; auditado JSONB;
 BEGIN
     UPDATE app.ControlReglasImplementacion SET marca = NOT marca WHERE id;
@@ -36,12 +36,13 @@ BEGIN
             (m->>'tipoDocumento')::SMALLINT, (m->'datosEspecificos')::JSON) RETURNING id INTO merito_id;
         versiones := '[]';
         FOR v IN SELECT value, ordinality FROM jsonb_array_elements(m->'versiones') WITH ORDINALITY LOOP
-            IF NULLIF(btrim(v.value->>'nombreArchivo'), '') IS NULL OR NULLIF(btrim(v.value->>'rutaArchivo'), '') IS NULL THEN
-                RAISE EXCEPTION 'Cada versión requiere nombreArchivo y rutaArchivo.';
+            IF NULLIF(btrim(v.value->>'nombreArchivo'), '') IS NULL
+              OR NULLIF(btrim(COALESCE(v.value->>'rutaDocumento', v.value->>'rutaArchivo')), '') IS NULL THEN
+                RAISE EXCEPTION 'Cada versión requiere nombreArchivo y rutaDocumento.';
             END IF;
-            INSERT INTO app.VersionDocumento(idRegistroMerito, numeroVersion, nombreArchivo, rutaArchivo)
+            INSERT INTO app.VersionDocumento(idRegistroMerito, numeroVersion, nombreArchivo, rutaDocumento)
             VALUES(merito_id, COALESCE((v.value->>'numeroVersion')::SMALLINT, v.ordinality::SMALLINT),
-                v.value->>'nombreArchivo', v.value->>'rutaArchivo') RETURNING id INTO version_id;
+                v.value->>'nombreArchivo', COALESCE(v.value->>'rutaDocumento', v.value->>'rutaArchivo')) RETURNING id INTO version_id;
             versiones := versiones || jsonb_build_array(version_id);
         END LOOP;
         resultado_meritos := resultado_meritos || jsonb_build_array(jsonb_build_object('idRegistroMerito', merito_id, 'versiones', versiones));
