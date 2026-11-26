@@ -93,7 +93,7 @@ test('las rutas son tareas, conservan expediente y aceptan enlaces anteriores', 
   assert.equal(readRoute('#/consultar-resultados').id, 'resultados')
   assert.equal(readRoute('').id, 'inicio')
   assert.equal(readRoute('#/no-existe').id, null)
-  assert.deepEqual(menuFor('Docente'), ['inicio', 'registro', 'subsanacion', 'resultados'])
+  assert.deepEqual(menuFor('Docente'), ['inicio', 'registro', 'presentacion', 'resultados'])
 })
 
 test('los permisos consideran rol, actividad y departamento', () => {

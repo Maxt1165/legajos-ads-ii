@@ -43,7 +43,7 @@ export function MeritEditor({ records, save, access }: { records: Records; save:
       {access.allowed && index !== 4 && <form className="ui-stack" onSubmit={e => {
         e.preventDefault(); setError('')
         if (!isMeritItem(form.itemId, index)) { setError('Selecciona un ítem y, si tiene hijos, un subítem.'); return }
-        if (!form.description.trim() || !form.institution.trim() || !form.date) { setError('Completa la descripción, institución y fecha.'); return }
+        if (!form.description.trim() || !form.institution.trim() || !form.date) { setError('Completa el título descriptivo, la institución y la fecha.'); return }
         const merit: Merit = { ...form, description: form.description.trim(), institution: form.institution.trim(), id: editing ?? crypto.randomUUID(), rubric: index, files }
         try { save({ ...records, merits: [...records.merits.filter(m => m.id !== editing), merit] }) }
         catch (cause) { setError((cause as Error).message); return }
@@ -66,7 +66,7 @@ export function MeritEditor({ records, save, access }: { records: Records; save:
             <Input label="Institución o entidad emisora" required value={form.institution} onChange={e => setDraft({ ...draft, form: { ...form, institution: e.target.value } })} />
             <Input label="Duración, cantidad o nivel" hint="Horas, años de ejercicio, número de tesis o nivel de idioma, según corresponda." value={form.quantity} onChange={e => setDraft({ ...draft, form: { ...form, quantity: e.target.value } })} />
           </div>
-          <Textarea label="Descripción del mérito" required value={form.description} onChange={e => setDraft({ ...draft, form: { ...form, description: e.target.value } })} />
+          <Textarea label="Título descriptivo del mérito" hint="Indica brevemente qué estás subiendo; usa el nombre del subrubro o ítem seleccionado." required value={form.description} onChange={e => setDraft({ ...draft, form: { ...form, description: e.target.value } })} />
           <Input label="Adjuntar o reemplazar evidencia" type="file" accept="application/pdf,image/png,image/jpeg" hint="PDF, PNG o JPG; máximo 2 MB por archivo. Cada reemplazo conserva la versión anterior." onChange={async e => {
             const file = e.target.files?.[0]; if (!file) return
             setReading(true); setError('')

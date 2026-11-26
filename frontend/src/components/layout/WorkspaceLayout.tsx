@@ -11,7 +11,7 @@ type Props = {
   titleRef: Ref<HTMLHeadingElement>; notice: string; pendingObservations: number;
   signOut: () => Promise<void>; children: ReactNode;
 }
-export function WorkspaceLayout({ actor, role, view: _view, menuActive, active, mobileMenu, setMobileMenu, titleRef, notice, pendingObservations, signOut, children }: Props) {
+export function WorkspaceLayout({ actor, role, menuActive, active, mobileMenu, setMobileMenu, titleRef, notice, pendingObservations, signOut, children }: Props) {
   return <div className="workspace-shell">
     <a className="skip-link" href="#main-content" onClick={event => {
       event.preventDefault(); document.getElementById('main-content')?.focus()
@@ -30,13 +30,6 @@ export function WorkspaceLayout({ actor, role, view: _view, menuActive, active, 
             <Badge tone="warning">{pendingObservations}</Badge>}
         </a>)}
       </nav>
-      <div className="sidebar-bottom">
-        <Button variant="ghost" onClick={() => { void signOut() }}>Cerrar sesión</Button>
-        <div className="sidebar-person">
-          <span className="avatar" aria-hidden="true">{initials(actor.name)}</span>
-          <div><strong>{actor.name}</strong><span>{role}</span></div>
-        </div>
-      </div>
     </aside>
     <div className="workspace-main">
       <header className="topbar">
@@ -46,7 +39,10 @@ export function WorkspaceLayout({ actor, role, view: _view, menuActive, active, 
           <p><a href={href('inicio')}>Legajos</a><span aria-hidden="true"> / </span>{active?.title ?? 'Página no encontrada'}</p>
         </div>
         <div className="ui-inline">
-          <span className="ui-muted">{actor.name} · {role}</span>
+          <div className="sidebar-person">
+            <span className="avatar" aria-hidden="true">{initials(actor.name)}</span>
+            <div><strong>{actor.name}</strong><span>{role}</span></div>
+          </div>
           <Button variant="secondary" onClick={() => { void signOut() }}>Cerrar sesión</Button>
         </div>
       </header>

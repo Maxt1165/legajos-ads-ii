@@ -1,11 +1,5 @@
 -- =============================================================================
 -- Grupo: TABLA DE CALIFICACIONES
--- Orden de ejecución: 01 -> 02 -> 03 -> 04 -> 05 -> 06
--- Tablas del modelo: TablaCalificaciones, Rubro, SubRubro, Item
--- Fuente normativa: docs/Legajos_KBase/01-Contexto/Tabla_de_Calificaciones.md
--- Alineado a: backend/migrations/1_tablas.sql y 6_versionado_tablas_calificaciones.sql
--- Nota: la carga inicial de la tabla de calificaciones ya no vive en
---       backend/migrations/; debe ejecutarse este script antes de 02..06.
 -- =============================================================================
 
 BEGIN;

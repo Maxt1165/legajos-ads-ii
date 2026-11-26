@@ -3,7 +3,7 @@ import type { Role } from '../features/admin/model.ts'
 export const routes = [
   { id: 'inicio', path: '/inicio', title: 'Inicio', description: 'Tu espacio de trabajo para acompañar cada etapa del legajo docente.' },
   { id: 'registro', path: '/mi-legajo', title: 'Mi legajo', description: 'Organiza tus méritos y la documentación que los acredita.' },
-  { id: 'presentacion', path: '/mi-legajo/presentacion', title: 'Presentar legajo', description: 'Revisa tus evidencias y confirma la presentación a una convocatoria.' },
+  { id: 'presentacion', path: '/mi-legajo/presentacion', title: 'Convocatorias', description: 'Revisa tus evidencias y confirma la presentación a una convocatoria.' },
   { id: 'estado', path: '/mi-legajo/seguimiento', title: 'Seguimiento del legajo', description: 'Consulta el avance del proceso y las observaciones de la comisión.' },
   { id: 'subsanacion', path: '/subsanaciones', title: 'Subsanaciones', description: 'Responde a las observaciones y remite las versiones corregidas.' },
   { id: 'resultados', path: '/resultados', title: 'Mis resultados', description: 'Consulta los puntajes publicados y el detalle de tu evaluación.' },
@@ -26,7 +26,11 @@ export function readRoute(hash = window.location.hash) {
   const id = routes.find(r => r.path === path)?.id ?? aliases[path] ?? (path === '' || path === '/' ? 'inicio' : null)
   return { id, teacherId: new URLSearchParams(query).get('docente') }
 }
+export function readRouteParam(key: string, hash = window.location.hash) {
+  const [, query] = hash.replace(/^#/, '').split('?')
+  return new URLSearchParams(query).get(key)
+}
 export function href(id: RouteId, teacherId?: string) {
   return `#${routes.find(r => r.id === id)!.path}${teacherId ? `?docente=${encodeURIComponent(teacherId)}` : ''}`
 }
-export const menuFor = (role: Role): RouteId[] => role === 'Docente' ? ['inicio', 'registro', 'subsanacion', 'resultados'] : role === 'Administrador' ? ['inicio', 'usuarios', 'docentes', 'procesos', 'tabla', 'informes', 'actividad'] : ['inicio', 'consulta', 'documentos', 'calificacion', 'informes', 'actividad']
+export const menuFor = (role: Role): RouteId[] => role === 'Docente' ? ['inicio', 'registro', 'presentacion', 'resultados'] : role === 'Administrador' ? ['inicio', 'usuarios', 'docentes', 'procesos', 'tabla', 'informes', 'actividad'] : ['inicio', 'consulta', 'documentos', 'calificacion', 'informes', 'actividad']

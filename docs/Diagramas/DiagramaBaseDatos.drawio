@@ -1,6 +1,6 @@
 <mxfile host="Electron" agent="Claude">
   <diagram id="legajos-single-page" name="Diagrama de clases">
-    <mxGraphModel dx="7148" dy="460" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3200" pageHeight="2200" background="none" math="0" shadow="0">
+    <mxGraphModel dx="6905" dy="341" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3200" pageHeight="2200" background="none" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -26,7 +26,7 @@
           <mxGeometry height="396" width="450" x="-5380" y="1254" as="geometry" />
         </mxCell>
         <mxCell id="class_Facultad" parent="1" style="shape=table;startSize=34;container=1;collapsible=1;childLayout=tableLayout;fixedRows=1;rowLines=0;fontStyle=1;align=center;resizeLast=1;rounded=1;roundedPerimeter=1;glass=0;shadow=1;swimlaneFillColor=none;gradientColor=none;strokeWidth=2;perimeterSpacing=1;multiple=0;fontFamily=Ubuntu;arcSize=50;convertToSvg=1;html=1;" value="Facultad" vertex="1">
-          <mxGeometry height="124" width="296" x="-4826" y="250" as="geometry" />
+          <mxGeometry height="94" width="296" x="-4826" y="250" as="geometry" />
         </mxCell>
         <mxCell id="3T5rcc9nSkI2l16YNhjz-32" parent="class_Facultad" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;fontFamily=Ubuntu;convertToSvg=1;html=1;" value="" vertex="1">
           <mxGeometry height="30" width="296" y="34" as="geometry" />
@@ -46,26 +46,8 @@
             <mxRectangle height="30" width="116" as="alternateBounds" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="class_Facultad_dbrow_0" parent="class_Facultad" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;fontFamily=Ubuntu;convertToSvg=1;html=1;" value="" vertex="1">
-          <mxGeometry height="30" width="296" y="64" as="geometry" />
-        </mxCell>
-        <mxCell id="class_Facultad_dbrow_0_col_0" parent="class_Facultad_dbrow_0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;editable=1;overflow=hidden;whiteSpace=wrap;fontFamily=Ubuntu;fontSize=14;textShadow=0;labelBorderColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="NN U" vertex="1">
-          <mxGeometry height="30" width="58" as="geometry">
-            <mxRectangle height="30" width="58" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="class_Facultad_dbrow_0_col_1" parent="class_Facultad_dbrow_0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;fontFamily=Ubuntu;fontSize=14;textShadow=0;labelBorderColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="codigoFacultad" vertex="1">
-          <mxGeometry height="30" width="122" x="58" as="geometry">
-            <mxRectangle height="30" width="122" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="class_Facultad_dbrow_0_col_2" parent="class_Facultad_dbrow_0" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;align=left;spacingLeft=6;overflow=hidden;whiteSpace=wrap;fontFamily=Ubuntu;fontSize=14;textShadow=0;labelBorderColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="CHAR(3)" vertex="1">
-          <mxGeometry height="30" width="116" x="180" as="geometry">
-            <mxRectangle height="30" width="116" as="alternateBounds" />
-          </mxGeometry>
-        </mxCell>
         <mxCell id="class_Facultad_dbrow_1" parent="class_Facultad" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;fillColor=none;collapsible=0;dropTarget=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;top=0;left=0;right=0;bottom=0;fontFamily=Ubuntu;convertToSvg=1;html=1;" value="" vertex="1">
-          <mxGeometry height="30" width="296" y="94" as="geometry" />
+          <mxGeometry height="30" width="296" y="64" as="geometry" />
         </mxCell>
         <mxCell id="class_Facultad_dbrow_1_col_0" parent="class_Facultad_dbrow_1" style="shape=partialRectangle;connectable=0;fillColor=none;top=0;left=0;bottom=0;right=0;editable=1;overflow=hidden;whiteSpace=wrap;fontFamily=Ubuntu;fontSize=14;textShadow=0;labelBorderColor=none;convertToSvg=1;svgWhiteSpace=wrap;html=1;" value="NN U" vertex="1">
           <mxGeometry height="30" width="58" as="geometry">

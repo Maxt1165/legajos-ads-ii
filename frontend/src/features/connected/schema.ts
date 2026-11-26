@@ -44,7 +44,7 @@ export const definitions: Record<Resource, Definition> = {
   },
   'asignaciones-comision': { title: 'Asignaciones de expedientes', singular: 'asignación', create: true, fields: [rel('id_postulacion','Postulación','postulaciones'), rel('id_comision','Comisión','comisiones'), date('fecha','Fecha')] },
   legajos: { title: 'Legajos', singular: 'legajo', fields: [rel('id_docente','Docente','docentes'),date('fecha_apertura','Apertura')] },
-  meritos: { title: 'Méritos', singular: 'mérito', create: true, edit: true, remove: true, fields: [rel('id_legajo','Legajo','legajos'), text('descripcion','Descripción'), date('fecha_merito','Fecha del mérito'), rel('tipo_documento','Tipo de documento','tipos-documento',true)] },
+  meritos: { title: 'Méritos', singular: 'mérito', create: true, edit: true, remove: true, fields: [rel('id_legajo','Legajo','legajos'), { ...text('descripcion','Título descriptivo del mérito'), hint: 'Indica brevemente qué estás subiendo; usa el nombre del subrubro o ítem seleccionado.' }, date('fecha_merito','Fecha del mérito'), rel('tipo_documento','Tipo de documento','tipos-documento',true)] },
   documentos: { title: 'Versiones de documentos', singular: 'versión de documento', create: true, remove: true, fields: [rel('id_registro_merito','Mérito','meritos'), { ...field('numero_version','Número de versión','number'), min: 1 }, text('nombre_archivo','Nombre del archivo'), { ...text('ruta_archivo','Referencia del archivo'), hint: 'Solo metadatos/ruta (ej. documentos/archivo.pdf), sin carga binaria.' }] },
   postulaciones: { title: 'Postulaciones', singular: 'postulación', create: true, fields: [rel('id_convocatoria','Convocatoria','convocatorias'),rel('id_legajo','Legajo','legajos'),options('categoria_solicitada','Categoría solicitada',['ASOCIADO','PRINCIPAL'],true)] },
   presentaciones: { title: 'Méritos presentados', singular: 'presentación de mérito', create: true, fields: [rel('id_postulacion','Postulación','postulaciones'),rel('id_registro_merito','Mérito','meritos'),rel('id_version_doc','Versión del documento','documentos'), rel('id_sub_rubro','Subrubro (si no tiene ítems)','subrubros',true),rel('id_item','Ítem','items',true),{ ...field('cantidad_declarada','Cantidad declarada','number'), min: 1, step: '1' }] },
@@ -184,9 +184,14 @@ export function commissionConflictError(
   if (resource === 'asignaciones-comision') {
     const postulacion = choices.postulaciones?.find(p => Number(p.id) === Number(draft.id_postulacion))
     const legajo = postulacion ? choices.legajos?.find(l => Number(l.id) === Number(postulacion.id_legajo)) : undefined
+    const docente = legajo ? choices.docentes?.find(d => Number(d.id) === Number(legajo.id_docente)) : undefined
     const docenteId = legajo?.id_docente != null ? Number(legajo.id_docente) : null
     const comisionId = Number(draft.id_comision)
     if (docenteId == null || !comisionId) return null
+    const comision = choices.comisiones?.find(c => Number(c.id) === comisionId)
+    if (docente?.id_departamento != null && comision?.id_departamento != null && Number(docente.id_departamento) !== Number(comision.id_departamento)) {
+      return 'El departamento académico del docente postulante no coincide con el departamento de la comisión evaluadora.'
+    }
     const conflicts = (choices['miembros-comision'] ?? []).some(m => {
       if (Number(m.id_comision) !== comisionId) return false
       if (m.fecha_termino && String(m.fecha_termino) <= todayIso) return false

@@ -8,7 +8,7 @@ import { CalculationResultView } from './ResultReportView'
 import { rowLabel } from './schema'
 import { belongsToRubro } from './evaluationModel'
 
-export function Evaluation({ api }: { api: Api }) {
+export function Evaluation({ api, selectedId, assignmentId, onCreated }: { api: Api; selectedId?: string; assignmentId?: number; onCreated?: (id: number) => void }) {
   const load = useCallback(async () => {
     const [evaluaciones, asignaciones, postulaciones, convocatorias, legajos, docentes] = await Promise.all([
       api.all('evaluaciones'),
@@ -21,7 +21,8 @@ export function Evaluation({ api }: { api: Api }) {
     return { evaluaciones, asignaciones, postulaciones, convocatorias, legajos, docentes }
   }, [api])
   const remote = useApiRemote(api, load)
-  const [selected, select] = useState('')
+  const [selected, select] = useState(selectedId ?? '')
+  const activeId = selectedId !== undefined ? selectedId : selected
   const labelFor = (e: Row) => {
     const assign = remote.data?.asignaciones.find(a => a.id === e.id_comision_asignada)
     const post = assign ? remote.data?.postulaciones.find(p => p.id === assign.id_postulacion) : undefined
@@ -33,30 +34,59 @@ export function Evaluation({ api }: { api: Api }) {
     const statusText = e.fecha_conclusion ? 'Concluida' : 'Pendiente'
     return `${teacherName}${convText} · ${statusText}`
   }
+  if (selectedId !== undefined || assignmentId !== undefined) {
+    if (!activeId && assignmentId === undefined) return null
+    return <EvaluationDetail key={activeId || `asig-${assignmentId}`} api={api} id={activeId ? Number(activeId) : undefined} assignmentId={assignmentId} onCreated={onCreated} />
+  }
   return <div className="ui-stack"><Panel className="ui-stack"><h2>Calificar expediente</h2><RemoteStatus {...remote} />
-    {remote.data && <Select label="Evaluación" value={selected} onChange={e => select(e.target.value)}><option value="">Selecciona una evaluación</option>{remote.data.evaluaciones.map(e => <option key={e.id} value={e.id}>{labelFor(e)}</option>)}</Select>}
-    {!remote.data?.evaluaciones.length && !remote.loading && !remote.error && <Notice>Inicia una evaluación sobre un expediente asignado para poder calificarlo.</Notice>}
-  </Panel>{selected && <EvaluationDetail key={selected} api={api} id={Number(selected)} />}</div>
+    {remote.data && <Select label="Evaluación" value={activeId} onChange={e => select(e.target.value)}><option value="">Selecciona una evaluación</option>{remote.data.evaluaciones.map(e => <option key={e.id} value={e.id}>{labelFor(e)}</option>)}</Select>}
+    {!remote.data?.evaluaciones.length && !remote.loading && !remote.error && <Notice>Selecciona un expediente asignado y califica al menos un rubro para iniciar la evaluación.</Notice>}
+  </Panel>{activeId && <EvaluationDetail key={activeId} api={api} id={Number(activeId)} />}</div>
 }
-function EvaluationDetail({ api, id }: { api: Api; id: number }) {
+function EvaluationDetail({ api, id, assignmentId, onCreated }: { api: Api; id?: number; assignmentId?: number; onCreated?: (id: number) => void }) {
   const load = useCallback(async () => {
-    const evaluation = await api.get('evaluaciones', id)
-    const assignment = await api.get('asignaciones-comision', Number(evaluation.id_comision_asignada))
+    const evaluation = id !== undefined ? await api.get('evaluaciones', id) : null
+    const effectiveAsigId = evaluation ? Number(evaluation.id_comision_asignada) : assignmentId
+    if (effectiveAsigId === undefined) throw new Error('Expediente asignado no especificado.')
+    const assignment = await api.get('asignaciones-comision', effectiveAsigId)
     const postulation = await api.get('postulaciones', Number(assignment.id_postulacion))
     const convocatoria = await api.get('convocatorias', Number(postulation.id_convocatoria))
-    const [catalog, presentations, merits, proofs, scores] = await Promise.all([api.catalogo(Number(convocatoria.id_tabla_calificacion)), api.all('presentaciones', { id_postulacion: postulation.id }), api.all('meritos', { id_legajo: Number(postulation.id_legajo) }), api.all('pruebas', { id_evaluacion_legajo: id }), api.all('evaluaciones-merito', { id_evaluacion_legajo: id })])
-    return { evaluation, catalog, presentations, merits, proofs, scores }
-  }, [api, id])
+    const [catalog, presentations, merits, proofs, scores] = await Promise.all([
+      api.catalogo(Number(convocatoria.id_tabla_calificacion)),
+      api.all('presentaciones', { id_postulacion: postulation.id }),
+      api.all('meritos', { id_legajo: Number(postulation.id_legajo) }),
+      id !== undefined ? api.all('pruebas', { id_evaluacion_legajo: id }) : Promise.resolve([] as Row[]),
+      id !== undefined ? api.all('evaluaciones-merito', { id_evaluacion_legajo: id }) : Promise.resolve([] as Row[]),
+    ])
+    return { evaluation, effectiveAsigId, catalog, presentations, merits, proofs, scores }
+  }, [api, id, assignmentId])
   const remote = useApiRemote(api, load)
   const [result, setResult] = useState<Json | undefined>()
   const [closing, setClosing] = useState(false)
   const [rubroNumber, setRubroNumber] = useState('')
+  const [subrubroId, setSubrubroId] = useState('')
+  const [itemId, setItemId] = useState('')
   const [feedback, setFeedback] = useState('')
+  const [createdEvalId, setCreatedEvalId] = useState<number | undefined>(id)
+  const activeEvalId = id ?? createdEvalId
+  const selectedRubro = remote.data?.catalog.rubros.find(r => String(r.numero) === rubroNumber)
+  const selectedSubrubro = selectedRubro?.subrubros.find(s => String(s.id) === subrubroId)
+  const subrubroItems = selectedSubrubro?.items ?? []
   useEffect(() => {
     if (!feedback) return
     const timer = window.setTimeout(() => setFeedback(''), 4000)
     return () => window.clearTimeout(timer)
   }, [feedback])
+  const ensureEvalId = useCallback(async () => {
+    if (activeEvalId !== undefined) return activeEvalId
+    const effectiveAsigId = remote.data?.effectiveAsigId ?? assignmentId
+    if (effectiveAsigId === undefined) throw new Error('No se encontró la asignación del expediente.')
+    const created = await api.create('evaluaciones', { id_comision_asignada: effectiveAsigId })
+    const newId = Number(created.id)
+    setCreatedEvalId(newId)
+    onCreated?.(newId)
+    return newId
+  }, [activeEvalId, api, assignmentId, onCreated, remote.data?.effectiveAsigId])
   return <div className="ui-stack"><RemoteStatus {...remote} />
     <FormFeedback message={feedback} />
     {result !== undefined && <Panel className="ui-stack"><h2>Resultado del cálculo</h2><CalculationResultView value={result} /></Panel>}
@@ -67,31 +97,111 @@ function EvaluationDetail({ api, id }: { api: Api; id: number }) {
           <p className="ui-muted">Puntaje mínimo requerido: {String(remote.data.catalog.tabla.puntaje_minimo ?? 55)} pts</p>
         </div>
         <div className="ui-inline">
-          <Badge tone="info">Puntaje total: {String(remote.data.evaluation.puntaje_total ?? 'Pendiente')}</Badge>
-          <Badge tone={remote.data.evaluation.fecha_conclusion ? 'success' : 'neutral'}>{remote.data.evaluation.fecha_conclusion ? 'Evaluación concluida' : 'Evaluación abierta'}</Badge>
+          <Badge tone="info">Puntaje total: {String(remote.data.evaluation?.puntaje_total ?? 'Pendiente')}</Badge>
+          <Badge tone={remote.data.evaluation?.fecha_conclusion ? 'success' : 'neutral'}>
+            {remote.data.evaluation ? (remote.data.evaluation.fecha_conclusion ? 'Evaluación concluida' : 'Evaluación abierta') : 'Sin iniciar'}
+          </Badge>
         </div>
       </div>
     </Panel>
-      {!remote.data.evaluation.fecha_conclusion && <>
-        <Select label="Rubro a calificar" value={rubroNumber} onChange={e => setRubroNumber(e.target.value)}><option value="">Selecciona un rubro</option>{remote.data.catalog.rubros.map(r => <option key={r.id} value={r.numero}>{r.numero}. {r.denominacion}</option>)}</Select>
-        {remote.data.catalog.rubros.filter(r => String(r.numero) === rubroNumber).map(rubro => <RubricForm key={rubro.id} api={api} id={id} rubro={rubro} presentations={remote.data!.presentations.filter(p => belongsToRubro(p, rubro))} merits={remote.data!.merits} proofs={remote.data!.proofs} scores={remote.data!.scores} saved={value => { setResult(value); setFeedback('Calificación del rubro actualizada.'); api.invalidate(); remote.reload() }} />)}
-        <Action label="Recalcular total" run={async () => { setResult(await api.recalcular(id)); setFeedback('Puntaje total recalculado.'); api.invalidate(); remote.reload() }} />
-        {typeof result === 'object' && result !== null && !Array.isArray(result) && Number(result.pendientes ?? 0) > 0 && (
-          <Notice tone="warning">Quedan {String(result.pendientes)} elemento(s) pendiente(s) por validar o calificar (incluidos todos los ítems de pruebas registradas) antes de poder concluir.</Notice>
-        )}
-        <Button onClick={() => setClosing(true)}>Concluir evaluación y emitir informe</Button>
+      {!remote.data.evaluation?.fecha_conclusion && <>
+        <div className="grid items-start gap-4 md:grid-cols-3">
+          <Select
+            label="Rubro a calificar"
+            value={rubroNumber}
+            onChange={e => {
+              setRubroNumber(e.target.value)
+              setSubrubroId('')
+              setItemId('')
+            }}
+          >
+            <option value="">Selecciona un rubro</option>
+            {remote.data.catalog.rubros.map(r => (
+              <option key={r.id} value={r.numero}>
+                {r.numero}. {r.denominacion}
+              </option>
+            ))}
+          </Select>
+          {selectedRubro && selectedRubro.subrubros.length > 0 && (
+            <Select
+              label="Filtrar por subrubro"
+              value={subrubroId}
+              onChange={e => {
+                setSubrubroId(e.target.value)
+                setItemId('')
+              }}
+            >
+              <option value="">Todos los subrubros</option>
+              {selectedRubro.subrubros.map(s => <option key={s.id} value={String(s.id)}>{s.descripcion}</option>)}
+            </Select>
+          )}
+          {subrubroItems.length > 0 && (
+            <Select
+              label="Filtrar por ítem"
+              value={itemId}
+              onChange={e => setItemId(e.target.value)}
+            >
+              <option value="">Todos los ítems</option>
+              {subrubroItems.map(i => <option key={i.id} value={String(i.id)}>{i.descripcion}</option>)}
+            </Select>
+          )}
+        </div>
+        {selectedRubro && (() => {
+          const itemIdsOfSub = new Set(subrubroItems.map(i => Number(i.id)))
+          const rubroPres = remote.data!.presentations.filter(p => {
+            if (!belongsToRubro(p, selectedRubro)) return false
+            if (subrubroId) {
+              const matchesSub = p.id_sub_rubro != null ? String(p.id_sub_rubro) === subrubroId : itemIdsOfSub.has(Number(p.id_item))
+              if (!matchesSub) return false
+            }
+            if (itemId && String(p.id_item ?? '') !== itemId) return false
+            return true
+          })
+          return (
+            <RubricForm
+              key={selectedRubro.id}
+              api={api}
+              ensureEvalId={ensureEvalId}
+              rubro={selectedRubro}
+              subrubroFilter={subrubroId}
+              itemFilter={itemId}
+              presentations={rubroPres}
+              merits={remote.data!.merits}
+              proofs={remote.data!.proofs}
+              scores={remote.data!.scores}
+              saved={value => { setResult(value); setFeedback('Calificación del rubro actualizada.'); api.invalidate(); remote.reload() }}
+            />
+          )
+        })()}
+        {activeEvalId !== undefined && <>
+          <Action label="Recalcular total" run={async () => { setResult(await api.recalcular(activeEvalId)); setFeedback('Puntaje total recalculado.'); api.invalidate(); remote.reload() }} />
+          {typeof result === 'object' && result !== null && !Array.isArray(result) && Number(result.pendientes ?? 0) > 0 && (
+            <Notice tone="warning">Quedan {String(result.pendientes)} elemento(s) pendiente(s) por validar o calificar (incluidos todos los ítems de pruebas registradas) antes de poder concluir.</Notice>
+          )}
+          <Button onClick={() => setClosing(true)}>Concluir evaluación y emitir informe</Button>
+        </>}
       </>}
-      {closing && <CloseForm api={api} id={id} close={() => setClosing(false)} saved={value => { setClosing(false); setResult(value); setFeedback('Evaluación concluida e informe emitido.'); api.invalidate(); remote.reload() }} />}
+      {closing && activeEvalId !== undefined && <CloseForm api={api} id={activeEvalId} close={() => setClosing(false)} saved={value => { setClosing(false); setResult(value); setFeedback('Evaluación concluida e informe emitido.'); api.invalidate(); remote.reload() }} />}
     </>}
   </div>
 }
-function RubricForm({ api, id, rubro, presentations, merits, proofs, scores, saved }: { api: Api; id: number; rubro: Rubro; presentations: Row[]; merits: Row[]; proofs: Row[]; scores: Row[]; saved: (v: Json) => void }) {
+function RubricForm({ api, ensureEvalId, rubro, subrubroFilter, itemFilter, presentations, merits, proofs, scores, saved }: { api: Api; ensureEvalId: () => Promise<number>; rubro: Rubro; subrubroFilter?: string; itemFilter?: string; presentations: Row[]; merits: Row[]; proofs: Row[]; scores: Row[]; saved: (v: Json) => void }) {
   const [decisions, setDecisions] = useState<Record<number, { quantity: string; accept: boolean; score: string; reason: string }>>({})
   const [testDecisions, setTestDecisions] = useState<Record<string, { proof: string; score: string; reason: string }>>({})
   const [busy, setBusy] = useState(false)
   const lock = useRef(false)
   const [error, setError] = useState('')
-  const concepts = rubro.subrubros.flatMap<{ key: string; idItem?: number; idSubRubro?: number; label: string; maxScore?: unknown }>(s => s.items.length ? s.items.map(i => ({ key: `i${i.id}`, idItem: i.id, idSubRubro: undefined, label: i.descripcion, maxScore: i.puntaje_por_unidad })) : [{ key: `s${s.id}`, idItem: undefined, idSubRubro: s.id, label: s.descripcion, maxScore: s.puntaje_maximo }])
+  const concepts = rubro.subrubros
+    .filter(s => !subrubroFilter || String(s.id) === subrubroFilter)
+    .flatMap<{ key: string; idItem?: number; idSubRubro?: number; label: string; maxScore?: unknown }>(s =>
+      s.items.length
+        ? s.items
+            .filter(i => !itemFilter || String(i.id) === itemFilter)
+            .map(i => ({ key: `i${i.id}`, idItem: i.id, idSubRubro: undefined, label: i.descripcion, maxScore: i.puntaje_por_unidad }))
+        : itemFilter
+          ? []
+          : [{ key: `s${s.id}`, idItem: undefined, idSubRubro: s.id, label: s.descripcion, maxScore: s.puntaje_maximo }],
+    )
   const defaultProofFor = (c: { idItem?: number }) => {
     const target = c.idItem ? 'CLASE MAGISTRAL' : 'ENTREVISTA PERSONAL'
     const match = proofs.find(p => p.denominacion === target)
@@ -101,7 +211,6 @@ function RubricForm({ api, id, rubro, presentations, merits, proofs, scores, sav
     if (lock.current) return
     lock.current = true; setBusy(true); setError('')
     try {
-      if (proposal) { saved(await api.calificar(id, rubro.numero)); return }
       const meritos: DecisionMerito[] = presentations.filter(p => !!decisions[p.id]).map(p => {
         const d = decisions[p.id]
         if (d.quantity === '' || !Number.isFinite(Number(d.quantity)) || Number(d.quantity) < 0) throw new Error('Indica una cantidad acreditada válida.')
@@ -114,7 +223,9 @@ function RubricForm({ api, id, rubro, presentations, merits, proofs, scores, sav
         if (!proofId || !Number.isFinite(Number(d.score)) || Number(d.score) < 0) throw new Error('Selecciona la prueba y un puntaje válido.')
         return { idPrueba: Number(proofId), ...(c.idItem ? { idItem: c.idItem } : { idSubRubro: c.idSubRubro }), puntaje: Number(d.score), justificacion: d.reason.trim() }
       })
-      saved(await api.calificar(id, rubro.numero, proposal ? undefined : { meritos, pruebas }))
+      const evalId = await ensureEvalId()
+      if (proposal) { saved(await api.calificar(evalId, rubro.numero)); return }
+      saved(await api.calificar(evalId, rubro.numero, { meritos, pruebas }))
     } catch (e) { setError(e instanceof Error ? e.message : 'No se pudo calificar.') }
     finally { lock.current = false; setBusy(false) }
   }

@@ -1,33 +1,38 @@
 import { useCallback, useMemo, useState } from 'react'
 import type { Api } from '../../api/client'
-import type { Json, Resource } from '../../api/resources'
+import type { Resource, Row, Subrubro } from '../../api/resources'
 import { Badge, Button, EmptyState, Panel, Select, TableContainer } from '../../components/ui'
 import { useApiRemote } from '../../hooks/useApiRemote'
+import { emptyRubricSelection } from './cascade.ts'
+import type { RubricSelection } from './cascade.ts'
+import { RubricFilters } from './CascadeFilters.tsx'
+import { extractInstructions } from './meritForm'
 import { RemoteStatus, ResourcePanel } from './RemotePanel'
 import { rowLabel } from './schema'
 
 const unitLabel = (u?: unknown) => u === '1' ? 'Año' : u === '2' ? 'Idioma' : 'Unidad'
 
-const instructionLabels: Record<string, string> = {
-  generales: 'Generales',
-  documentacion: 'Documentación',
-  regla_exclusion: 'Regla de exclusión',
-  regla_bonificacion: 'Regla de bonificación',
+function InstructionDetails({ title, instructions }: { title: string; instructions: Array<[string, string]> }) {
+  if (!instructions.length) return null
+  return (
+    <details>
+      <summary>{title}</summary>
+      <ul className="ui-stack">
+        {instructions.map(([label, text]) => (
+          <li key={label}><strong>{label}:</strong> {text}</li>
+        ))}
+      </ul>
+    </details>
+  )
 }
 
-function formatInstructionLabel(key: string): string {
-  if (instructionLabels[key]) return instructionLabels[key]
-  const spaced = key.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').trim()
-  return spaced ? spaced.charAt(0).toUpperCase() + spaced.slice(1) : key
-}
-
-function extractInstructions(value: Json | undefined): Array<[string, string]> {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) return []
-  const nested = value.instrucciones
-  const source = nested && typeof nested === 'object' && !Array.isArray(nested) ? nested : value
-  return Object.entries(source)
-    .filter(([, text]) => text != null && String(text).trim() !== '')
-    .map(([key, text]) => [formatInstructionLabel(key), String(text).trim()])
+function SubrubroCell({ subrubro }: { subrubro: Subrubro }) {
+  return (
+    <div className="ui-stack">
+      <strong>{subrubro.descripcion}</strong>
+      <p className="ui-muted">{subrubro.modo_acumulacion ? 'Acumulativo' : 'Excluyente'}</p>
+    </div>
+  )
 }
 
 export function Catalog({ api, admin = false }: { api: Api; admin?: boolean }) {
@@ -148,6 +153,15 @@ export function Catalog({ api, admin = false }: { api: Api; admin?: boolean }) {
 function CatalogTree({ api, id }: { api: Api; id: number }) {
   const load = useCallback(() => api.catalogo(id), [api, id])
   const remote = useApiRemote(api, load)
+  const [rubric, setRubric] = useState<RubricSelection>(emptyRubricSelection)
+  const rubros = remote.data?.rubros ?? []
+  const subrubros: Row[] = rubros.flatMap(r => r.subrubros.map(s => ({ id: s.id, id_rubro: r.id, descripcion: s.descripcion })))
+  const items: Row[] = rubros.flatMap(r => r.subrubros.flatMap(s => s.items.map(i => ({ id: i.id, id_sub_rubro: s.id, descripcion: i.descripcion }))))
+  const visibleItems = (s: Subrubro) => rubric.item ? s.items.filter(i => String(i.id) === rubric.item) : s.items
+  const visibleRubros = rubros
+    .filter(r => !rubric.rubro || String(r.id) === rubric.rubro)
+    .filter(r => !rubric.subrubro || r.subrubros.some(s => String(s.id) === rubric.subrubro))
+    .filter(r => !rubric.item || r.subrubros.some(s => s.items.some(i => String(i.id) === rubric.item)))
   return <div className="ui-stack">
     <RemoteStatus {...remote} />
     {remote.data && <>
@@ -168,7 +182,11 @@ function CatalogTree({ api, id }: { api: Api; id: number }) {
           </div>
         </div>
       </Panel>
-      {remote.data.rubros.map(r => {
+      <Panel className="ui-stack">
+        <RubricFilters rubros={rubros} subrubros={subrubros} items={items} value={rubric} onChange={setRubric} />
+        {!visibleRubros.length && <EmptyState title="No hay criterios para mostrar">Ajusta los filtros de rubro, subrubro o ítem.</EmptyState>}
+      </Panel>
+      {visibleRubros.map(r => {
         const instructions = extractInstructions(r.instrucciones)
         return (
           <Panel key={r.id} className="ui-stack">
@@ -179,16 +197,7 @@ function CatalogTree({ api, id }: { api: Api; id: number }) {
                 <Badge tone="neutral">{r.modo_acumulacion ? 'Acumulativo' : 'Excluyente (mayor valor)'}</Badge>
               </div>
             </div>
-            {instructions.length > 0 && (
-              <details>
-                <summary>Instrucciones del rubro</summary>
-                <ul className="ui-stack">
-                  {instructions.map(([label, text]) => (
-                    <li key={label}><strong>{label}:</strong> {text}</li>
-                  ))}
-                </ul>
-              </details>
-            )}
+            <InstructionDetails title="Instrucciones del rubro" instructions={instructions} />
           <TableContainer label={`Criterios del rubro ${r.numero}: ${r.denominacion}`}>
             <table className="data-table data-table--left">
               <caption className="sr-only">Subrubros e ítems del rubro {r.numero}</caption>
@@ -203,24 +212,19 @@ function CatalogTree({ api, id }: { api: Api; id: number }) {
                 </tr>
               </thead>
               <tbody>
-                {r.subrubros.flatMap(s =>
-                  s.items.length > 0
-                    ? s.items.map((item, idx) => (
+                {r.subrubros
+                  .filter(s => !rubric.subrubro || String(s.id) === rubric.subrubro)
+                  .filter(s => !rubric.item || s.items.some(i => String(i.id) === rubric.item))
+                  .flatMap(s => {
+                    const subInstructions = extractInstructions(s.instrucciones)
+                    const hasSubInstructions = subInstructions.length > 0
+                    const itemsRows = visibleItems(s).length > 0
+                      ? visibleItems(s).map((item, idx) => (
                         <tr key={`${s.id}-${item.id}`}>
                           <th scope="row">
-                            {idx === 0 ? (
-                              <div className="ui-stack">
-                                <strong>{s.descripcion}</strong>
-                                <p className="ui-muted">{s.modo_acumulacion ? 'Acumulativo' : 'Excluyente'}</p>
-                                {extractInstructions(s.instrucciones).map(([label, text]) => (
-                                  <p key={label} className="ui-muted">
-                                    <strong>{label}:</strong> {text}
-                                  </p>
-                                ))}
-                              </div>
-                            ) : (
-                              <span className="ui-muted">↳ {s.descripcion}</span>
-                            )}
+                            {!hasSubInstructions && idx === 0
+                              ? <SubrubroCell subrubro={s} />
+                              : <span className="ui-muted">{s.descripcion}</span>}
                           </th>
                           <td>{item.descripcion}</td>
                           <td>{unitLabel(item.unidad)}</td>
@@ -232,15 +236,9 @@ function CatalogTree({ api, id }: { api: Api; id: number }) {
                     : [
                         <tr key={`sub-${s.id}`}>
                           <th scope="row">
-                            <div className="ui-stack">
-                              <strong>{s.descripcion}</strong>
-                              <p className="ui-muted">{s.modo_acumulacion ? 'Acumulativo' : 'Excluyente'}</p>
-                              {extractInstructions(s.instrucciones).map(([label, text]) => (
-                                <p key={label} className="ui-muted">
-                                  <strong>{label}:</strong> {text}
-                                </p>
-                              ))}
-                            </div>
+                            {hasSubInstructions
+                              ? <span className="ui-muted">{s.descripcion}</span>
+                              : <SubrubroCell subrubro={s} />}
                           </th>
                           <td className="ui-muted">Presentación directa en el subrubro</td>
                           <td>Directo</td>
@@ -248,7 +246,20 @@ function CatalogTree({ api, id }: { api: Api; id: number }) {
                           <td>Máx. {String(s.puntaje_maximo)} pts</td>
                           <td>—</td>
                         </tr>,
-                      ],
+                      ]
+                    if (!hasSubInstructions) return itemsRows
+                    return [
+                      <tr key={`sub-inst-${s.id}`}>
+                        <td colSpan={6}>
+                          <div className="ui-stack">
+                            <SubrubroCell subrubro={s} />
+                            <InstructionDetails title="Instrucciones del subrubro" instructions={subInstructions} />
+                          </div>
+                        </td>
+                      </tr>,
+                      ...itemsRows,
+                    ]
+                  },
                 )}
               </tbody>
             </table>

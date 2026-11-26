@@ -58,7 +58,7 @@ SELECT
     datos.fecha_registro,
     datos.ruta_documento
 FROM (VALUES
-    ('90000042', 'Certificado de diplomado universitario de especialización (120 horas)', 'merito_90000042_subsanado_v2.pdf', TIMESTAMPTZ '2025-05-20 11:00:00-05', 'documentos/merito_90000042_subsanado_v2.pdf'),
+    ('02606057', 'Certificado de diplomado universitario de especialización (120 horas)', 'merito_02606057_subsanado_v2.pdf', TIMESTAMPTZ '2025-05-20 11:00:00-05', 'documentos/merito_02606057_subsanado_v2.pdf'),
     ('09432202', 'Certificado de diplomado universitario de especialización (120 horas)', 'merito_09432202_subsanado_v2.pdf', TIMESTAMPTZ '2025-05-27 11:00:00-05', 'documentos/merito_09432202_subsanado_v2.pdf')
 ) AS datos(dni, descripcion_merito, nombre_archivo, fecha_registro, ruta_documento)
 JOIN app.Docente d ON d.dni = datos.dni

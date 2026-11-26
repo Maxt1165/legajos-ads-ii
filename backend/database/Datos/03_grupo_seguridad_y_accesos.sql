@@ -3,15 +3,13 @@
 -- Orden de ejecución: 01 -> 02 -> 03 -> 04 -> 05 -> 06
 -- Tablas incluidas:
 --   - Rol (3), Permiso (12), RolPermiso (18)
---   - Usuario (1 admin + 258 cuentas 'Docente' + 23 'Comisión de Evaluación')
+--   - Usuario (1 admin + 612 cuentas 'Docente' + 23 'Comisión de Evaluación')
 --   - SesionUsuario (9 sesiones históricas cerradas)
 --   - Auditoria (11 registros históricos trazables a SesionUsuario)
 -- Credenciales de demostración (hashes Argon2id m=19456, t=2, p=1):
---   - Administrador (admin): Legajos2026! (si ya existe un admin activo creado
---     con `cargo run --bin crear_admin`, se conserva por ux_usuario_admin_activo)
---   - Docentes (258 cuentas, incl. jalvaradot / DNI 90000035): LegajosDocente2026!
+--   - Administrador (admin): Legajos2026!
+--   - Docentes (612 cuentas, incl. iimana / DNI 02867046): LegajosDocente2026!
 --   - Comisión de Evaluación (23 cuentas eval.*): LegajosEvaluador2026!
--- Requisitos previos: haber ejecutado 02_grupo_docente.sql.
 -- Nota: según backend/migrations/9_usuarios_sin_correo.sql, nombreUsuario usa
 --       únicamente la parte local (sin '@dominio').
 -- =============================================================================
@@ -85,8 +83,8 @@ WHERE r.nombre = 'Administrador'
   )
 ON CONFLICT (nombreUsuario) DO NOTHING;
 
--- 5. Cuentas de Usuario para todos los docentes registrados (258 cuentas 'Docente')
--- Contraseña demo docentes (p. ej. jalvaradot): LegajosDocente2026!
+-- 5. Cuentas de Usuario para todos los docentes registrados (612 cuentas 'Docente')
+-- Contraseña demo docentes: LegajosDocente2026!
 INSERT INTO app.Usuario (idRol, idDocente, nombreUsuario, contrasenaHash, activo, esAdministrador)
 SELECT
     r.id,
@@ -104,6 +102,14 @@ WHERE r.nombre = 'Docente'
   )
 ON CONFLICT (nombreUsuario) DO NOTHING;
 
+-- Normaliza los nombres de usuario que contenían correo institucional para que
+-- todos los usuarios accedan únicamente con nombre de usuario (sin '@').
+UPDATE app.Usuario
+SET nombreUsuario = split_part(nombreUsuario, '@', 1)
+WHERE nombreUsuario LIKE '%@%';
+
+
+
 -- 6. Cuentas de Evaluadores para docentes Principales (23 cuentas 'Comisión de Evaluación')
 -- Contraseña demo evaluadores (eval.*): LegajosEvaluador2026!
 INSERT INTO app.Usuario (idRol, idDocente, nombreUsuario, contrasenaHash, activo, esAdministrador)
@@ -119,9 +125,9 @@ CROSS JOIN app.Rol r
 WHERE r.nombre = 'Comisión de Evaluación'
   AND d.dni IN (
       -- Ingeniería Industrial (14 Principales)
-      '90000117', '90000049', '90000050', '90000051', '90000118',
-      '90000119', '90000120', '90000017', '90000018', '90000019',
-      '90000204', '90000221', '90000222', '90000223',
+      '02652655', '02715290', '02817835', '02804991', '03303253',
+      '02671635', '02876443', '02617379', '02655464', '02876082',
+      '07033069', '03647267', '02650156', '02667267',
       -- Ciencias Contables y Financieras (9 Principales)
       '17914687', '02784330', '03565119', '02655931', '03588139',
       '02688277', '02647906', '02647251', '02666472'
@@ -142,13 +148,13 @@ SELECT
 FROM (VALUES
     ('admin', TIMESTAMPTZ '2025-05-05 07:50:00-05', TIMESTAMPTZ '2025-05-05 18:30:00-05', '{"origen":"semilla_historica","modulo":"convocatorias_2025","recordar":false}'::JSONB),
     ('admin', TIMESTAMPTZ '2025-05-12 07:50:00-05', TIMESTAMPTZ '2025-05-12 18:30:00-05', '{"origen":"semilla_historica","modulo":"comisiones_2025","recordar":false}'::JSONB),
-    ('eval.jcalderonr', TIMESTAMPTZ '2025-05-21 08:30:00-05', TIMESTAMPTZ '2025-05-21 17:00:00-05', '{"origen":"semilla_historica","modulo":"evaluacion_fii_2025","recordar":false}'::JSONB),
+    ('eval.madrianzenl', TIMESTAMPTZ '2025-05-21 08:30:00-05', TIMESTAMPTZ '2025-05-21 17:00:00-05', '{"origen":"semilla_historica","modulo":"evaluacion_fii_2025","recordar":false}'::JSONB),
     ('eval.rcorream', TIMESTAMPTZ '2025-05-18 09:00:00-05', TIMESTAMPTZ '2025-05-18 16:00:00-05', '{"origen":"semilla_historica","modulo":"validacion_daiinfo_2025","recordar":false}'::JSONB),
-    ('eval.ocasanovaf', TIMESTAMPTZ '2025-05-21 09:00:00-05', TIMESTAMPTZ '2025-05-21 16:30:00-05', '{"origen":"semilla_historica","modulo":"evaluacion_daii_2025","recordar":false}'::JSONB),
-    ('eval.hmarqueza', TIMESTAMPTZ '2025-05-21 09:00:00-05', TIMESTAMPTZ '2025-05-21 16:30:00-05', '{"origen":"semilla_historica","modulo":"evaluacion_daaia_2025","recordar":false}'::JSONB),
+    ('eval.halzamorar', TIMESTAMPTZ '2025-05-21 09:00:00-05', TIMESTAMPTZ '2025-05-21 16:30:00-05', '{"origen":"semilla_historica","modulo":"evaluacion_daii_2025","recordar":false}'::JSONB),
+    ('eval.jjimenezc', TIMESTAMPTZ '2025-05-21 09:00:00-05', TIMESTAMPTZ '2025-05-21 16:30:00-05', '{"origen":"semilla_historica","modulo":"evaluacion_daaia_2025","recordar":false}'::JSONB),
     ('eval.ecaceresf', TIMESTAMPTZ '2025-05-28 08:30:00-05', TIMESTAMPTZ '2025-05-28 17:00:00-05', '{"origen":"semilla_historica","modulo":"evaluacion_fccf_2025","recordar":false}'::JSONB),
     ('eval.ecaceresf', TIMESTAMPTZ '2026-05-20 08:30:00-05', TIMESTAMPTZ '2026-05-20 17:30:00-05', '{"origen":"semilla_historica","modulo":"promocion_fccf_2026","recordar":false}'::JSONB),
-    ('lcherrel', TIMESTAMPTZ '2025-05-22 18:00:00-05', TIMESTAMPTZ '2025-05-22 20:00:00-05', '{"origen":"semilla_historica","modulo":"reclamo_docente_2025","recordar":false}'::JSONB)
+    ('jsandovalr', TIMESTAMPTZ '2025-05-22 18:00:00-05', TIMESTAMPTZ '2025-05-22 20:00:00-05', '{"origen":"semilla_historica","modulo":"reclamo_docente_2025","recordar":false}'::JSONB)
 ) AS datos(nombre_usuario, iniciada_en, cerrada_en, detalles)
 JOIN app.Usuario u ON u.nombreUsuario = datos.nombre_usuario
 WHERE NOT EXISTS (
@@ -173,12 +179,12 @@ FROM (VALUES
     ('admin', TIMESTAMPTZ '2025-05-12 07:50:00-05', 'CREAR_CONVOCATORIA', TIMESTAMPTZ '2025-05-12 08:10:00.000-05', 'null'::JSONB, '{"num_resolucion":"R.C.F. N° 094-2025-FCCF-UNP","estado":"0"}'::JSONB),
     ('admin', TIMESTAMPTZ '2025-05-12 07:50:00-05', 'ASIGNAR_COMISIONES_2025', TIMESTAMPTZ '2025-05-12 16:00:00.000-05', 'null'::JSONB, '{"total_asignaciones":9}'::JSONB),
     ('eval.rcorream', TIMESTAMPTZ '2025-05-18 09:00:00-05', 'ACTUALIZAR_VALIDACION_DOCUMENTO', TIMESTAMPTZ '2025-05-18 10:30:00.000-05', '{"decision":null}'::JSONB, '{"decision":true,"observacion_subsanada":true}'::JSONB),
-    ('eval.jcalderonr', TIMESTAMPTZ '2025-05-21 08:30:00-05', 'CERRAR_EVALUACION_CON_INFORME', TIMESTAMPTZ '2025-05-21 13:15:00.000-05', '{"estado":"0"}'::JSONB, '{"estado":"1","publicado":true,"facultad":"Ingeniería Industrial"}'::JSONB),
-    ('eval.ocasanovaf', TIMESTAMPTZ '2025-05-21 09:00:00-05', 'RECALCULAR_TOTAL_EVALUACION', TIMESTAMPTZ '2025-05-21 12:45:00.000-05', '{"puntajeTotal":null}'::JSONB, '{"departamento":"DAII","cumpleMinimo":false}'::JSONB),
-    ('eval.hmarqueza', TIMESTAMPTZ '2025-05-21 09:00:00-05', 'PUBLICAR_INFORME', TIMESTAMPTZ '2025-05-21 14:10:00.000-05', '{"estadoPublicacion":false}'::JSONB, '{"estadoPublicacion":true,"departamento":"DAAIA"}'::JSONB),
+    ('eval.madrianzenl', TIMESTAMPTZ '2025-05-21 08:30:00-05', 'CERRAR_EVALUACION_CON_INFORME', TIMESTAMPTZ '2025-05-21 13:15:00.000-05', '{"estado":"0"}'::JSONB, '{"estado":"1","publicado":true,"facultad":"Ingeniería Industrial"}'::JSONB),
+    ('eval.halzamorar', TIMESTAMPTZ '2025-05-21 09:00:00-05', 'RECALCULAR_TOTAL_EVALUACION', TIMESTAMPTZ '2025-05-21 12:45:00.000-05', '{"puntajeTotal":null}'::JSONB, '{"departamento":"DAII","cumpleMinimo":false}'::JSONB),
+    ('eval.jjimenezc', TIMESTAMPTZ '2025-05-21 09:00:00-05', 'PUBLICAR_INFORME', TIMESTAMPTZ '2025-05-21 14:10:00.000-05', '{"estadoPublicacion":false}'::JSONB, '{"estadoPublicacion":true,"departamento":"DAAIA"}'::JSONB),
     ('eval.ecaceresf', TIMESTAMPTZ '2025-05-28 08:30:00-05', 'CERRAR_EVALUACION_CON_INFORME', TIMESTAMPTZ '2025-05-28 13:20:00.000-05', '{"estado":"0"}'::JSONB, '{"estado":"1","publicado":true,"facultad":"Ciencias Contables y Financieras"}'::JSONB),
-    ('eval.ecaceresf', TIMESTAMPTZ '2026-05-20 08:30:00-05', 'DECLARAR_GANADORES_PROMOCION', TIMESTAMPTZ '2026-05-20 14:30:00.000-05', '{"estado":"0"}'::JSONB, '{"convocatoria":"R.R. N° 214-2026-UNP","ganadores":["02766938","46092181"]}'::JSONB),
-    ('lcherrel', TIMESTAMPTZ '2025-05-22 18:00:00-05', 'REGISTRAR_RECLAMO_EVALUACION', TIMESTAMPTZ '2025-05-22 19:00:00.000-05', 'null'::JSONB, '{"docente":"90000048","motivo":"Revisión de informe departamental"}'::JSONB)
+    ('eval.ecaceresf', TIMESTAMPTZ '2026-05-20 08:30:00-05', 'DECLARAR_GANADORES_PROMOCION', TIMESTAMPTZ '2026-05-20 14:30:00.000-05', '{"estado":"0"}'::JSONB, '{"convocatoria":"R.R. N° 214-2026-UNP","ganadores":["02766938","02618490"]}'::JSONB),
+    ('jsandovalr', TIMESTAMPTZ '2025-05-22 18:00:00-05', 'REGISTRAR_RECLAMO_EVALUACION', TIMESTAMPTZ '2025-05-22 19:00:00.000-05', 'null'::JSONB, '{"docente":"02786563","motivo":"Revisión de informe departamental"}'::JSONB)
 ) AS datos(nombre_usuario, sesion_inicio, accion, fecha_hora, antes, despues)
 JOIN app.Usuario u ON u.nombreUsuario = datos.nombre_usuario
 JOIN app.SesionUsuario s ON s.idUsuario = u.id AND s.iniciadaEn = datos.sesion_inicio

@@ -10,11 +10,11 @@ const admin: Usuario = { id: 7, nombre: 'admin', nombre_usuario: 'admin', correo
 test('crear requiere contraseña, rol y docente únicamente cuando corresponde', () => {
   const draft = userDraft(null)
   assert.ok(validateUser(draft, null, '7', roles, teachers).password)
-  Object.assign(draft, { username: ' Nuevo@UNP.EDU.PE ', password: '12345678', confirmation: '12345678', role: 'Docente' })
+  Object.assign(draft, { username: ' NuevoUsuario ', password: '12345678', confirmation: '12345678', role: 'Docente' })
   assert.ok(validateUser(draft, null, '7', roles, teachers).teacherId)
   draft.teacherId = '42'
   assert.deepEqual(validateUser(draft, null, '7', roles, teachers), {})
-  assert.deepEqual(userInput(draft), { nombre_usuario: 'nuevo@unp.edu.pe', password: '12345678', rol: 'Docente', activo: true, docente_id: 42 })
+  assert.deepEqual(userInput(draft), { nombre_usuario: 'nuevousuario', password: '12345678', rol: 'Docente', activo: true, docente_id: 42 })
   draft.role = 'Comisión de Evaluación'
   draft.teacherId = ''
   assert.deepEqual(validateUser(draft, null, '7', roles, teachers), {})

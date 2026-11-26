@@ -29,7 +29,6 @@ CREATE TABLE app.RolPermiso (
 -- GRUPO: ASIGNACION.
 CREATE TABLE app.Facultad (
     id SMALLINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    codigoFacultad CHAR(3) NOT NULL UNIQUE,
     nombre VARCHAR(80) NOT NULL UNIQUE
 );
 
@@ -37,7 +36,8 @@ CREATE TABLE app.Facultad (
 CREATE TABLE app.DepartamentoAcademico (
     id SMALLINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     idFacultad SMALLINT NOT NULL REFERENCES app.Facultad (id),
-    nombre VARCHAR(80) NOT NULL UNIQUE
+    nombre VARCHAR(80) NOT NULL UNIQUE,
+    abreviatura VARCHAR(15)  NOT NULL UNIQUE
 );
 
 CREATE TABLE app.Docente (

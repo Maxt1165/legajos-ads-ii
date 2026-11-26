@@ -32,10 +32,10 @@ WITH meritos_mapeados AS (
         rm.fechaMerito,
         (rm."datosespecíficos"::JSONB #>> '{encuesta,resultado}')::NUMERIC AS enc_res,
         row_number() OVER (
-            PARTITION BY p.id, (rm.descripcion IN (
-                'Artículo de investigación científica publicado en revista indizada',
-                'Segundo trabajo de investigación reconocido por el Instituto de Investigación UNP'
-            ))
+            PARTITION BY p.id, (
+                rm.descripcion = 'Artículo de investigación científica publicado en revista indizada'
+                OR rm.descripcion LIKE 'Segundo trabajo de investigaci%'
+            )
             ORDER BY rm.fechaMerito, rm.id
         ) AS inv_ord
     FROM app.Postulacion p
@@ -99,7 +99,7 @@ conceptos AS (
                   AND it.descripcion = 'Capacitación de cuarenta horas hasta tres meses'
             )
             WHEN m.descripcion = 'Artículo de investigación científica publicado en revista indizada'
-              OR m.descripcion = 'Segundo trabajo de investigación reconocido por el Instituto de Investigación UNP' THEN (
+              OR m.descripcion LIKE 'Segundo trabajo de investigaci%' THEN (
                 SELECT it.id FROM app.Item it
                 JOIN app.SubRubro sr ON sr.id = it.idSubRubro
                 JOIN app.Rubro r ON r.id = sr.idRubro
@@ -219,7 +219,7 @@ BEGIN
     WHERE c.estado = '1'
     ON CONFLICT (idPresentacionM) DO NOTHING;
 
-    -- 2 Observaciones Documentales y 2 Subsanaciones (docentes 90000042 y 09432202)
+    -- 2 Observaciones Documentales y 2 Subsanaciones (docentes 02606057 y 09432202)
     FOR rec IN
         SELECT
             doc.dni,
@@ -235,7 +235,7 @@ BEGIN
         JOIN app.Docente doc ON doc.id = l.idDocente
         JOIN app.ValidacionDocumento vd ON vd.idPresentacionM = pm.id
         WHERE c.estado = '1'
-          AND doc.dni IN ('90000042', '09432202')
+          AND doc.dni IN ('02606057', '09432202')
           AND rm.descripcion = 'Certificado de diplomado universitario de especialización (120 horas)'
     LOOP
         SELECT id INTO v_obs_id FROM app.ObservacionDocumental WHERE idValidacion = rec.id_validacion;
@@ -366,7 +366,7 @@ BEGIN
                 WHEN r.numero = 3 THEN it.puntajePorUnidad
                 WHEN r.numero = 4 THEN
                     CASE
-                        WHEN asig.dni = '90000048' THEN 5.000
+                        WHEN asig.dni = '02786563' THEN 5.000
                         WHEN COALESCE((rm."datosespecíficos"::JSONB #>> '{informe_departamental,porcentaje_cumplimiento}')::NUMERIC, 100) = 100 THEN 6.000
                         ELSE 4.800
                     END
@@ -387,7 +387,7 @@ BEGIN
                 WHEN r.numero = 3 THEN it.puntajePorUnidad
                 WHEN r.numero = 4 THEN
                     CASE
-                        WHEN asig.dni = '90000048' THEN 5.000
+                        WHEN asig.dni = '02786563' THEN 5.000
                         WHEN COALESCE((rm."datosespecíficos"::JSONB #>> '{informe_departamental,porcentaje_cumplimiento}')::NUMERIC, 100) = 100 THEN 6.000
                         ELSE 4.800
                     END
@@ -413,8 +413,8 @@ BEGIN
             v_eval_id,
             'CLASE MAGISTRAL',
             CASE
-                WHEN asig.dni IN ('90000102', '02848390') THEN 4.000
-                WHEN asig.dni = '90000042' THEN 7.700
+                WHEN asig.dni IN ('42400975', '02848390') THEN 4.000
+                WHEN asig.dni = '02606057' THEN 7.700
                 ELSE 8.000
             END,
             v_fecha_ini + INTERVAL '2 hours'
@@ -425,7 +425,7 @@ BEGIN
         VALUES (
             v_eval_id,
             'ENTREVISTA PERSONAL',
-            CASE WHEN asig.dni IN ('90000102', '02848390') THEN 1.000 ELSE 2.000 END,
+            CASE WHEN asig.dni IN ('42400975', '02848390') THEN 1.000 ELSE 2.000 END,
             v_fecha_ini + INTERVAL '2 hours 30 minutes'
         )
         RETURNING id INTO v_prueba_ep;
@@ -439,8 +439,8 @@ BEGIN
             v_prueba_cm,
             it.descripcion,
             CASE
-                WHEN asig.dni IN ('90000102', '02848390') THEN it.puntajePorUnidad * 0.5
-                WHEN asig.dni = '90000042' AND it.descripcion = 'Uso apropiado de recursos didácticos' THEN 0.700
+                WHEN asig.dni IN ('42400975', '02848390') THEN it.puntajePorUnidad * 0.5
+                WHEN asig.dni = '02606057' AND it.descripcion = 'Uso apropiado de recursos didácticos' THEN 0.700
                 ELSE it.puntajePorUnidad
             END,
             v_fecha_ini + INTERVAL '2 hours'
@@ -457,14 +457,14 @@ BEGIN
             NULL,
             v_prueba_ep,
             sr.descripcion,
-            CASE WHEN asig.dni IN ('90000102', '02848390') THEN 1.000 ELSE 2.000 END,
+            CASE WHEN asig.dni IN ('42400975', '02848390') THEN 1.000 ELSE 2.000 END,
             v_fecha_ini + INTERVAL '2 hours 30 minutes'
         FROM app.SubRubro sr
         JOIN app.Rubro r ON r.id = sr.idRubro
         WHERE r.idTablaCalificacion = asig.idTablaCalificacion AND r.numero = 5 AND sr.orden = 2;
 
-        -- Ajustes de puntaje (2 casos: mérito en 90000048 y detalle de prueba en 90000042)
-        IF asig.dni = '90000048' THEN
+        -- Ajustes de puntaje (2 casos: mérito en 02786563 y detalle de prueba en 02606057)
+        IF asig.dni = '02786563' THEN
             SELECT em.id INTO v_em_ajuste
             FROM app.EvaluacionMerito em
             JOIN app.PresentacionMerito pm ON pm.id = em.idPresentacionM
@@ -486,7 +486,7 @@ BEGIN
             );
         END IF;
 
-        IF asig.dni = '90000042' THEN
+        IF asig.dni = '02606057' THEN
             SELECT d.id INTO v_det_ajuste
             FROM app.PruebaEvaluacionDetalle d
             WHERE d.idPruebaEvaluacion = v_prueba_cm
@@ -524,13 +524,13 @@ BEGIN
         END LOOP;
         v_total := trunc(v_total, 3);
         v_cumple := v_total >= 55;
-        v_estado := CASE WHEN asig.dni = '90000048' THEN '2' ELSE '1' END;
+        v_estado := CASE WHEN asig.dni = '02786563' THEN '2' ELSE '1' END;
 
         v_reco := CASE
             WHEN NOT v_cumple AND asig.tipoProceso THEN 'No alcanza el puntaje mínimo reglamentario (55 puntos) para promoción docente.'
             WHEN NOT v_cumple AND NOT asig.tipoProceso THEN 'No alcanza el puntaje mínimo reglamentario (55 puntos) para ratificación docente.'
             WHEN asig.dni = '02766938' THEN 'Ganador de concurso interno de promoción a Profesor Principal por orden de mérito (' || v_total || ' pts).'
-            WHEN asig.dni = '46092181' THEN 'Ganador de concurso interno de promoción a Profesor Asociado por orden de mérito (' || v_total || ' pts).'
+            WHEN asig.dni = '02618490' THEN 'Ganador de concurso interno de promoción a Profesor Asociado por orden de mérito (' || v_total || ' pts).'
             ELSE 'Aprobado con ' || v_total || ' puntos; se recomienda su ratificación en la categoría correspondiente.'
         END;
 
@@ -554,7 +554,7 @@ BEGIN
             ),
             'recomendacion', v_reco,
             'observaciones', CASE
-                WHEN asig.dni IN ('90000042', '09432202') THEN 'Observación documental subsanada dentro del plazo reglamentario.'
+                WHEN asig.dni IN ('02606057', '09432202') THEN 'Observación documental subsanada dentro del plazo reglamentario.'
                 ELSE ''
             END,
             'meritos', COALESCE((SELECT jsonb_agg(to_jsonb(em) ORDER BY em.id) FROM app.EvaluacionMerito em WHERE em.idEvaluacionLegajo = v_eval_id), '[]'::JSONB),
@@ -585,15 +585,15 @@ BEGIN
         )
         RETURNING id INTO v_inf_id;
 
-        -- Reclamo formal sobre el informe de 90000048
-        IF asig.dni = '90000048' THEN
+        -- Reclamo formal sobre el informe de 02786563
+        IF asig.dni = '02786563' THEN
             INSERT INTO app.ReclamoEvaluacion (
                 idInformeEvaluacion, argumento, evidencias, fechaReclamo
             )
             VALUES (
                 v_inf_id,
                 'Se solicita reconsideración de 0.200 puntos restantes en el informe departamental según actas de sesión.',
-                '{"rutaEvidencia1":"documentos/reclamo_90000048_evidencia1.pdf"}'::JSONB,
+                '{"rutaEvidencia1":"documentos/reclamo_02786563_evidencia1.pdf"}'::JSONB,
                 v_fecha_fin + INTERVAL '1 day 6 hours'
             );
         END IF;
