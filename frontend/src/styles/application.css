@@ -60,7 +60,10 @@ details.remote-record:not([open]) { padding-block: var(--space-1); }
 .ui-stack:has(> details.remote-record) { gap: var(--space-1); }
 .workspace-content details.remote-record > summary,
 details.remote-record > summary { min-height: 30px; padding-block: var(--space-1); }
-.remote-details { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.remote-details { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+.remote-details--3cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rubric-subrubro-label { color: var(--color-text-muted); font-weight: 700; }
+@media (max-width: 720px) { .remote-details--3cols { grid-template-columns: 1fr; } }
 .remote-details dt { color: var(--color-text-muted); font-size: .875rem; }
 .remote-details dd { margin: 0; overflow-wrap: anywhere; }
 .remote-details .remote-details { display: block; }

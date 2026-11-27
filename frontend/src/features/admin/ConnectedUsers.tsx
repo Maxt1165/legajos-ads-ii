@@ -15,6 +15,10 @@ export function ConnectedUsers({ api }: { api: Api }) {
   const users = useRemote(loadUsers)
   const roles = useRemote(api.roles)
   const teachers = useRemote(api.docentes)
+  const loadFaculties = useCallback(() => api.all('facultades'), [api])
+  const loadDepartments = useCallback(() => api.all('departamentos'), [api])
+  const faculties = useRemote(loadFaculties)
+  const departments = useRemote(loadDepartments)
   const [selected, setSelected] = useState<Usuario | null>(null)
   const [editor, setEditor] = useState(false)
   const [revision, setRevision] = useState(0)
@@ -101,7 +105,7 @@ export function ConnectedUsers({ api }: { api: Api }) {
       <FormFeedback message={message} />
       {roles.loading || teachers.loading ? <Notice>Cargando roles y docentes…</Notice>
         : roles.data && teachers.data ? <UserForm key={`${selected?.id ?? 'new'}-${revision}`} api={api} user={selected} actorId={actor.id}
-          roles={roles.data} teachers={teachers.data} onCancel={close} onBusyChange={setSaving} onDirty={() => setMessage('')}
+          roles={roles.data} teachers={teachers.data} faculties={faculties.data} departments={departments.data} onCancel={close} onBusyChange={setSaving} onDirty={() => setMessage('')}
           onSaved={async saved => {
             setMessage(selected ? 'Usuario actualizado.' : 'Usuario registrado.')
             setSelected(saved)

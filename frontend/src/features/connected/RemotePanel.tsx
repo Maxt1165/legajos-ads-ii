@@ -7,7 +7,7 @@ import { useApiRemote } from '../../hooks/useApiRemote'
 import { date as formatDate, shortDate } from '../../lib/format'
 import { commissionConflictError, definitions, rowLabel, serialize, sortComisionesDesc, sortConvocatoriasDesc, statusLabel, type Choices } from './schema'
 export type { Choices }
-import { buildSpecificData, COMMISSION_RUBRO, describeClasificacion, emptyPick, extraFromData, extractInstructions, meritFieldsFor, meritSpecificError, pickActiveTable, resolveInitial } from './meritForm'
+import { buildSpecificData, COMMISSION_RUBRO, emptyPick, extraFromData, extractInstructions, meritFieldsFor, meritSpecificError, pickActiveTable, readClasificacion, resolveInitial } from './meritForm'
 import type { Picked } from './meritForm'
 import type { Field } from './schema'
 import { emptyOrgSelection, emptyRubricSelection, matchesOrg, matchesRubric, orgScope, rubricScope } from './cascade.ts'
@@ -120,7 +120,7 @@ function initialValue(field: Field, row?: Row) {
   }
   return String(value)
 }
-export function Fields({ fields, draft, setDraft, choices, editing = false }: { fields: Field[]; draft: Record<string, string>; setDraft: (draft: Record<string, string>) => void; choices: Choices; editing?: boolean }) {
+export function Fields({ fields, draft, setDraft, choices, editing = false, orgFilter, presetValues }: { fields: Field[]; draft: Record<string, string>; setDraft: (draft: Record<string, string>) => void; choices: Choices; editing?: boolean; orgFilter?: { facultad: string; departamento: string }; presetValues?: Record<string, string> }) {
   const [facultyFilter, setFacultyFilter] = useState(() => {
     const dept = choices.departamentos?.find(d => String(d.id) === draft.id_departamento)
     return dept ? String(dept.id_facultad ?? '') : ''
@@ -135,7 +135,7 @@ export function Fields({ fields, draft, setDraft, choices, editing = false }: { 
       label: f.label,
       value: draft[f.key] ?? '',
       required: !f.optional,
-      disabled: editing && !!f.relation,
+      disabled: (editing && !!f.relation) || Boolean(presetValues && f.key in presetValues),
       onChange: (e: { target: { value: string } }) => {
         const next = { ...draft, [f.key]: e.target.value }
         if (f.key === 'id_convocatoria' && 'id_departamento' in draft) next.id_departamento = ''
@@ -177,7 +177,15 @@ export function Fields({ fields, draft, setDraft, choices, editing = false }: { 
       rows = rows.filter(r => {
         const conv = choices.convocatorias?.find(c => Number(c.id) === Number(r.id_convocatoria))
         const alreadyAssigned = (choices['asignaciones-comision'] ?? []).some(a => Number(a.id_postulacion) === Number(r.id))
-        return (!conv || String(conv.estado) === '0') && !alreadyAssigned
+        if ((conv && String(conv.estado) !== '0') || alreadyAssigned) return false
+        if (orgFilter?.facultad || orgFilter?.departamento) {
+          const legajo = choices.legajos?.find(l => Number(l.id) === Number(r.id_legajo))
+          const docente = legajo ? choices.docentes?.find(d => Number(d.id) === Number(legajo.id_docente)) : undefined
+          const dept = docente ? choices.departamentos?.find(dep => Number(dep.id) === Number(docente.id_departamento)) : undefined
+          if (orgFilter.departamento && (!docente || Number(docente.id_departamento) !== Number(orgFilter.departamento))) return false
+          if (orgFilter.facultad && (!dept || Number(dept.id_facultad) !== Number(orgFilter.facultad))) return false
+        }
+        return true
       })
     }
     if (f.key === 'id_comision' && 'id_postulacion' in draft && choices.postulaciones) {
@@ -185,10 +193,16 @@ export function Fields({ fields, draft, setDraft, choices, editing = false }: { 
       const legajo = post ? choices.legajos?.find(l => Number(l.id) === Number(post.id_legajo)) : undefined
       const docente = legajo ? choices.docentes?.find(d => Number(d.id) === Number(legajo.id_docente)) : undefined
       rows = post
-        ? rows.filter(r =>
-            Number(r.id_convocatoria) === Number(post.id_convocatoria) &&
-            (!docente || Number(r.id_departamento) === Number(docente.id_departamento)),
-          )
+        ? rows.filter(r => {
+            if (Number(r.id_convocatoria) !== Number(post.id_convocatoria)) return false
+            if (docente && Number(r.id_departamento) !== Number(docente.id_departamento)) return false
+            if (orgFilter?.departamento && Number(r.id_departamento) !== Number(orgFilter.departamento)) return false
+            if (orgFilter?.facultad) {
+              const dept = choices.departamentos?.find(dep => Number(dep.id) === Number(r.id_departamento))
+              if (!dept || Number(dept.id_facultad) !== Number(orgFilter.facultad)) return false
+            }
+            return true
+          })
         : []
     }
     if (f.key === 'id_registro_merito' && 'id_postulacion' in draft && choices.postulaciones) {
@@ -269,7 +283,7 @@ function allowedPromotionCategories(currentCategory: unknown): Array<[string, st
   return [['ASOCIADO', 'ASOCIADO'], ['PRINCIPAL', 'PRINCIPAL']]
 }
 
-export function Editor({ api, resource, row, choices, close, saved, allowDelete = false }: { api: Api; resource: Resource; row?: Row; choices: Choices; close: () => void; saved: () => void; allowDelete?: boolean }) {
+export function Editor({ api, resource, row, choices, close, saved, allowDelete = false, presetValues }: { api: Api; resource: Resource; row?: Row; choices: Choices; close: () => void; saved: () => void; allowDelete?: boolean; presetValues?: Record<string, string> }) {
   const definition = definitions[resource]
   const fields = definition.fields.filter(f =>
     !(resource === 'observaciones' && !row && f.key === 'estado')
@@ -287,6 +301,7 @@ export function Editor({ api, resource, row, choices, close, saved, allowDelete 
     : []
   const [draft, setDraft] = useState(() => {
     const base = Object.fromEntries(fields.map(f => [f.key, initialValue(f, row)]))
+    if (!row && presetValues) Object.assign(base, presetValues)
     if (resource === 'postulaciones' && postLegajo) base.id_legajo = String(postLegajo.id)
     return base
   })
@@ -432,6 +447,39 @@ export function Editor({ api, resource, row, choices, close, saved, allowDelete 
             </Select>
           </div>
         )}
+        {resource === 'asignaciones-comision' && (
+          <div className="grid items-start gap-4 md:grid-cols-2">
+            <Select
+              label="Facultad"
+              value={facultyId}
+              onChange={e => {
+                setFacultyId(e.target.value)
+                setDepartmentId('')
+                setDraft({ ...draft, id_postulacion: '', id_comision: '' })
+              }}
+            >
+              <option value="">Todas las facultades</option>
+              {(choices.facultades ?? []).map(f => (
+                <option key={f.id} value={String(f.id)}>{relationLabel('facultades', f, choices)}</option>
+              ))}
+            </Select>
+            <Select
+              label="Departamento"
+              value={departmentId}
+              onChange={e => {
+                setDepartmentId(e.target.value)
+                setDraft({ ...draft, id_postulacion: '', id_comision: '' })
+              }}
+            >
+              <option value="">Todos los departamentos</option>
+              {(choices.departamentos ?? [])
+                .filter(d => !facultyId || Number(d.id_facultad) === Number(facultyId))
+                .map(d => (
+                  <option key={d.id} value={String(d.id)}>{relationLabel('departamentos', d, choices)}</option>
+                ))}
+            </Select>
+          </div>
+        )}
         {resource === 'postulaciones' && (
           postLegajo
             ? <Input label="Legajo" value={formatLegajoLabel(postLegajo)} readOnly disabled />
@@ -461,6 +509,8 @@ export function Editor({ api, resource, row, choices, close, saved, allowDelete 
           setDraft={setDraft}
           choices={choices}
           editing={!!row}
+          orgFilter={resource === 'asignaciones-comision' ? { facultad: facultyId, departamento: departmentId } : undefined}
+          presetValues={presetValues}
         />
         {conflictError && <Notice tone="danger">{conflictError}</Notice>}
         <FormFeedback error={error} />
@@ -492,6 +542,7 @@ export function Editor({ api, resource, row, choices, close, saved, allowDelete 
     </form>
   </Modal>
 }
+
 /** Catálogo (rubros, subrubros e ítems) de la tabla de calificaciones vigente. */
 async function loadActiveCatalog(api: Api): Promise<Catalogo> {
   const table = pickActiveTable(await api.all('tablas'))
@@ -534,10 +585,7 @@ function MeritEditor({ api, row, choices, close, saved }: { api: Api; row?: Row;
     ...extractInstructions(sub?.instrucciones).map(([label, text]) => ['Subrubro', label, text] as const),
   ]
   const remainingFields = definition.fields
-    .filter(f => f.key !== 'id_legajo')
-    .map(f => (f.key === 'descripcion' && isClassified
-      ? { ...f, optional: true, hint: `Se guardará como: ${autoTitle}` }
-      : f))
+    .filter(f => f.key !== 'id_legajo' && !(f.key === 'descripcion' && isClassified))
 
   return <Modal title={`${row ? 'Editar' : 'Registrar'} ${definition.singular}`} busy={busy} close={close}>
     <form className="ui-stack" onSubmit={async e => {
@@ -612,8 +660,12 @@ function MeritEditor({ api, row, choices, close, saved }: { api: Api; row?: Row;
     </form>
   </Modal>
 }
+
 /** Alta de versión documental en modo demostración: mérito + selector PDF sin ruta ni versión manual. */
 function DocumentEditor({ api, choices, existingRows, close, saved }: { api: Api; choices: Choices; existingRows: Row[]; close: () => void; saved: () => void }) {
+  const [rubroId, setRubroId] = useState('')
+  const [subrubroId, setSubrubroId] = useState('')
+  const [itemId, setItemId] = useState('')
   const [meritId, setMeritId] = useState('')
   const [fileName, setFileName] = useState('')
   const [busy, setBusy] = useState(false)
@@ -621,21 +673,35 @@ function DocumentEditor({ api, choices, existingRows, close, saved }: { api: Api
   const lock = useRef(false)
   const fileRef = useRef<HTMLInputElement>(null)
 
+  const rubros = (choices.rubros ?? []).filter(r => Number(r.numero) !== COMMISSION_RUBRO)
+  const selectedRubro = rubros.find(r => String(r.id) === rubroId)
+  const subrubros = rubroId ? (choices.subrubros ?? []).filter(s => String(s.id_rubro) === rubroId) : []
+  const subItems = subrubroId ? (choices.items ?? []).filter(i => String(i.id_sub_rubro) === subrubroId) : []
+  const meritos = (choices.meritos ?? []).filter(m => {
+    if (!rubroId && !subrubroId && !itemId) return true
+    const clasif = readClasificacion(m.datos_especificos as Json | undefined)
+    if (!clasif) return false
+    if (selectedRubro && clasif.rubro_numero !== Number(selectedRubro.numero)) return false
+    if (subrubroId && clasif.id_sub_rubro !== Number(subrubroId)) return false
+    if (itemId && clasif.id_item !== Number(itemId)) return false
+    return true
+  })
+
   return <Modal title="Registrar versión de documento" busy={busy} close={close}>
     <form className="ui-stack" onSubmit={async e => {
       e.preventDefault(); if (lock.current) return
       lock.current = true; setBusy(true); setError('')
       try {
         if (!meritId) throw new Error('Selecciona el mérito al que pertenece el archivo.')
-        if (!fileName) throw new Error('Selecciona un archivo PDF.')
         const meritNum = Number(meritId)
         const nextVersion = existingRows
           .filter(d => Number(d.id_registro_merito) === meritNum)
           .reduce((max, d) => Math.max(max, Number(d.numero_version ?? 0)), 0) + 1
+        const effectiveName = fileName || `archivo_merito_${meritNum}_v${nextVersion}.pdf`
         await api.create('documentos', {
           id_registro_merito: meritNum,
           numero_version: nextVersion,
-          nombre_archivo: fileName,
+          nombre_archivo: effectiveName,
           ruta_archivo: `archivo_merito_${meritNum}_v${nextVersion}.pdf`,
         })
         saved()
@@ -643,14 +709,63 @@ function DocumentEditor({ api, choices, existingRows, close, saved }: { api: Api
       finally { lock.current = false; setBusy(false) }
     }}>
       <fieldset disabled={busy} className="user-form-fields ui-stack">
+        {rubros.length > 0 && (
+          <div className="grid items-start gap-4 md:grid-cols-3">
+            <Select
+              label="Rubro (opcional)"
+              value={rubroId}
+              onChange={e => {
+                setRubroId(e.target.value)
+                setSubrubroId('')
+                setItemId('')
+                setMeritId('')
+              }}
+            >
+              <option value="">Todos los rubros</option>
+              {rubros.map(r => (
+                <option key={r.id} value={String(r.id)}>{relationLabel('rubros', r, choices)}</option>
+              ))}
+            </Select>
+            <Select
+              label="Subrubro (opcional)"
+              disabled={!rubroId}
+              value={subrubroId}
+              onChange={e => {
+                setSubrubroId(e.target.value)
+                setItemId('')
+                setMeritId('')
+              }}
+            >
+              <option value="">{rubroId ? 'Todos los subrubros' : 'Elige primero un rubro'}</option>
+              {subrubros.map(s => (
+                <option key={s.id} value={String(s.id)}>{relationLabel('subrubros', s, choices)}</option>
+              ))}
+            </Select>
+            {subItems.length > 0 && (
+              <Select
+                label="Ítem (opcional)"
+                value={itemId}
+                onChange={e => {
+                  setItemId(e.target.value)
+                  setMeritId('')
+                }}
+              >
+                <option value="">Todos los ítems</option>
+                {subItems.map(i => (
+                  <option key={i.id} value={String(i.id)}>{relationLabel('items', i, choices)}</option>
+                ))}
+              </Select>
+            )}
+          </div>
+        )}
         <Select label="Mérito" required value={meritId} onChange={e => setMeritId(e.target.value)}>
           <option value="">Selecciona un mérito</option>
-          {(choices.meritos ?? []).map(m => (
+          {meritos.map(m => (
             <option key={m.id} value={String(m.id)}>{relationLabel('meritos', m, choices)}</option>
           ))}
         </Select>
         <div className="ui-field">
-          <span className="ui-field__label">Archivo PDF *</span>
+          <span className="ui-field__label">Archivo PDF</span>
           <div className="ui-inline">
             <input
               ref={fileRef}
@@ -667,6 +782,11 @@ function DocumentEditor({ api, choices, existingRows, close, saved }: { api: Api
           </div>
           <span className="ui-field__hint">La versión se asigna automáticamente según los archivos del mérito.</span>
         </div>
+        {!fileName && (
+          <Notice tone="warning">
+            No se ha adjuntado ningún archivo PDF. Al guardar en modo demostración se registrará una referencia de ejemplo.
+          </Notice>
+        )}
         <FormFeedback error={error} />
         <div className="ui-inline">
           <Button type="submit">{busy ? 'Guardando…' : 'Guardar'}</Button>
@@ -675,6 +795,252 @@ function DocumentEditor({ api, choices, existingRows, close, saved }: { api: Api
       </fieldset>
     </form>
   </Modal>
+}
+
+/** Alta de presentación de mérito con filtros en cascada (Rubro -> Subrubro -> Ítem opcional -> Mérito) y autocarga desde clasificación del mérito. */
+export function PresentationEditor({
+  api,
+  choices,
+  existingRows,
+  presetValues,
+  close,
+  saved,
+}: {
+  api: Api
+  choices: Choices
+  existingRows: Row[]
+  presetValues?: Record<string, string>
+  close: () => void
+  saved: () => void
+}) {
+  const [postulacionId, setPostulacionId] = useState(() => presetValues?.id_postulacion ?? '')
+  const [rubroId, setRubroId] = useState('')
+  const [subrubroId, setSubrubroId] = useState('')
+  const [itemId, setItemId] = useState('')
+  const [meritId, setMeritId] = useState('')
+  const [versionDocId, setVersionDocId] = useState('')
+  const [cantidad, setCantidad] = useState('1')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const lock = useRef(false)
+
+  const selectedPost = (choices.postulaciones ?? []).find(p => String(p.id) === postulacionId)
+  const selectedConv = selectedPost
+    ? (choices.convocatorias ?? []).find(c => Number(c.id) === Number(selectedPost.id_convocatoria))
+    : undefined
+
+  const rubros = (choices.rubros ?? []).filter(r =>
+    (!selectedConv || Number(r.id_tabla_calificacion) === Number(selectedConv.id_tabla_calificacion)) &&
+    Number(r.numero) !== COMMISSION_RUBRO,
+  )
+  const selectedRubro = rubros.find(r => String(r.id) === rubroId)
+
+  const subrubros = rubroId
+    ? (choices.subrubros ?? []).filter(s => String(s.id_rubro) === rubroId)
+    : []
+
+  const subItems = subrubroId
+    ? (choices.items ?? []).filter(i => String(i.id_sub_rubro) === subrubroId)
+    : []
+  const hasItems = subItems.length > 0
+
+  const alreadyPresented = new Set(
+    (existingRows.length ? existingRows : (choices.presentaciones ?? []))
+      .filter(p => !postulacionId || String(p.id_postulacion) === postulacionId)
+      .map(p => Number(p.id_registro_merito)),
+  )
+
+  const meritos = (choices.meritos ?? []).filter(m => {
+    if (selectedPost && Number(m.id_legajo) !== Number(selectedPost.id_legajo)) return false
+    if (postulacionId && alreadyPresented.has(Number(m.id))) return false
+    const clasif = readClasificacion(m.datos_especificos as Json | undefined)
+    if (!clasif) return true
+    if (selectedRubro && clasif.rubro_numero !== Number(selectedRubro.numero)) return false
+    if (subrubroId && clasif.id_sub_rubro !== Number(subrubroId)) return false
+    if (itemId && clasif.id_item != null && clasif.id_item !== Number(itemId)) return false
+    return true
+  })
+
+  const versiones = meritId
+    ? (choices.documentos ?? []).filter(d => String(d.id_registro_merito) === meritId)
+    : []
+
+  function handleMeritChange(nextMeritId: string) {
+    setMeritId(nextMeritId)
+    setVersionDocId('')
+    if (!nextMeritId) return
+    const merit = (choices.meritos ?? []).find(m => String(m.id) === nextMeritId)
+    const clasif = merit ? readClasificacion(merit.datos_especificos as Json | undefined) : null
+    if (!clasif) return
+    const targetRubro = rubros.find(r => Number(r.numero) === clasif.rubro_numero)
+    if (!targetRubro) return
+    setRubroId(String(targetRubro.id))
+    const targetSub = (choices.subrubros ?? []).find(
+      s => Number(s.id_rubro) === Number(targetRubro.id) && Number(s.id) === clasif.id_sub_rubro,
+    )
+    if (!targetSub) {
+      setSubrubroId('')
+      setItemId('')
+      return
+    }
+    setSubrubroId(String(targetSub.id))
+    const targetItems = (choices.items ?? []).filter(i => Number(i.id_sub_rubro) === Number(targetSub.id))
+    if (clasif.id_item != null && targetItems.some(i => Number(i.id) === clasif.id_item)) {
+      setItemId(String(clasif.id_item))
+    } else {
+      setItemId('')
+    }
+  }
+
+  return (
+    <Modal title="Registrar presentación de mérito" busy={busy} close={close}>
+      <form
+        className="ui-stack"
+        onSubmit={async e => {
+          e.preventDefault()
+          if (lock.current) return
+          lock.current = true
+          setBusy(true)
+          setError('')
+          try {
+            if (!postulacionId) throw new Error('Selecciona una postulación.')
+            if (!rubroId || !subrubroId) throw new Error('Selecciona el rubro y el subrubro.')
+            if (hasItems && !itemId) throw new Error('Selecciona el ítem correspondiente al subrubro.')
+            if (!meritId) throw new Error('Selecciona el mérito que deseas presentar.')
+            if (!versionDocId) throw new Error('Selecciona la versión del documento que respalda el mérito.')
+            const qty = Number(cantidad)
+            if (!Number.isInteger(qty) || qty < 1) throw new Error('La cantidad declarada debe ser un entero mayor o igual a 1.')
+            await api.create('presentaciones', {
+              id_postulacion: Number(postulacionId),
+              id_registro_merito: Number(meritId),
+              id_version_doc: Number(versionDocId),
+              id_sub_rubro: hasItems ? null : Number(subrubroId),
+              id_item: hasItems ? Number(itemId) : null,
+              cantidad_declarada: qty,
+            })
+            saved()
+          } catch (cause) {
+            setError(cause instanceof Error ? cause.message : 'No se pudo guardar.')
+          } finally {
+            lock.current = false
+            setBusy(false)
+          }
+        }}
+      >
+        <fieldset disabled={busy} className="user-form-fields ui-stack">
+          <div className="grid items-start gap-4 md:grid-cols-2">
+            <Select
+              label="Postulación"
+              required
+              disabled={Boolean(presetValues?.id_postulacion)}
+              value={postulacionId}
+              onChange={e => {
+                setPostulacionId(e.target.value)
+                setRubroId('')
+                setSubrubroId('')
+                setItemId('')
+                setMeritId('')
+                setVersionDocId('')
+              }}
+            >
+              <option value="">Selecciona una postulación</option>
+              {(choices.postulaciones ?? []).map(p => (
+                <option key={p.id} value={String(p.id)}>{relationLabel('postulaciones', p, choices)}</option>
+              ))}
+            </Select>
+            <Select
+              label="Rubro"
+              required
+              value={rubroId}
+              onChange={e => {
+                setRubroId(e.target.value)
+                setSubrubroId('')
+                setItemId('')
+                setMeritId('')
+                setVersionDocId('')
+              }}
+            >
+              <option value="">Selecciona un rubro</option>
+              {rubros.map(r => (
+                <option key={r.id} value={String(r.id)}>{relationLabel('rubros', r, choices)}</option>
+              ))}
+            </Select>
+            <Select
+              label="Subrubro"
+              required
+              disabled={!rubroId}
+              value={subrubroId}
+              onChange={e => {
+                setSubrubroId(e.target.value)
+                setItemId('')
+                setMeritId('')
+                setVersionDocId('')
+              }}
+            >
+              <option value="">{rubroId ? 'Selecciona un subrubro' : 'Elige primero un rubro'}</option>
+              {subrubros.map(s => (
+                <option key={s.id} value={String(s.id)}>{relationLabel('subrubros', s, choices)}</option>
+              ))}
+            </Select>
+            {hasItems && (
+              <Select
+                label="Ítem"
+                required
+                value={itemId}
+                onChange={e => {
+                  setItemId(e.target.value)
+                  setMeritId('')
+                  setVersionDocId('')
+                }}
+              >
+                <option value="">Selecciona un ítem</option>
+                {subItems.map(i => (
+                  <option key={i.id} value={String(i.id)}>{relationLabel('items', i, choices)}</option>
+                ))}
+              </Select>
+            )}
+            <Select
+              label="Mérito"
+              required
+              value={meritId}
+              onChange={e => handleMeritChange(e.target.value)}
+            >
+              <option value="">Selecciona un mérito</option>
+              {meritos.map(m => (
+                <option key={m.id} value={String(m.id)}>{relationLabel('meritos', m, choices)}</option>
+              ))}
+            </Select>
+            <Select
+              label="Versión del documento"
+              required
+              disabled={!meritId}
+              value={versionDocId}
+              onChange={e => setVersionDocId(e.target.value)}
+            >
+              <option value="">{meritId ? 'Selecciona una versión' : 'Elige primero un mérito'}</option>
+              {versiones.map(v => (
+                <option key={v.id} value={String(v.id)}>{relationLabel('documentos', v, choices)}</option>
+              ))}
+            </Select>
+            <Input
+              label="Cantidad declarada"
+              type="number"
+              min={1}
+              step="1"
+              required
+              value={cantidad}
+              onChange={e => setCantidad(e.target.value)}
+            />
+          </div>
+          <FormFeedback error={error} />
+          <div className="ui-inline">
+            <Button type="submit">{busy ? 'Guardando…' : 'Guardar'}</Button>
+            <Button variant="secondary" onClick={close}>Cancelar</Button>
+          </div>
+        </fieldset>
+      </form>
+    </Modal>
+  )
 }
 
 export function ResourcePanel({
@@ -686,6 +1052,7 @@ export function ResourcePanel({
   filterRows,
   extraActions,
   extraStatus,
+  presetValues,
 }: {
   api: Api
   resource: Resource
@@ -695,6 +1062,7 @@ export function ResourcePanel({
   filterRows?: (row: Row, choices: Choices) => boolean
   extraActions?: (row: Row, choices: Choices) => ReactNode
   extraStatus?: (row: Row, choices: Choices) => ReactNode
+  presetValues?: Record<string, string>
 }) {
   const definition = definitions[resource]
   const load = useCallback(async () => {
@@ -707,16 +1075,24 @@ export function ResourcePanel({
     if (resource === 'docentes') relations.add('facultades')
     if (resource === 'subrubros') relations.add('rubros')
     if (resource === 'items') for (const r of ['rubros','subrubros'] as const) relations.add(r)
-    if (resource === 'evaluaciones') for (const r of ['postulaciones','convocatorias','legajos','docentes','comisiones','departamentos'] as const) relations.add(r)
+    if (resource === 'evaluaciones' || relations.has('evaluaciones')) {
+      for (const r of ['asignaciones-comision','postulaciones','convocatorias','legajos','docentes','comisiones','departamentos'] as const) relations.add(r)
+    }
     if (resource === 'evaluaciones-merito' || resource === 'validaciones') relations.add('meritos')
     if (resource === 'observaciones') for (const r of ['presentaciones','meritos'] as const) relations.add(r)
     if (resource === 'subsanaciones') for (const r of ['validaciones','presentaciones','meritos'] as const) relations.add(r)
     const [rows, choices, catalogo] = await Promise.all([
       api.all(resource),
       Promise.all([...relations].map(async r => [r, r === 'usuarios' ? (await api.usuarios().catch(() => [])).map(u => ({ ...u } as Row)) : await api.all(r).catch(() => [])] as const)),
-      resource === 'meritos' ? loadActiveCatalog(api).catch(() => undefined) : Promise.resolve(undefined),
+      (resource === 'meritos' || resource === 'documentos') ? loadActiveCatalog(api).catch(() => undefined) : Promise.resolve(undefined),
     ])
-    return { rows, choices: Object.fromEntries(choices) as Choices, catalogo }
+    const choicesObj = Object.fromEntries(choices) as Choices
+    if ((resource === 'meritos' || resource === 'documentos') && catalogo) {
+      choicesObj.rubros = catalogo.rubros.map(r => ({ id: r.id, numero: r.numero, denominacion: r.denominacion }))
+      choicesObj.subrubros = catalogo.rubros.flatMap(r => r.subrubros.map(s => ({ id: s.id, id_rubro: r.id, orden: s.orden, descripcion: s.descripcion })))
+      choicesObj.items = catalogo.rubros.flatMap(r => r.subrubros.flatMap(s => s.items.map(i => ({ id: i.id, id_sub_rubro: s.id, descripcion: i.descripcion }))))
+    }
+    return { rows, choices: choicesObj, catalogo }
   }, [api, resource, definition])
   const remote = useApiRemote(api, load)
   const [editor, setEditor] = useState<Row | 'new' | null>(null)
@@ -728,7 +1104,7 @@ export function ResourcePanel({
   const [message, setMessage] = useState('')
   const heading = useRef<HTMLHeadingElement>(null)
   const orgFiltered = resource === 'docentes' || resource === 'departamentos' || resource === 'comisiones'
-  const rubricFiltered = resource === 'subrubros' || resource === 'items'
+  const rubricFiltered = resource === 'subrubros' || resource === 'items' || resource === 'meritos' || resource === 'documentos'
   useEffect(() => { if (message && remote.data) heading.current?.focus() }, [message, remote.data])
   useEffect(() => {
     if (!message) return
@@ -740,7 +1116,25 @@ export function ResourcePanel({
     ? (resource === 'convocatorias' ? sortConvocatoriasDesc(remote.data.rows) : remote.data.rows).filter(r => {
         if (filterRows && !filterRows(r, remote.data!.choices)) return false
         if (orgFiltered && !matchesOrg(org, orgScope(resource, r, remote.data!.choices))) return false
-        if (rubricFiltered && !matchesRubric(rubric, rubricScope(resource, r, remote.data!.choices))) return false
+        if (rubricFiltered) {
+          if (resource === 'meritos' || resource === 'documentos') {
+            const targetMerit = resource === 'meritos'
+              ? r
+              : remote.data!.choices.meritos?.find(m => Number(m.id) === Number(r.id_registro_merito))
+            const clasif = targetMerit ? readClasificacion(targetMerit.datos_especificos as Json | undefined) : null
+            const rub = clasif ? remote.data!.choices.rubros?.find(rb => Number(rb.numero) === clasif.rubro_numero) : undefined
+            const scope: RubricSelection = clasif
+              ? {
+                  rubro: rub ? String(rub.id) : '',
+                  subrubro: String(clasif.id_sub_rubro),
+                  item: clasif.id_item != null ? String(clasif.id_item) : '',
+                }
+              : emptyRubricSelection
+            if (!matchesRubric(rubric, scope)) return false
+          } else if (!matchesRubric(rubric, rubricScope(resource, r, remote.data!.choices))) {
+            return false
+          }
+        }
         const q = query.trim().toLocaleLowerCase()
         if (!q) return true
         if (resource === 'documentos') {
@@ -773,7 +1167,7 @@ export function ResourcePanel({
         items={remote.data.choices.items ?? []}
         value={rubric}
         onChange={setRubric}
-        showItem={false}
+        showItem={resource === 'meritos' || resource === 'documentos'}
       />}
       <Input label={resource === 'documentos' ? 'Buscar por nombre de archivo o mérito' : `Buscar en ${definition.title.toLowerCase()}`} type="search" value={query} onChange={e => setQuery(e.target.value)} />
       {!visibleRows.length && <EmptyState title="No hay registros">Los registros aparecerán aquí cuando se guarden. Ajusta los filtros si hay registros ocultos.</EmptyState>}
@@ -790,59 +1184,94 @@ export function ResourcePanel({
                 ? relationLabel(resource, row, choices)
                 : rowLabel(row)
         const specificData = resource === 'meritos' && row.datos_especificos && typeof row.datos_especificos === 'object' && !Array.isArray(row.datos_especificos)
-          ? Object.fromEntries(Object.entries(row.datos_especificos).filter(([key]) => key !== 'clasificacion')) as { [key: string]: Json }
+          ? Object.fromEntries(
+              Object.entries(row.datos_especificos).filter(
+                ([key, val]) => key !== 'clasificacion' && !(key === 'fuente' && String(val ?? '') === 'padron_docentes_unp.md'),
+              ),
+            ) as { [key: string]: Json }
           : null
         const hasSpecificData = !!specificData && Object.keys(specificData).length > 0
-        const classification = resource === 'meritos' ? describeClasificacion(row.datos_especificos, remote.data!.catalogo) : null
-        return <article key={row.id} className="remote-record ui-stack">
-        <div className="panel-header-row"><h3>{recordTitle}</h3><div className="ui-inline">{extraStatus?.(row, choices)}{statusLabel(resource, row) && <Badge tone={row.estado === '2' || row.decision === false ? 'danger' : row.estado === '0' || row.decision === true || row.estado_revision || row.estado_publicacion ? 'success' : 'info'}>{statusLabel(resource, row)}</Badge>}</div></div>
-        <dl className="remote-details">{classification && <div><dt>Clasificación</dt><dd>{classification}</dd></div>}{definition.fields
-          .filter(f => {
-            if (statusLabel(resource, row) && (f.key === 'estado' || f.key === 'decision' || f.key === 'estado_revision' || f.key === 'estado_publicacion')) return false
-            if (resource === 'convocatorias' && f.key === 'num_resolucion' && row.num_resolucion) return false
-            if (resource === 'meritos' && f.key === 'descripcion') return false
-            if (resource === 'documentos' && f.key === 'ruta_archivo') return false
-            if (resource === 'miembros-comision' && f.key === 'id_usuario' && member) return false
-            return true
-          })
-          .map(f => <div key={f.key}><dt>{f.label}</dt><dd>{
-            f.relation
-              ? choices[f.relation]?.find(r => r.id === row[f.key])
-                ? relationLabel(f.relation, choices[f.relation]!.find(r => r.id === row[f.key])!, choices)
-                : row[f.key] == null ? 'Sin registrar' : `#${row[f.key]}`
-              : f.options?.find(([v]) => v === String(row[f.key]))?.[1]
-                ?? (f.type === 'datetime-local' && row[f.key] != null
-                  ? formatDate(String(row[f.key]))
-                  : f.type === 'date' && row[f.key] != null
-                    ? shortDate(String(row[f.key]))
-                    : <DataDetails value={row[f.key] ?? null} />)
-          }</dd></div>)}</dl>
-        {hasSpecificData && <details><summary>Condiciones acreditadas</summary><DataDetails value={specificData!} /></details>}
-        <div className="panel-header-row">
-          <div className="ui-inline">
-            {resource === 'documentos' && <Button variant="primary" onClick={() => setPreviewing(row)}>Visualizar archivo</Button>}
-            {writable && definition.edit && <Button variant="secondary" onClick={() => setEditor(row)}>Editar {definition.singular}</Button>}
-            {review && resource === 'subsanaciones' && !row.estado_revision && <Action label="Aprobar subsanación" run={() => api.update(resource, row.id, { estado_revision: true })} done={changed} />}
-            {review && resource === 'informes' && !row.estado_publicacion && <Action label="Publicar informe" run={() => api.publicar(row.id)} done={changed} />}
-            {extraActions?.(row, choices)}
+        const savedClasif = resource === 'meritos' ? readClasificacion(row.datos_especificos as Json | undefined) : null
+        const meritCatalogRubro = savedClasif && remote.data!.catalogo
+          ? remote.data!.catalogo.rubros.find(rb => rb.numero === savedClasif.rubro_numero)
+          : undefined
+        const meritCatalogSub = savedClasif && meritCatalogRubro
+          ? meritCatalogRubro.subrubros.find(s => s.id === savedClasif.id_sub_rubro)
+          : undefined
+        const meritCatalogItem = savedClasif?.id_item != null && meritCatalogSub
+          ? meritCatalogSub.items.find(i => i.id === savedClasif.id_item)
+          : undefined
+        const cardHeader = <><h3>{recordTitle}</h3><div className="ui-inline">{extraStatus?.(row, choices)}{statusLabel(resource, row) && <Badge tone={row.estado === '2' || row.decision === false ? 'danger' : row.estado === '0' || row.decision === true || row.estado_revision || row.estado_publicacion ? 'success' : 'info'}>{statusLabel(resource, row)}</Badge>}</div></>
+        const cardBody = <>
+          <dl className={resource === 'presentaciones' ? 'remote-details remote-details--3cols' : 'remote-details'}>
+            {resource === 'meritos' && (
+              <>
+                <div><dt>Rubro</dt><dd>{meritCatalogRubro ? `${meritCatalogRubro.numero}. ${meritCatalogRubro.denominacion}` : 'Sin registrar'}</dd></div>
+                <div><dt>Subrubro</dt><dd>{meritCatalogSub ? meritCatalogSub.descripcion : 'Sin registrar'}</dd></div>
+                <div><dt>Ítem</dt><dd>{meritCatalogItem ? meritCatalogItem.descripcion : 'Sin registrar'}</dd></div>
+              </>
+            )}
+            {definition.fields
+            .filter(f => {
+              if (statusLabel(resource, row) && (f.key === 'estado' || f.key === 'decision' || f.key === 'estado_revision' || f.key === 'estado_publicacion')) return false
+              if (resource === 'convocatorias' && f.key === 'num_resolucion' && row.num_resolucion) return false
+              if (resource === 'meritos' && (f.key === 'descripcion' || f.key === 'id_legajo')) return false
+              if (resource === 'documentos' && f.key === 'ruta_archivo') return false
+              if (resource === 'miembros-comision' && f.key === 'id_usuario' && member) return false
+              return true
+            })
+            .map(f => <div key={f.key}><dt>{f.label}</dt><dd>{
+              f.relation
+                ? choices[f.relation]?.find(r => r.id === row[f.key])
+                  ? relationLabel(f.relation, choices[f.relation]!.find(r => r.id === row[f.key])!, choices)
+                  : row[f.key] == null ? 'Sin registrar' : `#${row[f.key]}`
+                : f.options?.find(([v]) => v === String(row[f.key]))?.[1]
+                  ?? (f.type === 'datetime-local' && row[f.key] != null
+                    ? formatDate(String(row[f.key]))
+                    : f.type === 'date' && row[f.key] != null
+                      ? shortDate(String(row[f.key]))
+                      : <DataDetails value={row[f.key] ?? null} />)
+            }</dd></div>)}</dl>
+          {hasSpecificData && <details><summary>Condiciones acreditadas</summary><DataDetails value={specificData!} /></details>}
+          <div className="panel-header-row">
+            <div className="ui-inline">
+              {resource === 'documentos' && <Button variant="primary" onClick={() => setPreviewing(row)}>Visualizar archivo</Button>}
+              {writable && definition.edit && <Button variant="secondary" onClick={() => setEditor(row)}>Editar {definition.singular}</Button>}
+              {review && resource === 'subsanaciones' && !row.estado_revision && <Action label="Aprobar subsanación" run={() => api.update(resource, row.id, { estado_revision: true })} done={changed} />}
+              {review && resource === 'informes' && !row.estado_publicacion && <Action label="Publicar informe" run={() => api.publicar(row.id)} done={changed} />}
+              {extraActions?.(row, choices)}
+            </div>
+            {writable && definition.remove && (
+              <Button
+                variant="danger"
+                className={resource === 'documentos' ? 'btn-compact' : undefined}
+                onClick={() => setDeleting(row)}
+              >
+                {resource === 'documentos' ? 'Eliminar' : `Eliminar ${definition.singular}`}
+              </Button>
+            )}
           </div>
-          {writable && definition.remove && (
-            <Button
-              variant="danger"
-              className={resource === 'documentos' ? 'btn-compact' : undefined}
-              onClick={() => setDeleting(row)}
-            >
-              {resource === 'documentos' ? 'Eliminar' : `Eliminar ${definition.singular}`}
-            </Button>
-          )}
-        </div>
+        </>
+        if (resource === 'meritos' || resource === 'presentaciones') {
+          return (
+            <details key={row.id} open className="remote-record ui-stack">
+              <summary className="panel-header-row">{cardHeader}</summary>
+              {cardBody}
+            </details>
+          )
+        }
+        return <article key={row.id} className="remote-record ui-stack">
+        <div className="panel-header-row">{cardHeader}</div>
+        {cardBody}
       </article>
       })}
       {editor && (resource === 'meritos'
         ? <MeritEditor api={api} row={editor === 'new' ? undefined : editor} choices={remote.data.choices} close={() => setEditor(null)} saved={changed} />
         : resource === 'documentos' && editor === 'new'
           ? <DocumentEditor api={api} choices={remote.data.choices} existingRows={remote.data.rows} close={() => setEditor(null)} saved={changed} />
-          : <Editor api={api} resource={resource} row={editor === 'new' ? undefined : editor} choices={remote.data.choices} close={() => setEditor(null)} saved={changed} />)}
+          : resource === 'presentaciones' && editor === 'new'
+            ? <PresentationEditor api={api} choices={remote.data.choices} existingRows={remote.data.rows} presetValues={presetValues} close={() => setEditor(null)} saved={changed} />
+            : <Editor api={api} resource={resource} row={editor === 'new' ? undefined : editor} choices={remote.data.choices} presetValues={presetValues} close={() => setEditor(null)} saved={changed} />)}
       {previewing && (
         <Modal title={String(previewing.nombre_archivo ?? 'Archivo PDF')} busy={false} close={() => setPreviewing(null)}>
           <div className="ui-stack">

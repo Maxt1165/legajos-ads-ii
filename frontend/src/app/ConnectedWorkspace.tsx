@@ -51,7 +51,7 @@ function TeacherOverview({ api, teacherId }: { api: Api; teacherId: string }) {
       {remote.loading && <Notice>Cargando datos del docente…</Notice>}
       {remote.error && <Notice tone="danger">{remote.error}</Notice>}
       {doc && (
-        <dl className="remote-details">
+        <dl className="remote-details remote-details--3cols">
           <div><dt>Nombre completo</dt><dd>{String(doc.nombres ?? '')} {String(doc.apellidos ?? '')}</dd></div>
           <div><dt>Categoría</dt><dd><Badge tone="info">{String(doc.categoria ?? 'Sin registrar')}</Badge></dd></div>
           <div><dt>Fecha de nombramiento</dt><dd>{doc.fecha_nombramiento ? shortDate(String(doc.fecha_nombramiento)) : 'Sin registrar'}</dd></div>

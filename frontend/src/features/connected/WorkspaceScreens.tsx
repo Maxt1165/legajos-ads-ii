@@ -7,7 +7,7 @@ import { useApiRemote } from '../../hooks/useApiRemote'
 import { date as formatDate, shortDate } from '../../lib/format'
 import { href, readRouteParam } from '../../app/navigation'
 import type { RouteId } from '../../app/navigation'
-import { Action, DataDetails, Editor, Modal, RemoteStatus, ResourcePanel } from './RemotePanel'
+import { Action, DataDetails, Editor, Modal, PresentationEditor, RemoteStatus, ResourcePanel } from './RemotePanel'
 import { relationLabel } from './relationLabel'
 import { Catalog } from './Catalog'
 import { Evaluation } from './Evaluation'
@@ -21,10 +21,10 @@ const adminResources: Resource[] = ['docentes','facultades','departamentos','tip
 const ownerResources: Resource[] = ['meritos','documentos','postulaciones','presentaciones','subsanaciones']
 const reviewerResources: Resource[] = ['evaluaciones','pruebas','validaciones','observaciones']
 
-function ResourceTabs({ api, resources, label, admin, teacher, extraTab, tabLabels }: { api: Api; resources: Resource[]; label: string; admin: boolean; teacher: boolean; extraTab?: { id: string; label: string; content: React.ReactNode }; tabLabels?: Partial<Record<Resource, string>> }) {
+function ResourceTabs({ api, resources, label, admin, teacher, extraTab, tabLabels, navActions }: { api: Api; resources: Resource[]; label: string; admin: boolean; teacher: boolean; extraTab?: { id: string; label: string; content: React.ReactNode }; tabLabels?: Partial<Record<Resource, string>>; navActions?: React.ReactNode }) {
   const [active, setActive] = useState<string>(resources[0])
   const currentResource = resources.find(r => r === active)
-  return <div className="ui-stack">
+  const nav = (
     <nav className="task-tabs" aria-label={label}>
       {resources.map(r => (
         <button key={r} type="button" aria-current={active === r ? 'page' : undefined} onClick={() => setActive(r)}>
@@ -37,6 +37,9 @@ function ResourceTabs({ api, resources, label, admin, teacher, extraTab, tabLabe
         </button>
       )}
     </nav>
+  )
+  return <div className="ui-stack">
+    {navActions ? <div className="panel-header-row">{nav}{navActions}</div> : nav}
     {currentResource ? (
       !teacher && (currentResource === 'evaluaciones' || currentResource === 'asignaciones-comision' || currentResource === 'postulaciones') ? (
         <GroupedExpedientesPanel
@@ -66,9 +69,9 @@ export function ConnectedScreen({ api, route }: { api: Api; route: RouteId }) {
   if (route === 'docentes') return <TeachersAndOrganization api={api} writable={admin} />
   if (route === 'tabla') return <Catalog api={api} admin={admin} />
   if (route === 'procesos') return <ProcessesTabs api={api} writable={admin} review={!teacher} />
-  if (route === 'registro') return <div className="ui-stack"><OpenRecord api={api} /><Panel className="ui-inline"><ActionLink href={href('presentacion')}>Presentar a convocatoria</ActionLink></Panel><ResourceTabs key="registro" api={api} resources={['meritos','documentos']} label="Secciones de mi legajo" admin={admin} teacher={teacher} /></div>
+  if (route === 'registro') return <div className="ui-stack"><OpenRecord api={api} /><ResourceTabs key="registro" api={api} resources={['meritos','documentos']} label="Secciones de mi legajo" admin={admin} teacher={teacher} /></div>
   if (route === 'presentacion') return <TeacherConvocatoriasView api={api} writable={teacher || admin} />
-  if (route === 'estado') return <TeacherSeguimientoView api={api} teacher={teacher} writable={teacher || admin} review={!teacher} />
+  if (route === 'estado') return <TeacherSeguimientoView api={api} teacher={teacher} writable={teacher || admin} />
   if (route === 'subsanacion') return <ResourceTabs key="subsanacion" api={api} resources={['observaciones','documentos','subsanaciones']} label="Gestión de subsanaciones" admin={admin} teacher={teacher} />
   if (route === 'resultados') return <Results api={api} />
   if (route === 'consulta') return (
@@ -100,7 +103,7 @@ const gradingTabs: readonly { id: GradingTab; label: string }[] = [
 
 function GradingTabs({ api, admin, teacher }: { api: Api; admin: boolean; teacher: boolean }) {
   const [tab, setTab] = useState<GradingTab>('calificar')
-  const [selectedAsig, setSelectedAsig] = useState(() => readRouteParam('asignacion') ?? '')
+  const [selectedAsig] = useState(() => readRouteParam('asignacion') ?? '')
   const initialEvalParam = useMemo(() => readRouteParam('evaluacion') ?? '', [])
   const loadEvals = useCallback(async () => {
     const [evaluaciones, asignaciones, postulaciones, convocatorias, legajos, docentes, pruebas] = await Promise.all([
@@ -150,20 +153,27 @@ function GradingTabs({ api, admin, teacher }: { api: Api; admin: boolean; teache
     return new Set(remote.data.pruebas.filter(p => Number(p.id_evaluacion_legajo) === evalIdNum).map(p => Number(p.id)))
   }, [remote.data, evalIdNum])
 
+  const selectedAssignment = useMemo(
+    () => (effectiveAsigId && remote.data ? remote.data.asignaciones.find(a => String(a.id) === effectiveAsigId) : undefined),
+    [effectiveAsigId, remote.data],
+  )
+
   return <div className="ui-stack">
     <Panel className="ui-stack">
-      <h2>Calificación de expediente</h2>
+      <div className="panel-header-row">
+        <div className="ui-stack">
+          <h2>Calificación de expediente</h2>
+          {selectedAssignment && <p className="ui-muted">{labelForAsig(selectedAssignment)}</p>}
+        </div>
+        <ActionLink href={href('consulta')}>Ir a Legajos asignados</ActionLink>
+      </div>
       <RemoteStatus {...remote} />
-      {remote.data && (
-        <Select label="Expediente asignado" value={effectiveAsigId} onChange={e => setSelectedAsig(e.target.value)}>
-          <option value="">Selecciona un expediente</option>
-          {remote.data.asignaciones.map(a => (
-            <option key={a.id} value={String(a.id)}>{labelForAsig(a)}</option>
-          ))}
-        </Select>
-      )}
-      {!remote.data?.asignaciones.length && !remote.loading && !remote.error && (
-        <Notice>No hay expedientes asignados a tu comisión.</Notice>
+      {remote.data && !effectiveAsigId && (
+        <Notice>
+          {remote.data.asignaciones.length
+            ? 'Selecciona un expediente desde «Legajos asignados» para iniciar o continuar su calificación.'
+            : 'No hay expedientes asignados a tu comisión.'}
+        </Notice>
       )}
     </Panel>
     {effectiveAsigId && (
@@ -184,6 +194,8 @@ function GradingTabs({ api, admin, teacher }: { api: Api; admin: boolean; teache
           />
         ) : !selectedEval ? (
           <Notice>Califica al menos un rubro en «Calificar expediente» para iniciar la evaluación y habilitar esta pestaña.</Notice>
+        ) : tab === 'evaluaciones-merito' && evalIdNum != null ? (
+          <MeritScoresPanel key={selectedEval} api={api} evalId={evalIdNum} />
         ) : (
           <ResourcePanel
             key={`${tab}-${selectedEval}`}
@@ -191,6 +203,8 @@ function GradingTabs({ api, admin, teacher }: { api: Api; admin: boolean; teache
             resource={tab}
             writable={admin ? adminResources.includes(tab) : teacher ? ownerResources.includes(tab) : reviewerResources.includes(tab)}
             review={!teacher}
+            presetValues={tab === 'pruebas' && selectedEval ? { id_evaluacion_legajo: selectedEval } : undefined}
+            onChanged={tab === 'pruebas' ? () => { api.invalidate(); remote.reload() } : undefined}
             filterRows={row => {
               if (evalIdNum == null) return true
               if (tab === 'detalles-prueba') return pruebaIds ? pruebaIds.has(Number(row.id_evaluacion_prueba)) : false
@@ -201,6 +215,110 @@ function GradingTabs({ api, admin, teacher }: { api: Api; admin: boolean; teache
       </>
     )}
   </div>
+}
+
+function MeritScoresPanel({ api, evalId }: { api: Api; evalId: number }) {
+  const load = useCallback(async () => {
+    const [scores, presentaciones, meritos, evaluaciones, asignaciones, postulaciones, convocatorias] = await Promise.all([
+      api.all('evaluaciones-merito', { id_evaluacion_legajo: evalId }),
+      api.all('presentaciones').catch(() => []),
+      api.all('meritos').catch(() => []),
+      api.all('evaluaciones').catch(() => []),
+      api.all('asignaciones-comision').catch(() => []),
+      api.all('postulaciones').catch(() => []),
+      api.all('convocatorias').catch(() => []),
+    ])
+    return {
+      scores: scores.filter(s => Number(s.id_evaluacion_legajo) === evalId),
+      presentaciones,
+      meritos,
+      evaluaciones,
+      asignaciones,
+      postulaciones,
+      convocatorias,
+    }
+  }, [api, evalId])
+  const remote = useApiRemote(api, load)
+  const [query, setQuery] = useState('')
+
+  const groups = useMemo(() => {
+    if (!remote.data) return []
+    const { scores, presentaciones, meritos, evaluaciones, asignaciones, postulaciones, convocatorias } = remote.data
+    const presById = new Map(presentaciones.map(p => [Number(p.id), p]))
+    const meritById = new Map(meritos.map(m => [Number(m.id), m]))
+    const evalById = new Map(evaluaciones.map(e => [Number(e.id), e]))
+    const asigById = new Map(asignaciones.map(a => [Number(a.id), a]))
+    const postById = new Map(postulaciones.map(p => [Number(p.id), p]))
+    const convById = new Map(convocatorias.map(c => [Number(c.id), c]))
+    const q = query.trim().toLocaleLowerCase()
+
+    type Bucket = { key: string; conv?: Row; convName: string; items: { score: Row; pres?: Row; merit?: Row }[] }
+    const byConv = new Map<string, Bucket>()
+    for (const score of scores) {
+      const pres = presById.get(Number(score.id_presentacion_m))
+      const merit = pres ? meritById.get(Number(pres.id_registro_merito)) : undefined
+      const ev = evalById.get(Number(score.id_evaluacion_legajo))
+      const asig = ev ? asigById.get(Number(ev.id_comision_asignada)) : undefined
+      const post = pres ? postById.get(Number(pres.id_postulacion)) : asig ? postById.get(Number(asig.id_postulacion)) : undefined
+      const conv = post ? convById.get(Number(post.id_convocatoria)) : undefined
+      const title = merit?.descripcion ? String(merit.descripcion) : `Mérito presentado #${score.id_presentacion_m}`
+      if (q && !title.toLocaleLowerCase().includes(q)) continue
+      const convKey = conv ? String(conv.id) : 'sin-convocatoria'
+      const convName = conv
+        ? `${conv.num_resolucion ? String(conv.num_resolucion) : `Convocatoria #${conv.id}`} · ${conv.tipo_proceso ? 'Promoción' : 'Ratificación'}`
+        : 'Sin convocatoria'
+      if (!byConv.has(convKey)) byConv.set(convKey, { key: convKey, conv, convName, items: [] })
+      byConv.get(convKey)!.items.push({ score, pres, merit })
+    }
+    const ordered = sortConvocatoriasDesc(
+      [...byConv.values()].map(g => g.conv).filter((c): c is Row => Boolean(c)),
+    ).map(c => byConv.get(String(c.id))!)
+    const sinConv = byConv.get('sin-convocatoria')
+    return sinConv ? [...ordered, sinConv] : ordered
+  }, [remote.data, query])
+
+  return (
+    <Panel className="ui-stack">
+      <div className="panel-header-row">
+        <h2>Puntajes de méritos</h2>
+        <Button variant="ghost" className="icon-button" disabled={remote.loading} aria-label="Recargar puntajes de méritos" title="Recargar puntajes de méritos" onClick={remote.reload}>
+          <span aria-hidden="true">↻</span>
+        </Button>
+      </div>
+      <RemoteStatus {...remote} />
+      {remote.data && (
+        <>
+          <Input label="Buscar mérito" type="search" value={query} onChange={e => setQuery(e.target.value)} />
+          {!groups.length && (
+            <EmptyState title="No hay puntajes de méritos">Califica los méritos presentados en «Calificar expediente» para ver sus puntajes.</EmptyState>
+          )}
+          {groups.map(group => (
+            <details key={group.key} open className="remote-record ui-stack">
+              <summary className="panel-header-row">
+                <strong>{group.convName}</strong>
+                <Badge tone="info">{group.items.length} {group.items.length === 1 ? 'mérito' : 'méritos'}</Badge>
+              </summary>
+              <div className="ui-stack group-level-dept">
+                {group.items.map(({ score, pres, merit }) => (
+                  <article key={score.id} className="remote-record ui-stack">
+                    <h3>{merit?.descripcion ? String(merit.descripcion) : `Mérito presentado #${score.id_presentacion_m}`}</h3>
+                    <dl className="remote-details">
+                      {pres?.cantidad_declarada != null && (
+                        <div><dt>Cantidad declarada</dt><dd>{String(pres.cantidad_declarada)}</dd></div>
+                      )}
+                      <div><dt>Cantidad acreditada</dt><dd><DataDetails value={score.cantidad_acreditada ?? null} /></dd></div>
+                      <div><dt>Puntaje propuesto</dt><dd><DataDetails value={score.puntaje_calculado ?? null} /></dd></div>
+                      <div><dt>Puntaje asignado</dt><dd><DataDetails value={score.puntaje_asignado ?? null} /></dd></div>
+                    </dl>
+                  </article>
+                ))}
+              </div>
+            </details>
+          ))}
+        </>
+      )}
+    </Panel>
+  )
 }
 
 function formatShortTeacherName(nombres: unknown, apellidos: unknown): string {
@@ -469,7 +587,7 @@ function FacultiesTab({ api, writable }: { api: Api; writable: boolean }) {
   const rows = useMemo(() => {
     const q = query.trim().toLocaleLowerCase()
     const list = remote.data ?? []
-    return q ? list.filter(r => `${r.codigo_facultad ?? ''} ${r.nombre ?? ''}`.toLocaleLowerCase().includes(q)) : list
+    return q ? list.filter(r => String(r.nombre ?? '').toLocaleLowerCase().includes(q)) : list
   }, [remote.data, query])
 
   function saved() {
@@ -491,14 +609,13 @@ function FacultiesTab({ api, writable }: { api: Api; writable: boolean }) {
     <RemoteStatus {...remote} />
     <FormFeedback message={message} />
     {remote.data && <>
-      <Input label="Buscar facultad por código o nombre" type="search" value={query} onChange={e => setQuery(e.target.value)} />
+      <Input label="Buscar facultad por nombre" type="search" value={query} onChange={e => setQuery(e.target.value)} />
       {rows.length > 0 ? (
         <TableContainer label="Tabla de facultades">
           <table className="data-table data-table--left">
-            <caption className="sr-only">Listado de facultades con código y nombre</caption>
+            <caption className="sr-only">Listado de facultades</caption>
             <thead>
               <tr>
-                <th scope="col">Código</th>
                 <th scope="col">Nombre</th>
                 {writable && <th scope="col" className="table-col-actions">Acciones</th>}
               </tr>
@@ -506,8 +623,7 @@ function FacultiesTab({ api, writable }: { api: Api; writable: boolean }) {
             <tbody>
               {rows.map(row => (
                 <tr key={row.id}>
-                  <th scope="row"><Badge tone="info">{String(row.codigo_facultad ?? '')}</Badge></th>
-                  <td>{String(row.nombre ?? '')}</td>
+                  <th scope="row">{String(row.nombre ?? '')}</th>
                   {writable && (
                     <td className="table-col-actions">
                       <Button variant="secondary" onClick={() => { setMessage(''); setEditing(row) }}>Editar</Button>
@@ -543,7 +659,7 @@ function DepartmentsTab({ api, writable }: { api: Api; writable: boolean }) {
   }, [api])
   const remote = useApiRemote(api, load)
   const [query, setQuery] = useState('')
-  const [org, setOrg] = useState<OrgSelection>(emptyOrgSelection)
+  const [facultyFilter, setFacultyFilter] = useState('')
   const [editing, setEditing] = useState<Row | 'new' | null>(null)
   const [message, setMessage] = useState('')
 
@@ -556,11 +672,12 @@ function DepartmentsTab({ api, writable }: { api: Api; writable: boolean }) {
     const q = query.trim().toLocaleLowerCase()
     return (remote.data?.departamentos ?? []).filter(r => {
       const fac = facById.get(Number(r.id_facultad))
-      if (!matchesOrg(org, { facultad: String(fac?.id ?? r.id_facultad ?? ''), departamento: String(r.id) })) return false
+      const facIdStr = String(fac?.id ?? r.id_facultad ?? '')
+      if (facultyFilter && facIdStr !== facultyFilter) return false
       if (!q) return true
-      return `${r.nombre ?? ''} ${fac?.nombre ?? ''} ${fac?.codigo_facultad ?? ''}`.toLocaleLowerCase().includes(q)
+      return `${r.nombre ?? ''} ${fac?.nombre ?? ''}`.toLocaleLowerCase().includes(q)
     })
-  }, [remote.data?.departamentos, facById, query, org])
+  }, [remote.data?.departamentos, facById, query, facultyFilter])
 
   function saved() {
     setEditing(null)
@@ -581,12 +698,12 @@ function DepartmentsTab({ api, writable }: { api: Api; writable: boolean }) {
     <RemoteStatus {...remote} />
     <FormFeedback message={message} />
     {remote.data && <>
-      <OrgFilters
-        facultades={remote.data.facultades}
-        departamentos={remote.data.departamentos}
-        value={org}
-        onChange={setOrg}
-      />
+      <Select label="Facultad" value={facultyFilter} onChange={e => setFacultyFilter(e.target.value)}>
+        <option value="">Todas las facultades</option>
+        {remote.data.facultades.map(f => (
+          <option key={f.id} value={String(f.id)}>{String(f.nombre ?? `Facultad #${f.id}`)}</option>
+        ))}
+      </Select>
       <Input label="Buscar departamento por facultad o nombre" type="search" value={query} onChange={e => setQuery(e.target.value)} />
       {rows.length > 0 ? (
         <TableContainer label="Tabla de departamentos académicos">
@@ -983,7 +1100,7 @@ function GroupedExpedientesPanel({ api, resource, writable, titleOverride }: { a
                                     <ActionLink href={post ? `${href('documentos')}?postulacion=${post.id}` : href('documentos')}>
                                       Revisión documental
                                     </ActionLink>
-                                    <ActionLink href={evalRow ? `${href('calificacion')}?evaluacion=${evalRow.id}` : href('calificacion')}>
+                                    <ActionLink href={evalRow ? `${href('calificacion')}?evaluacion=${evalRow.id}` : `${href('calificacion')}?asignacion=${row.id}`}>
                                       Calificar
                                     </ActionLink>
                                   </div>
@@ -1677,7 +1794,7 @@ function OpenRecord({ api }: { api: Api }) {
   const remote = useApiRemote(api, load)
   const [date, setDate] = useState(() => new Date().toLocaleDateString('en-CA'))
   if (!actor.teacherId) return <Notice tone="warning">Tu cuenta no está vinculada a un docente. Solicita la vinculación al administrador para registrar el legajo.</Notice>
-  return <Panel className="ui-stack"><h2>Mi legajo</h2><RemoteStatus {...remote} />
+  return <Panel className="ui-stack"><div className="panel-header-row"><h2>Mi legajo</h2><ActionLink href={href('presentacion')}>Presentar a convocatoria</ActionLink></div><RemoteStatus {...remote} />
     {remote.data?.length === 0 && <><p>Abre tu legajo para registrar méritos y documentos.</p><Input label="Fecha de apertura" type="date" required value={date} onChange={e => setDate(e.target.value)} /><Action label="Abrir mi legajo" run={() => { if (!date) return Promise.reject(new Error('Indica la fecha de apertura.')); return api.abrirLegajo(Number(actor.teacherId), date) }} done={api.invalidate} /></>}
     {remote.data?.map(l => (
       <div key={l.id} className="dashboard-row">
@@ -2326,10 +2443,9 @@ function TeacherConvocatoriasView({ api, writable }: { api: Api; writable: boole
                     <div className="panel-header-row">
                       <div className="ui-stack">
                         <h3>{convTitle} · {procText}</h3>
-                        <p className="ui-muted">
-                          Postulación #{row.id}
-                          {row.fecha_hora ? ` · ${formatDate(String(row.fecha_hora))}` : ''}
-                        </p>
+                        {row.fecha_hora != null && (
+                          <p className="ui-muted">{formatDate(String(row.fecha_hora))}</p>
+                        )}
                       </div>
                       <div className="ui-inline">
                         {pending > 0 && (
@@ -2373,10 +2489,10 @@ function TeacherConvocatoriasView({ api, writable }: { api: Api; writable: boole
   )
 }
 
-function TeacherSeguimientoView({ api, teacher, writable, review }: { api: Api; teacher: boolean; writable: boolean; review: boolean }) {
+function TeacherSeguimientoView({ api, teacher, writable }: { api: Api; teacher: boolean; writable: boolean }) {
   const postulacionId = readRouteParam('postulacion')
   const postIdNum = postulacionId ? Number(postulacionId) : null
-  const [tab, setTab] = useState<'presentaciones' | 'validaciones' | 'observaciones'>('presentaciones')
+  const [tab, setTab] = useState<'presentaciones' | 'observaciones'>('presentaciones')
 
   const loadMeta = useCallback(async () => {
     const [postulaciones, convocatorias, presentaciones] = await Promise.all([
@@ -2390,10 +2506,6 @@ function TeacherSeguimientoView({ api, teacher, writable, review }: { api: Api; 
 
   const selectedPost = postIdNum != null ? meta.data?.postulaciones.find(p => Number(p.id) === postIdNum) : undefined
   const selectedConv = selectedPost ? meta.data?.convocatorias.find(c => Number(c.id) === Number(selectedPost.id_convocatoria)) : undefined
-  const presIds = useMemo(() => {
-    if (postIdNum == null || !meta.data) return null
-    return new Set(meta.data.presentaciones.filter(p => Number(p.id_postulacion) === postIdNum).map(p => Number(p.id)))
-  }, [meta.data, postIdNum])
 
   return (
     <div className="ui-stack">
@@ -2406,7 +2518,9 @@ function TeacherSeguimientoView({ api, teacher, writable, review }: { api: Api; 
                 {' · '}
                 {selectedPost.categoria_solicitada ? `Promoción (${String(selectedPost.categoria_solicitada)})` : 'Ratificación'}
               </h2>
-              <p className="ui-muted">Postulación #{selectedPost.id}</p>
+              {selectedPost.fecha_hora != null && (
+                <p className="ui-muted">{formatDate(String(selectedPost.fecha_hora))}</p>
+              )}
             </>
           ) : (
             <h2>Seguimiento de postulación</h2>
@@ -2418,32 +2532,12 @@ function TeacherSeguimientoView({ api, teacher, writable, review }: { api: Api; 
         <button type="button" aria-current={tab === 'presentaciones' ? 'page' : undefined} onClick={() => setTab('presentaciones')}>
           Méritos presentados
         </button>
-        <button type="button" aria-current={tab === 'validaciones' ? 'page' : undefined} onClick={() => setTab('validaciones')}>
-          Validación documental
-        </button>
         <button type="button" aria-current={tab === 'observaciones' ? 'page' : undefined} onClick={() => setTab('observaciones')}>
           Observaciones y subsanaciones
         </button>
       </nav>
       {tab === 'presentaciones' && (
-        <ResourcePanel
-          key={`pres-${postIdNum ?? 'all'}`}
-          api={api}
-          resource="presentaciones"
-          writable={writable}
-          review={review}
-          filterRows={postIdNum != null ? (r => Number(r.id_postulacion) === postIdNum) : undefined}
-        />
-      )}
-      {tab === 'validaciones' && (
-        <ResourcePanel
-          key={`val-${postIdNum ?? 'all'}`}
-          api={api}
-          resource="validaciones"
-          writable={false}
-          review={review}
-          filterRows={presIds ? (r => presIds.has(Number(r.id_presentacion_m))) : undefined}
-        />
+        <TeacherPresentacionesPanel api={api} postulacionId={postIdNum} writable={writable} />
       )}
       {tab === 'observaciones' && (
         <ObservacionesSubsanacionesPanel api={api} postulacionId={postIdNum} teacher={teacher} />
@@ -2452,21 +2546,297 @@ function TeacherSeguimientoView({ api, teacher, writable, review }: { api: Api; 
   )
 }
 
+type RubricGrouped<T> = {
+  key: string
+  label: string
+  subrubros: {
+    key: string
+    label: string
+    directRows: T[]
+    itemGroups: { key: string; label: string; rows: T[] }[]
+  }[]
+}
+
+function classificationPathFor(
+  pres: Row | undefined,
+  maps: { rubroById: Map<number, Row>; subrubroById: Map<number, Row>; itemById: Map<number, Row> },
+): string {
+  const item = pres?.id_item != null ? maps.itemById.get(Number(pres.id_item)) : undefined
+  const effSubId = pres?.id_sub_rubro != null ? Number(pres.id_sub_rubro) : item ? Number(item.id_sub_rubro) : undefined
+  const sub = effSubId !== undefined ? maps.subrubroById.get(effSubId) : undefined
+  const rubro = sub ? maps.rubroById.get(Number(sub.id_rubro)) : undefined
+  return [
+    rubro ? `${String(rubro.numero)}. ${String(rubro.denominacion)}` : '',
+    sub ? String(sub.descripcion) : '',
+    item ? String(item.descripcion) : '',
+  ].filter(Boolean).join(' › ')
+}
+
+function groupRowsByRubricHierarchy<T>(
+  list: T[],
+  getPresentation: (row: T) => Row | undefined,
+  maps: { rubroById: Map<number, Row>; subrubroById: Map<number, Row>; itemById: Map<number, Row> },
+): RubricGrouped<T>[] {
+  const { rubroById, subrubroById, itemById } = maps
+  type ItemBucket = { key: string; id: number; label: string; rows: T[] }
+  type SubBucket = { key: string; orden: number; label: string; directRows: T[]; itemMap: Map<string, ItemBucket> }
+  type RubroBucket = { key: string; numero: number; label: string; subMap: Map<string, SubBucket> }
+  const rubroMap = new Map<string, RubroBucket>()
+
+  for (const row of list) {
+    const pres = getPresentation(row)
+    const item = pres?.id_item != null ? itemById.get(Number(pres.id_item)) : undefined
+    const effSubId = pres?.id_sub_rubro != null ? Number(pres.id_sub_rubro) : item ? Number(item.id_sub_rubro) : undefined
+    const sub = effSubId !== undefined ? subrubroById.get(effSubId) : undefined
+    const rubro = sub ? rubroById.get(Number(sub.id_rubro)) : undefined
+
+    const rKey = rubro ? String(rubro.id) : 'sin-rubro'
+    const rLabel = rubro ? `${String(rubro.numero)}. ${String(rubro.denominacion)}` : 'Sin rubro'
+    if (!rubroMap.has(rKey)) rubroMap.set(rKey, { key: rKey, numero: rubro ? Number(rubro.numero) : 999, label: rLabel, subMap: new Map() })
+    const rBucket = rubroMap.get(rKey)!
+
+    const sKey = sub ? String(sub.id) : 'sin-subrubro'
+    const sLabel = sub ? String(sub.descripcion) : 'Sin subrubro'
+    if (!rBucket.subMap.has(sKey)) rBucket.subMap.set(sKey, { key: sKey, orden: sub ? Number(sub.orden ?? 999) : 999, label: sLabel, directRows: [], itemMap: new Map() })
+    const sBucket = rBucket.subMap.get(sKey)!
+
+    if (item) {
+      const iKey = String(item.id)
+      if (!sBucket.itemMap.has(iKey)) sBucket.itemMap.set(iKey, { key: iKey, id: Number(item.id), label: String(item.descripcion), rows: [] })
+      sBucket.itemMap.get(iKey)!.rows.push(row)
+    } else {
+      sBucket.directRows.push(row)
+    }
+  }
+
+  return [...rubroMap.values()]
+    .sort((a, b) => a.numero - b.numero)
+    .map(r => ({
+      key: r.key,
+      label: r.label,
+      subrubros: [...r.subMap.values()]
+        .sort((a, b) => a.orden - b.orden)
+        .map(s => ({
+          key: s.key,
+          label: s.label,
+          directRows: s.directRows,
+          itemGroups: [...s.itemMap.values()]
+            .sort((a, b) => a.id - b.id)
+            .map(i => ({ key: i.key, label: i.label, rows: i.rows })),
+        })),
+    }))
+}
+
+function RubricGroupList<T>({
+  groups,
+  renderCard,
+  emptyTitle,
+  emptyBody,
+}: {
+  groups: RubricGrouped<T>[]
+  renderCard: (row: T) => React.ReactNode
+  emptyTitle: string
+  emptyBody: string
+}) {
+  if (!groups.length) return <EmptyState title={emptyTitle}>{emptyBody}</EmptyState>
+  return (
+    <>
+      {groups.map(rubroGroup => (
+        <details key={rubroGroup.key} open className="remote-record ui-stack">
+          <summary className="panel-header-row">
+            <strong>{rubroGroup.label}</strong>
+            <Badge tone="info">
+              {rubroGroup.subrubros.reduce((acc, s) => acc + s.directRows.length + s.itemGroups.reduce((a, i) => a + i.rows.length, 0), 0)}
+            </Badge>
+          </summary>
+          <div className="ui-stack group-level-dept">
+            {rubroGroup.subrubros.map(subGroup => (
+              <details key={subGroup.key} open className="remote-record ui-stack">
+                <summary className="panel-header-row">
+                  <strong className="rubric-subrubro-label">{subGroup.label}</strong>
+                </summary>
+                <div className="ui-stack group-level-dept">
+                  {subGroup.directRows.map(renderCard)}
+                  {subGroup.itemGroups.map(itemGroup => (
+                    <details key={itemGroup.key} open className="remote-record ui-stack">
+                      <summary className="panel-header-row">
+                        <strong>{itemGroup.label}</strong>
+                        <Badge tone="neutral">{itemGroup.rows.length}</Badge>
+                      </summary>
+                      <div className="ui-stack group-level-dept">
+                        {itemGroup.rows.map(renderCard)}
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </details>
+            ))}
+          </div>
+        </details>
+      ))}
+    </>
+  )
+}
+
+function TeacherPresentacionesPanel({ api, postulacionId, writable }: { api: Api; postulacionId: number | null; writable: boolean }) {
+  const load = useCallback(async () => {
+    const [presentaciones, validaciones, postulaciones, convocatorias, meritos, documentos, rubros, subrubros, items] = await Promise.all([
+      api.all('presentaciones'),
+      api.all('validaciones').catch(() => []),
+      api.all('postulaciones').catch(() => []),
+      api.all('convocatorias').catch(() => []),
+      api.all('meritos').catch(() => []),
+      api.all('documentos').catch(() => []),
+      api.all('rubros').catch(() => []),
+      api.all('subrubros').catch(() => []),
+      api.all('items').catch(() => []),
+    ])
+    return { presentaciones, validaciones, postulaciones, convocatorias, meritos, documentos, rubros, subrubros, items }
+  }, [api])
+  const remote = useApiRemote(api, load)
+  const [creating, setCreating] = useState(false)
+  const [message, setMessage] = useState('')
+
+  const valByPresId = useMemo(
+    () => new Map((remote.data?.validaciones ?? []).map(v => [Number(v.id_presentacion_m), v])),
+    [remote.data?.validaciones],
+  )
+  const meritById = useMemo(
+    () => new Map((remote.data?.meritos ?? []).map(m => [Number(m.id), m])),
+    [remote.data?.meritos],
+  )
+  const docById = useMemo(
+    () => new Map((remote.data?.documentos ?? []).map(d => [Number(d.id), d])),
+    [remote.data?.documentos],
+  )
+  const rubroById = useMemo(
+    () => new Map((remote.data?.rubros ?? []).map(r => [Number(r.id), r])),
+    [remote.data?.rubros],
+  )
+  const subrubroById = useMemo(
+    () => new Map((remote.data?.subrubros ?? []).map(s => [Number(s.id), s])),
+    [remote.data?.subrubros],
+  )
+  const itemById = useMemo(
+    () => new Map((remote.data?.items ?? []).map(i => [Number(i.id), i])),
+    [remote.data?.items],
+  )
+
+  const groupedPresentations = useMemo(() => {
+    if (!remote.data) return []
+    const visible = remote.data.presentaciones.filter(p => postulacionId == null || Number(p.id_postulacion) === postulacionId)
+    return groupRowsByRubricHierarchy(visible, p => p, { rubroById, subrubroById, itemById })
+  }, [remote.data, postulacionId, rubroById, subrubroById, itemById])
+
+  return (
+    <Panel className="ui-stack">
+      <div className="panel-header-row">
+        <h2>Méritos presentados</h2>
+        <div className="ui-inline">
+          <Button variant="ghost" className="icon-button" disabled={remote.loading} aria-label="Recargar méritos presentados" title="Recargar méritos presentados" onClick={remote.reload}>
+            <span aria-hidden="true">↻</span>
+          </Button>
+          {remote.data && writable && (
+            <Button onClick={() => { setMessage(''); setCreating(true) }}>+ Añadir presentación de mérito</Button>
+          )}
+        </div>
+      </div>
+      <RemoteStatus {...remote} />
+      <FormFeedback message={message} />
+      {remote.data && (
+        <div className="ui-stack mt-3">
+          <RubricGroupList
+            groups={groupedPresentations}
+            emptyTitle="No hay méritos presentados"
+            emptyBody="Agrega los méritos y versiones de documentos que respaldan tu postulación."
+            renderCard={p => {
+              const merit = meritById.get(Number(p.id_registro_merito))
+              const doc = docById.get(Number(p.id_version_doc))
+              const val = valByPresId.get(Number(p.id))
+              return (
+                <details key={p.id} open className="remote-record ui-stack">
+                  <summary className="panel-header-row">
+                    <h4>{merit?.descripcion ? String(merit.descripcion) : `Mérito #${p.id_registro_merito}`}</h4>
+                    {val ? (
+                      <Badge tone={val.decision === true ? 'success' : val.decision === false ? 'danger' : 'neutral'}>
+                        {val.decision === true ? 'Conforme' : val.decision === false ? 'No conforme' : 'Pendiente'}
+                      </Badge>
+                    ) : (
+                      <Badge tone="neutral">Sin validar</Badge>
+                    )}
+                  </summary>
+                  <dl className="remote-details">
+                    <div><dt>Cantidad declarada</dt><dd>{String(p.cantidad_declarada ?? '1')}</dd></div>
+                    <div><dt>Versión del documento</dt><dd>{doc ? `${String(doc.nombre_archivo)} (v${String(doc.numero_version)})` : `#${p.id_version_doc}`}</dd></div>
+                    {p.fecha_presentacion != null && (
+                      <div><dt>Fecha de presentación</dt><dd>{formatDate(String(p.fecha_presentacion))}</dd></div>
+                    )}
+                  </dl>
+                </details>
+              )
+            }}
+          />
+        </div>
+      )}
+      {creating && remote.data && (
+        <PresentationEditor
+          api={api}
+          choices={{
+            presentaciones: remote.data.presentaciones,
+            postulaciones: remote.data.postulaciones,
+            convocatorias: remote.data.convocatorias,
+            meritos: remote.data.meritos,
+            documentos: remote.data.documentos,
+            rubros: remote.data.rubros,
+            subrubros: remote.data.subrubros,
+            items: remote.data.items,
+          }}
+          existingRows={remote.data.presentaciones}
+          presetValues={postulacionId != null ? { id_postulacion: String(postulacionId) } : undefined}
+          close={() => setCreating(false)}
+          saved={() => {
+            setCreating(false)
+            setMessage('Presentación de mérito registrada.')
+            api.invalidate()
+            remote.reload()
+          }}
+        />
+      )}
+    </Panel>
+  )
+}
+
 function ObservacionesSubsanacionesPanel({ api, postulacionId, teacher }: { api: Api; postulacionId: number | null; teacher: boolean }) {
   const load = useCallback(async () => {
-    const [observaciones, validaciones, presentaciones, meritos, documentos, subsanaciones] = await Promise.all([
+    const [observaciones, validaciones, presentaciones, meritos, documentos, subsanaciones, rubros, subrubros, items] = await Promise.all([
       api.all('observaciones'),
       api.all('validaciones').catch(() => []),
       api.all('presentaciones').catch(() => []),
       api.all('meritos').catch(() => []),
       api.all('documentos').catch(() => []),
       api.all('subsanaciones').catch(() => []),
+      api.all('rubros').catch(() => []),
+      api.all('subrubros').catch(() => []),
+      api.all('items').catch(() => []),
     ])
-    return { observaciones, validaciones, presentaciones, meritos, documentos, subsanaciones }
+    return { observaciones, validaciones, presentaciones, meritos, documentos, subsanaciones, rubros, subrubros, items }
   }, [api])
   const remote = useApiRemote(api, load)
-  const [subsanando, setSubsanando] = useState<{ obs: Row; meritId: number | null } | null>(null)
+  const [subsanando, setSubsanando] = useState<{ obs: Row; meritId: number | null; clasifLabel: string } | null>(null)
   const [message, setMessage] = useState('')
+
+  const rubroById = useMemo(
+    () => new Map((remote.data?.rubros ?? []).map(r => [Number(r.id), r])),
+    [remote.data?.rubros],
+  )
+  const subrubroById = useMemo(
+    () => new Map((remote.data?.subrubros ?? []).map(s => [Number(s.id), s])),
+    [remote.data?.subrubros],
+  )
+  const itemById = useMemo(
+    () => new Map((remote.data?.items ?? []).map(i => [Number(i.id), i])),
+    [remote.data?.items],
+  )
 
   const visibleObservations = useMemo(() => {
     if (!remote.data) return []
@@ -2484,6 +2854,11 @@ function ObservacionesSubsanacionesPanel({ api, postulacionId, teacher }: { api:
       .filter(item => postulacionId == null || Number(item.pres?.id_postulacion) === postulacionId)
   }, [remote.data, postulacionId])
 
+  const groupedObservations = useMemo(
+    () => groupRowsByRubricHierarchy(visibleObservations, item => item.pres, { rubroById, subrubroById, itemById }),
+    [visibleObservations, rubroById, subrubroById, itemById],
+  )
+
   const docById = useMemo(
     () => new Map((remote.data?.documentos ?? []).map(d => [Number(d.id), d])),
     [remote.data?.documentos],
@@ -2500,61 +2875,65 @@ function ObservacionesSubsanacionesPanel({ api, postulacionId, teacher }: { api:
       <RemoteStatus {...remote} />
       <FormFeedback message={message} />
       {remote.data && (
-        <>
-          {!visibleObservations.length && (
-            <EmptyState title="No hay observaciones">Esta postulación no registra observaciones documentales.</EmptyState>
-          )}
-          {visibleObservations.map(({ obs, merit, subs }) => (
-            <article key={obs.id} className="remote-record ui-stack">
-              <div className="panel-header-row">
-                <h3>{merit ? String(merit.descripcion) : `Observación #${obs.id}`}</h3>
-                <Badge tone={obs.estado ? 'success' : 'warning'}>
-                  {obs.estado ? 'Subsanada' : 'Pendiente de subsanar'}
-                </Badge>
-              </div>
-              <dl className="remote-details">
-                <div><dt>Justificación</dt><dd>{String(obs.justificacion ?? 'Sin detalle')}</dd></div>
-                <div><dt>Fecha límite</dt><dd>{obs.fecha_limite ? formatDate(String(obs.fecha_limite)) : 'Sin fecha límite'}</dd></div>
-              </dl>
-              {subs.length > 0 && (
-                <div className="ui-stack group-level-dept">
-                  {subs.map(s => {
-                    const doc = docById.get(Number(s.id_version_documento))
-                    return (
-                      <div key={s.id} className="remote-record ui-stack">
-                        <div className="panel-header-row">
-                          <strong>Subsanación #{s.id}</strong>
-                          <Badge tone={s.estado_revision ? 'success' : 'neutral'}>
-                            {s.estado_revision ? 'Aprobada' : 'Pendiente de revisión'}
-                          </Badge>
+        <RubricGroupList
+          groups={groupedObservations}
+          emptyTitle="No hay observaciones"
+          emptyBody="Esta postulación no registra observaciones documentales."
+          renderCard={({ obs, pres, merit, subs }) => {
+            const clasifLabel = classificationPathFor(pres, { rubroById, subrubroById, itemById })
+            return (
+              <article key={obs.id} className="remote-record ui-stack">
+                <div className="panel-header-row">
+                  <h3>{merit ? String(merit.descripcion) : `Observación #${obs.id}`}</h3>
+                  <Badge tone={obs.estado ? 'success' : 'warning'}>
+                    {obs.estado ? 'Subsanada' : 'Pendiente de subsanar'}
+                  </Badge>
+                </div>
+                <dl className="remote-details">
+                  <div><dt>Justificación</dt><dd>{String(obs.justificacion ?? 'Sin detalle')}</dd></div>
+                  <div><dt>Fecha límite</dt><dd>{obs.fecha_limite ? formatDate(String(obs.fecha_limite)) : 'Sin fecha límite'}</dd></div>
+                </dl>
+                {subs.length > 0 && (
+                  <div className="ui-stack group-level-dept">
+                    {subs.map(s => {
+                      const doc = docById.get(Number(s.id_version_documento))
+                      return (
+                        <div key={s.id} className="remote-record ui-stack">
+                          <div className="panel-header-row">
+                            <strong>Subsanación #{s.id}</strong>
+                            <Badge tone={s.estado_revision ? 'success' : 'neutral'}>
+                              {s.estado_revision ? 'Aprobada' : 'Pendiente de revisión'}
+                            </Badge>
+                          </div>
+                          <p>{String(s.descripcion_respuesta ?? '')}</p>
+                          {doc && (
+                            <p className="ui-muted">
+                              Versión {String(doc.numero_version)}: {String(doc.nombre_archivo)}
+                            </p>
+                          )}
                         </div>
-                        <p>{String(s.descripcion_respuesta ?? '')}</p>
-                        {doc && (
-                          <p className="ui-muted">
-                            Versión {String(doc.numero_version)}: {String(doc.nombre_archivo)}
-                          </p>
-                        )}
-                      </div>
-                    )
-                  })}
-                </div>
-              )}
-              {teacher && !obs.estado && (
-                <div className="ui-inline">
-                  <Button variant="primary" onClick={() => { setMessage(''); setSubsanando({ obs, meritId: merit ? Number(merit.id) : null }) }}>
-                    Subsanar
-                  </Button>
-                </div>
-              )}
-            </article>
-          ))}
-        </>
+                      )
+                    })}
+                  </div>
+                )}
+                {teacher && !obs.estado && (
+                  <div className="ui-inline">
+                    <Button variant="primary" onClick={() => { setMessage(''); setSubsanando({ obs, meritId: merit ? Number(merit.id) : null, clasifLabel }) }}>
+                      Subsanar
+                    </Button>
+                  </div>
+                )}
+              </article>
+            )
+          }}
+        />
       )}
       {subsanando && remote.data && (
         <SubsanacionModal
           api={api}
           obs={subsanando.obs}
           meritId={subsanando.meritId}
+          clasifLabel={subsanando.clasifLabel}
           documentos={remote.data.documentos}
           close={() => setSubsanando(null)}
           saved={() => {
@@ -2573,6 +2952,7 @@ function SubsanacionModal({
   api,
   obs,
   meritId,
+  clasifLabel,
   documentos,
   close,
   saved,
@@ -2580,6 +2960,7 @@ function SubsanacionModal({
   api: Api
   obs: Row
   meritId: number | null
+  clasifLabel?: string
   documentos: Row[]
   close: () => void
   saved: () => void
@@ -2637,6 +3018,7 @@ function SubsanacionModal({
         }}
       >
         <fieldset disabled={busy} className="user-form-fields ui-stack">
+          {clasifLabel && <Input label="Clasificación" value={clasifLabel} readOnly disabled />}
           <Notice>{String(obs.justificacion ?? '')}</Notice>
           <Textarea
             label="Respuesta"
@@ -2688,29 +3070,310 @@ function SubsanacionModal({
 }
 
 
+function ValidationQuickModal({
+  api,
+  presentation,
+  meritTitle,
+  existingValidation,
+  assignmentId,
+  hasEvaluation,
+  close,
+  saved,
+}: {
+  api: Api
+  presentation: Row
+  meritTitle: string
+  existingValidation?: Row
+  assignmentId?: number
+  hasEvaluation: boolean
+  close: () => void
+  saved: (valRow: Row, isNonCompliant: boolean) => void
+}) {
+  const [decision, setDecision] = useState(
+    existingValidation?.decision != null ? String(Boolean(existingValidation.decision)) : '',
+  )
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const lock = useRef(false)
+
+  return (
+    <Modal title={existingValidation ? 'Editar validación' : 'Registrar validación'} busy={busy} close={close}>
+      <form
+        className="ui-stack"
+        onSubmit={async e => {
+          e.preventDefault()
+          if (lock.current) return
+          lock.current = true
+          setBusy(true)
+          setError('')
+          try {
+            if (decision !== 'true' && decision !== 'false') throw new Error('Selecciona una decisión.')
+            if (!hasEvaluation && assignmentId != null) {
+              await api.create('evaluaciones', { id_comision_asignada: assignmentId })
+            }
+            const boolDecision = decision === 'true'
+            const result = existingValidation
+              ? await api.update('validaciones', existingValidation.id, { decision: boolDecision })
+              : await api.create('validaciones', { id_presentacion_m: Number(presentation.id), decision: boolDecision })
+            saved(result, !boolDecision)
+          } catch (err) {
+            setError(err instanceof Error ? err.message : 'No se pudo registrar la validación.')
+          } finally {
+            lock.current = false
+            setBusy(false)
+          }
+        }}
+      >
+        <fieldset disabled={busy} className="user-form-fields ui-stack">
+          <Input label="Mérito presentado" value={meritTitle} readOnly disabled />
+          <Select label="Decisión" required value={decision} onChange={e => setDecision(e.target.value)}>
+            <option value="">Selecciona una decisión</option>
+            <option value="true">Conforme</option>
+            <option value="false">No conforme</option>
+          </Select>
+          {decision === 'false' && (
+            <Notice tone="warning">
+              Al guardar como No conforme se te dirigirá a Observaciones para registrar la observación correspondiente.
+            </Notice>
+          )}
+          <FormFeedback error={error} />
+          <div className="ui-inline">
+            <Button type="submit">{busy ? 'Guardando…' : decision === 'false' ? 'Guardar y registrar observación' : 'Guardar validación'}</Button>
+            <Button variant="secondary" onClick={close}>Cancelar</Button>
+          </div>
+        </fieldset>
+      </form>
+    </Modal>
+  )
+}
+
+function ObservationModal({
+  api,
+  obs,
+  postId,
+  initialRubroId,
+  initialSubrubroId,
+  initialItemId,
+  initialValId,
+  rubroOptions,
+  subrubros,
+  items,
+  validaciones,
+  presentaciones,
+  meritos,
+  close,
+  saved,
+}: {
+  api: Api
+  obs?: Row
+  postId: number
+  initialRubroId: string
+  initialSubrubroId: string
+  initialItemId: string
+  initialValId: string
+  rubroOptions: Row[]
+  subrubros: Row[]
+  items: Row[]
+  validaciones: Row[]
+  presentaciones: Row[]
+  meritos: Row[]
+  close: () => void
+  saved: () => void
+}) {
+  const [rubroId, setRubroId] = useState(initialRubroId)
+  const [subrubroId, setSubrubroId] = useState(initialSubrubroId)
+  const [itemId, setItemId] = useState(initialItemId)
+  const [valId, setValId] = useState(() => (obs ? String(obs.id_validacion) : initialValId))
+  const [justificacion, setJustificacion] = useState(() => String(obs?.justificacion ?? ''))
+  const [fechaLimite, setFechaLimite] = useState(() => (obs?.fecha_limite ? String(obs.fecha_limite).slice(0, 16) : ''))
+  const [resuelta, setResuelta] = useState(() => (obs ? String(Boolean(obs.estado)) : 'false'))
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const lock = useRef(false)
+  const [nowStamp] = useState(() => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16))
+
+  const subOptions = useMemo(
+    () => (rubroId ? subrubros.filter(s => String(s.id_rubro) === rubroId).sort((a, b) => Number(a.orden) - Number(b.orden)) : []),
+    [rubroId, subrubros],
+  )
+  const itemOptions = useMemo(
+    () => (subrubroId ? items.filter(i => String(i.id_sub_rubro) === subrubroId).sort((a, b) => Number(a.id) - Number(b.id)) : []),
+    [subrubroId, items],
+  )
+
+  const presById = useMemo(() => new Map(presentaciones.map(p => [Number(p.id), p])), [presentaciones])
+  const subById = useMemo(() => new Map(subrubros.map(s => [Number(s.id), s])), [subrubros])
+  const itemById = useMemo(() => new Map(items.map(i => [Number(i.id), i])), [items])
+
+  const filteredValidations = useMemo(() => {
+    return validaciones.filter(v => {
+      if (!obs && v.decision == null && String(v.id) !== initialValId) return false
+      const pres = presById.get(Number(v.id_presentacion_m))
+      if (!pres || Number(pres.id_postulacion) !== postId) return false
+      const item = pres.id_item != null ? itemById.get(Number(pres.id_item)) : undefined
+      const effSubId = pres.id_sub_rubro != null ? Number(pres.id_sub_rubro) : item ? Number(item.id_sub_rubro) : undefined
+      const sub = effSubId !== undefined ? subById.get(effSubId) : undefined
+      const effRubroId = sub ? Number(sub.id_rubro) : undefined
+      if (rubroId && String(effRubroId ?? '') !== rubroId) return false
+      if (subrubroId && String(effSubId ?? '') !== subrubroId) return false
+      if (itemId && String(pres.id_item ?? '') !== itemId) return false
+      return true
+    })
+  }, [validaciones, obs, initialValId, presById, postId, itemById, subById, rubroId, subrubroId, itemId])
+
+  return (
+    <Modal title={obs ? 'Editar observación' : 'Registrar observación'} busy={busy} close={close}>
+      <form
+        className="ui-stack"
+        onSubmit={async e => {
+          e.preventDefault()
+          if (lock.current) return
+          lock.current = true
+          setBusy(true)
+          setError('')
+          try {
+            if (!valId) throw new Error('Selecciona la validación asociada a la observación.')
+            if (!justificacion.trim()) throw new Error('Ingresa la justificación de la observación.')
+            if (obs) {
+              await api.update('observaciones', obs.id, {
+                id_validacion: Number(valId),
+                justificacion: justificacion.trim(),
+                fecha_limite: fechaLimite || null,
+                estado: resuelta === 'true',
+              })
+            } else {
+              await api.create('observaciones', {
+                id_validacion: Number(valId),
+                justificacion: justificacion.trim(),
+                fecha_limite: fechaLimite || null,
+              })
+            }
+            saved()
+          } catch (err) {
+            setError(err instanceof Error ? err.message : 'No se pudo guardar la observación.')
+          } finally {
+            lock.current = false
+            setBusy(false)
+          }
+        }}
+      >
+        <fieldset disabled={busy} className="user-form-fields ui-stack">
+          {!obs && (
+            <div className="grid items-start gap-4 md:grid-cols-3">
+              <Select
+                label="Rubro"
+                value={rubroId}
+                onChange={e => {
+                  setRubroId(e.target.value)
+                  setSubrubroId('')
+                  setItemId('')
+                  setValId('')
+                }}
+              >
+                <option value="">Todos los rubros</option>
+                {rubroOptions.map(r => (
+                  <option key={r.id} value={String(r.id)}>{String(r.numero)}. {String(r.denominacion)}</option>
+                ))}
+              </Select>
+              {subOptions.length > 0 && (
+                <Select
+                  label="Subrubro"
+                  value={subrubroId}
+                  onChange={e => {
+                    setSubrubroId(e.target.value)
+                    setItemId('')
+                    setValId('')
+                  }}
+                >
+                  <option value="">Todos los subrubros</option>
+                  {subOptions.map(s => (
+                    <option key={s.id} value={String(s.id)}>{String(s.descripcion)}</option>
+                  ))}
+                </Select>
+              )}
+              {itemOptions.length > 0 && (
+                <Select
+                  label="Ítem"
+                  value={itemId}
+                  onChange={e => {
+                    setItemId(e.target.value)
+                    setValId('')
+                  }}
+                >
+                  <option value="">Todos los ítems</option>
+                  {itemOptions.map(i => (
+                    <option key={i.id} value={String(i.id)}>{String(i.descripcion)}</option>
+                  ))}
+                </Select>
+              )}
+            </div>
+          )}
+          <Select label="Validación" required disabled={Boolean(obs)} value={valId} onChange={e => setValId(e.target.value)}>
+            <option value="">Selecciona una validación</option>
+            {filteredValidations.map(v => (
+              <option key={v.id} value={String(v.id)}>
+                {relationLabel('validaciones', v, { presentaciones, meritos })}
+              </option>
+            ))}
+          </Select>
+          <Textarea label="Justificación" required value={justificacion} onChange={e => setJustificacion(e.target.value)} />
+          <div className="grid items-start gap-4 md:grid-cols-2">
+            <Input
+              label="Fecha límite"
+              type="datetime-local"
+              min={!obs ? nowStamp : undefined}
+              value={fechaLimite}
+              onChange={e => setFechaLimite(e.target.value)}
+            />
+            {obs && (
+              <Select label="Resuelta" value={resuelta} onChange={e => setResuelta(e.target.value)}>
+                <option value="false">No</option>
+                <option value="true">Sí</option>
+              </Select>
+            )}
+          </div>
+          <FormFeedback error={error} />
+          <div className="ui-inline">
+            <Button type="submit">{busy ? 'Guardando…' : 'Guardar'}</Button>
+            <Button variant="secondary" onClick={close}>Cancelar</Button>
+          </div>
+        </fieldset>
+      </form>
+    </Modal>
+  )
+}
+
 function ReviewerDocumentsView({ api, writable, review }: { api: Api; writable: boolean; review: boolean }) {
-  const [selectedPost, setSelectedPost] = useState(() => readRouteParam('postulacion') ?? '')
-  const [tab, setTab] = useState<'presentaciones' | 'validaciones' | 'observaciones' | 'subsanaciones'>('presentaciones')
+  const [selectedPost] = useState(() => readRouteParam('postulacion') ?? '')
+  const [tab, setTab] = useState<'presentaciones' | 'observaciones' | 'subsanaciones'>('presentaciones')
   const [previewDoc, setPreviewDoc] = useState<Row | null>(null)
   const [rubroFilter, setRubroFilter] = useState('')
   const [subrubroFilter, setSubrubroFilter] = useState('')
   const [itemFilter, setItemFilter] = useState('')
+  const [validatingPres, setValidatingPres] = useState<Row | null>(null)
+  const [obsEditor, setObsEditor] = useState<Row | 'new' | null>(null)
+  const [pendingObsValId, setPendingObsValId] = useState('')
+  const [feedback, setFeedback] = useState('')
 
   const loadMeta = useCallback(async () => {
-    const [postulaciones, convocatorias, legajos, docentes, presentaciones, validaciones, observaciones, documentos, rubros, subrubros, items] = await Promise.all([
+    const [postulaciones, convocatorias, legajos, docentes, asignaciones, evaluaciones, presentaciones, meritos, validaciones, observaciones, subsanaciones, documentos, rubros, subrubros, items] = await Promise.all([
       api.all('postulaciones'),
       api.all('convocatorias').catch(() => []),
       api.all('legajos').catch(() => []),
       api.all('docentes').catch(() => []),
+      api.all('asignaciones-comision').catch(() => []),
+      api.all('evaluaciones').catch(() => []),
       api.all('presentaciones').catch(() => []),
+      api.all('meritos').catch(() => []),
       api.all('validaciones').catch(() => []),
       api.all('observaciones').catch(() => []),
+      api.all('subsanaciones').catch(() => []),
       api.all('documentos').catch(() => []),
       api.all('rubros').catch(() => []),
       api.all('subrubros').catch(() => []),
       api.all('items').catch(() => []),
     ])
-    return { postulaciones, convocatorias, legajos, docentes, presentaciones, validaciones, observaciones, documentos, rubros, subrubros, items }
+    return { postulaciones, convocatorias, legajos, docentes, asignaciones, evaluaciones, presentaciones, meritos, validaciones, observaciones, subsanaciones, documentos, rubros, subrubros, items }
   }, [api])
   const remote = useApiRemote(api, loadMeta)
 
@@ -2732,6 +3395,10 @@ function ReviewerDocumentsView({ api, writable, review }: { api: Api; writable: 
     return conv ? Number(conv.id_tabla_calificacion) : null
   }, [remote.data, postIdNum])
 
+  const rubroById = useMemo(
+    () => new Map((remote.data?.rubros ?? []).map(r => [Number(r.id), r])),
+    [remote.data?.rubros],
+  )
   const itemById = useMemo(
     () => new Map((remote.data?.items ?? []).map(i => [Number(i.id), i])),
     [remote.data?.items],
@@ -2739,6 +3406,22 @@ function ReviewerDocumentsView({ api, writable, review }: { api: Api; writable: 
   const subrubroById = useMemo(
     () => new Map((remote.data?.subrubros ?? []).map(s => [Number(s.id), s])),
     [remote.data?.subrubros],
+  )
+  const meritById = useMemo(
+    () => new Map((remote.data?.meritos ?? []).map(m => [Number(m.id), m])),
+    [remote.data?.meritos],
+  )
+  const presById = useMemo(
+    () => new Map((remote.data?.presentaciones ?? []).map(p => [Number(p.id), p])),
+    [remote.data?.presentaciones],
+  )
+  const valById = useMemo(
+    () => new Map((remote.data?.validaciones ?? []).map(v => [Number(v.id), v])),
+    [remote.data?.validaciones],
+  )
+  const valByPresId = useMemo(
+    () => new Map((remote.data?.validaciones ?? []).map(v => [Number(v.id_presentacion_m), v])),
+    [remote.data?.validaciones],
   )
 
   const rubroOptions = useMemo(() => {
@@ -2761,59 +3444,227 @@ function ReviewerDocumentsView({ api, writable, review }: { api: Api; writable: 
       .sort((a, b) => Number(a.id) - Number(b.id))
   }, [remote.data?.items, subrubroFilter])
 
-  const presIds = useMemo(() => {
-    if (postIdNum == null || !remote.data) return null
-    return new Set(
-      remote.data.presentaciones
-        .filter(p => {
-          if (Number(p.id_postulacion) !== postIdNum) return false
-          const item = p.id_item != null ? itemById.get(Number(p.id_item)) : undefined
-          const effSubId = p.id_sub_rubro != null ? Number(p.id_sub_rubro) : item ? Number(item.id_sub_rubro) : undefined
-          const sub = effSubId !== undefined ? subrubroById.get(effSubId) : undefined
-          const effRubroId = sub ? Number(sub.id_rubro) : undefined
-          if (rubroFilter && String(effRubroId ?? '') !== rubroFilter) return false
-          if (subrubroFilter && String(effSubId ?? '') !== subrubroFilter) return false
-          if (itemFilter && String(p.id_item ?? '') !== itemFilter) return false
-          return true
-        })
-        .map(p => Number(p.id)),
-    )
+  const filteredPresentations = useMemo(() => {
+    if (postIdNum == null || !remote.data) return []
+    return remote.data.presentaciones.filter(p => {
+      if (Number(p.id_postulacion) !== postIdNum) return false
+      const item = p.id_item != null ? itemById.get(Number(p.id_item)) : undefined
+      const effSubId = p.id_sub_rubro != null ? Number(p.id_sub_rubro) : item ? Number(item.id_sub_rubro) : undefined
+      const sub = effSubId !== undefined ? subrubroById.get(effSubId) : undefined
+      const effRubroId = sub ? Number(sub.id_rubro) : undefined
+      if (rubroFilter && String(effRubroId ?? '') !== rubroFilter) return false
+      if (subrubroFilter && String(effSubId ?? '') !== subrubroFilter) return false
+      if (itemFilter && String(p.id_item ?? '') !== itemFilter) return false
+      return true
+    })
   }, [remote.data, postIdNum, itemById, subrubroById, rubroFilter, subrubroFilter, itemFilter])
-  const valIds = useMemo(() => {
-    if (!presIds || !remote.data) return null
-    return new Set(remote.data.validaciones.filter(v => presIds.has(Number(v.id_presentacion_m))).map(v => Number(v.id)))
+
+  const presIds = useMemo(
+    () => (postIdNum == null ? null : new Set(filteredPresentations.map(p => Number(p.id)))),
+    [postIdNum, filteredPresentations],
+  )
+  const filteredValidations = useMemo(() => {
+    if (!presIds || !remote.data) return []
+    return remote.data.validaciones.filter(v => presIds.has(Number(v.id_presentacion_m)))
   }, [remote.data, presIds])
-  const obsIds = useMemo(() => {
-    if (!valIds || !remote.data) return null
-    return new Set(remote.data.observaciones.filter(o => valIds.has(Number(o.id_validacion))).map(o => Number(o.id)))
+  const valIds = useMemo(
+    () => (postIdNum == null ? null : new Set(filteredValidations.map(v => Number(v.id)))),
+    [postIdNum, filteredValidations],
+  )
+  const filteredObservations = useMemo(() => {
+    if (!valIds || !remote.data) return []
+    return remote.data.observaciones.filter(o => valIds.has(Number(o.id_validacion)))
   }, [remote.data, valIds])
+  const obsById = useMemo(
+    () => new Map((remote.data?.observaciones ?? []).map(o => [Number(o.id), o])),
+    [remote.data?.observaciones],
+  )
+  const obsIds = useMemo(
+    () => (postIdNum == null ? null : new Set(filteredObservations.map(o => Number(o.id)))),
+    [postIdNum, filteredObservations],
+  )
+  const filteredSubsanaciones = useMemo(() => {
+    if (!obsIds || !remote.data) return []
+    return remote.data.subsanaciones.filter(s => obsIds.has(Number(s.id_observacion_documental)))
+  }, [remote.data, obsIds])
 
   const docById = useMemo(
     () => new Map((remote.data?.documentos ?? []).map(d => [Number(d.id), d])),
     [remote.data?.documentos],
   )
 
+  const groupedPresentations = useMemo(
+    () => groupRowsByRubricHierarchy(filteredPresentations, p => p, { rubroById, subrubroById, itemById }),
+    [filteredPresentations, rubroById, subrubroById, itemById],
+  )
+
+  const groupedObservations = useMemo(
+    () => groupRowsByRubricHierarchy(
+      filteredObservations,
+      obs => {
+        const val = valById.get(Number(obs.id_validacion))
+        return val ? presById.get(Number(val.id_presentacion_m)) : undefined
+      },
+      { rubroById, subrubroById, itemById },
+    ),
+    [filteredObservations, valById, presById, rubroById, subrubroById, itemById],
+  )
+
+  const groupedSubsanaciones = useMemo(
+    () => groupRowsByRubricHierarchy(
+      filteredSubsanaciones,
+      sub => {
+        const obs = obsById.get(Number(sub.id_observacion_documental))
+        const val = obs ? valById.get(Number(obs.id_validacion)) : undefined
+        return val ? presById.get(Number(val.id_presentacion_m)) : undefined
+      },
+      { rubroById, subrubroById, itemById },
+    ),
+    [filteredSubsanaciones, obsById, valById, presById, rubroById, subrubroById, itemById],
+  )
+
+  const renderPresentationCard = (p: Row) => {
+    const merit = meritById.get(Number(p.id_registro_merito))
+    const doc = docById.get(Number(p.id_version_doc))
+    const val = valByPresId.get(Number(p.id))
+    const item = p.id_item != null ? itemById.get(Number(p.id_item)) : undefined
+    const effSubId = p.id_sub_rubro != null ? Number(p.id_sub_rubro) : item ? Number(item.id_sub_rubro) : undefined
+    const sub = effSubId !== undefined ? subrubroById.get(effSubId) : undefined
+    const meritTitle = merit?.descripcion ? String(merit.descripcion).trim() : `Mérito #${p.id_registro_merito}`
+    const normalizedTitle = meritTitle.toLocaleLowerCase()
+    const matchesSubOrItem = Boolean(
+      (sub && normalizedTitle === String(sub.descripcion ?? '').trim().toLocaleLowerCase()) ||
+      (item && normalizedTitle === String(item.descripcion ?? '').trim().toLocaleLowerCase()),
+    )
+    return (
+      <details key={p.id} open className="remote-record ui-stack">
+        <summary className="panel-header-row">
+          {!matchesSubOrItem ? <h4>{meritTitle}</h4> : <span />}
+          {val ? (
+            <Badge tone={val.decision === true ? 'success' : val.decision === false ? 'danger' : 'neutral'}>
+              {val.decision === true ? 'Conforme' : val.decision === false ? 'No conforme' : 'Pendiente'}
+            </Badge>
+          ) : (
+            <Badge tone="neutral">Sin validar</Badge>
+          )}
+        </summary>
+        <dl className="remote-details">
+          <div><dt>Cantidad declarada</dt><dd>{String(p.cantidad_declarada ?? '1')}</dd></div>
+          <div><dt>Documento</dt><dd>{doc ? `v${String(doc.numero_version)} · ${String(doc.nombre_archivo)}` : `#${p.id_version_doc}`}</dd></div>
+          {p.fecha_presentacion != null && (
+            <div><dt>Fecha de presentación</dt><dd>{formatDate(String(p.fecha_presentacion))}</dd></div>
+          )}
+        </dl>
+        <div className="ui-inline">
+          {doc && (
+            <Button variant="primary" onClick={() => setPreviewDoc(doc)}>
+              Visualizar archivo
+            </Button>
+          )}
+          {writable && (
+            <Button variant="secondary" onClick={() => { setFeedback(''); setValidatingPres(p) }}>
+              {val ? 'Editar validación' : 'Registrar validación'}
+            </Button>
+          )}
+        </div>
+      </details>
+    )
+  }
+
+  const renderObservationCard = (obs: Row) => {
+    const val = valById.get(Number(obs.id_validacion))
+    const pres = val ? presById.get(Number(val.id_presentacion_m)) : undefined
+    const merit = pres ? meritById.get(Number(pres.id_registro_merito)) : undefined
+    return (
+      <article key={obs.id} className="remote-record ui-stack">
+        <div className="panel-header-row">
+          <h4>{merit?.descripcion ? String(merit.descripcion) : `Observación #${obs.id}`}</h4>
+          <Badge tone={obs.estado ? 'success' : 'warning'}>
+            {obs.estado ? 'Resuelta' : 'Pendiente'}
+          </Badge>
+        </div>
+        <dl className="remote-details">
+          <div><dt>Justificación</dt><dd>{String(obs.justificacion ?? '')}</dd></div>
+          <div><dt>Fecha límite</dt><dd>{obs.fecha_limite ? formatDate(String(obs.fecha_limite)) : 'Sin fecha límite'}</dd></div>
+        </dl>
+        {writable && (
+          <div className="ui-inline">
+            <Button variant="secondary" onClick={() => { setFeedback(''); setPendingObsValId(''); setObsEditor(obs) }}>
+              Editar observación
+            </Button>
+          </div>
+        )}
+      </article>
+    )
+  }
+
+  const renderSubsanacionCard = (sub: Row) => {
+    const obs = obsById.get(Number(sub.id_observacion_documental))
+    const val = obs ? valById.get(Number(obs.id_validacion)) : undefined
+    const pres = val ? presById.get(Number(val.id_presentacion_m)) : undefined
+    const merit = pres ? meritById.get(Number(pres.id_registro_merito)) : undefined
+    const doc = docById.get(Number(sub.id_version_documento))
+    return (
+      <article key={sub.id} className="remote-record ui-stack">
+        <div className="panel-header-row">
+          <h4>{merit?.descripcion ? String(merit.descripcion) : `Subsanación #${sub.id}`}</h4>
+          <Badge tone={sub.estado_revision ? 'success' : 'neutral'}>
+            {sub.estado_revision ? 'Aprobada' : 'Pendiente de revisión'}
+          </Badge>
+        </div>
+        <dl className="remote-details">
+          <div><dt>Observación</dt><dd>{obs?.justificacion ? String(obs.justificacion) : `#${sub.id_observacion_documental}`}</dd></div>
+          <div><dt>Respuesta</dt><dd>{String(sub.descripcion_respuesta ?? '')}</dd></div>
+          <div><dt>Nueva versión</dt><dd>{doc ? `v${String(doc.numero_version)} · ${String(doc.nombre_archivo)}` : `#${sub.id_version_documento}`}</dd></div>
+          {sub.fecha_envio != null && (
+            <div><dt>Fecha de envío</dt><dd>{formatDate(String(sub.fecha_envio))}</dd></div>
+          )}
+        </dl>
+        <div className="ui-inline">
+          {doc && (
+            <Button variant="primary" onClick={() => setPreviewDoc(doc)}>
+              Visualizar archivo (v{String(doc.numero_version)})
+            </Button>
+          )}
+          {review && !sub.estado_revision && (
+            <Action
+              label="Aprobar subsanación"
+              run={() => api.update('subsanaciones', sub.id, { estado_revision: true })}
+              done={() => {
+                setFeedback('Subsanación aprobada.')
+                api.invalidate()
+                remote.reload()
+              }}
+            />
+          )}
+        </div>
+      </article>
+    )
+  }
+
+  const selectedPostObj = useMemo(
+    () => (selectedPost && remote.data ? remote.data.postulaciones.find(p => String(p.id) === selectedPost) : undefined),
+    [selectedPost, remote.data],
+  )
+
   return (
     <div className="ui-stack">
       <Panel className="ui-stack">
-        <h2>Revisión documental</h2>
+        <div className="panel-header-row">
+          <div className="ui-stack">
+            <h2>Revisión documental</h2>
+            {selectedPostObj && <p className="ui-muted">{postLabel(selectedPostObj)}</p>}
+          </div>
+          <ActionLink href={href('consulta')}>Ir a Legajos asignados</ActionLink>
+        </div>
         <RemoteStatus {...remote} />
-        {remote.data && (
-          <Select
-            label="Expediente / Postulación"
-            value={selectedPost}
-            onChange={e => {
-              setSelectedPost(e.target.value)
-              setRubroFilter('')
-              setSubrubroFilter('')
-              setItemFilter('')
-            }}
-          >
-            <option value="">Selecciona un expediente asignado</option>
-            {remote.data.postulaciones.map(p => (
-              <option key={p.id} value={String(p.id)}>{postLabel(p)}</option>
-            ))}
-          </Select>
+        <FormFeedback message={feedback} />
+        {remote.data && !selectedPost && (
+          <Notice>
+            {remote.data.postulaciones.length
+              ? 'Selecciona un expediente desde «Legajos asignados» para revisar su documentación.'
+              : 'No hay expedientes asignados para revisión documental.'}
+          </Notice>
         )}
         {selectedPost && remote.data && (
           <div className="grid items-start gap-4 md:grid-cols-3">
@@ -2864,14 +3715,11 @@ function ReviewerDocumentsView({ api, writable, review }: { api: Api; writable: 
           <Notice>No hay expedientes asignados para revisión documental.</Notice>
         )}
       </Panel>
-      {selectedPost && (
+      {selectedPost && remote.data && (
         <>
           <nav className="task-tabs" aria-label="Revisión documental del expediente">
             <button type="button" aria-current={tab === 'presentaciones' ? 'page' : undefined} onClick={() => setTab('presentaciones')}>
               Méritos presentados
-            </button>
-            <button type="button" aria-current={tab === 'validaciones' ? 'page' : undefined} onClick={() => setTab('validaciones')}>
-              Validación documental
             </button>
             <button type="button" aria-current={tab === 'observaciones' ? 'page' : undefined} onClick={() => setTab('observaciones')}>
               Observaciones
@@ -2881,62 +3729,128 @@ function ReviewerDocumentsView({ api, writable, review }: { api: Api; writable: 
             </button>
           </nav>
           {tab === 'presentaciones' && (
-            <ResourcePanel
-              key={`rev-pres-${selectedPost}`}
-              api={api}
-              resource="presentaciones"
-              writable={false}
-              review={review}
-              filterRows={r => (presIds ? presIds.has(Number(r.id)) : false)}
-              extraActions={r => {
-                const doc = docById.get(Number(r.id_version_doc))
-                return doc ? (
-                  <Button variant="primary" onClick={() => setPreviewDoc(doc)}>
-                    Visualizar archivo
-                  </Button>
-                ) : null
-              }}
-            />
-          )}
-          {tab === 'validaciones' && (
-            <ResourcePanel
-              key={`rev-val-${selectedPost}`}
-              api={api}
-              resource="validaciones"
-              writable={writable}
-              review={review}
-              filterRows={r => (presIds ? presIds.has(Number(r.id_presentacion_m)) : false)}
-            />
+            <Panel className="ui-stack">
+              <div className="panel-header-row">
+                <h3>Méritos presentados</h3>
+                <Button variant="ghost" className="icon-button" disabled={remote.loading} aria-label="Recargar méritos presentados" title="Recargar méritos presentados" onClick={remote.reload}>
+                  <span aria-hidden="true">↻</span>
+                </Button>
+              </div>
+              <RubricGroupList
+                groups={groupedPresentations}
+                renderCard={renderPresentationCard}
+                emptyTitle="No hay méritos presentados"
+                emptyBody="No hay méritos presentados que coincidan con los filtros seleccionados."
+              />
+            </Panel>
           )}
           {tab === 'observaciones' && (
-            <ResourcePanel
-              key={`rev-obs-${selectedPost}`}
-              api={api}
-              resource="observaciones"
-              writable={writable}
-              review={review}
-              filterRows={r => (valIds ? valIds.has(Number(r.id_validacion)) : false)}
-            />
+            <Panel className="ui-stack">
+              <div className="panel-header-row">
+                <h3>Observaciones</h3>
+                <Button variant="ghost" className="icon-button" disabled={remote.loading} aria-label="Recargar observaciones" title="Recargar observaciones" onClick={remote.reload}>
+                  <span aria-hidden="true">↻</span>
+                </Button>
+              </div>
+              {writable && (
+                <div className="ui-inline">
+                  <Button onClick={() => { setFeedback(''); setObsEditor('new') }}>
+                    Registrar observación
+                  </Button>
+                </div>
+              )}
+              <RubricGroupList
+                groups={groupedObservations}
+                renderCard={renderObservationCard}
+                emptyTitle="No hay observaciones registradas"
+                emptyBody="No existen observaciones registradas para los filtros seleccionados."
+              />
+            </Panel>
           )}
           {tab === 'subsanaciones' && (
-            <ResourcePanel
-              key={`rev-sub-${selectedPost}`}
-              api={api}
-              resource="subsanaciones"
-              writable={false}
-              review={review}
-              filterRows={r => (obsIds ? obsIds.has(Number(r.id_observacion_documental)) : false)}
-              extraActions={r => {
-                const doc = docById.get(Number(r.id_version_documento))
-                return doc ? (
-                  <Button variant="primary" onClick={() => setPreviewDoc(doc)}>
-                    Visualizar archivo (v{String(doc.numero_version)})
-                  </Button>
-                ) : null
-              }}
-            />
+            <Panel className="ui-stack">
+              <div className="panel-header-row">
+                <h3>Subsanaciones</h3>
+                <Button variant="ghost" className="icon-button" disabled={remote.loading} aria-label="Recargar subsanaciones" title="Recargar subsanaciones" onClick={remote.reload}>
+                  <span aria-hidden="true">↻</span>
+                </Button>
+              </div>
+              <RubricGroupList
+                groups={groupedSubsanaciones}
+                renderCard={renderSubsanacionCard}
+                emptyTitle="No hay subsanaciones registradas"
+                emptyBody="No existen subsanaciones registradas para los filtros seleccionados."
+              />
+            </Panel>
           )}
         </>
+      )}
+      {validatingPres && remote.data && (() => {
+        const asig = remote.data.asignaciones.find(a => Number(a.id_postulacion) === Number(validatingPres.id_postulacion))
+        const hasEval = asig ? remote.data.evaluaciones.some(e => Number(e.id_comision_asignada) === Number(asig.id)) : false
+        return (
+        <ValidationQuickModal
+          api={api}
+          presentation={validatingPres}
+          meritTitle={
+            meritById.get(Number(validatingPres.id_registro_merito))?.descripcion
+              ? String(meritById.get(Number(validatingPres.id_registro_merito))!.descripcion)
+              : `Mérito presentado #${validatingPres.id}`
+          }
+          existingValidation={valByPresId.get(Number(validatingPres.id))}
+          assignmentId={asig ? Number(asig.id) : undefined}
+          hasEvaluation={hasEval}
+          close={() => setValidatingPres(null)}
+          saved={(valRow, isNonCompliant) => {
+            const targetPres = validatingPres
+            setValidatingPres(null)
+            api.invalidate()
+            remote.reload()
+            if (isNonCompliant) {
+              const item = targetPres.id_item != null ? itemById.get(Number(targetPres.id_item)) : undefined
+              const effSubId = targetPres.id_sub_rubro != null ? Number(targetPres.id_sub_rubro) : item ? Number(item.id_sub_rubro) : undefined
+              const sub = effSubId !== undefined ? subrubroById.get(effSubId) : undefined
+              setRubroFilter(sub ? String(sub.id_rubro) : '')
+              setSubrubroFilter(effSubId !== undefined ? String(effSubId) : '')
+              setItemFilter(item ? String(item.id) : '')
+              setPendingObsValId(String(valRow.id))
+              setTab('observaciones')
+              setObsEditor('new')
+              setFeedback('Validación registrada como No conforme. Registra la observación correspondiente.')
+            } else {
+              setFeedback('Validación registrada.')
+            }
+          }}
+        />
+        )
+      })()}
+      {obsEditor && remote.data && postIdNum != null && (
+        <ObservationModal
+          api={api}
+          obs={obsEditor === 'new' ? undefined : obsEditor}
+          postId={postIdNum}
+          initialRubroId={rubroFilter}
+          initialSubrubroId={subrubroFilter}
+          initialItemId={itemFilter}
+          initialValId={obsEditor === 'new' ? pendingObsValId : ''}
+          rubroOptions={rubroOptions}
+          subrubros={remote.data.subrubros}
+          items={remote.data.items}
+          validaciones={remote.data.validaciones}
+          presentaciones={remote.data.presentaciones}
+          meritos={remote.data.meritos}
+          close={() => {
+            setObsEditor(null)
+            setPendingObsValId('')
+          }}
+          saved={() => {
+            setObsEditor(null)
+            setPendingObsValId('')
+            setFeedback('Observación registrada.')
+            api.invalidate()
+            remote.reload()
+          }}
+        />
       )}
       {previewDoc && (
         <Modal title={String(previewDoc.nombre_archivo ?? 'Archivo PDF')} busy={false} close={() => setPreviewDoc(null)}>

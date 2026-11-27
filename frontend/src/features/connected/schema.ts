@@ -13,7 +13,7 @@ const flag = (key: string, label: string) => field(key, label, 'boolean')
 const catalog = { create: true, edit: true, remove: true }
 export const definitions: Record<Resource, Definition> = {
   docentes: { title: 'Docentes', singular: 'docente', create: true, edit: true, fields: [rel('id_departamento', 'Departamento académico', 'departamentos'), options('categoria', 'Categoría', ['AUXILIAR', 'ASOCIADO', 'PRINCIPAL']), { ...text('dni', 'DNI'), pattern: '[0-9]{8}' }, text('nombres', 'Nombres'), text('apellidos', 'Apellidos'), field('correo_institucional', 'Correo institucional', 'email'), text('modalidad', 'Modalidad'), text('regimen', 'Régimen', true), date('fecha_nombramiento', 'Fecha de nombramiento'), date('fecha_auxiliar', 'Fecha de categoría auxiliar', true), date('fecha_asociado', 'Fecha de categoría asociado', true), date('fecha_principal', 'Fecha de categoría principal', true)] },
-  facultades: { ...catalog, title: 'Facultades', singular: 'facultad', fields: [{ ...text('codigo_facultad', 'Código de facultad'), pattern: '.{3}' }, text('nombre', 'Nombre')] },
+  facultades: { ...catalog, title: 'Facultades', singular: 'facultad', fields: [text('nombre', 'Nombre')] },
   departamentos: { ...catalog, title: 'Departamentos', singular: 'departamento', fields: [rel('id_facultad', 'Facultad', 'facultades'), text('nombre', 'Nombre')] },
   'tipos-documento': { ...catalog, title: 'Tipos de documento', singular: 'tipo de documento', fields: [text('nombre', 'Nombre')] },
   tablas: { ...catalog, title: 'Tablas de calificación', singular: 'tabla', fields: [text('resolucion', 'Resolución'), date('fecha_en_vigencia', 'Inicio de vigencia'), date('fecha_cese', 'Cese de vigencia', true), flag('activa', 'Activa'), amount('puntaje_minimo', 'Puntaje mínimo')] },
@@ -60,7 +60,7 @@ export const definitions: Record<Resource, Definition> = {
   reclamos: { title: 'Reclamos', singular: 'reclamo', create: true, fields: [rel('id_informe_evaluacion','Informe','informes'),field('argumento','Observaciones','textarea'),text('evidencias','Pruebas adjuntas',true),stamp('fecha_reclamo','Fecha de reclamo',true)] },
 }
 export function rowLabel(row: Row): string {
-  if ('codigo_facultad' in row || ('id_facultad' in row && 'nombre' in row) || ('nombre' in row && Object.keys(row).length <= 3)) {
+  if (('id_facultad' in row && 'nombre' in row) || ('nombre' in row && Object.keys(row).length <= 3)) {
     return String(row.nombre || 'Registro')
   }
   if ('id_tabla_calificacion' in row && 'fecha_apertura' in row) {

@@ -1,23 +1,54 @@
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import type { Api } from '../../api/client'
 import type { Docente, Rol, Usuario } from '../../api/contracts'
+import type { Row } from '../../api/resources'
 import { Button, FormFeedback, Input, Notice, Select } from '../../components/ui'
 import { userDraft, userInput, validateUser } from './userForm'
 import type { UserErrors } from './userForm'
 
 type Props = {
   api: Api; user: Usuario | null; actorId: string; roles: Rol[]; teachers: Docente[]
+  faculties?: Row[]; departments?: Row[]
   onSaved: (user: Usuario) => Promise<void>; onCancel: () => void; onBusyChange: (busy: boolean) => void; onDirty: () => void
 }
-export function UserForm({ api, user, actorId, roles, teachers, onSaved, onCancel, onBusyChange, onDirty }: Props) {
+export function UserForm({ api, user, actorId, roles, teachers, faculties = [], departments = [], onSaved, onCancel, onBusyChange, onDirty }: Props) {
   const [draft, setDraft] = useState(() => userDraft(user))
+  const [facultyId, setFacultyId] = useState(() => {
+    if (user?.docente_id == null) return ''
+    const currentTeacher = teachers.find(t => t.id === user.docente_id)
+    const currentDept = currentTeacher ? departments.find(d => String(d.nombre) === currentTeacher.departamento) : undefined
+    return currentDept?.id_facultad != null ? String(currentDept.id_facultad) : ''
+  })
+  const [departmentId, setDepartmentId] = useState(() => {
+    if (user?.docente_id == null) return ''
+    const currentTeacher = teachers.find(t => t.id === user.docente_id)
+    const currentDept = currentTeacher ? departments.find(d => String(d.nombre) === currentTeacher.departamento) : undefined
+    return currentDept ? String(currentDept.id) : ''
+  })
   const [errors, setErrors] = useState<UserErrors>({})
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const lock = useRef(false)
   const self = String(user?.id) === actorId
   const teacher = teachers.find(value => String(value.id) === draft.teacherId)
+  const hasOrgFilters = faculties.length > 0 && departments.length > 0
+  const filteredDepartments = useMemo(
+    () => (facultyId ? departments.filter(d => String(d.id_facultad) === facultyId) : departments),
+    [departments, facultyId],
+  )
+  const filteredTeachers = useMemo(() => {
+    if (!hasOrgFilters) return teachers
+    if (departmentId) {
+      const dept = departments.find(d => String(d.id) === departmentId)
+      return dept ? teachers.filter(t => t.departamento === String(dept.nombre)) : teachers
+    }
+    if (facultyId) {
+      const deptNames = new Set(filteredDepartments.map(d => String(d.nombre)))
+      return teachers.filter(t => deptNames.has(t.departamento))
+    }
+    return teachers
+  }, [hasOrgFilters, teachers, departments, departmentId, facultyId, filteredDepartments])
   function field<K extends keyof typeof draft>(key: K, value: typeof draft[K]) {
     onDirty()
     setDraft(current => ({ ...current, [key]: value }))
@@ -62,14 +93,59 @@ export function UserForm({ api, user, actorId, roles, teachers, onSaved, onCance
         <option value="true">Activo</option><option value="false">Inactivo</option>
       </Select>
       {self && <p className="ui-muted">Tu propia cuenta debe permanecer activa y conservar el rol de administrador.</p>}
+      {hasOrgFilters && (
+        <div className="grid items-start gap-4 md:grid-cols-2">
+          <Select
+            label="Facultad"
+            value={facultyId}
+            onChange={event => {
+              const nextFac = event.target.value
+              setFacultyId(nextFac)
+              setDepartmentId('')
+              if (draft.teacherId) {
+                const allowed = new Set(departments.filter(d => !nextFac || String(d.id_facultad) === nextFac).map(d => String(d.nombre)))
+                if (!teacher || !allowed.has(teacher.departamento)) field('teacherId', '')
+              }
+            }}
+          >
+            <option value="">Todas las facultades</option>
+            {faculties.map(f => (
+              <option key={f.id} value={String(f.id)}>{String(f.nombre ?? `Facultad #${f.id}`)}</option>
+            ))}
+          </Select>
+          <Select
+            label="Departamento"
+            value={departmentId}
+            onChange={event => {
+              const nextDept = event.target.value
+              setDepartmentId(nextDept)
+              if (draft.teacherId && nextDept) {
+                const dept = departments.find(d => String(d.id) === nextDept)
+                if (!teacher || !dept || teacher.departamento !== String(dept.nombre)) field('teacherId', '')
+              }
+            }}
+          >
+            <option value="">Todos los departamentos</option>
+            {filteredDepartments.map(d => (
+              <option key={d.id} value={String(d.id)}>{String(d.nombre ?? `Departamento #${d.id}`)}</option>
+            ))}
+          </Select>
+        </div>
+      )}
       <Select label="Docente vinculado" required={draft.role === 'Docente'} value={draft.teacherId} error={errors.teacherId}
         hint="Obligatorio para el portal docente; opcional para las demás cuentas."
         onChange={event => field('teacherId', event.target.value)}>
-        <option value="">Sin docente vinculado</option>{teachers.map(value => <option key={value.id} value={value.id}>
+        <option value="">Sin docente vinculado</option>{filteredTeachers.map(value => <option key={value.id} value={value.id}>
           {value.nombres} {value.apellidos} · {value.departamento}
         </option>)}
       </Select>
-      {!teachers.length && <Notice>No hay docentes registrados para vincular. Solicita su registro antes de crear una cuenta con rol Docente.</Notice>}
+      {!filteredTeachers.length && (
+        <Notice>
+          {teachers.length
+            ? 'No hay docentes registrados en la facultad o departamento seleccionado.'
+            : 'No hay docentes registrados para vincular. Solicita su registro antes de crear una cuenta con rol Docente.'}
+        </Notice>
+      )}
       {teacher && <div className="ui-stack"><strong>{teacher.nombres} {teacher.apellidos}</strong>
         <p className="ui-muted">{teacher.correo_institucional} · {teacher.categoria} · {teacher.departamento}</p>
       </div>}

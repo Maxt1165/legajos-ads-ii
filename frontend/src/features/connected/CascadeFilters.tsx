@@ -44,9 +44,11 @@ export function RubricFilters({ rubros, subrubros, items, value, onChange, showS
       <option value="">{value.rubro ? 'Todos los subrubros' : 'Elige primero un rubro'}</option>
       {subrubrosOfRubro(subrubros, value.rubro).map(s => <option key={s.id} value={String(s.id)}>{optionLabel(s)}</option>)}
     </Select>}
-    {showItem && <Select label="Ítem" value={value.item} disabled={!value.subrubro} onChange={e => onChange({ ...value, item: e.target.value })}>
-      <option value="">{value.subrubro ? 'Todos los ítems' : 'Elige primero un subrubro'}</option>
-      {itemsOfSubrubro(items, value.subrubro).map(i => <option key={i.id} value={String(i.id)}>{optionLabel(i)}</option>)}
-    </Select>}
+    {showItem && (!value.subrubro || itemsOfSubrubro(items, value.subrubro).length > 0) && (
+      <Select label="Ítem" value={value.item} disabled={!value.subrubro} onChange={e => onChange({ ...value, item: e.target.value })}>
+        <option value="">{value.subrubro ? 'Todos los ítems' : 'Elige primero un subrubro'}</option>
+        {itemsOfSubrubro(items, value.subrubro).map(i => <option key={i.id} value={String(i.id)}>{optionLabel(i)}</option>)}
+      </Select>
+    )}
   </div>
 }
