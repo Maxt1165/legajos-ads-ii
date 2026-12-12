@@ -197,7 +197,7 @@
   #set par(first-line-indent: 0pt, justify: false)
   PIURA - PERÚ
 
-  ( 2026-I )
+  ( 2026-II)
 ]
 
 #pagebreak()
