@@ -1,6 +1,6 @@
 <mxfile host="Electron" agent="Claude">
   <diagram id="legajos-single-page" name="Diagrama de clases">
-    <mxGraphModel dx="6905" dy="341" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3200" pageHeight="2200" background="none" math="0" shadow="0">
+    <mxGraphModel dx="7182" dy="529" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3200" pageHeight="2200" background="none" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -1821,7 +1821,7 @@
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="-5870" y="355" />
-              <mxPoint x="-5870" y="321" />
+              <mxPoint x="-5870" y="322" />
             </Array>
             <mxPoint x="-5800" y="381" as="targetPoint" />
           </mxGeometry>

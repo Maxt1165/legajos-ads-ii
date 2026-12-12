@@ -1132,7 +1132,7 @@ En esta sección se presenta la arquitectura del Sistema de Legajos para la Rati
 
 #figure(
   image("./assets/Entregable2/DiagramaComponentes.svg", width: 100%),
-  caption: [Diagrama de actividades del proceso de postulación para ratificación o promoción docente en la UNP],
+  caption: [Diagrama de componentes  del Sistema de Legajos de la UNP],
 ) <fig-actividades>
 
 
@@ -1142,7 +1142,7 @@ En esta sección se presenta la arquitectura del Sistema de Legajos para la Rati
 
 #figure(
   image("./assets/Entregable2/DiagramaDespliegue.svg", width: 100%),
-  caption: [Diagrama de actividades del proceso de postulación para ratificación o promoción docente en la UNP],
+  caption: [Diagrama de despliegue del Sistema de Legajos de la UNP],
 ) <fig-actividades>
 
 #pagebreak()
